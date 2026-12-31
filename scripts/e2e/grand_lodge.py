@@ -752,6 +752,33 @@ class GrandTrial(Trial):
         self.refused(self.people["presiding_7"].get, f"/web/content/fraternity.body.export/{copy.id}/file/x.zip")
         return f"zip de {len(content) / 1e3:.0f} kB con {len(texts)} hojas, {len(members)} afiliaciones y las facturas; nada de otra logia"
 
+    def step_new_mailbox(self):
+        """Quien administra: cambia el buzón de un cargo de la 8, y no se queda con la logia"""
+        admin = self.people["admin"]
+        company = f"{LODGES['8'][0]} 8"
+        check(company not in admin.companies.values(), "quien administra ya tenía la logia")
+        user = admin.menu("Ajustes / Usuarios y compañías / Usuarios").open(admin.uid)
+        own = [row["id"] for row in user.values["company_ids"]]
+        user.set(company_ids=[*own, admin.call("res.company", "search", [("name", "=", company)])[0]])
+        user.save()
+        admin.choose_companies(company, GRAND_COMPANY)
+        lodge = admin.menu("Fraternidad / Cuerpos").open(self.bodies["8"])
+        row = next(row["id"] for row in lodge.values["access_ids"] if row["login"] == mailbox("treasurer", "8"))
+        lodge.press_line("access_ids", row, "action_close")
+        lodge.edit_line("access_ids", row, login="caja.8@example.com")
+        lodge.save()
+        since = len(self.mailbox)
+        lodge.press_line("access_ids", row, "action_open")
+        user.load(admin.uid)
+        user.set(company_ids=own)
+        user.save()
+        admin.choose_companies(GRAND_COMPANY)
+        self.accept_invitation("caja.8@example.com", since)
+        self.people["treasurer_8"] = self.person("caja.8@example.com")
+        old = mailbox("treasurer", "8")
+        self.refused(Client(self.server.url, self.mailbox).sign_in, old, self.passwords[old], code_by_email=True)
+        return "el tesorero entra con el buzón nuevo y el anterior ya no vale"
+
     def step_closing(self):
         """Gran Secretario: cierra la 9, cuyos miembros pasan a la 7"""
         secretary = self.people["gsecretary"]
@@ -786,7 +813,7 @@ class GrandTrial(Trial):
     STEPS = (
         "mail_server", "two_factor", "grand_lodge", "grand_officers", "rules", "charters", "first_officers", "lists", "candidate",
         "affiliation", "dispensation", "refusals", "portal", "circular", "minutes", "supervision", "dues", "capitation", "bills", "accounts",
-        "budget", "installation", "returns", "lock", "export", "closing", "mails", "menus",
+        "budget", "installation", "returns", "lock", "export", "new_mailbox", "closing", "mails", "menus",
     )  # fmt: skip
 
 
