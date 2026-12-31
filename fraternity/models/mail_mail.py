@@ -105,18 +105,36 @@ class IrMailServer(models.Model):
             chunk = words[start : start + 200]
             variants = {word for word in chunk} | {tools.html_escape(word) for word in chunk}
             pattern = "|".join(re.escape(str(word)) for word in sorted(variants, key=len, reverse=True))
-            text = re.sub(rf"(?<!\w)(?:{pattern})(?!\w)", neutral, text, flags=re.IGNORECASE)
+            # "secretary@example.com" stays: another address would not arrive.
+            text = re.sub(rf"(?<![\w@])(?:{pattern})(?![\w.+-]*(?:@|%40)|\w)", neutral, text, flags=re.IGNORECASE)
+        # "Secretary · Lamp of the North" leaves the same word twice.
+        text = re.sub(rf"{re.escape(neutral)}(?: · {re.escape(neutral)})+", neutral, text)
         # The logo of the company, and the technical names in the headers.
         text = re.sub(r"<img[^>]*src=[\"'][^\"']*logo[^\"']*[\"'][^>]*>", "", text)
         return text
 
     @api.model
+    def _fraternity_neutralise_addresses(self, addresses):
+        """Clean the names of the senders or recipients and keep the addresses.
+
+        The user of an office is called "Secretary · Lamp of the North".
+        """
+        if isinstance(addresses, (list, tuple)):
+            return [self._fraternity_neutralise_addresses(address) for address in addresses]
+        pairs = tools.mail.email_split_tuples(addresses or "")
+        if not pairs:
+            return self._fraternity_neutralise(addresses)
+        return ", ".join(tools.formataddr((self._fraternity_neutralise(name), address)) for name, address in pairs)
+
+    @api.model
     def _build_email__(self, email_from, email_to, subject, body, **kwargs):  # noqa: PLW3201
         """Last door before the network, whoever wrote the message."""
-        clean = self._fraternity_neutralise
-        for name in ("body_alternative", "reply_to"):
+        clean, clean_addresses = self._fraternity_neutralise, self._fraternity_neutralise_addresses
+        if kwargs.get("body_alternative"):
+            kwargs["body_alternative"] = clean(kwargs["body_alternative"])
+        for name in ("reply_to", "email_cc", "email_bcc"):
             if kwargs.get(name):
-                kwargs[name] = clean(kwargs[name])
+                kwargs[name] = clean_addresses(kwargs[name])
         if kwargs.get("body_alternative"):
             kwargs["body_alternative"] = self._fraternity_remove_contacts(kwargs["body_alternative"])
         for name in ("message_id", "references"):
@@ -127,7 +145,8 @@ class IrMailServer(models.Model):
         kwargs["headers"] = {
             key: value
             for key, value in (kwargs.get("headers") or {}).items()
-            if key not in ("X-Odoo-Objects", "X-Odoo-Message-Id")
+            # The last one would write in each email who else receives it.
+            if key not in ("X-Odoo-Objects", "X-Odoo-Message-Id", "X-Msg-To-Add")
         }
         body = self._fraternity_remove_contacts(clean(body))
-        return super()._build_email__(clean(email_from), email_to, clean(subject), body, **kwargs)
+        return super()._build_email__(clean_addresses(email_from), clean_addresses(email_to), clean(subject), body, **kwargs)
