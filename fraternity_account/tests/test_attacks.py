@@ -5,8 +5,11 @@ Each case was possible, or gave a wrong amount, before the review.
 
 from datetime import date
 
+from psycopg2.errors import UniqueViolation
+
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import tagged
+from odoo.tools import mute_logger
 
 from odoo.addons.fraternity.tests.common import CANARY
 
@@ -230,7 +233,7 @@ class TestAttacks(FraternityAccountCommon):
         figures = self._figures(membership)
         self.assertEqual((figures["balance"], figures["months"]), (90.0, 3))
         # The invoice that was cancelled cannot come back beside the new one.
-        with self.assertRaises(Exception), self.env.cr.savepoint():
+        with self.assertRaises(UniqueViolation), mute_logger("odoo.sql_db"), self.env.cr.savepoint():
             move.button_draft()
             self.env.flush_all()
 
