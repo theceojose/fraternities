@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="request_view_list" model="ir.ui.view">
+        <field name="name">fraternity.request.list</field>
+        <field name="model">fraternity.request</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="overdue" decoration-muted="state in ('refused', 'cancelled')">
+                <field name="name"/><field name="body_id" optional="show"/><field name="kind"/><field name="subject_name"/><field name="subject_number" optional="hide"/><field name="date" optional="show"/><field name="sent_date" optional="hide"/><field name="deadline"/><field name="overdue" column_invisible="1"/>
+                <field name="state" widget="badge" decoration-success="state == 'granted'" decoration-warning="state in ('sent', 'informed')" decoration-danger="state == 'refused'"/>
+            </list>
+        </field>
+    </record>
+    <record id="request_view_form" model="ir.ui.view">
+        <field name="name">fraternity.request.form</field>
+        <field name="model">fraternity.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_send" type="object" string="Send" class="btn-primary" invisible="state != 'draft'" groups="fraternity.group_secretary"/>
+                    <button name="action_favourable" type="object" string="Favourable Opinion" class="btn-primary" invisible="not can_inform or intermediate_state != 'pending'"/>
+                    <button name="action_unfavourable" type="object" string="Unfavourable Opinion" invisible="not can_inform or intermediate_state != 'pending'"/>
+                    <button name="action_grant" type="object" string="Grant" class="btn-primary" invisible="not can_answer"/>
+                    <button name="action_refuse" type="object" string="Refuse" invisible="not can_answer"/>
+                    <button name="action_cancel" type="object" string="Cancel Request" invisible="state not in ('sent', 'informed') or can_answer or can_inform" confirm="The superior body will not answer it. Continue?" groups="fraternity.group_secretary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,sent,granted"/>
+                </header>
+                <div class="alert alert-info" role="alert" invisible="state != 'draft'">The superior body reads only what you see here. It does not open the file of the candidate or of the member.</div>
+                <sheet>
+                    <field name="order_id" invisible="1"/><field name="can_answer" invisible="1"/><field name="can_inform" invisible="1"/>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="What Is Asked For">
+                            <field name="kind" readonly="state != 'draft' or id"/>
+                            <field name="body_id" readonly="id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="candidate_id" invisible="kind != 'registration' or state != 'draft'" options="{'no_create': True}" domain="[('body_id', '=', body_id), ('state', '=', 'accepted')]" groups="fraternity.group_secretary"/>
+                            <field name="movement_id" invisible="kind != 'movement' or state != 'draft'" options="{'no_create': True}" domain="[('body_id', '=', body_id), ('state', '=', 'waiting')]" groups="fraternity.group_secretary"/>
+                            <field name="entry_request_id" invisible="kind != 'entry' or state != 'draft'" options="{'no_create': True}" domain="[('body_id', '=', body_id), ('state', '=', 'waiting')]" groups="fraternity.group_secretary"/>
+                            <field name="award_id" invisible="kind != 'dispensation' or state != 'draft'" options="{'no_create': True}" domain="[('body_id', '=', body_id), ('state', '=', 'draft')]" groups="fraternity.group_secretary"/>
+                            <field name="superior_body_id" options="{'no_open': True}"/>
+                            <field name="deadline" readonly="state != 'draft'"/>
+                            <field name="sent_date" invisible="not sent_date"/>
+                        </group>
+                        <group string="Summary">
+                            <field name="subject_name" readonly="state != 'draft' or kind in ('registration', 'movement', 'entry', 'dispensation')"/>
+                            <field name="subject_number" readonly="state != 'draft' or kind in ('registration', 'movement', 'entry', 'dispensation')" invisible="kind == 'registration'"/>
+                            <field name="birth_date" readonly="1" invisible="kind != 'registration'"/>
+                            <field name="nationality_id" readonly="1" invisible="kind != 'registration'" options="{'no_open': True}"/>
+                            <field name="movement_type_id" readonly="1" invisible="not movement_type_id" options="{'no_open': True}"/>
+                            <field name="degree_id" readonly="state != 'draft' or kind in ('registration', 'movement', 'entry', 'dispensation')" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="details" invisible="not details"/>
+                        </group>
+                    </group>
+                    <group><field name="reason" readonly="state != 'draft'" placeholder="Reason, for the superior body."/></group>
+                    <group string="Opinion" invisible="not intermediate_body_id">
+                        <group><field name="intermediate_body_id" options="{'no_open': True}"/><field name="intermediate_state"/></group>
+                        <group><field name="intermediate_note" invisible="not intermediate_note"/></group>
+                    </group>
+                    <group string="Answer" invisible="state not in ('granted', 'refused')">
+                        <group><field name="answer_ref" invisible="not answer_ref"/><field name="answer_date"/><field name="answered_by_id" invisible="not answered_by_id" options="{'no_open': True}"/><field name="number_given" invisible="not number_given"/></group>
+                        <group><field name="answer" invisible="not answer"/></group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="request_view_search" model="ir.ui.view">
+        <field name="name">fraternity.request.search</field>
+        <field name="model">fraternity.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/><field name="subject_name"/><field name="subject_number"/><field name="body_id"/>
+                <filter name="open" string="Without an Answer" domain="[('state', 'in', ('draft', 'sent', 'informed'))]"/>
+                <filter name="overdue" string="Late" domain="[('overdue', '=', True)]"/>
+                <group><filter name="group_body" string="Body" context="{'group_by': 'body_id'}"/><filter name="group_kind" string="Kind" context="{'group_by': 'kind'}"/><filter name="group_state" string="State" context="{'group_by': 'state'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="request_action" model="ir.actions.act_window">
+        <field name="name">Requests</field><field name="res_model">fraternity.request</field><field name="view_mode">list,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Nothing waits for an answer</p><p>Registration of candidates, authorizations, dispensations and changes of date or place that the superior body answers.</p></field>
+    </record>
+</odoo>

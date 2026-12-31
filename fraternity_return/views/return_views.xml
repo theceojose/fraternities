@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="return_line_view_list" model="ir.ui.view">
+        <field name="name">fraternity.return.line.list</field>
+        <field name="model">fraternity.return.line</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-danger="error"><field name="sequence"/><field name="kind"/><field name="member_name"/><field name="member_number"/><field name="description"/><field name="date"/><field name="date_end" optional="hide"/><field name="quantity"/><field name="error"/></list>
+        </field>
+    </record>
+    <record id="return_line_view_form" model="ir.ui.view">
+        <field name="name">fraternity.return.line.form</field>
+        <field name="model">fraternity.return.line</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0"><sheet><group>
+                <group><field name="sequence"/><field name="kind"/><field name="description"/><field name="quantity" invisible="kind != 'count'"/></group>
+                <group><field name="member_name" invisible="kind == 'count'"/><field name="member_number" invisible="kind == 'count'"/><field name="date" invisible="not date"/><field name="date_end" invisible="not date_end"/></group>
+                <field name="error" invisible="not error"/>
+            </group></sheet></form>
+        </field>
+    </record>
+    <record id="return_view_list" model="ir.ui.view">
+        <field name="name">fraternity.return.list</field>
+        <field name="model">fraternity.return</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'rectified'"><field name="name"/><field name="body_id" optional="show"/><field name="type"/><field name="date_from"/><field name="date_to"/><field name="revision"/><field name="line_count" string="Lines"/><field name="sent_date" optional="hide"/><field name="state" widget="badge" decoration-success="state == 'accepted'" decoration-warning="state == 'sent'" decoration-danger="state == 'returned'"/></list>
+        </field>
+    </record>
+    <record id="return_view_form" model="ir.ui.view">
+        <field name="name">fraternity.return.form</field>
+        <field name="model">fraternity.return</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_collect" type="object" string="Fill In" class="btn-primary" invisible="state != 'draft' or collected_date" groups="fraternity.group_secretary"/>
+                    <button name="action_collect" type="object" string="Fill In Again" invisible="state != 'draft' or not collected_date" groups="fraternity.group_secretary"/>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'draft'" groups="fraternity.group_presiding"/>
+                    <button name="action_send" type="object" string="Send" class="btn-primary" invisible="state != 'approved'" groups="fraternity.group_secretary"/>
+                    <button name="action_back_to_draft" type="object" string="Back to Draft" invisible="state != 'approved'" groups="fraternity.group_secretary"/>
+                    <button name="action_accept" type="object" string="Accept" class="btn-primary" invisible="not can_answer"/>
+                    <button name="action_return" type="object" string="Give Back" invisible="not can_answer"/>
+                    <button name="action_correct" type="object" string="Correct" class="btn-primary" invisible="state != 'returned' or is_corrected" groups="fraternity.group_secretary"/>
+                    <button name="action_rectify" type="object" string="Rectify" invisible="state != 'accepted'" confirm="What has been accepted does not change. Another return that points to this one will be opened. Continue?" groups="fraternity.group_secretary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved,sent,accepted"/>
+                </header>
+                <div class="alert alert-info" role="alert" invisible="state != 'draft'">The return fills itself from the register. If something is wrong, correct it in the register and fill in the return again. The presiding officer then approves it.</div>
+                <div class="alert alert-warning" role="alert" invisible="state != 'returned'">The superior body has given the return back: <field name="answer" class="oe_inline" readonly="1"/></div>
+                <sheet>
+                    <field name="can_answer" invisible="1"/><field name="is_corrected" invisible="1"/><field name="collected_date" invisible="1"/>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group><field name="type" readonly="id"/><field name="body_id" readonly="id" options="{'no_create': True, 'no_open': True}"/><field name="date_from" readonly="state != 'draft'"/><field name="date_to" readonly="state != 'draft'"/></group>
+                        <group><field name="revision"/><field name="previous_revision_id" invisible="not previous_revision_id"/><field name="rectifies_id" invisible="not rectifies_id"/><field name="approved_by_name" invisible="not approved_by_name"/><field name="approved_date" invisible="not approved_date"/><field name="superior_body_id" invisible="not superior_body_id" options="{'no_open': True}"/><field name="sent_date" invisible="not sent_date"/><field name="answer_date" invisible="not answer_date"/><field name="answered_by_id" invisible="not answered_by_id" options="{'no_open': True}"/></group>
+                    </group>
+                    <field name="note" readonly="state != 'draft'" placeholder="Message for the superior body"/>
+                    <field name="line_ids" readonly="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="return_view_search" model="ir.ui.view">
+        <field name="name">fraternity.return.search</field>
+        <field name="model">fraternity.return</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/><field name="body_id"/>
+                <filter name="open" string="Not Accepted Yet" domain="[('state', 'in', ('draft', 'approved', 'sent', 'returned'))]"/>
+                <filter name="annual" string="Annual Returns" domain="[('type', '=', 'annual')]"/>
+                <group><filter name="group_body" string="Body" context="{'group_by': 'body_id'}"/><filter name="group_type" string="Type" context="{'group_by': 'type'}"/><filter name="group_state" string="State" context="{'group_by': 'state'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="return_action" model="ir.actions.act_window">
+        <field name="name">Returns</field><field name="res_model">fraternity.return</field><field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Nothing has been declared yet</p><p>The movements of a period, the officers after the installation and the annual return, approved by whoever presides the body.</p></field>
+    </record>
+</odoo>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_superior" name="Superior Body" parent="fraternity.menu_root" sequence="60" groups="fraternity.group_secretary,fraternity.group_presiding,fraternity.group_supervisor"/>
+    <menuitem id="menu_requests" parent="menu_superior" action="request_action" sequence="10"/>
+    <menuitem id="menu_returns" parent="menu_superior" action="return_action" sequence="20"/>
+</odoo>
