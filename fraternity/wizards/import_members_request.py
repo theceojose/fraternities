@@ -110,6 +110,14 @@ class FraternityEntryRequest(models.Model):
         row["degrees"] = {int(degree): fields.Date.to_date(day) for degree, day in row["degrees"].items()}
         return row
 
+    def _has_principal_elsewhere(self):
+        self.ensure_one()
+        return bool(
+            self.member_id.with_context(active_test=False).membership_ids.filtered(
+                lambda m: m.order_id == self.order_id and m.kind == "principal" and m.state in ("active", "leave", "suspended")
+            )
+        )
+
     def _is_authorized(self):
         """Hook: with a Grand Lodge in the system, its answer counts."""
         self.ensure_one()
@@ -135,6 +143,9 @@ class FraternityEntryRequest(models.Model):
                 "authorization_filename": request.authorization_filename,
             }
             row = request._get_row()
+            if row["kind"] == "principal" and request._has_principal_elsewhere():
+                # The list of a body does not know it, and there is only one in the order.
+                row["kind"] = request.kind = "secondary"
             membership, _recorded = loader._enter(
                 request.body_id, row, request.type_id, request.balance_date, request.member_id, authorization
             )
