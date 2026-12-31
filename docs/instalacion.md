@@ -1,7 +1,7 @@
 # Instalación
 
 Para alguien con soltura en un servidor Linux y Docker, aunque no conozca Odoo. Al terminar habrá una
-logia lista para que su secretario cargue la lista de miembros.
+logia lista para que su secretario cargue la lista de miembros, o una Gran Logia lista para crear las suyas.
 
 Lo marcado con **[sin probar]** no se ha ejecutado al escribir esta guía. El resto se hizo el 31 de
 diciembre de 2026 en una máquina de pruebas, con datos inventados y sin dominio público. Los nombres
@@ -45,7 +45,7 @@ cd fraternities/docker
 cp .env.example .env               # rellénelo entero; cada valor lleva su explicación
 cp odoo.conf.example odoo.conf     # ajuste «workers» a su servidor
 docker compose build
-./install.sh                       # pide la contraseña del administrador técnico
+./install.sh                       # pide la contraseña del administrador técnico (una Gran Logia: vea la tabla)
 docker compose up -d
 ```
 
@@ -61,11 +61,12 @@ docker compose up -d
 
 ### Qué módulos lleva cada caso
 
-| Caso | Módulos |
-|---|---|
-| Una logia | Los que pone `install.sh`: `l10n_es`, `fraternity_order_mason`, `fraternity_account_oca`, `fraternity_portal`, `fraternity_event`, `fraternity_library`. Los demás (`fraternity`, `fraternity_account`) entran solos |
-| Gran Logia con sus logias dentro | <!-- GRAN LOGIA: módulos --> *Pendiente* |
-| Logia con su propio Odoo, conectada a su Gran Logia | <!-- GRAN LOGIA: módulos de la logia conectada --> *Pendiente* |
+| Caso | Orden | Módulos |
+|---|---|---|
+| Una logia | `./install.sh` | `l10n_es`, `fraternity_order_mason`, `fraternity_account_oca`, `fraternity_portal`, `fraternity_event` y `fraternity_library`. Los demás (`fraternity`, `fraternity_account`) entran solos |
+| Gran Logia con sus logias dentro | `./install.sh fraternity_grand_oca` | Los de arriba y `fraternity_grand_oca`, que trae `fraternity_grand` (supervisión, solicitudes, capitación), `fraternity_return` y los de OCA para presupuestos, comparación y registro de exportaciones |
+| Logia con su propio Odoo, conectada a su Gran Logia | `./install.sh fraternity_exchange` | Los de una logia y `fraternity_exchange`, que trae `fraternity_return`. No lleva `fraternity_grand` |
+| Gran Logia que además tiene logias conectadas | `./install.sh fraternity_grand_oca fraternity_exchange` | Los dos anteriores. Vale también añadir `fraternity_exchange` después |
 
 El orden no importa: cada módulo instala antes lo que necesita. Para añadir otro después:
 
@@ -146,15 +147,76 @@ A partir de aquí trabaja el secretario: [manual del secretario](manual-secretar
 El nombre neutro de los correos se cambia, con `?debug=1`, en **Ajustes > Técnico > Parámetros > Parámetros
 del sistema**, clave `fraternity.neutral_name`.
 
-<!-- GRAN LOGIA: crear logias con el asistente, supervisión, capitación -->
 ### Gran Logia
 
-*Pendiente: se completará con los módulos de la segunda entrega.*
+Aquí el administrador solo pone en marcha la Gran Logia. Las logias las crea después el Gran Secretario.
 
-<!-- GRAN LOGIA: emparejar la logia que tiene su propio Odoo -->
+1. **La compañía y el cuerpo.** Siga los pasos 1, 2, 3 y 5 de arriba, con dos cambios: la Gran Logia lleva **su
+   propia compañía** y no «Administración», y la tesorería que se prepara es la suya. El plan contable que elija
+   será el que proponga a cada logia nueva.
+2. **Los tres primeros cargos.** **Fraternidad > Configuración > Añadir un primer cargo**: Gran Maestro, Gran
+   Secretario y Gran Tesorero. En **Clase** elija «Directa», que es quien pertenece a la Gran Logia y no a una
+   logia desde aquí.
+3. **Dos accesos por cargo, con dos buzones.** En la ficha de la Gran Logia, pestaña **Accesos**, dos líneas para
+   cada uno. En **Uso**: «Trabaja en su cuerpo», que escribe solo en la Gran Logia, y «Lee los cuerpos de debajo»,
+   que lee todas las logias y no escribe en ninguna. Son seis buzones. Guarde y pulse **Abrir acceso** en cada una.
+
+   Al abrir el del Gran Secretario se marca sola la casilla **Contesta aquí las solicitudes** (pestaña
+   **Jurisdicción**): desde entonces los secretarios ya no apuntan a mano las cartas de la Gran Logia.
+4. **Las reglas**, que ya no son cosa del administrador. El Gran Tesorero escribe las tarifas de capitación y las
+   cuotas de una logia nueva; el Gran Secretario, los tipos de diploma y las obediencias reconocidas. Mejor antes
+   de crear la primera logia, porque recibe esas cuotas al nacer.
+
+Siga con los manuales del [Gran Secretario](manual-gran-secretario.md), del
+[Gran Maestro](manual-gran-maestro.md) y del [Gran Tesorero](manual-gran-tesorero.md).
+
+**Cuánto tarda.** Crear una logia, con su compañía y su plan contable, llevó de seis a diez segundos en la máquina
+de pruebas. Con la cola se crean una detrás de otra y nadie espera.
+
+**Si más tarde hay que tocar los accesos de una logia** (un buzón nuevo, o un cargo que no estaba en su carta),
+lo hace el administrador: en **Ajustes > Usuarios y compañías > Usuarios** añada la compañía de esa logia a su
+propio usuario, elíjala arriba a la derecha, cambie la pestaña **Accesos** de la logia y vuelva a quitársela. Las
+logias que crea el Gran Secretario no le dan acceso a nadie más, tampoco al administrador.
+
+**Quién ve qué.** Lo que cada logia puede leer de las otras es nada. La Gran Logia lee miembros y cuentas, y los
+candidatos y las actas solo con un motivo que la logia ve. Cuéntelo así a las logias antes de cargar datos, y
+pregunte al abogado qué base tiene esa lectura cuando la logia es una asociación aparte.
+
 ### Logia con su propio Odoo
 
-*Pendiente: se completará con los módulos de la tercera entrega.*
+Para la logia que quiere su propio servidor. Las que trabajan dentro de la Gran Logia no lo necesitan.
+
+**En la Gran Logia**
+
+1. La logia tiene que existir como cuerpo. El Gran Secretario la crea con su carta patente, **sin buzones**: nadie
+   entrará aquí por ella.
+2. **Fraternidad > Otros sistemas > Conexiones > Nuevo:** «Un cuerpo por debajo del nuestro», la logia y **Dar un
+   código**. Se enseña una sola vez, sirve una vez y caduca a las 48 horas. Dícteselo por teléfono al secretario.
+
+**En la logia**
+
+1. Instálela como una logia normal, con `fraternity_exchange`, y con el **mismo número** que en la Gran Logia. El
+   cuerpo superior del paso 3 es la Gran Logia.
+2. **Otros sistemas > Conexiones > Nuevo:** «Nuestro cuerpo superior», la dirección de la Gran Logia
+   (`https://…`) y **Conectar**. Lea la lista de datos que van a salir, márquela y escriba el código.
+
+**Los dos secretarios** se llaman y se leen los seis grupos de números que aparecen en la conexión. Si son iguales,
+cada uno pulsa **Los números coinciden**. Si uno difiere, alguien está en medio: **Cortar la conexión**.
+
+La logia empieza declarando a todos sus miembros: **Cuerpo superior > Retornos > Nuevo**, de tipo «Movimientos», desde
+la fecha de su fundación.
+
+**Para el administrador**
+
+- La logia llama siempre a la Gran Logia, cada diez minutos. No tiene que abrir ningún puerto.
+- En la Gran Logia solo hace falta que llegue `POST /fraternity/exchange/v1`, por HTTPS. El `Caddyfile` incluido ya la
+  deja pasar. Con otro proxy: `proxy_mode = True` en `odoo.conf`, 12 MB por petición, y que no guarde el contenido en
+  sus registros.
+- Los relojes de los dos servidores no pueden diferir más de diez minutos. Active la hora por red.
+- Si algo se rechaza, el motivo está solo en el registro del servidor. A quien llama se le contesta siempre lo mismo.
+
+El circuito se probó con dos servidores en una misma máquina, sin HTTPS. **Entre dos dominios de verdad está [sin
+probar].**
 
 ## 7. Copias de seguridad
 
@@ -229,6 +291,14 @@ de los módulos de OCA que lleva la imagen están en `/opt/addons/oca/versions.t
 - [ ] El servidor se actualiza solo, tiene cortafuegos y solo se entra por SSH con clave.
 - [ ] El disco del servidor va cifrado, o lo garantiza el proveedor.
 
+Si es una Gran Logia, además:
+
+- [ ] El abogado ha dicho qué puede leer de cada logia, y con qué base.
+- [ ] Cada logia sabe por escrito qué ve la Gran Logia y cómo se entera de una apertura.
+- [ ] Cada cargo tiene sus dos buzones, y son de la Gran Logia.
+- [ ] Las tarifas, las cuotas de una logia nueva y la lista de obediencias reconocidas están revisadas.
+- [ ] Una logia de prueba ha recorrido una solicitud, un retorno y un mes de capitación.
+
 ## Comprobar la instalación entera
 
 `scripts/e2e/first_lodge.py` hace en unos minutos el recorrido completo con una logia inventada: importa
@@ -241,4 +311,9 @@ ADMIN_PASSWORD='la de install.sh' python3 scripts/e2e/first_lodge.py \
     --docker /ruta/pruebas/docker --restore-into /ruta/pruebas2/docker
 ```
 
-Necesita los paquetes de Python `requests`, `lxml`, `openpyxl` y `python-dateutil`.
+Para una instalación hecha con `./install.sh fraternity_grand_oca` hay otro, `scripts/e2e/grand_lodge.py`, que usa los
+mismos argumentos (sin `--restore-into`). Pone en marcha una Gran Logia inventada, crea una provincia y tres logias con
+su asistente, y recorre solicitudes, dispensas, retornos, una circular, tres meses de capitación, la copia de una logia
+y el cierre de otra. **No es un piloto**: eso solo lo pueden hacer personas de la orden, durante semanas.
+
+Necesitan los paquetes de Python `requests`, `lxml`, `openpyxl` y `python-dateutil`.

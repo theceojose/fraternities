@@ -62,6 +62,10 @@ de una base con los módulos ya instalados. `webclient.py` y `servers.py` sirven
 recorridos. Para crear la compañía española hace falta el paquete `phonenumbers`. No ejecuta JavaScript, así
 que el aspecto y los componentes de la pantalla hay que mirarlos en un navegador.
 
+`scripts/e2e/grand_lodge.py` hace lo mismo con una Gran Logia, una provincia y tres logias, en unos siete minutos, y abre
+todos los menús de quince accesos. `scripts/e2e/two_systems.sh` arranca dos servidores y los conecta. Con
+`--template`, los módulos de la base de partida se actualizan antes de empezar.
+
 ## Módulos de OCA
 
 `oca_dependencies.txt` lista cada repositorio, la rama o el commit y los módulos que usamos, incluidas sus dependencias dentro de OCA. Para fijar una versión basta con poner el commit completo en lugar de `19.0`. `setup_odoo.sh` se detiene si un módulo de la lista no existe.

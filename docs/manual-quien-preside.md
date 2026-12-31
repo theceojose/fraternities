@@ -10,6 +10,10 @@ fichas ni cuentas: aprueba y firma. Sus cuotas y su carnet están en su acceso d
 | **Aprobar un grado** que propone el secretario | **Fraternidad > Registro > Grados recibidos**. Abra la propuesta, lea si falta algún requisito y pulse **Aprobar**. Después de la ceremonia, el secretario lo registra |
 | **Firmar un acta** ya aprobada | **Fraternidad > Reuniones > Actas > Firmar**. También firma el secretario |
 | **Publicar un documento** que ha preparado el secretario | **Fraternidad > Biblioteca > Documentos > Publicar**. Después ya no se cambia; se puede **Retirar** |
+| **Aprobar un retorno** a la Gran Logia: movimientos, oficiales o el año | **Fraternidad > Cuerpo superior > Retornos > Aprobar**. Lea las líneas: usted responde de ellas. Lo envía el secretario |
+| **Aprobar una copia** de todo lo de la logia | **Fraternidad > Registro > Llevarme todo lo de mi logia**. Lleva miembros, actas y cuentas |
+
+Las dos últimas solo aparecen si la Gran Logia usa este programa.
 
 Si falta un requisito, por ejemplo el tiempo entre grados, hace falta una dispensa. La pide el secretario y su
 motivo queda escrito.
@@ -24,6 +28,9 @@ electrónica con valor legal.
 - **Reuniones > Reuniones:** quién ha confirmado, quién asistió y si hubo quórum.
 - **Tesorería > Saldos de los miembros**, **Fondo de beneficencia** e **Informe del tesorero**, que puede imprimir.
 - **Registro > Oficiales:** quién ocupa cada cargo y desde cuándo.
+- **Registro > Aperturas del cuerpo superior:** si alguien de la Gran Logia ha leído un acta o un candidato, quién, por
+  qué y cuál. También recibirá un aviso.
+- **Registro > Informes de visita**, los que le compartan.
 
 No verá un punto, un acta ni un documento de un grado que usted no tenga.
 

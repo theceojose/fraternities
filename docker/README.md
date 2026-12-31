@@ -12,6 +12,9 @@ que hay que decidir antes, está en [docs/instalacion.md](../docs/instalacion.md
 | `Caddyfile` | HTTPS, solo con `docker compose --profile https up -d` |
 | `Dockerfile`, `docker-compose.yml` | La imagen y los servicios |
 
+`./install.sh` pone lo que necesita una logia. Con `./install.sh fraternity_grand_oca` prepara una Gran Logia con sus
+logias dentro, y con `./install.sh fraternity_exchange`, una logia con su propio Odoo que se conecta a su Gran Logia.
+
 Una instalación sirve una sola base, `gestion`. Los puertos de Odoo solo escuchan en `127.0.0.1`. Las
 contraseñas de `.env` y los datos no van a git. Copias y restauración: `scripts/backup.sh` y
 `scripts/restore.sh`.
