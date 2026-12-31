@@ -6,16 +6,12 @@ class IrRule(models.Model):
     _inherit = "ir.rule"
 
     def _make_access_error(self, operation, records):
-        """In developer mode Odoo writes the name of the hidden record.
-
-        With it, trying numbers in the address is enough to read the members
-        of another body or the titles reserved to a degree.
-        """
-        original = super()._make_access_error(operation, records)
-        description = self.env["ir.model"]._get(records._name).name or records._name
-        error = AccessError(
-            _("You may not do this with “%(description)s” (%(model)s).", description=description, model=records._name)
-        )
-        if getattr(original, "context", None):
-            error.context = original.context
-        return error
+        """In debug mode Odoo names the forbidden records, and anybody can turn
+        that mode on in the address bar: the name of a member would be read."""
+        error = super()._make_access_error(operation, records)
+        if self.env.user.has_group("base.group_system") or not self.env.user.has_group("base.group_no_one"):
+            return error
+        neutral = AccessError(_("You are not allowed to access this record."))
+        if hasattr(error, "context"):
+            neutral.context = error.context
+        return neutral
