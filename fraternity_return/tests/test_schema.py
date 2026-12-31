@@ -85,7 +85,7 @@ class TestSchema(ReturnCommon):
         received._return("Look at it", {received.line_ids[1].id: "Wrong date"})
         self.assertEqual(received._to_answer()["errors"], [{"line": 2, "error": "Wrong date"}])
         with self.assertRaises(ValidationError):
-            Return._from_payload({**following, "revision": 3}, self.lodge_b)
+            Return._from_payload({**following, "revision": 0}, self.lodge_b)
         with self.assertRaises(ValidationError):
             Return._from_payload({**payload, "uuid": str(uuid.uuid4())}, self.lodge_b)
         second = Return._from_payload(following, self.lodge_b)

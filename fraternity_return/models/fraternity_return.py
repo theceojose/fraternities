@@ -286,6 +286,7 @@ class FraternityReturn(models.Model):
             "degree": self._exchange_key(award.degree_id),
             "date": self._exchange_date(award.date),
             "dispensation": award.dispensation_ref or None,
+            "initial_load": award.initial_load,
             "cancelled": award.state == "cancelled",
         }
 
@@ -469,8 +470,10 @@ class FraternityReturn(models.Model):
             lines = record.line_ids.filtered(lambda line: (errors.get(line.id) or "").strip())
             if not lines and not (reason or "").strip():
                 raise UserError(_("Write what is wrong, in general or in each line."))
-            for line in lines:
-                line.error = errors[line.id].strip()
+            texts = {line: errors[line.id].strip() for line in lines}
+            record.line_ids.write({"error": False})
+            for line, text in texts.items():
+                line.error = text
             record.write({**record._prepare_answer(reason, date), "state": "returned"})
             record._notify_answer()
             record._after_answer()
@@ -545,8 +548,8 @@ class FraternityReturn(models.Model):
         last = revisions[:1]
         if last and last.state != "returned":
             raise ValidationError(_("The previous revision has not been given back: it cannot be replaced."))
-        if payload["revision"] != last.revision + 1:
-            raise ValidationError(_("The revision %s is not the one that follows.", payload["revision"]))
+        if payload["revision"] <= last.revision:
+            raise ValidationError(_("The revision %s is older than the last one received.", payload["revision"]))
         rectified = Return.browse()
         if payload.get("rectifies"):
             rectified = Return.search([("uuid", "=", payload["rectifies"]), ("body_id", "=", body.id), ("state", "in", ("accepted", "rectified"))])

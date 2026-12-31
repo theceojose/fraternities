@@ -135,6 +135,7 @@ class FraternityReturnLine(models.Model):
                 "degree": field(_("Degree"), "code", required=True),
                 "date": field(_("Date"), "date", required=True),
                 "dispensation": field(_("Reference of the dispensation")),
+                "initial_load": field(_("Loaded from an earlier register"), "bool", required=True),
                 "cancelled": field(_("Cancelled"), "bool", required=True),
             },
             "officer": {

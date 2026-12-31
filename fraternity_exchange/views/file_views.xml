@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="file_view_list" model="ir.ui.view">
+        <field name="name">fraternity.peer.file.list</field>
+        <field name="model">fraternity.peer.file</field>
+        <field name="arch" type="xml">
+            <list><field name="requested_date"/><field name="peer_id"/><field name="kind"/><field name="about"/><field name="requested_by" optional="show"/><field name="expires" optional="show"/><field name="state" widget="badge" decoration-warning="state == 'requested'" decoration-success="state == 'answered'"/></list>
+        </field>
+    </record>
+    <record id="file_view_form" model="ir.ui.view">
+        <field name="name">fraternity.peer.file.form</field>
+        <field name="model">fraternity.peer.file</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_request" type="object" string="Ask For It" class="btn-primary" invisible="state != 'draft' or not is_ours"/>
+                    <button name="action_answer" type="object" string="Send the File" class="btn-primary" invisible="state != 'requested' or is_ours" confirm="The file will leave this system. Send it?"/>
+                    <button name="action_refuse" type="object" string="Refuse" invisible="state != 'requested' or is_ours"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,requested,answered"/>
+                </header>
+                <div class="alert alert-info" role="alert" invisible="state != 'draft'">The body will read who asks and why, and decides whether to send it. You can open the file for seven days.</div>
+                <div class="alert alert-info" role="alert" invisible="state != 'requested' or is_ours">The superior body asks for this. Attach the file and send it, or refuse and write why.</div>
+                <sheet><field name="is_ours" invisible="1"/><group>
+                    <group><field name="peer_id" readonly="state != 'draft'" options="{'no_create': True, 'no_open': True}"/><field name="kind" readonly="state != 'draft'"/><field name="about" readonly="state != 'draft'"/><field name="reason" readonly="state != 'draft'"/></group>
+                    <group><field name="requested_by" invisible="not requested_by"/><field name="requested_date" invisible="not requested_date"/><field name="file_name" invisible="1"/><field name="file" filename="file_name" readonly="state != 'requested' or is_ours" invisible="state in ('draft', 'refused', 'expired') or (state == 'requested' and is_ours)"/><field name="note" readonly="state != 'requested' or is_ours" invisible="state == 'draft' or (state == 'requested' and is_ours)"/><field name="expires" invisible="not expires"/></group>
+                </group></sheet>
+            </form>
+        </field>
+    </record>
+    <record id="file_action" model="ir.actions.act_window">
+        <field name="name">Files Asked For</field><field name="res_model">fraternity.peer.file</field><field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No file has been asked for</p><p>The minutes and the files of candidates of a body with its own Odoo never travel by themselves: the superior body asks for them with a reason.</p></field>
+    </record>
+</odoo>

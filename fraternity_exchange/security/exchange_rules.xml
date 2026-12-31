@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_peer_company" model="ir.rule">
+        <field name="name">Connections: own company</field>
+        <field name="model_id" ref="model_fraternity_peer"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_exchange_message_company" model="ir.rule">
+        <field name="name">Documents exchanged: own company</field>
+        <field name="model_id" ref="model_fraternity_exchange_message"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_peer_snapshot_company" model="ir.rule">
+        <field name="name">Consultation copies: own company</field>
+        <field name="model_id" ref="model_fraternity_peer_snapshot"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_peer_file_company" model="ir.rule">
+        <field name="name">Files asked for: own company</field>
+        <field name="model_id" ref="model_fraternity_peer_file"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_peer_invoice_company" model="ir.rule">
+        <field name="name">Capitation notices: own company</field>
+        <field name="model_id" ref="model_fraternity_peer_invoice"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_peer_invoice_line_company" model="ir.rule">
+        <field name="name">Lines of a capitation notice: own company</field>
+        <field name="model_id" ref="model_fraternity_peer_invoice_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_peer_connect_own" model="ir.rule">
+        <field name="name">Own connection forms</field>
+        <field name="model_id" ref="model_fraternity_peer_connect"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_return_import_wizard_own" model="ir.rule">
+        <field name="name">Own files of a body</field>
+        <field name="model_id" ref="model_fraternity_return_import_wizard"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <!-- Odoo lets the administrators read the private keys. Not these ones. -->
+    <record id="rule_certificate_key" model="ir.rule">
+        <field name="name">Keys: not those of a connection</field>
+        <field name="model_id" ref="certificate.model_certificate_key"/>
+        <field name="domain_force">[('fraternity_exchange', '=', False)]</field>
+    </record>
+</odoo>

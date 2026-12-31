@@ -52,7 +52,7 @@ class FraternityReturnAnswerWizard(models.TransientModel):
     @api.depends("return_id")
     def _compute_line_ids(self):
         for wizard in self:
-            wizard.line_ids = [(5,)] + [(0, 0, {"line_id": line.id}) for line in wizard.return_id.line_ids]
+            wizard.line_ids = [(5,)] + [(0, 0, {"line_id": line.id, "error": line.error}) for line in wizard.return_id.line_ids]
 
     def action_return(self):
         self.ensure_one()
