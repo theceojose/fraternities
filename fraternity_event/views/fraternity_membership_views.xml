@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fraternity_membership_view_form" model="ir.ui.view">
+        <field name="name">fraternity.membership.form.event</field>
+        <field name="model">fraternity.membership</field>
+        <field name="inherit_id" ref="fraternity.fraternity_membership_view_form"/>
+        <field name="arch" type="xml">
+            <field name="public_state" position="after"><field name="last_attendance"/><field name="attendance_rate"/></field>
+        </field>
+    </record>
+    <record id="fraternity_membership_view_list" model="ir.ui.view">
+        <field name="name">fraternity.membership.list.event</field>
+        <field name="model">fraternity.membership</field>
+        <field name="inherit_id" ref="fraternity.fraternity_membership_view_list"/>
+        <field name="arch" type="xml">
+            <field name="phone" position="after"><field name="attendance_rate" optional="hide"/><field name="last_attendance" optional="hide"/></field>
+        </field>
+    </record>
+    <record id="fraternity_body_view_form" model="ir.ui.view">
+        <field name="name">fraternity.body.form.event</field>
+        <field name="model">fraternity.body</field>
+        <field name="inherit_id" ref="fraternity.fraternity_body_view_form"/>
+        <field name="arch" type="xml">
+            <field name="retention_months" position="before"><field name="absence_months"/></field>
+        </field>
+    </record>
+</odoo>

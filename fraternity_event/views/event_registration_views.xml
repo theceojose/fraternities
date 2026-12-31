@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="event_registration_view_list_meeting" model="ir.ui.view">
+        <field name="name">event.registration.list.meeting</field>
+        <field name="model">event.registration</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" decoration-muted="result in ('absent', 'excused')">
+                <header><button name="action_set_done" type="object" string="Present" groups="fraternity.group_secretary"/></header>
+                <field name="meeting_date"/><field name="event_id" optional="show"/><field name="name"/><field name="is_visitor" optional="hide"/><field name="visitor_body" optional="hide"/><field name="answer" optional="show"/><field name="excuse" optional="hide"/><field name="dinner" optional="hide"/><field name="notice" optional="hide"/>
+                <field name="result" widget="badge" decoration-success="result == 'present'" decoration-warning="result == 'excused'" decoration-danger="result == 'absent'"/>
+            </list>
+        </field>
+    </record>
+    <record id="event_registration_view_form_meeting" model="ir.ui.view">
+        <field name="name">event.registration.form.meeting</field>
+        <field name="model">event.registration</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button name="action_set_done" type="object" string="Present" class="btn-primary" invisible="state == 'done'" groups="fraternity.group_secretary"/>
+                    <button name="action_set_undone" type="object" string="Not Present" invisible="state != 'done'" groups="fraternity.group_secretary"/>
+                    <field name="result" widget="badge"/>
+                </header>
+                <sheet>
+                    <field name="state" invisible="1"/><field name="is_visitor" invisible="1"/><field name="body_id" invisible="1"/>
+                    <group>
+                        <group><field name="event_id" readonly="1"/><field name="membership_id" invisible="is_visitor" readonly="1"/><field name="name" string="Name" invisible="not is_visitor"/></group>
+                        <group invisible="is_visitor"><field name="answer"/><field name="excuse" invisible="answer != 'excuse'"/><field name="dinner"/><field name="answered_on"/><field name="notice"/></group>
+                        <group invisible="not is_visitor"><field name="visitor_body"/><field name="visitor_number"/><field name="visitor_checked"/><field name="dinner"/></group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="event_registration_view_search_meeting" model="ir.ui.view">
+        <field name="name">event.registration.search.meeting</field>
+        <field name="model">event.registration</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/><field name="event_id" string="Meeting"/>
+                <filter name="members" string="Members" domain="[('is_visitor', '=', False)]"/><filter name="visitors" string="Visitors" domain="[('is_visitor', '=', True)]"/>
+                <separator/>
+                <filter name="present" string="Present" domain="[('result', '=', 'present')]"/><filter name="excused" string="Excused" domain="[('result', '=', 'excused')]"/><filter name="absent" string="Absent" domain="[('result', '=', 'absent')]"/>
+                <separator/>
+                <filter name="by_hand" string="To Tell in Person" domain="[('notice', '=', 'hand'), ('answer', '=', 'none')]"/><filter name="day" string="Date" date="meeting_date"/>
+                <group><filter name="group_member" string="Member" context="{'group_by': 'membership_id'}"/><filter name="group_event" string="Meeting" context="{'group_by': 'event_id'}"/><filter name="group_result" string="Result" context="{'group_by': 'result'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="event_registration_action_meetings" model="ir.actions.act_window">
+        <field name="name">Attendance</field>
+        <field name="res_model">event.registration</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="event_registration_view_search_meeting"/>
+        <field name="domain">[('body_id', '!=', False), ('meeting_state', '=', 'held')]</field>
+        <field name="context">{'search_default_members': 1, 'search_default_group_member': 1}</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('event_registration_view_list_meeting')}), (0, 0, {'view_mode': 'form', 'view_id': ref('event_registration_view_form_meeting')})]"/>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No meeting has been held yet</p></field>
+    </record>
+</odoo>
