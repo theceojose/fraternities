@@ -1,4 +1,5 @@
 from . import (
+    base,
     fraternity_mixins,
     fraternity_order,
     fraternity_body_type,
