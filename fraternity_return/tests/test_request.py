@@ -208,6 +208,12 @@ class TestRequest(ReturnCommon):
         with self.assertRaises(AccessError):
             request.write({"state": "granted"})
 
+    def test_a_lodge_asks_only_for_itself(self):
+        for body in (self.grand, self.lodge_b):
+            for model in ("fraternity.request", "fraternity.return"):
+                with self.assertRaises(AccessError):
+                    self._rpc(self.user_secretary_a, model, "create", [{"body_id": body.id}])
+
     def test_origin_of_another_kind(self):
         candidate = self._create_candidate(self.lodge_a)
         with self.assertRaises(ValidationError):
@@ -257,9 +263,12 @@ class TestRequest(ReturnCommon):
         self._answer(request, self.user_grand, "refuse", note="No")
         self.env["fraternity.request"]._gc_closed()
         self.assertTrue(request.exists())
-        request.answer_date = self.today - relativedelta(months=13)
+        granted = self._ask(self._create_candidate(self.lodge_a, "Fausto Norte Rey", email="fausto@example.com")).sudo()
+        self._answer(granted, self.user_grand, number="3001")
+        (request | granted).answer_date = self.today - relativedelta(months=13)
         self.env["fraternity.request"]._gc_closed()
         self.assertFalse(request.exists())
+        self.assertEqual((granted.subject_name, granted.birth_date), ("Fausto Norte Rey", False))
 
     def test_the_lodge_does_not_read_the_tasks_of_the_grand_one(self):
         user = self.user_grand
@@ -267,3 +276,11 @@ class TestRequest(ReturnCommon):
         domain = [("res_model", "=", "fraternity.body"), ("res_id", "=", self.grand.id)]
         self.assertTrue(self._as(self.env["mail.activity"], user).search(domain))
         self.assertFalse(self._as(self.env["mail.activity"], self.user_secretary_a).search(domain))
+        with self.assertRaises(AccessError):
+            self._rpc(self.user_secretary_a, "mail.activity", "read", self.grand.activity_ids.ids, ["summary"])
+
+    def test_everybody_reads_only_the_answers_he_is_writing(self):
+        request = self._ask(self._create_candidate(self.lodge_a))
+        wizard = self._as(self.env["fraternity.request.answer.wizard"], self.user_grand).create({"request_id": request.id, "note": "Mine"})
+        with self.assertRaises(AccessError):
+            self._rpc(self.user_secretary_a, wizard._name, "read", wizard.ids, ["note"])

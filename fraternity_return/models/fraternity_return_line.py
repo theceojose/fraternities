@@ -70,9 +70,14 @@ class FraternityReturnLine(models.Model):
         states = dict(self.env["fraternity.membership"]._fields["state"]._description_selection(self.env))
         kinds = dict(self.env["fraternity.membership"]._fields["kind"]._description_selection(self.env))
 
+        names = {}
+
         def name(line, model, key):
-            record = Document._exchange_find(model, key, line.sudo().return_id.order_id)
-            return record.with_context(lang=self.env.lang).name or key or ""
+            order = line.sudo().return_id.order_id
+            if (model, key, order) not in names:
+                record = Document._exchange_find(model, key, order)
+                names[model, key, order] = record.with_context(lang=self.env.lang).name or key or ""
+            return names[model, key, order]
 
         for line in self:
             data = line.data or {}
@@ -135,6 +140,7 @@ class FraternityReturnLine(models.Model):
                 "degree": field(_("Degree"), "code", required=True),
                 "date": field(_("Date"), "date", required=True),
                 "dispensation": field(_("Reference of the dispensation")),
+                "initial_load": field(_("Loaded from an earlier register"), "bool", required=True),
                 "cancelled": field(_("Cancelled"), "bool", required=True),
             },
             "officer": {

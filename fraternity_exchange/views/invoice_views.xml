@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="invoice_view_list" model="ir.ui.view">
+        <field name="name">fraternity.peer.invoice.list</field>
+        <field name="model">fraternity.peer.invoice</field>
+        <field name="arch" type="xml">
+            <list><field name="date"/><field name="name"/><field name="peer_id"/><field name="date_due"/><field name="currency_id" column_invisible="1"/><field name="amount"/><field name="state" widget="badge"/></list>
+        </field>
+    </record>
+    <record id="invoice_view_form" model="ir.ui.view">
+        <field name="name">fraternity.peer.invoice.form</field>
+        <field name="model">fraternity.peer.invoice</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_send" type="object" string="Send" class="btn-primary" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,sent"/>
+                </header>
+                <div class="alert alert-info" role="alert" invisible="state != 'received'">It is a notice: record the expense in your accounts with the invoice of the superior body.</div>
+                <sheet><group>
+                    <group><field name="peer_id" readonly="state != 'draft'" options="{'no_create': True, 'no_open': True}"/><field name="name" readonly="state != 'draft'"/><field name="currency_id" readonly="state != 'draft'" options="{'no_create': True, 'no_open': True}"/></group>
+                    <group><field name="date" readonly="state != 'draft'"/><field name="date_due" readonly="state != 'draft'"/><field name="file_name" invisible="1"/><field name="file" filename="file_name" readonly="state != 'draft'"/></group>
+                </group>
+                <field name="line_ids" readonly="state != 'draft'"><list editable="bottom"><field name="name"/><field name="quantity"/><field name="price"/><field name="currency_id" column_invisible="1"/><field name="amount"/></list></field>
+                <group class="oe_subtotal_footer"><field name="amount"/></group>
+                <field name="note" readonly="state != 'draft'" placeholder="Note"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="invoice_action" model="ir.actions.act_window">
+        <field name="name">Capitation Notices</field><field name="res_model">fraternity.peer.invoice</field><field name="view_mode">list,form</field>
+    </record>
+</odoo>
