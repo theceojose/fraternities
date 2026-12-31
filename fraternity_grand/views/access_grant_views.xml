@@ -13,8 +13,8 @@
         <field name="arch" type="xml">
             <form edit="0">
                 <header>
-                    <button name="action_open_records" type="object" string="Read the Records" class="btn-primary" invisible="not is_open" groups="fraternity.group_supervisor"/>
-                    <button name="action_end" type="object" string="Close Now" invisible="not is_open" groups="fraternity.group_supervisor"/>
+                    <button name="action_open_records" type="object" string="Read the Records" class="btn-primary" invisible="not is_open" groups="fraternity_grand.group_reserved_supervisor"/>
+                    <button name="action_end" type="object" string="Close Now" invisible="not is_open" groups="fraternity_grand.group_reserved_supervisor"/>
                 </header>
                 <sheet>
                     <div class="alert alert-info" role="alert" invisible="id">The body reads your reason at once, who you are, and each record that you open.</div>

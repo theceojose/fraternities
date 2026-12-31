@@ -2549,3 +2549,13 @@ msgstr "«%(body)s» ya está en el distrito «%(district)s»."
 #: code:addons/fraternity_grand/models/fraternity_visit.py:0
 msgid "“%s” does not depend on this superior body."
 msgstr "«%s» no depende de este cuerpo superior."
+
+#. module: fraternity_grand
+#: model:res.groups,name:fraternity_grand.group_reserved_supervisor
+msgid "Supervision, with candidates and minutes for a reason (read only)"
+msgstr "Supervisión, con candidatos y actas por un motivo (solo lectura)"
+
+#. module: fraternity_grand
+#: model:res.groups,comment:fraternity_grand.group_reserved_supervisor
+msgid "Reads the bodies of its companies. Candidates and minutes, only of the body whose reason it has written, and for some days."
+msgstr "Lee los cuerpos de sus empresas. Los candidatos y las actas, solo del cuerpo cuyo motivo ha escrito, y durante unos días."

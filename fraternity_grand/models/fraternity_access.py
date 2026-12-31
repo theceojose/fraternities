@@ -10,10 +10,10 @@ DUTIES = {
 }
 # Group of the second user, the one that reads the bodies below.
 SUPERVISION_GROUPS = {
-    "grand_master": "fraternity.group_supervisor",
-    "grand_secretary": "fraternity.group_supervisor",
+    "grand_master": "fraternity_grand.group_reserved_supervisor",
+    "grand_secretary": "fraternity_grand.group_reserved_supervisor",
     "grand_treasurer": "fraternity_grand.group_accounts_supervisor",
-    "provincial_secretary": "fraternity.group_supervisor",
+    "provincial_secretary": "fraternity_grand.group_reserved_supervisor",
 }
 
 

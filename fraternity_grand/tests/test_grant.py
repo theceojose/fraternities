@@ -20,6 +20,9 @@ class TestAccessGrant(FraternityGrandCommon):
             {"body_id": cls.lodge_c.id, "meeting_type_id": cls.meeting_type.id, "date_begin": datetime.combine(cls.today, time(19)), "date_tz": "UTC"}
         )
         cls.minutes = cls.env["fraternity.minutes"].create({"event_id": event.id, "content": "<p>Text</p>", "number": "7"})
+        cls.signature = cls.env["fraternity.minutes.signature"].create(
+            {"minutes_id": cls.minutes.id, "user_id": cls.user_secretary_c.id, "signer": "Gaspar", "office": "Secretary", "content_hash": "0"}
+        )
         cls.supervisor = cls.user_provincial_supervision
 
     def _read(self, record, user=None):
@@ -41,9 +44,11 @@ class TestAccessGrant(FraternityGrandCommon):
         grant = self._grant(self.supervisor, self.lodge_c)
         self.assertEqual(self._read(self.candidate).name, "Lucas Nuevo Rio")
         self.assertTrue(self._read(self.report))
-        self.assertFalse(self._read(self.minutes), "The minutes need their own reason")
+        for record in (self.minutes, self.signature):
+            self.assertFalse(self._read(record), "The minutes need their own reason")
         self.assertFalse(self._read(self.other), "Nor the candidates of another lodge")
-        self.assertFalse(self._read(self.candidate, self.user_grand_secretary_supervision), "It is for whoever wrote the reason")
+        for record in (self.candidate, self.report):
+            self.assertFalse(self._read(record, self.user_grand_secretary_supervision), "It is for whoever wrote the reason")
         with self.assertRaises(AccessError):
             self._as(self.candidate, self.supervisor, all_companies=True).write({"name": "x"})
         self.assertEqual(grant.date_end - grant.date_start, timedelta(days=7))
@@ -51,8 +56,12 @@ class TestAccessGrant(FraternityGrandCommon):
     def test_minutes(self):
         grant = self._grant(self.supervisor, self.lodge_c, "minutes")
         self.assertEqual(self._read(self.minutes).number, "7")
-        self.assertFalse(self._read(self.candidate))
         self.assertEqual(grant.log_ids.res_id, self.minutes.id)
+        self.assertTrue(self._read(self.signature))
+        for record in (self.candidate, self.report):
+            self.assertFalse(self._read(record))
+        for record in (self.minutes, self.signature):
+            self.assertFalse(self._read(record, self.user_grand_secretary_supervision))
 
     def test_it_expires_to_the_second_without_a_restart(self):
         """Odoo caches the domain of a rule. The time must not be in that cache."""
@@ -65,6 +74,14 @@ class TestAccessGrant(FraternityGrandCommon):
             self.assertFalse(self._as(self.candidate, self.supervisor, all_companies=True).has_access("read"))
             self.assertFalse(grant.with_context(x=1).is_open)
         self.assertTrue(self._read(self.candidate), "The cache does not keep it closed either")
+
+    def test_everything_expires(self):
+        for subject, records in (("candidates", (self.candidate, self.report)), ("minutes", (self.minutes, self.signature))):
+            grant = self._grant(self.supervisor, self.lodge_c, subject)
+            for record in records:
+                self.assertTrue(self._read(record))
+                with self._at(grant.date_end + timedelta(seconds=1)):
+                    self.assertFalse(self._read(record))
 
     def test_whoever_is_in_another_time_zone(self):
         grant = self._grant(self.supervisor, self.lodge_c)

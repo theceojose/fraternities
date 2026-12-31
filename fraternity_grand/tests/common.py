@@ -107,7 +107,7 @@ def _create_grand_records(case):
     supervisor = new_test_user(
         env,
         login="supervisor.grant",
-        groups="fraternity.group_supervisor",
+        groups="fraternity_grand.group_reserved_supervisor",
         company_id=grand.company_id.id,
         company_ids=[(6, 0, (grand | body).company_id.ids)],
     )

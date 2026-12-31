@@ -8,7 +8,7 @@
     <menuitem id="menu_charter" parent="fraternity_return.menu_superior" action="charter_action" sequence="40" groups="group_grand_secretary,group_grand_master,fraternity.group_supervisor,fraternity.group_manager"/>
     <menuitem id="menu_close_body" parent="fraternity_return.menu_superior" action="close_body_action" sequence="45" groups="group_grand_secretary,fraternity.group_manager"/>
     <menuitem id="menu_grand_block" parent="fraternity_return.menu_superior" action="grand_block_action" sequence="47" groups="group_grand_secretary"/>
-    <menuitem id="menu_access_grant" parent="fraternity_return.menu_superior" action="access_grant_action" sequence="50" groups="fraternity.group_supervisor"/>
+    <menuitem id="menu_access_grant" parent="fraternity_return.menu_superior" action="access_grant_action" sequence="50" groups="group_reserved_supervisor"/>
     <menuitem id="menu_diploma" parent="fraternity_return.menu_superior" action="diploma_action" sequence="60" groups="group_grand_secretary,group_grand_master,fraternity.group_supervisor"/>
     <menuitem id="menu_visit" parent="fraternity_return.menu_superior" action="visit_action" sequence="70" groups="group_grand_secretary,group_grand_master,group_provincial_secretary,fraternity.group_supervisor"/>
     <menuitem id="menu_district" parent="fraternity_return.menu_superior" action="district_action" sequence="75" groups="group_grand_secretary,group_grand_master,group_provincial_secretary,fraternity.group_supervisor"/>

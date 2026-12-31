@@ -66,7 +66,7 @@ class FraternityAccessGrant(models.Model):
     def create(self, vals_list):
         """Who, when and until when are not chosen by whoever enters."""
         user = self.env.user
-        if not user.has_group("fraternity.group_supervisor"):
+        if not user.has_group("fraternity_grand.group_reserved_supervisor"):
             raise AccessError(_("Only the supervision of a superior body opens these records."))
         access = user.sudo().fraternity_access_ids[:1]
         office = " · ".join(filter(None, (access.office_id.name or user.name, access.member_id.name)))
