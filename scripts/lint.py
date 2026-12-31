@@ -5,7 +5,9 @@
 * every XML file is well-formed;
 * every top-level directory that looks like a module has a manifest, and every
   manifest has a 19.0 version, the expected license, an author, a README and
-  no forbidden dependency.
+  no forbidden dependency;
+* every text of the Python code is in i18n/es.po, marked as a text of the code:
+  without the mark Odoo loads it for the fields and leaves the rest in English.
 
 Exits with 1 and one line per problem when something is wrong.
 """
@@ -73,6 +75,45 @@ def check_module(module):
             yield f"{module}: depends on {dependency}, which is not allowed"
 
 
+def code_texts(path):
+    """Literals in _("...") and env._("...")."""
+    for node in ast.walk(ast.parse(path.read_text("utf-8"))):
+        if isinstance(node, ast.Call) and node.args and isinstance(node.args[0], ast.Constant):
+            name = getattr(node.func, "id", None) or getattr(node.func, "attr", None)
+            if name in ("_", "_lt") and isinstance(node.args[0].value, str):
+                yield node.args[0].value
+
+
+def translated_texts(path):
+    """Texts of a .po file that have a translation and the mark of the code."""
+    found = set()
+    for block in path.read_text("utf-8").split("\n\n"):
+        texts = {"msgid": "", "msgstr": ""}
+        current = None
+        for line in block.splitlines():
+            if match := re.match(r'(msgid|msgstr) (".*")$', line):
+                current = match[1]
+                texts[current] = ast.literal_eval(match[2])
+            elif line.startswith('"') and current:
+                texts[current] += ast.literal_eval(line)
+        if texts["msgstr"] and re.search(r"^#\. odoo-(python|javascript)$", block, re.M):
+            found.add(texts["msgid"])
+    return found
+
+
+def check_translations(module):
+    path = REPO / module
+    texts = {
+        text
+        for file in path.rglob("*.py")
+        if file.relative_to(path).parts[0] not in ("tests", "demo")
+        for text in code_texts(file)
+    }
+    po = path / "i18n" / "es.po"
+    for text in sorted(texts - (translated_texts(po) if po.is_file() else set())):
+        yield f"{module}: without Spanish translation in the code: {text[:80]!r}"
+
+
 def main():
     problems = []
     python = xml = 0
@@ -98,6 +139,7 @@ def main():
     modules = list_modules()
     for module in modules:
         problems.extend(check_module(module))
+        problems.extend(check_translations(module))
 
     for problem in problems:
         print(f"ERROR {problem}")

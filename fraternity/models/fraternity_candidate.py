@@ -19,7 +19,13 @@ class FraternityCandidate(models.Model):
 
     name = fields.Char(required=True, tracking=True)
     active = fields.Boolean(default=True)
-    body_id = fields.Many2one("fraternity.body", required=True, ondelete="restrict", index=True)
+    body_id = fields.Many2one(
+        "fraternity.body",
+        required=True,
+        ondelete="restrict",
+        index=True,
+        default=lambda self: self.env["fraternity.body"].search([("company_id", "=", self.env.company.id)], limit=1),
+    )
     order_id = fields.Many2one(related="body_id.order_id", store=True)
     company_id = fields.Many2one(related="body_id.company_id", store=True, index=True)
     email = fields.Char()

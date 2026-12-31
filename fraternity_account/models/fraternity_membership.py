@@ -404,4 +404,7 @@ class FraternityMembership(models.Model):
             )
             membership.dues_reminded_on = today
             sent |= membership
+        if sent:
+            # Otherwise they wait for up to an hour.
+            self.env.ref("mail.ir_cron_mail_scheduler_action").sudo()._trigger()
         return sent.with_env(self.env)

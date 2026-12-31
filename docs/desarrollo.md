@@ -6,7 +6,7 @@
 
 | Trabajo | Qué hace |
 |---|---|
-| `lint` | Compila el Python, comprueba que el XML está bien formado y revisa cada manifiesto: versión `19.0.x.y.z`, autor, licencia (LGPL-3; AGPL-3 en los módulos `*_oca`), README y ninguna dependencia de `crm`, `sale`, `hr` o `website` |
+| `lint` | Compila el Python, comprueba que el XML está bien formado y revisa cada manifiesto: versión `19.0.x.y.z`, autor, licencia (LGPL-3; AGPL-3 en los módulos `*_oca`), README, los textos del código traducidos en `i18n/es.po` y ninguna dependencia de `crm`, `sale`, `hr` o `website` |
 | `test <módulo>` | Uno por módulo: lo instala **solo** en una base vacía, sin datos de demostración, y ejecuta sus pruebas |
 | `test --all` | Todos los módulos juntos, con datos de demostración, y las pruebas de todos |
 | `result` | Resume los anteriores. Es el que conviene exigir en la protección de la rama |
@@ -45,6 +45,22 @@ Los valores por defecto se cambian con variables de entorno:
 Desde Odoo 19 las bases se crean **sin** datos de demostración; se piden con `--with-demo`.
 
 Si creas a mano una compañía española en el entorno local, Odoo intenta instalar `account_peppol` y falla porque necesita el paquete `phonenumbers`, que no está en `requirements.txt`. En las pruebas no ocurre: Odoo desactiva esa instalación automática. Para trabajar a mano con compañías españolas usa la imagen de `docker/`, que sí lo trae.
+
+## El recorrido de una logia entera
+
+`scripts/e2e/first_lodge.py` arranca un servidor de verdad y hace el año de una logia inventada como lo
+harían sus cargos: cada uno entra con su contraseña y el código del correo, y solo puede usar los campos y
+botones que tiene en pantalla. Encuentra lo que las pruebas de un módulo no ven, porque estas suelen preparar
+los datos como superusuario. No está en el CI: tarda entre tres y siete minutos.
+
+```bash
+scripts/e2e/first_lodge.py --out /tmp/salida       # con las mismas variables que run_tests.sh
+```
+
+`--out` guarda los PDF, las páginas del portal, los correos y los menús de cada cargo. `--template BASE` parte
+de una base con los módulos ya instalados. `webclient.py` y `servers.py` sirven para escribir otros
+recorridos. Para crear la compañía española hace falta el paquete `phonenumbers`. No ejecuta JavaScript, así
+que el aspecto y los componentes de la pantalla hay que mirarlos en un navegador.
 
 ## Módulos de OCA
 

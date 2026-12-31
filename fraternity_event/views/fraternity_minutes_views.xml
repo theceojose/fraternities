@@ -48,7 +48,7 @@
         </field>
     </record>
     <record id="fraternity_minutes_action" model="ir.actions.act_window">
-        <field name="name">Minutes</field>
+        <field name="name">Minutes of the Meetings</field>
         <field name="res_model">fraternity.minutes</field>
         <field name="view_mode">list,form</field>
         <field name="help" type="html"><p class="o_view_nocontent_smiling_face">There are no minutes yet</p><p>Close the attendance of a meeting and press “Prepare Minutes”.</p></field>

@@ -560,8 +560,13 @@ msgstr "Vacío: todos los conceptos."
 
 #. module: fraternity_account
 #: model:ir.model.fields,help:fraternity_account.field_fraternity_treasury_setup__chart_template
-msgid "Empty: that of non-profit entities if the country has one."
-msgstr "Vacío: el de entidades sin fines lucrativos, si el país lo tiene."
+msgid "Empty: the one that the company has, or that of the country."
+msgstr "Vacío: el que ya tiene la compañía, o el del país."
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_treasury_setup__has_chart
+msgid "With entries, the chart no longer changes."
+msgstr "Con asientos, el plan ya no cambia."
 
 #. module: fraternity_account
 #: model:ir.model.fields,help:fraternity_account.field_fraternity_dues_plan__account_id

@@ -26,9 +26,13 @@ class TestMail(MailCase, FraternityAccountCommon):
         self._issue(self.user_treasurer_a, date(2026, 1, 1), date(2026, 1, 31))
         self._pay(self._charges(self._membership(self.master_a, self.lodge_a)).move_id, 25.0)
         memberships = self._as(self.lodge_a.membership_ids, self.user_treasurer_a)
+        queue = self.env.ref("mail.ir_cron_mail_scheduler_action")
+        waiting = [("cron_id", "=", queue.id)]
+        before = self.env["ir.cron.trigger"].search_count(waiting)
         with self.mock_mail_gateway():
             memberships.action_send_dues_reminder()
             self._new_mails.send()
+        self.assertGreater(self.env["ir.cron.trigger"].search_count(waiting), before, "They leave now, not within the hour")
         self.assertEqual(len(self._mails), 3, "Whoever has paid gets none")
         for mail in self._mails:
             self._assert_neutral(mail["subject"], mail["body"], mail["email_from"], mail["reply_to"])

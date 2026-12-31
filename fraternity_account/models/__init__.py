@@ -14,3 +14,4 @@ from . import fraternity_member_loader
 from . import fraternity_movement
 from . import fraternity_transfer
 from . import fraternity_body
+from . import ir_actions_report

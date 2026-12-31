@@ -662,17 +662,21 @@ msgstr "Afiliación"
 #. odoo-python
 #: code:addons/fraternity_event/models/event_event.py:0
 #: code:addons/fraternity_event/models/fraternity_minutes.py:0
-#: model:ir.actions.act_window,name:fraternity_event.fraternity_minutes_action
 #: model:ir.model,name:fraternity_event.model_fraternity_minutes
 #: model:ir.model.fields,field_description:fraternity_event.field_event_event__minutes_ids
 #: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes_signature__minutes_id
-#: model:ir.ui.menu,name:fraternity_event.menu_minutes
 #: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
 #: model_terms:ir.ui.view,arch_db:fraternity_event.portal_meeting
 #: model_terms:ir.ui.view,arch_db:fraternity_event.portal_meetings
 #: model_terms:ir.ui.view,arch_db:fraternity_event.portal_minutes
 msgid "Minutes"
 msgstr "Acta"
+
+#. module: fraternity_event
+#: model:ir.actions.act_window,name:fraternity_event.fraternity_minutes_action
+#: model:ir.ui.menu,name:fraternity_event.menu_minutes
+msgid "Minutes of the Meetings"
+msgstr "Actas"
 
 #. module: fraternity_event
 #. odoo-python
@@ -818,8 +822,8 @@ msgstr "Lugar"
 
 #. module: fraternity_event
 #: model_terms:ir.ui.view,arch_db:fraternity_event.report_summons
-msgid "Please answer before"
-msgstr "Responda antes del"
+msgid "Please answer no later than"
+msgstr "Responda, como muy tarde, el"
 
 #. module: fraternity_event
 #: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting

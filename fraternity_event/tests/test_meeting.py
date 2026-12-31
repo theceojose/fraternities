@@ -47,11 +47,11 @@ class TestMeeting(FraternityEventCommon):
         self.env["res.lang"]._activate_lang("es_ES")
         self.meeting_type.with_context(lang="es_ES").name = "Velada ordinaria"
         meeting = self._meeting(5, name="Raising of Diego", description="<p>Lightkeeper</p>", date_begin=datetime(2030, 3, 4, 19))
-        self.assertEqual(meeting.with_context(lang="en_US").name, "Ordinary evening · 4 March 2030")
-        self.assertEqual(meeting.with_context(lang="es_ES").name, "Velada ordinaria · 4 marzo 2030")
+        self.assertEqual(meeting.with_context(lang="en_US").name, "Ordinary evening · March 4, 2030")
+        self.assertEqual(meeting.with_context(lang="es_ES").name, "Velada ordinaria · 4 de marzo de 2030")
         self.assertFalse(meeting.description)
         meeting.write({"name": "Raising of Diego", "date_begin": datetime(2030, 3, 5, 19), "date_end": datetime(2030, 3, 5, 21)})
-        self.assertEqual(meeting.with_context(lang="en_US").name, "Ordinary evening · 5 March 2030")
+        self.assertEqual(meeting.with_context(lang="en_US").name, "Ordinary evening · March 5, 2030")
         self.assertNotIn("Raising", meeting.copy().name)
 
     def test_type_cannot_name_a_degree(self):

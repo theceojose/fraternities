@@ -27,7 +27,7 @@ jobs:
           python-version: "3.12"
       - run: python -m compileall -q .
       - run: python scripts/lint.py
-      - run: bash -n scripts/setup_odoo.sh && bash -n scripts/run_tests.sh
+      - run: for script in scripts/*.sh docker/*.sh; do bash -n "$script"; done
 
   # Lists the modules and leaves the sources in the cache, so that the test
   # jobs do not download them again one by one.

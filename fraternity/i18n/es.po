@@ -508,8 +508,11 @@ msgid "Bears Dues"
 msgstr "Paga cuota"
 
 #. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/wizards/import_members_loader.py:0
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__birth_date
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_member__birth_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member_add_wizard__birth_date
 msgid "Birth Date"
 msgstr "Fecha de nacimiento"
 
@@ -695,8 +698,11 @@ msgid "Choose your own body."
 msgstr "Elija su propio cuerpo."
 
 #. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/wizards/import_members_loader.py:0
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__city
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_member__city
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member_add_wizard__city
 msgid "City"
 msgstr "Ciudad"
 
@@ -1140,8 +1146,11 @@ msgid "Elective"
 msgstr "Electivo"
 
 #. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/wizards/import_members_loader.py:0
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__email
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_member__email
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member_add_wizard__email
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__email
 msgid "Email"
 msgstr "Correo electrónico"
@@ -1806,9 +1815,12 @@ msgid "Meetings"
 msgstr "Reuniones"
 
 #. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/wizards/import_members.py:0
 #: model:ir.model,name:fraternity.model_fraternity_member
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_block_wizard__member_id
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_award__member_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_entry_request__member_id
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__member_id
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__member_id
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_office_term__member_id
@@ -1826,8 +1838,12 @@ msgid "Member Name"
 msgstr "Nombre del miembro"
 
 #. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/wizards/import_members_loader.py:0
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_affiliate_wizard__number
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__number
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_entry_request__number
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member_add_wizard__number
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__number
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_number_wizard__number
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_standing__number
@@ -1858,6 +1874,10 @@ msgid "Member Numbers"
 msgstr "Matrículas"
 
 #. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/wizards/import_members_loader.py:0
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_entry_request__date_joined
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member_add_wizard__date_joined
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__date_start
 msgid "Member Since"
 msgstr "Miembro desde"
@@ -1874,6 +1894,8 @@ msgid "Member numbers: %s"
 msgstr "Matrículas: %s"
 
 #. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/wizards/import_members_loader.py:0
 #: model:ir.actions.act_window,name:fraternity.fraternity_membership_action
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_award_wizard__membership_ids
 #: model:ir.ui.menu,name:fraternity.menu_members
@@ -2531,8 +2553,11 @@ msgid "Petition Date"
 msgstr "Fecha de la solicitud"
 
 #. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/wizards/import_members_loader.py:0
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__phone
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_member__phone
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member_add_wizard__phone
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__phone
 msgid "Phone"
 msgstr "Teléfono"
@@ -2880,11 +2905,16 @@ msgid "Start Investigation"
 msgstr "Empezar la investigación"
 
 #. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/wizards/import_members_loader.py:0
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_access__state
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_body__state
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__state
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_award__state
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_entry_request__state
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_import_wizard__state
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_member__state_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member_add_wizard__state
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__state
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__state
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_office_term__state
@@ -2895,6 +2925,9 @@ msgid "State"
 msgstr "Estado"
 
 #. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/wizards/import_members_loader.py:0
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member_add_wizard__state_date
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__state_since
 msgid "State Since"
 msgstr "En este estado desde"

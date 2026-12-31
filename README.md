@@ -3,6 +3,9 @@
 Módulos de Odoo 19 Community para gestionar fraternidades: miembros, grados, cargos, cuotas,
 reuniones, documentos y la relación de cada logia con su Gran Logia.
 
+- [Instalación](docs/instalacion.md): del servidor vacío a la primera logia, copias y actualizaciones
+- Manuales de una página: [secretario](docs/manual-secretario.md), [tesorero](docs/manual-tesorero.md),
+  [quien preside](docs/manual-quien-preside.md) y [miembro](docs/manual-miembro.md)
 - [Arquitectura](docs/arquitectura.md)
 - [Cómo se desarrolla y se prueba](docs/desarrollo.md)
 - [Progreso](docs/progreso.md)

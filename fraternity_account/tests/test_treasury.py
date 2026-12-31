@@ -135,6 +135,33 @@ class TestTreasury(FraternityAccountCommon):
         with self.assertRaises(AccessError):
             self._as(self.env["fraternity.treasury.report"], self.user_secretary_a).create({"body_id": self.lodge_a.id})
 
+    def test_setup_by_hand_of_a_spanish_company(self):
+        """Odoo gives it the chart of small companies before anybody chooses."""
+        if self.env["ir.module.module"].search([("name", "=", "l10n_es")]).state != "installed":
+            self.skipTest("l10n_es is not installed")
+        company = self.env["res.company"].with_context(chart_template_load=True).create(
+            {"name": "Lamp of the Coast 91", "country_id": self.env.ref("base.es").id, "currency_id": self.env.ref("base.EUR").id}
+        )
+        body = self._create_body("Lamp of the Coast", "91", self.type_lodge, self.grand, company=company)
+        self.env["account.chart.template"].try_loading("es_pymes", company=company, install_demo=False)
+        self.assertEqual(company.chart_template, "es_pymes")
+        manager = self.env.ref("base.user_admin")
+        manager.company_ids = [(4, company.id)]
+        form = Form(
+            self.env["fraternity.treasury.setup"].with_user(manager).with_context(default_body_id=body.id, allowed_company_ids=company.ids)
+        )
+        self.assertFalse(form.has_chart)
+        self.assertEqual(form.chart_template, "es_assec")
+        form.save().action_setup()
+        self.assertEqual(company.chart_template, "es_assec")
+        # With an entry it is too late, and the form does not offer it.
+        treasury = self.env["fraternity.treasury"].search([("body_id", "=", body.id)])
+        self.env["fraternity.charity.entry"].create({"body_id": body.id, "amount": 12.0}).action_post()
+        self.assertTrue(treasury.charity_balance)
+        wizard = self.env["fraternity.treasury.setup"].with_context(default_body_id=body.id).create({})
+        self.assertTrue(wizard.has_chart)
+        self.assertFalse(wizard.chart_template)
+
     def test_spanish_chart(self):
         """Non-profit chart, dues in its own account and without VAT."""
         module = self.env["ir.module.module"].search([("name", "=", "l10n_es")])

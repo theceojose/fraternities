@@ -46,7 +46,7 @@
                         <div>
                             <div class="fw-bold" t-out="event.meeting_type_id.name"/>
                             <div t-out="event.body_id.display_name"/>
-                            <div class="text-muted"><span t-field="event.date_begin" t-options="{'widget': 'datetime', 'format': 'EEEE d MMMM y, HH:mm', 'tz_name': event.date_tz}"/><t t-if="event.meeting_place"> · <t t-out="event.meeting_place"/></t></div>
+                            <div class="text-muted"><span t-field="event.meeting_date" t-options="{'widget': 'date', 'format': 'full'}"/>, <span t-field="event.date_begin" t-options="{'widget': 'datetime', 'format': 'HH:mm', 'tz_name': event.date_tz}"/><t t-if="event.meeting_place"> · <t t-out="event.meeting_place"/></t></div>
                         </div>
                         <t t-call="fraternity_event.portal_meeting_result"><t t-set="registration" t-value="registrations.get(event)"/></t>
                     </div>
@@ -77,7 +77,7 @@
                 <div>
                     <h3 t-out="event.meeting_type_id.name"/>
                     <p class="mb-1" t-out="event.body_id.display_name"/>
-                    <p class="mb-1"><span t-field="event.date_begin" t-options="{'widget': 'datetime', 'format': 'EEEE d MMMM y, HH:mm', 'tz_name': event.date_tz}"/></p>
+                    <p class="mb-1"><span t-field="event.meeting_date" t-options="{'widget': 'date', 'format': 'full'}"/>, <span t-field="event.date_begin" t-options="{'widget': 'datetime', 'format': 'HH:mm', 'tz_name': event.date_tz}"/></p>
                     <p t-if="event.meeting_place" t-out="event.meeting_place"/>
                     <t t-call="fraternity_event.portal_meeting_result"/>
                 </div>
