@@ -20,6 +20,7 @@
         "views/capita_views.xml",
         "views/export_views.xml",
         "views/request_views.xml",
+        "views/document_views.xml",
         "views/body_views.xml",
         "views/menus.xml",
     ],

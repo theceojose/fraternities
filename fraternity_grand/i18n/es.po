@@ -2649,3 +2649,13 @@ msgid ""
 " and its invitation leaves, when its first officer is added with the button "
 "<i>Add a First Officer</i>, which appears here once the body exists."
 msgstr "Use buzones de la logia, no de las personas. Cada acceso se abre solo, y sale su invitación, al añadir a su primer cargo con el botón <i>Añadir un primer cargo</i>, que aparece aquí cuando el cuerpo ya existe."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_document__can_publish
+msgid "Can Publish"
+msgstr "Puede publicar"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_document__can_publish
+msgid "For the buttons. What decides is the check of the method."
+msgstr "Para los botones. Lo que decide es la comprobación del método."

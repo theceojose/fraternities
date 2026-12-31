@@ -101,6 +101,9 @@ class TestSuperiorAccess(FraternityGrandCommon):
         document = self._as(self.env["fraternity.document"], self.user_grand_secretary).create(values)
         with self.assertRaises(AccessError):
             self._as(document, self.user_grand_master).action_publish()
+        # And he does not find the button.
+        self.assertFalse(self._as(document, self.user_grand_master).can_publish)
+        self.assertTrue(self._as(document, self.user_grand_secretary).can_publish)
         self._as(document, self.user_grand_secretary).action_publish()
         self.assertEqual(document.state, "published")
 
