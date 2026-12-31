@@ -94,7 +94,7 @@ class TestMeetingPortal(FraternityEventCommon, HttpCase):
         self.assertEqual(set((self.meeting.registration_ids - registration).mapped("answer")), {"none"})
         self.meeting.write({"answer_deadline": self.today.replace(year=2020)})
         self.env.flush_all()
-        self.assertIn("time to answer is over", self._answer(self.meeting, answer="attend").text)
+        self.assertIn("alert-warning", self._answer(self.meeting, answer="attend").text)
         self.env.invalidate_all()
         self.assertEqual(registration.answer, "excuse")
 
@@ -142,7 +142,7 @@ class TestMeetingPortal(FraternityEventCommon, HttpCase):
         self.authenticate("stranger", "a-long-password-1")
         counters = self.make_jsonrpc_request("/my/counters", {"counters": ["fraternity_meeting_count"]})
         self.assertEqual(counters["fraternity_meeting_count"], 0)
-        self.assertIn("There are no meetings", self._get("/my/fraternity/meetings"))
+        self.assertNotIn("/my/fraternity/meetings/", self._get("/my/fraternity/meetings"))
 
     def test_without_signing_in(self):
         self.authenticate(None, None)

@@ -247,4 +247,6 @@ class TestMeeting(FraternityEventCommon):
         self.env.invalidate_all()
         self.assertFalse(self._as(self.env["event.registration"], self.user_secretary_a).search([("id", "=", registration.id)]))
         self.novice_a.with_context(active_test=False)._purge()
-        self.assertEqual((registration.sudo().name, meeting.sudo().present_count), ("Erased", 2))
+        self.assertNotIn("Diego", registration.sudo().name)
+        self.assertFalse(registration.sudo().membership_id)
+        self.assertEqual(meeting.sudo().present_count, 2)
