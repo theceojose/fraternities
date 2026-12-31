@@ -34,6 +34,11 @@
         <field name="model_id" ref="model_fraternity_candidate_report"/>
         <field name="domain_force">[('company_id', 'in', company_ids), ('blocked', '=', False)]</field>
     </record>
+    <record id="rule_entry_request_company" model="ir.rule">
+        <field name="name">Entry requests: own company, not blocked</field>
+        <field name="model_id" ref="model_fraternity_entry_request"/>
+        <field name="domain_force">[('company_id', 'in', company_ids), ('blocked', '=', False)]</field>
+    </record>
     <record id="rule_access_company" model="ir.rule">
         <field name="name">Officer accesses: own company</field>
         <field name="model_id" ref="model_fraternity_access"/>

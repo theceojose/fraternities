@@ -55,6 +55,7 @@ está lo que el código da por hecho.
 | `fraternity.access` | Usuario de un cargo | Sí |
 | `fraternity.candidate`, `.candidate.report` | Expediente de candidato | Sí |
 | `fraternity.transfer` | Traslado en dos pasos | Origen y destino |
+| `fraternity.entry.request` | Ingreso de quien ya está en otro cuerpo o llega de fuera, a la espera de autorización | Sí |
 
 Un acceso queda «En pausa» mientras su titular no puede asistir, aunque lo haya suspendido otra
 logia, y se abre solo cuando se levanta. Si el titular causa baja en el cuerpo, su cargo termina.
@@ -78,6 +79,9 @@ logia, y se abre solo cuando se levanta. Si el titular causa baja en el cuerpo, 
 | `movement.action_confirm()` / `_record()` / `_apply()` | Pasos de un movimiento |
 | `candidate._is_registered()` | Registro previo en la Gran Logia |
 | `degree.award._is_dispensed()`, `_get_attendance_rate(desde)`, `_after_done()` | Dispensa, asistencia y diploma |
+| `entry_request._is_authorized()`, `_after_waiting()` | Lo mismo para una solicitud de ingreso |
+| `fraternity.member.loader`: `_import_opening_balance(afiliación, importe, fecha)` | Guardar la deuda anterior de una carga; devuelve `True` si la guarda |
+| `fraternity.movement.type._available_for(orden)` | Tipos que usa una orden: los suyos sustituyen a los generales de su clase |
 | `membership._bears_dues_on(fecha)`, `_fold(fecha)` | Saber cómo estaba en un mes pasado |
 | `membership._after_refresh()` | Abrir o cerrar el portal |
 | `membership._notify_officers(rol, texto)` | Dejar una tarea a un cargo |

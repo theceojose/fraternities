@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="meeting_type_ordinary" model="fraternity.meeting.type">
+        <field name="name">Tenida ordinaria</field>
+        <field name="code">ordinary</field>
+        <field name="sequence" eval="10"/>
+        <field name="order_id" ref="order_masonry"/>
+    </record>
+    <record id="meeting_type_extraordinary" model="fraternity.meeting.type">
+        <field name="name">Tenida extraordinaria</field>
+        <field name="code">extraordinary</field>
+        <field name="sequence" eval="20"/>
+        <field name="order_id" ref="order_masonry"/>
+        <field name="notice_days" eval="2"/>
+    </record>
+    <record id="meeting_type_solemn" model="fraternity.meeting.type">
+        <field name="name">Tenida magna</field>
+        <field name="code">solemn</field>
+        <field name="sequence" eval="30"/>
+        <field name="order_id" ref="order_masonry"/>
+    </record>
+    <record id="meeting_type_memorial" model="fraternity.meeting.type">
+        <field name="name">Tenida fúnebre</field>
+        <field name="code">memorial</field>
+        <field name="sequence" eval="40"/>
+        <field name="order_id" ref="order_masonry"/>
+    </record>
+    <record id="meeting_type_open" model="fraternity.meeting.type">
+        <field name="name">Tenida blanca</field>
+        <field name="code">open</field>
+        <field name="sequence" eval="50"/>
+        <field name="order_id" ref="order_masonry"/>
+        <field name="needs_quorum" eval="False"/>
+        <field name="counts_attendance" eval="False"/>
+    </record>
+</odoo>

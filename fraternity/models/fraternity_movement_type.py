@@ -1,4 +1,4 @@
-from odoo import fields, models
+from odoo import api, fields, models
 
 
 class FraternityMovementType(models.Model):
@@ -67,6 +67,10 @@ class FraternityMovementType(models.Model):
         default="none",
     )
     authority = fields.Char(translate=True, help="Who grants the authorization, for example the Grand Master.")
+    from_outside = fields.Boolean(
+        string="From Another Jurisdiction",
+        help="For somebody who arrives from an order or a jurisdiction that is not in this register.",
+    )
     blocked_by_debt = fields.Boolean(help="It cannot be recorded while the member owes dues to the body.")
     reason_required = fields.Boolean()
 
@@ -74,7 +78,18 @@ class FraternityMovementType(models.Model):
         "UNIQUE NULLS NOT DISTINCT (order_id, code)", "The code of a movement type must be unique in its order."
     )
 
+    @api.model
+    def _available_for(self, order):
+        """Types that the order uses: a general one gives way to its own ones.
+
+        Otherwise the general type would be a way round the conditions that
+        the order puts, for example a number before the admission.
+        """
+        types = self.with_context(active_test=False).search([("order_id", "in", [False, order.id])])
+        own_kinds = set(types.filtered("order_id").mapped("kind"))
+        return types.filtered(lambda t: t.active and (t.order_id or t.kind not in own_kinds)).with_env(self.env)
+
     def _find(self, kind, order):
-        """Type of this kind for the order; the order's own one goes first."""
-        types = self.sudo().search([("kind", "=", kind), ("order_id", "in", [False, order.id])])
-        return (types.filtered("order_id") or types)[:1].with_env(self.env)
+        """Type of this kind for somebody of the register, the order's own first."""
+        types = self.sudo()._available_for(order)
+        return types.filtered(lambda t: t.kind == kind and not t.from_outside)[:1].with_env(self.env)

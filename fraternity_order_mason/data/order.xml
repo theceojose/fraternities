@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Source of each value: see README.md. Only administrative names. -->
+    <record id="order_masonry" model="fraternity.order">
+        <field name="name">Masonería</field>
+        <field name="code">masonry</field>
+        <field name="member_term">Hermano</field>
+        <field name="body_term">Taller</field>
+    </record>
+    <record id="body_type_grand_lodge" model="fraternity.body.type">
+        <field name="name">Gran Logia</field>
+        <field name="code">grand_lodge</field>
+        <field name="sequence" eval="10"/>
+        <field name="level">superior</field>
+        <field name="number_policy">jurisdiction</field>
+        <field name="order_id" ref="order_masonry"/>
+    </record>
+    <record id="body_type_provincial" model="fraternity.body.type">
+        <field name="name">Gran Logia Provincial</field>
+        <field name="code">provincial_grand_lodge</field>
+        <field name="sequence" eval="20"/>
+        <field name="level">intermediate</field>
+        <field name="parent_type_ids" eval="[(6, 0, [ref('body_type_grand_lodge')])]"/>
+        <field name="min_members" eval="100"/>
+        <field name="number_policy">jurisdiction</field>
+        <field name="order_id" ref="order_masonry"/>
+    </record>
+    <record id="body_type_lodge" model="fraternity.body.type">
+        <field name="name">Logia</field>
+        <field name="code">lodge</field>
+        <field name="sequence" eval="30"/>
+        <field name="level">local</field>
+        <field name="parent_type_ids" eval="[(6, 0, [ref('body_type_grand_lodge'), ref('body_type_provincial')])]"/>
+        <field name="min_members" eval="7"/>
+        <field name="quorum" eval="7"/>
+        <field name="number_policy">jurisdiction</field>
+        <field name="order_id" ref="order_masonry"/>
+    </record>
+    <record id="body_type_triangle" model="fraternity.body.type">
+        <field name="name">Triángulo</field>
+        <field name="code">triangle</field>
+        <field name="sequence" eval="40"/>
+        <field name="level">local</field>
+        <field name="parent_type_ids" eval="[(6, 0, [ref('body_type_lodge')])]"/>
+        <field name="min_members" eval="3"/>
+        <field name="quorum" eval="3"/>
+        <field name="number_policy">jurisdiction</field>
+        <field name="order_id" ref="order_masonry"/>
+    </record>
+    <record id="track_symbolic" model="fraternity.track">
+        <field name="name">Grados simbólicos</field>
+        <field name="sequence" eval="10"/>
+        <field name="is_main" eval="True"/>
+        <field name="order_id" ref="order_masonry"/>
+    </record>
+    <record id="degree_apprentice" model="fraternity.degree">
+        <field name="name">Aprendiz</field>
+        <field name="sequence" eval="10"/>
+        <field name="track_id" ref="track_symbolic"/>
+    </record>
+    <record id="degree_fellowcraft" model="fraternity.degree">
+        <field name="name">Compañero</field>
+        <field name="sequence" eval="20"/>
+        <field name="prerequisite_degree_ids" eval="[(6, 0, [ref('degree_apprentice')])]"/>
+        <field name="track_id" ref="track_symbolic"/>
+    </record>
+    <record id="degree_master" model="fraternity.degree">
+        <field name="name">Maestro</field>
+        <field name="sequence" eval="30"/>
+        <field name="prerequisite_degree_ids" eval="[(6, 0, [ref('degree_fellowcraft')])]"/>
+        <field name="track_id" ref="track_symbolic"/>
+    </record>
+    <record id="degree_rule_apprentice" model="fraternity.degree.rule">
+        <field name="degree_id" ref="degree_apprentice"/>
+        <field name="needs_registration" eval="True"/>
+        <field name="min_age" eval="18"/>
+        <field name="dispensation_authority">Gran Maestro</field>
+    </record>
+    <record id="degree_rule_fellowcraft" model="fraternity.degree.rule">
+        <field name="degree_id" ref="degree_fellowcraft"/>
+        <field name="min_months" eval="3"/>
+        <field name="dispensation_authority">Gran Maestro</field>
+    </record>
+    <record id="degree_rule_master" model="fraternity.degree.rule">
+        <field name="degree_id" ref="degree_master"/>
+        <field name="min_months" eval="3"/>
+        <field name="dispensation_authority">Gran Maestro</field>
+    </record>
+</odoo>

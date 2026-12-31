@@ -1,0 +1,13 @@
+ref;name;email;phone;street;zip;city;birth_date;number;kind;state;state_date;state_until;reason;date_joined;Aprendiz;Compañero;Maestro;office;office_date;debt
+M-01;Nicanor Cumbre Ensayo;nicanor.cumbre@example.com;600 000 2001;Calle Inventada, 1;00000;Montefigurado;01/01/1955;2001;principal;active;;;;12/02/2008;12/02/2008;12/11/2008;12/09/2009;Venerable Maestro;12/09/2026;
+M-02;Onofre Risco Ficticio;onofre.risco@example.com;600 000 2002;Calle Inventada, 2;00000;Montefigurado;08/02/1958;2002;principal;active;;;;12/02/2009;12/02/2009;12/11/2009;12/09/2010;Secretario;12/09/2026;
+M-03;Plácido Ladera Prueba;placido.ladera@example.com;600 000 2003;Calle Inventada, 3;00000;Montefigurado;15/03/1961;2003;principal;active;;;;12/02/2010;12/02/2010;12/11/2010;12/09/2011;Tesorero;12/09/2026;
+M-04;Quirino Nieve Muestra;quirino.nieve@example.com;600 000 2004;Calle Inventada, 4;00000;Montefigurado;22/04/1964;2004;principal;active;;;;12/02/2011;12/02/2011;12/11/2011;12/09/2012;Primer Vigilante;12/09/2026;
+M-05;Rogelio Sendero Simulado;rogelio.sendero@example.com;600 000 2005;Calle Inventada, 5;00000;Montefigurado;01/05/1967;2005;principal;active;;;;12/02/2012;12/02/2012;12/11/2012;12/09/2013;Segundo Vigilante;12/09/2026;
+M-06;Saturnino Bosque Ejemplo;saturnino.bosque@example.com;600 000 2006;Calle Inventada, 6;00000;Montefigurado;08/06/1970;2006;principal;active;;;;12/02/2013;12/02/2013;12/11/2013;12/09/2014;Orador;12/09/2026;
+M-07;Teodoro Fuente Inventado;teodoro.fuente@example.com;600 000 2007;Calle Inventada, 7;00000;Montefigurado;15/07/1973;2007;principal;active;;;;12/02/2014;12/02/2014;12/11/2014;12/09/2015;Maestro de Ceremonias;12/09/2026;
+M-08;Urbano Valle Prueba;urbano.valle@example.com;600 000 2008;Calle Inventada, 8;00000;Montefigurado;22/08/1976;2008;principal;active;;;;12/02/2015;12/02/2015;12/11/2015;12/09/2016;;;
+M-09;Valentín Roca Ficticio;valentin.roca@example.com;600 000 2009;Calle Inventada, 9;00000;Montefigurado;01/09/1979;2009;principal;active;;;;12/02/2016;12/02/2016;12/11/2016;;;;30,00
+M-10;Wenceslao Pinar Muestra;wenceslao.pinar@example.com;600 000 2010;Calle Inventada, 10;00000;Montefigurado;08/10/1982;2010;principal;active;;;;12/02/2017;12/02/2017;12/11/2017;;;;
+M-11;Zacarías Prado Ejemplo;zacarias.prado@example.com;600 000 2011;Calle Inventada, 11;00000;Montefigurado;15/11/1985;2011;principal;active;;;;12/02/2018;12/02/2018;;;;;
+M-12;Eladio Ancla Ensayo;;;;;;;1005;secondary;active;;;;15/03/2022;;;;;;

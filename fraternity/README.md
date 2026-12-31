@@ -15,4 +15,18 @@ cargos y trámites los pone un módulo de orden, por ejemplo `fraternity_order_m
 - **Los datos se bloquean antes de borrarse.** Nadie los lee, tampoco la Gran Logia, hasta que
   vence el plazo y se destruyen.
 
+## Cargar a quien ya era miembro
+
+- **Miembros > Importar una lista.** Descargue la plantilla, rellénela y elija el archivo (.xlsx o
+  .csv, hasta 1000 filas y 2 MB). Primero hay un ensayo que no guarda nada y señala los errores y
+  los posibles duplicados con su fila. Después se carga todo o nada. Repetir la misma lista no
+  duplica ni cambia nada: quien ya está se salta, también si sus datos son distintos.
+- **Miembros > Añadir un miembro que ya lo era.** Lo mismo para una sola persona, y también para
+  quien llega de otra jurisdicción.
+- **Quien ya está en otro cuerpo** se reconoce por su matrícula y un apellido. No entra todavía:
+  queda en **Solicitudes de ingreso** hasta anotar la autorización del cuerpo superior. Mientras
+  tanto el secretario solo ve lo que él mismo escribió. Al rechazarla, esos datos se borran.
+- **La deuda anterior** la guarda el módulo de tesorería. Sin él, queda anotada en el historial.
+- Borre la lista de su equipo cuando termine: está llena de datos personales.
+
 La instalación está en `docs/instalacion.md` y el diseño, en `docs/arquitectura.md`.

@@ -83,6 +83,50 @@ class TestMembership(FraternityCommon):
         movement.action_confirm()
         self.assertEqual(membership.state, "active")
 
+    def test_the_types_of_the_order_replace_the_general_ones(self):
+        Type = self.env["fraternity.movement.type"]
+        values = {"order_id": self.order.id, "membership_state": "active"}
+        outside = Type.create(
+            {**values, "name": "Arrival from afar", "code": "afar", "kind": "affiliation", "from_outside": True, "sequence": 1}
+        )
+        inside = Type.create({**values, "name": "Joining", "code": "joining", "kind": "affiliation", "sequence": 9})
+        self.assertEqual(Type._find("affiliation", self.order), inside)
+        general = self.env.ref("fraternity.movement_type_affiliation")
+        available = Type._available_for(self.order)
+        self.assertIn(outside, available)
+        self.assertNotIn(general, available)
+        self.assertIn(self.env.ref("fraternity.movement_type_death"), available)
+        # The general one is no way round the conditions of the order.
+        membership = self._membership(self.novice_a, self.lodge_a)
+        self._move(membership, "fraternity.movement_type_resignation", self.today - relativedelta(days=10))
+        with self.assertRaises(ValidationError):
+            self._move(membership, "fraternity.movement_type_affiliation")
+        inside.active = False
+        self.assertNotIn(general, Type._available_for(self.order))
+
+    def test_the_initial_load_is_not_a_movement_of_the_secretary(self):
+        membership = self._as(self.env["fraternity.membership"], self.user_secretary_a).create(
+            {"member_id": self.novice_a.id, "body_id": self._create_body("Little Lamp", "120", self.type_lodge, self.grand, self.lodge_a.company_id).id, "kind": "secondary"}
+        )
+        movement = self._as(self.env["fraternity.movement"], self.user_secretary_a).create(
+            {"membership_id": membership.id, "type_id": self.env.ref("fraternity.movement_type_initial").id}
+        )
+        with self.assertRaises(UserError):
+            movement.action_confirm()
+        with self.assertRaises(AccessError):
+            movement.write({"initial_load": True})
+
+    def test_number_that_arrives_later(self):
+        member = self._create_member("Gaspar Norte Luz", self.lodge_a, None)
+        membership = self._as(self._membership(member, self.lodge_a), self.user_secretary_a)
+        Wizard = self._as(self.env["fraternity.number.wizard"], self.user_secretary_a)
+        with self.assertRaises(ValidationError):  # already in use, in another lodge
+            Wizard.create({"membership_id": membership.id, "number": "2001"}).action_save()
+        Wizard.create({"membership_id": membership.id, "number": " 1077 "}).action_save()
+        self.assertEqual(membership.number, "1077")
+        with self.assertRaises(UserError):
+            Wizard.create({"membership_id": membership.id, "number": "1078"}).action_save()
+
     def test_impossible_movement_is_refused(self):
         membership = self._membership(self.novice_a, self.lodge_a)
         with self.assertRaises(ValidationError):

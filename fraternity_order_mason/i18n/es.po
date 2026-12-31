@@ -1,0 +1,297 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * fraternity_order_mason
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: fraternity_order_mason
+#: model:fraternity.movement.type,name:fraternity_order_mason.movement_type_affiliation
+msgid "Afiliación dentro de la obediencia"
+msgstr "Afiliación dentro de la obediencia"
+
+#. module: fraternity_order_mason
+#: model:fraternity.movement.type,name:fraternity_order_mason.movement_type_affiliation_other
+msgid "Afiliación desde otra obediencia"
+msgstr "Afiliación desde otra obediencia"
+
+#. module: fraternity_order_mason
+#: model:fraternity.degree,name:fraternity_order_mason.degree_apprentice
+msgid "Aprendiz"
+msgstr "Aprendiz"
+
+#. module: fraternity_order_mason
+#: model:fraternity.movement.type,name:fraternity_order_mason.movement_type_removal_absence
+msgid "Baja por falta de asistencia"
+msgstr "Baja por falta de asistencia"
+
+#. module: fraternity_order_mason
+#: model:fraternity.movement.type,name:fraternity_order_mason.movement_type_removal_debt
+msgid "Baja por impago"
+msgstr "Baja por impago"
+
+#. module: fraternity_order_mason
+#: model:fraternity.movement.type,name:fraternity_order_mason.movement_type_resignation
+msgid "Baja voluntaria"
+msgstr "Baja voluntaria"
+
+#. module: fraternity_order_mason
+#: model:fraternity.degree,name:fraternity_order_mason.degree_fellowcraft
+msgid "Compañero"
+msgstr "Compañero"
+
+#. module: fraternity_order_mason
+#: model:fraternity.office,name:fraternity_order_mason.office_outer_guard
+msgid "Cubridor"
+msgstr "Cubridor"
+
+#. module: fraternity_order_mason
+#: model:fraternity.office,name:fraternity_order_mason.office_deputy_grand_master
+msgid "Diputado Gran Maestro"
+msgstr "Diputado Gran Maestro"
+
+#. module: fraternity_order_mason
+#: model:fraternity.movement.type,name:fraternity_order_mason.movement_type_exclusion
+msgid "Exclusión de la logia"
+msgstr "Exclusión de la logia"
+
+#. module: fraternity_order_mason
+#: model:fraternity.movement.type,name:fraternity_order_mason.movement_type_lifting
+msgid "Fin de la suspensión"
+msgstr "Fin de la suspensión"
+
+#. module: fraternity_order_mason
+#: model:fraternity.track,name:fraternity_order_mason.track_symbolic
+msgid "Grados simbólicos"
+msgstr "Grados simbólicos"
+
+#. module: fraternity_order_mason
+#: model:fraternity.movement.type,authority:fraternity_order_mason.movement_type_expulsion
+msgid "Gran Asamblea"
+msgstr "Gran Asamblea"
+
+#. module: fraternity_order_mason
+#: model:fraternity.body.type,name:fraternity_order_mason.body_type_grand_lodge
+#: model:fraternity.movement.type,authority:fraternity_order_mason.movement_type_initiation
+#: model:fraternity.movement.type,authority:fraternity_order_mason.movement_type_lifting
+#: model:fraternity.movement.type,authority:fraternity_order_mason.movement_type_suspension
+msgid "Gran Logia"
+msgstr "Gran Logia"
+
+#. module: fraternity_order_mason
+#: model:fraternity.body.type,name:fraternity_order_mason.body_type_provincial
+msgid "Gran Logia Provincial"
+msgstr "Gran Logia Provincial"
+
+#. module: fraternity_order_mason
+#: model:fraternity.degree.rule,dispensation_authority:fraternity_order_mason.degree_rule_apprentice
+#: model:fraternity.degree.rule,dispensation_authority:fraternity_order_mason.degree_rule_fellowcraft
+#: model:fraternity.degree.rule,dispensation_authority:fraternity_order_mason.degree_rule_master
+#: model:fraternity.movement.type,authority:fraternity_order_mason.movement_type_affiliation_other
+#: model:fraternity.movement.type,authority:fraternity_order_mason.movement_type_regularization
+#: model:fraternity.movement.type,authority:fraternity_order_mason.movement_type_reinstatement
+#: model:fraternity.office,name:fraternity_order_mason.office_grand_master
+msgid "Gran Maestro"
+msgstr "Gran Maestro"
+
+#. module: fraternity_order_mason
+#: model:fraternity.office,name:fraternity_order_mason.office_provincial_grand_master
+msgid "Gran Maestro Provincial"
+msgstr "Gran Maestro Provincial"
+
+#. module: fraternity_order_mason
+#: model:fraternity.office,name:fraternity_order_mason.office_grand_orator
+msgid "Gran Orador"
+msgstr "Gran Orador"
+
+#. module: fraternity_order_mason
+#: model:fraternity.office,name:fraternity_order_mason.office_grand_secretary
+msgid "Gran Secretario"
+msgstr "Gran Secretario"
+
+#. module: fraternity_order_mason
+#: model:fraternity.office,name:fraternity_order_mason.office_provincial_grand_secretary
+msgid "Gran Secretario Provincial"
+msgstr "Gran Secretario Provincial"
+
+#. module: fraternity_order_mason
+#: model:fraternity.office,name:fraternity_order_mason.office_grand_treasurer
+msgid "Gran Tesorero"
+msgstr "Gran Tesorero"
+
+#. module: fraternity_order_mason
+#: model:fraternity.office,name:fraternity_order_mason.office_provincial_grand_treasurer
+msgid "Gran Tesorero Provincial"
+msgstr "Gran Tesorero Provincial"
+
+#. module: fraternity_order_mason
+#: model:fraternity.office,name:fraternity_order_mason.office_inner_guard
+msgid "Guarda Templo"
+msgstr "Guarda Templo"
+
+#. module: fraternity_order_mason
+#: model:fraternity.order,member_term:fraternity_order_mason.order_masonry
+msgid "Hermano"
+msgstr "Hermano"
+
+#. module: fraternity_order_mason
+#: model:fraternity.office,name:fraternity_order_mason.office_almoner
+msgid "Hospitalario"
+msgstr "Hospitalario"
+
+#. module: fraternity_order_mason
+#: model:fraternity.movement.type,name:fraternity_order_mason.movement_type_initiation
+msgid "Iniciación"
+msgstr "Iniciación"
+
+#. module: fraternity_order_mason
+#: model:fraternity.movement.type,name:fraternity_order_mason.movement_type_expulsion
+msgid "Irradiación"
+msgstr "Irradiación"
+
+#. module: fraternity_order_mason
+#: model:fraternity.movement.type,name:fraternity_order_mason.movement_type_transfer_in
+msgid "Llegada por traslado"
+msgstr "Llegada por traslado"
+
+#. module: fraternity_order_mason
+#: model:fraternity.body.type,name:fraternity_order_mason.body_type_lodge
+msgid "Logia"
+msgstr "Logia"
+
+#. module: fraternity_order_mason
+#: model:fraternity.degree,name:fraternity_order_mason.degree_master
+msgid "Maestro"
+msgstr "Maestro"
+
+#. module: fraternity_order_mason
+#: model:fraternity.office,name:fraternity_order_mason.office_master_of_ceremonies
+msgid "Maestro de Ceremonias"
+msgstr "Maestro de Ceremonias"
+
+#. module: fraternity_order_mason
+#: model:fraternity.order,name:fraternity_order_mason.order_masonry
+msgid "Masonería"
+msgstr "Masonería"
+
+#. module: fraternity_order_mason
+#: model:fraternity.office,name:fraternity_order_mason.office_orator
+msgid "Orador"
+msgstr "Orador"
+
+#. module: fraternity_order_mason
+#: model:fraternity.movement.type,name:fraternity_order_mason.movement_type_dormant
+msgid "Pase a sueños"
+msgstr "Pase a sueños"
+
+#. module: fraternity_order_mason
+#: model:fraternity.office,name:fraternity_order_mason.office_first_expert
+msgid "Primer Experto"
+msgstr "Primer Experto"
+
+#. module: fraternity_order_mason
+#: model:fraternity.office,name:fraternity_order_mason.office_senior_warden
+msgid "Primer Vigilante"
+msgstr "Primer Vigilante"
+
+#. module: fraternity_order_mason
+#: model:fraternity.movement.type,name:fraternity_order_mason.movement_type_regularization
+msgid "Regularización"
+msgstr "Regularización"
+
+#. module: fraternity_order_mason
+#: model:fraternity.movement.type,name:fraternity_order_mason.movement_type_reinstatement
+msgid "Reincorporación"
+msgstr "Reincorporación"
+
+#. module: fraternity_order_mason
+#: model:fraternity.movement.type,name:fraternity_order_mason.movement_type_leave
+msgid "Retirada temporal"
+msgstr "Retirada temporal"
+
+#. module: fraternity_order_mason
+#: model:fraternity.movement.type,name:fraternity_order_mason.movement_type_transfer_out
+msgid "Salida por traslado"
+msgstr "Salida por traslado"
+
+#. module: fraternity_order_mason
+#: model:fraternity.office,name:fraternity_order_mason.office_secretary
+msgid "Secretario"
+msgstr "Secretario"
+
+#. module: fraternity_order_mason
+#: model:fraternity.office,name:fraternity_order_mason.office_second_expert
+msgid "Segundo Experto"
+msgstr "Segundo Experto"
+
+#. module: fraternity_order_mason
+#: model:fraternity.office,name:fraternity_order_mason.office_junior_warden
+msgid "Segundo Vigilante"
+msgstr "Segundo Vigilante"
+
+#. module: fraternity_order_mason
+#: model:fraternity.movement.type,name:fraternity_order_mason.movement_type_suspension
+msgid "Suspensión"
+msgstr "Suspensión"
+
+#. module: fraternity_order_mason
+#: model:fraternity.order,body_term:fraternity_order_mason.order_masonry
+msgid "Taller"
+msgstr "Taller"
+
+#. module: fraternity_order_mason
+#: model:fraternity.meeting.type,name:fraternity_order_mason.meeting_type_open
+msgid "Tenida blanca"
+msgstr "Tenida blanca"
+
+#. module: fraternity_order_mason
+#: model:fraternity.meeting.type,name:fraternity_order_mason.meeting_type_extraordinary
+msgid "Tenida extraordinaria"
+msgstr "Tenida extraordinaria"
+
+#. module: fraternity_order_mason
+#: model:fraternity.meeting.type,name:fraternity_order_mason.meeting_type_memorial
+msgid "Tenida fúnebre"
+msgstr "Tenida fúnebre"
+
+#. module: fraternity_order_mason
+#: model:fraternity.meeting.type,name:fraternity_order_mason.meeting_type_solemn
+msgid "Tenida magna"
+msgstr "Tenida magna"
+
+#. module: fraternity_order_mason
+#: model:fraternity.meeting.type,name:fraternity_order_mason.meeting_type_ordinary
+msgid "Tenida ordinaria"
+msgstr "Tenida ordinaria"
+
+#. module: fraternity_order_mason
+#: model:fraternity.office,name:fraternity_order_mason.office_treasurer
+msgid "Tesorero"
+msgstr "Tesorero"
+
+#. module: fraternity_order_mason
+#: model:fraternity.body.type,name:fraternity_order_mason.body_type_triangle
+msgid "Triángulo"
+msgstr "Triángulo"
+
+#. module: fraternity_order_mason
+#: model:fraternity.movement.type,name:fraternity_order_mason.movement_type_death
+msgid "Tránsito al Oriente Eterno"
+msgstr "Tránsito al Oriente Eterno"
+
+#. module: fraternity_order_mason
+#: model:fraternity.office,name:fraternity_order_mason.office_worshipful_master
+msgid "Venerable Maestro"
+msgstr "Venerable Maestro"
+
+#. module: fraternity_order_mason
+#: model:fraternity.movement.type,name:fraternity_order_mason.movement_type_return
+msgid "Vuelta a la actividad"
+msgstr "Vuelta a la actividad"
