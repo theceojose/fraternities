@@ -256,6 +256,16 @@ msgid "Empty: each body decides."
 msgstr "Vacío: cada cuerpo decide."
 
 #. module: fraternity_portal
+#: model:ir.model.fields,field_description:fraternity_portal.field_res_users__fraternity_email_links
+msgid "Fraternity Email Links"
+msgstr "Enlaces para cambiar el correo"
+
+#. module: fraternity_portal
+#: model:ir.model.fields,help:fraternity_portal.field_res_users__fraternity_email_links
+msgid "Moments of the last links to change the email."
+msgstr "Momentos de los últimos enlaces para cambiar el correo."
+
+#. module: fraternity_portal
 #: model:ir.model.fields,field_description:fraternity_portal.field_res_users__fraternity_needs_password
 msgid "Password Not Chosen Yet"
 msgstr "Pendiente de elegir contraseña"
@@ -707,6 +717,15 @@ msgstr "Tiene un aviso nuevo"
 #: code:addons/fraternity_portal/models/res_partner.py:0
 msgid "You have a new notice. Sign in to read it."
 msgstr "Tiene un aviso nuevo. Inicie sesión para leerlo."
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/models/res_users.py:0
+msgid ""
+"You have already asked for several links: look at the messages received, or "
+"wait an hour."
+msgstr ""
+"Ya has pedido varios enlaces: mira los mensajes recibidos o espera una hora."
 
 #. module: fraternity_portal
 #: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_email

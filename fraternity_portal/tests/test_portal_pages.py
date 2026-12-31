@@ -1,6 +1,8 @@
 import json
 import re
+from datetime import timedelta
 
+from odoo import fields
 from odoo.http import Request
 from odoo.tests import HttpCase, tagged
 from odoo.tools import mute_logger
@@ -237,6 +239,30 @@ class TestPortalPages(FraternityCommon, HttpCase, MailCase):
         self.env.flush_all()
         self._login()
         self.assertIn("not valid or has expired", self._post(link).text)
+
+    def test_the_links_are_few(self):
+        """Any address may be written, so the page is no way to fill the mailbox of others."""
+        self._login()
+        for index in range(3):
+            self.assertIn("valid for 24 hours", self._ask(f"somebody{index}@example.com"))
+            self.assertEqual(len(self._mails), 1)
+        self.assertIn("wait an hour", self._ask("somebody@example.com"))
+        self.assertFalse(self._mails)
+        self.assertIn("wait an hour", self._ask(self.customer.login), "and it does not tell who has an account")
+        self.user.fraternity_email_links = [fields.Datetime.to_string(fields.Datetime.now() - timedelta(hours=2))] * 3
+        self.env.flush_all()
+        self.assertIn("valid for 24 hours", self._ask("somebody@example.com"))
+
+    @mute_logger("odoo.addons.base.models.res_users")
+    def test_the_password_is_not_tried_for_ever(self):
+        self.env["ir.config_parameter"].set_param("base.login_cooldown_after", 3)
+        self.addCleanup(setattr, self.registry, "_login_failures", None)
+        self.registry._login_failures = None
+        self._login()
+        for _attempt in range(3):
+            self.assertIn("password is not correct", self._ask("new.home@example.com", "wrong"))
+        self.assertIn("password is not correct", self._ask("new.home@example.com"), "even with the right one, for a minute")
+        self.assertFalse(self._mails)
 
     def _open_as_novice(self):
         membership = self._membership(self.novice_a, self.lodge_a)
