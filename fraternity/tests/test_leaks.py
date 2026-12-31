@@ -34,6 +34,10 @@ def _create_base_records(case):
     )
     env["fraternity.transfer"].create({"membership_id": membership.id, "destination_number": "12", "reason": f"{CANARY} message"})
     env["res.partner"].with_company(body.company_id).create({"name": f"{CANARY} supplier"})
+    env["fraternity.affiliate.wizard"].with_user(case.user_secretary_b).create(
+        {"body_id": body.id, "number": f"{CANARY} 7", "surname": f"{CANARY} surname"}
+    )
+    env["ir.default"].sudo().set("res.partner", "function", f"{CANARY} default", company_id=body.company_id.id)
     env["ir.attachment"].create({"name": f"{CANARY} file", "raw": b"x", "res_model": membership._name, "res_id": membership.id})
     # What follows is done by the secretary of B himself, as his browser does:
     # Odoo writes his name in the records that both lodges share.
@@ -73,7 +77,12 @@ class LeakMixin:
         for name in self._readable_models(user):
             model = self._as(self.env[name], user, all_companies).with_context(active_test=False)
             # The newest ones: those of the test, whatever else there is.
-            records = model.search([], limit=2000, order="id desc" if model._auto else None)
+            try:
+                records = model.search([], limit=2000, order="id desc" if model._auto else None)
+            except AccessError:
+                raise
+            except UserError:
+                continue  # a model that refuses every search, as account.code.mapping
             names = [
                 field.name
                 for field in model._fields.values()

@@ -8,7 +8,7 @@ also whatever hangs from it. Numbers are consecutive: that is the whole roll.
 
 from odoo import _, api, models, tools
 from odoo.exceptions import AccessError
-from odoo.fields import Command
+from odoo.fields import Command, Domain
 
 # Models whose records say who belongs to a body, besides ``fraternity.*``.
 REFERENCE_MODELS = {"res.partner", "res.users", "res.company"}
@@ -165,3 +165,18 @@ class Base(models.AbstractModel):
             name: self._fields[name].default(self) if self._fields[name].default else False for name in protected
         }
         return [{**defaults, **vals} for vals in vals_list]
+
+
+class IrRule(models.Model):
+    _inherit = "ir.rule"
+
+    def _compute_domain(self, model_name, mode="read"):
+        """Everybody reads only the forms that he opened himself.
+
+        Odoo keeps them for an hour and does not separate them by user, so a
+        secretary read what the one of another body had typed.
+        """
+        domain = super()._compute_domain(model_name, mode)
+        if self.env[model_name].is_transient() and not self.env.su:
+            domain &= Domain("create_uid", "=", self.env.uid)
+        return domain
