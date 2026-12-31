@@ -45,10 +45,6 @@
         <field name="name">Payment methods of the journals: own company</field>
         <field name="model_id" ref="account.model_account_payment_method_line"/>
         <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
-        <field name="perm_read" eval="True"/>
-        <field name="perm_write" eval="False"/>
-        <field name="perm_create" eval="False"/>
-        <field name="perm_unlink" eval="False"/>
     </record>
     <record id="rule_ir_sequence_company" model="ir.rule">
         <field name="name">Sequences: own company</field>
@@ -94,6 +90,34 @@
         <field name="perm_write" eval="False"/>
         <field name="perm_create" eval="False"/>
         <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Odoo lets whoever invoices undo any reconciliation by its number. -->
+    <record id="rule_partial_reconcile_company" model="ir.rule">
+        <field name="name">Partial reconciliations: own company</field>
+        <field name="model_id" ref="account.model_account_partial_reconcile"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_full_reconcile_company" model="ir.rule">
+        <field name="name">Full reconciliations: own company</field>
+        <field name="model_id" ref="account.model_account_full_reconcile"/>
+        <field name="domain_force">['|', ('reconciled_line_ids', '=', False), ('reconciled_line_ids.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <!-- Rows without a company are the same for every body. -->
+    <record id="rule_payment_method_treasurer" model="ir.rule">
+        <field name="name">Payment methods: the treasurer only reads them</field>
+        <field name="model_id" ref="account.model_account_payment_method"/>
+        <field name="groups" eval="[(4, ref('fraternity.group_treasurer'))]"/>
+        <field name="domain_force">[(0, '=', 1)]</field>
+        <field name="perm_read" eval="False"/>
+    </record>
+    <record id="rule_cash_rounding_treasurer" model="ir.rule">
+        <field name="name">Cash roundings: the treasurer only reads them</field>
+        <field name="model_id" ref="account.model_account_cash_rounding"/>
+        <field name="groups" eval="[(4, ref('fraternity.group_treasurer'))]"/>
+        <field name="domain_force">[(0, '=', 1)]</field>
+        <field name="perm_read" eval="False"/>
     </record>
 
     <!-- The treasurer writes suppliers. The data of the members is for the

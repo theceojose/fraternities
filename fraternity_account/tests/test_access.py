@@ -47,6 +47,29 @@ class TestAccess(FraternityAccountCommon):
         with self.assertRaises(AccessError):
             self.env["account.move"].with_user(user).with_context(allowed_company_ids=(self.lodge_a | self.lodge_b).company_id.ids).search([])
 
+    def test_treasurer_cannot_undo_what_the_other_body_reconciled(self):
+        """Odoo has no rule of company for these models."""
+        partial = self.move_b.line_ids.matched_credit_ids
+        self.assertTrue(partial)
+        with self.assertRaises(AccessError):
+            self._as(partial, self.user_treasurer_a).unlink()
+        self._pay(self.move_b, 35.0)
+        full = self.move_b.line_ids.full_reconcile_id
+        self.assertTrue(full)
+        with self.assertRaises(AccessError):
+            self._as(full, self.user_treasurer_a).unlink()
+        method_line = self.move_b.journal_id.search([("company_id", "=", self.move_b.company_id.id), ("type", "=", "cash")], limit=1).inbound_payment_method_line_ids
+        with self.assertRaises(AccessError):
+            self._as(method_line, self.user_treasurer_a).write({"name": "x"})
+        with self.assertRaises(AccessError):
+            self._as(method_line.payment_method_id, self.user_treasurer_a).write({"name": "x"})
+        # In his own body he can.
+        payment = self._pay(self.move_a, 25.0, self.user_treasurer_a)
+        self.assertEqual(self.move_a.payment_state, "paid")
+        self._as(self.move_a.line_ids.matched_credit_ids, self.user_treasurer_a).unlink()
+        self.assertEqual(self.move_a.payment_state, "not_paid")
+        self.assertTrue(payment)
+
     def test_treasurer_reads_his_balance_only_in_his_body(self):
         """He owes in both; the contact is the same in both."""
         partner = self._as(self.purser_a.partner_id, self.user_treasurer_a)

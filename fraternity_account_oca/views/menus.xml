@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="reconcile_action" model="ir.actions.act_window">
+        <field name="name">Reconcile Bank</field>
+        <field name="res_model">account.bank.statement.line</field>
+        <field name="domain">[('company_id', 'in', allowed_company_ids)]</field>
+        <field name="context">{'search_default_not_reconciled': True, 'view_ref': 'account_reconcile_oca.bank_statement_line_form_reconcile_view'}</field>
+        <field name="view_mode">kanban,list</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'kanban', 'view_id': ref('account_reconcile_oca.bank_statement_line_reconcile_view')}), (0, 0, {'view_mode': 'list', 'view_id': ref('account_statement_base.account_bank_statement_line_tree')})]"/>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Everything is reconciled</p><p>Import the statement of the bank to match its lines with the payments and the invoices.</p></field>
+    </record>
+    <record id="import_statement_action" model="ir.actions.server">
+        <field name="name">Import Bank Statement</field>
+        <field name="model_id" ref="fraternity_account.model_fraternity_treasury"/>
+        <field name="group_ids" eval="[(4, ref('fraternity.group_treasurer'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = model._action_import_statement()</field>
+    </record>
+
+    <menuitem id="menu_bank" name="Bank and Books" parent="fraternity_account.menu_treasury" sequence="55" groups="fraternity.group_treasurer,fraternity.group_supervisor"/>
+    <menuitem id="menu_import_statement" parent="menu_bank" action="import_statement_action" sequence="10" groups="fraternity.group_treasurer"/>
+    <menuitem id="menu_reconcile" parent="menu_bank" action="reconcile_action" sequence="20" groups="fraternity.group_treasurer"/>
+    <menuitem id="menu_general_ledger" parent="menu_bank" action="account_financial_report.action_general_ledger_wizard" sequence="30"/>
+    <menuitem id="menu_trial_balance" parent="menu_bank" action="account_financial_report.action_trial_balance_wizard" sequence="40"/>
+    <menuitem id="menu_aged_balance" parent="menu_bank" action="account_financial_report.action_aged_partner_balance_wizard" sequence="50"/>
+    <menuitem id="menu_open_items" parent="menu_bank" action="account_financial_report.action_open_items_wizard" sequence="60"/>
+    <menuitem id="menu_lock_date" parent="menu_bank" action="account_lock_date_update.account_update_lock_date_act_window" sequence="70" groups="fraternity.group_treasurer"/>
+</odoo>
