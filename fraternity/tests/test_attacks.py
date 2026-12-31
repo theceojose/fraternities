@@ -154,6 +154,61 @@ class TestAttacks(FraternityCommon):
         self._rpc(user, "fraternity.candidate", "action_admit", candidate.ids)
         self.assertFalse(candidate.membership_id.member_id.partner_id.comment)
 
+    def test_a_default_value_does_not_create_an_administrator(self):
+        """A default also applies where a method works as the superuser: a
+        contact with a child contact with a user, and whoever added a member
+        had an administrator of the whole system."""
+        user = self.user_secretary_a
+        login = {"name": "x", "login": "evil", "group_ids": [[6, 0, self.env.ref("base.group_system").ids]]}
+        children = [[0, 0, {"name": "x", "user_ids": [[0, 0, login]]}]]
+        self._refused(user, "ir.default", "set", "res.partner", "child_ids", children, True)
+        self._refused(user, "ir.default", "set", "res.partner", "category_id", [[0, 0, {"name": "x"}]], True)
+        self._rpc(user, "ir.default", "set", "res.partner", "category_id", [], True)  # choosing is allowed
+        # And were it there, the contact of a member does not look at it.
+        for field, value in (("child_ids", children), ("comment", "note of the lodge")):
+            self.env["ir.default"].sudo().set("res.partner", field, value, user_id=user.id)
+        [wizard] = self._rpc(
+            user, "fraternity.member.add.wizard", "create", [{"name": "Hugo Prueba Sol", "date_joined": "2020-01-01", "number": "1700"}]
+        )
+        self._rpc(user, "fraternity.member.add.wizard", "action_add", [wizard])
+        partner = self.env["fraternity.member"].search([("name", "=", "Hugo Prueba Sol")]).partner_id
+        self.assertTrue(partner)
+        self.assertFalse(partner.comment or partner.child_ids)
+        self.assertFalse(self.env["res.users"].search([("login", "=", "evil")]))
+
+    def test_a_filter_does_not_tell_who_uses_the_portal(self):
+        portal = self._create_portal_user(self.purser_a, self.lodge_b)
+        partner = self.purser_a.partner_id
+        for user in (self.user_secretary_a, self.user_treasurer_a, self.user_presiding_a):
+            for condition in (
+                ("user_ids", "!=", False),
+                ("user_ids", "in", portal.ids),
+                ("user_ids.company_ids", "in", self.lodge_b.company_id.ids),
+                ("user_ids", "any", [("company_ids", "in", self.lodge_b.company_id.ids)]),
+                ("user_ids.login", "ilike", "portal"),
+            ):
+                self.assertFalse(self._rpc(user, "res.partner", "search", [("id", "=", partner.id), condition]), condition)
+                members = [("id", "=", self.purser_a.id), ("partner_id", "any", [condition])]
+                self.assertFalse(self._rpc(user, "fraternity.member", "search", members), condition)
+            self.assertTrue(self._rpc(user, "res.partner", "search", [("id", "=", partner.id), ("user_ids", "=", False)]))
+        # Whoever is not a member is found as always.
+        officer = self.user_presiding_a.partner_id
+        domain = [("id", "=", officer.id), ("user_ids.login", "=", self.user_presiding_a.login)]
+        self.assertTrue(self._rpc(self.user_secretary_a, "res.partner", "search", domain))
+
+    def test_a_filter_does_not_read_the_history_of_a_contact(self):
+        """Letter by letter, it read what the secretary of another body wrote."""
+        partner = self.purser_a.partner_id
+        partner._message_log(body="Zzhistory of lodge B")
+        partner.with_user(self.user_secretary_b).sudo().activity_schedule(
+            "mail.mail_activity_data_todo", summary="Zzhistory", user_id=self.user_secretary_b.id
+        )
+        self.env.flush_all()
+        for user in (self.user_secretary_a, self.user_presiding_a):
+            for condition in (("message_ids.body", "ilike", "zzhist"), ("activity_ids.summary", "ilike", "zzhist")):
+                domain = [("id", "=", partner.id), condition]
+                self.assertFalse(self._rpc(user, "res.partner", "search", domain), condition)
+
     def test_a_recorded_movement_is_closed(self):
         movement = self._move(self.in_a, "fraternity.movement_type_leave", date_end=self.today)
         self._refused(self.user_secretary_a, "fraternity.movement", "write", movement.ids, {"authorization_ref": "x"})

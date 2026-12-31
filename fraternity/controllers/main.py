@@ -1,5 +1,6 @@
 from odoo import _, http
 from odoo.addons.auth_signup.controllers.main import AuthSignupHome
+from odoo.addons.web.controllers.binary import Binary
 from odoo.http import request
 
 
@@ -29,3 +30,17 @@ class FraternityAuth(AuthSignupHome):
         qcontext = super().get_auth_signup_qcontext()
         qcontext.pop("signup_email", None)
         return qcontext
+
+
+class FraternityBinary(Binary):
+    @http.route()
+    def company_logo(self, dbname=None, **kw):
+        """Odoo gives the logo of any company to anybody, without a session.
+
+        With numbers in a row that shows all the bodies, and what they are.
+        """
+        if kw.get("company"):
+            user = request.env["res.users"].sudo().browse(request.session.uid or [])
+            if str(kw["company"]) not in {str(id_) for id_ in user.company_ids.ids}:
+                kw.pop("company")
+        return super().company_logo(dbname=dbname, **kw)

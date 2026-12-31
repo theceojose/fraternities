@@ -6,12 +6,15 @@ another body in one of his own fields reads its name, and in a form (onchange)
 also whatever hangs from it. Numbers are consecutive: that is the whole roll.
 """
 
+import json
+
 from odoo import _, api, models, tools
 from odoo.exceptions import AccessError
 from odoo.fields import Command, Domain
 
 # Models whose records say who belongs to a body, besides ``fraternity.*``.
-REFERENCE_MODELS = {"res.partner", "res.users", "res.company"}
+# A module that brings others into the application adds them here.
+REFERENCE_MODELS = {"res.partner", "res.users", "res.company", "ir.attachment"}
 # Records that several bodies share: who touched them says which other body.
 SHARED_MODELS = {"fraternity.member", "fraternity.standing", "fraternity.membership", "res.partner", "res.users"}
 
@@ -162,9 +165,46 @@ class Base(models.AbstractModel):
         chose it.
         """
         defaults = {
-            name: self._fields[name].default(self) if self._fields[name].default else False for name in protected
+            name: self._fields[name].default(self) if self._fields[name].default else False
+            for name in protected
+            # Odoo itself refuses a default for the others.
+            if self._has_field_access(self._fields[name], "write")
         }
         return [{**defaults, **vals} for vals in vals_list]
+
+
+class IrDefault(models.Model):
+    _inherit = "ir.default"
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        defaults = super().create(vals_list)
+        defaults._fraternity_check_value()
+        return defaults
+
+    def write(self, vals):
+        result = super().write(vals)
+        self._fraternity_check_value()
+        return result
+
+    def _fraternity_check_value(self):
+        """A default may choose records, and not create them.
+
+        Defaults of a user also apply where a method of these modules works as
+        the superuser: a contact "by default with a child contact that has a
+        user" made an administrator of whoever added a member.
+        """
+        if self.env.su or self.env.user.has_group("base.group_system"):
+            return
+        for default in self:
+            # sudo: a user does not read the description of the fields.
+            field = default.sudo().field_id
+            if field.ttype not in ("one2many", "many2many"):
+                continue
+            value = json.loads(default.json_value)
+            commands = value if isinstance(value, list) else [value]
+            if any(isinstance(part, dict) for command in commands for part in (command if isinstance(command, list) else [command])):
+                raise AccessError(_("A default value cannot create other records."))
 
 
 class IrRule(models.Model):
