@@ -86,6 +86,7 @@ logia, y se abre solo cuando se levanta. Si el titular causa baja en el cuerpo, 
 | `membership._after_refresh()` | Abrir o cerrar el portal |
 | `membership._notify_officers(rol, texto)` | Dejar una tarea a un cargo |
 | `access._get_roles()` | Añadir un tipo de acceso |
+| `access._has_duty(tarea)` | Que un tipo nuevo haga además de secretario, tesorero o presidente de su cuerpo |
 | `member._block()`, `member._purge()` | Bloquear y destruir los datos de cada módulo |
 | `member._get_reserved_records()` | Añadir los registros cuyos mensajes se ocultan al bloquear |
 | `standing._fold(fecha, ignoring=)` | Saber su situación en la orden en una fecha |
