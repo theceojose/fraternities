@@ -37,6 +37,11 @@ class FraternityTreasuryReport(models.TransientModel):
 
     # Figures ---------------------------------------------------------------
 
+    @api.model
+    def _get_reader_groups(self):
+        """Hook: a module that adds a treasurer who only reads adds its group."""
+        return ["fraternity.group_treasurer", "fraternity.group_presiding", "fraternity.group_supervisor"]
+
     def _check_scope(self):
         """What follows uses sudo, because who presides reads the totals and
         not the entries. So the body is checked first."""
@@ -45,10 +50,7 @@ class FraternityTreasuryReport(models.TransientModel):
         body.check_access("read")
         if body.sudo().company_id not in self.env.companies:
             raise AccessError(_("The treasury belongs to another body."))
-        if not self.env.su and not any(
-            self.env.user.has_group(group)
-            for group in ("fraternity.group_treasurer", "fraternity.group_presiding", "fraternity.group_supervisor")
-        ):
+        if not self.env.su and not any(self.env.user.has_group(group) for group in self._get_reader_groups()):
             raise AccessError(_("This report is for the treasurer and for who presides."))
         return body.sudo()
 
