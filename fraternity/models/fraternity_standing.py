@@ -1,4 +1,4 @@
-from odoo import _, api, fields, models
+from odoo import SUPERUSER_ID, _, api, fields, models
 from odoo.exceptions import AccessError, ValidationError
 
 
@@ -151,7 +151,8 @@ class FraternityStanding(models.Model):
                 state = "unattached"
             if standing.state != state or standing.state_until != fold["until"]:
                 standing.write({"state": state, "state_until": fold["until"]})
-                # An office waits while its holder may not attend.
-                standing.member_id.term_ids.filtered(
+                # An office waits while its holder may not attend. As the
+                # superuser, so that its body does not read who suspended him.
+                standing.with_user(SUPERUSER_ID).member_id.term_ids.filtered(
                     lambda t, order=standing.order_id: t.state == "active" and t.order_id == order
                 )._sync_accesses()

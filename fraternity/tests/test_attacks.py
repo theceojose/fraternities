@@ -217,6 +217,11 @@ class TestAttacks(FraternityCommon):
         for record in (self.purser_a, self.purser_a.partner_id, self.purser_a.standing_ids, in_a):
             self._refused(user, record._name, "read", record.ids, ["write_uid"])
             self._refused(user, record._name, "search", [("write_uid", "=", self.user_secretary_b.id)])
+        # Nor what changed in A by itself: his access as treasurer is paused.
+        self.assertEqual(self.access_treasurer_a.state, "paused")
+        for model in ("fraternity.access", "fraternity.office.term", "fraternity.movement", "mail.activity"):
+            touched = ["|", ("create_uid", "=", self.user_secretary_b.id), ("write_uid", "=", self.user_secretary_b.id)]
+            self.assertFalse(self._rpc(user, model, "search", touched), model)
         partner = self.purser_a.partner_id
         self.assertFalse(
             self._rpc(user, "mail.message", "search_read", [("model", "=", "res.partner"), ("res_id", "=", partner.id)], ["author_id"])
