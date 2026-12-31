@@ -205,3 +205,10 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Local copy of Odoo, OCA modules and logs (scripts/setup_odoo.sh)
+.ci/
+
+# Docker installation files with secrets
+docker/.env
+docker/odoo.conf

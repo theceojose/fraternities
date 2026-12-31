@@ -1,0 +1,15 @@
+# OCA modules used by this repository.
+# One line per repository:  <repo> <branch-or-commit> <module>[ <module>...]
+# The repo is cloned from https://github.com/OCA/<repo>.
+# List every module that is needed, including the OCA dependencies of the ones
+# we use directly: scripts/setup_odoo.sh only exposes what is written here.
+account-budgeting            19.0 account_budget_oca
+account-financial-reporting  19.0 account_financial_report
+account-financial-tools      19.0 account_lock_date_update
+account-reconcile            19.0 account_reconcile_oca account_statement_base
+bank-statement-import        19.0 account_statement_import_base account_statement_import_file account_statement_import_ofx account_statement_import_sheet_file account_statement_import_sheet_file_xlsx
+mis-builder                  19.0 mis_builder mis_builder_budget
+multi-company                19.0 account_invoice_inter_company
+reporting-engine             19.0 report_xlsx
+server-tools                 19.0 auditlog
+server-ux                    19.0 date_range

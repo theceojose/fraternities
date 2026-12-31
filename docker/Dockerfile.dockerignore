@@ -1,0 +1,7 @@
+.git
+.ci
+.venv
+venv
+**/__pycache__
+**/.env
+docker
