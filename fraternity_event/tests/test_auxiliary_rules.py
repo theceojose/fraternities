@@ -37,8 +37,12 @@ def _create_event_records(case):
     past.action_prepare_minutes()
     minutes = env["fraternity.minutes"].search([("event_id", "=", past.id)])
     minutes.write({"number": f"{CANARY} 1", "document": "eA==", "document_name": f"{CANARY}.pdf"})
+    # Those of every degree too: without them only the rule on degrees is seen.
     env["fraternity.minutes.signature"].create(
-        {"minutes_id": minutes[0].id, "user_id": case.user_secretary_b.id, "signer": f"{CANARY} signer", "office": "Scribe", "content_hash": "x"}
+        [
+            {"minutes_id": one.id, "user_id": case.user_secretary_b.id, "signer": f"{CANARY} signer", "office": "Scribe", "content_hash": "x"}
+            for one in minutes
+        ]
     )
 
 

@@ -77,6 +77,9 @@ class TestTreasurer(FraternityAccountCommon):
             record = self.env[name].search([], limit=1) or self.env[name].create({"name": "x"})
             with self.subTest(name), self.assertRaises(AccessError):
                 self._as(record, self.user_treasurer_a).write({"name": "x"})
+            self.assertTrue(self._allowed(record, self.user_treasurer_a, "read"), name)
+            for operation in ("create", "write", "unlink"):
+                self.assertFalse(self._allowed(record, self.user_treasurer_a, operation), f"{name} {operation}")
 
     def test_supervisor_has_no_writing_group(self):
         groups = self.user_supervisor.all_group_ids
