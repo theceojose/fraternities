@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_home" name="My Meetings" inherit_id="portal.portal_my_home" priority="45">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+            <t t-set="portal_service_category_enable" t-value="True"/>
+        </xpath>
+        <div id="portal_service_category" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">Meetings</t>
+                <t t-set="text">Read the summons, answer and see your attendance</t>
+                <t t-set="url" t-value="'/my/fraternity/meetings'"/>
+                <t t-set="placeholder_count" t-value="'fraternity_meeting_count'"/>
+            </t>
+        </div>
+    </template>
+
+    <template id="portal_breadcrumbs" name="Portal layout: meetings" inherit_id="portal.portal_breadcrumbs" priority="45">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <t t-if="page_name == 'fraternity_meetings'">
+                <li t-attf-class="breadcrumb-item #{'' if event else 'active'}"><a t-if="event" href="/my/fraternity/meetings">Meetings</a><t t-else="">Meetings</t></li>
+                <li t-if="event" class="breadcrumb-item active" t-out="event.name"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="portal_meeting_result">
+        <span t-if="event.meeting_state == 'cancelled'" class="badge text-bg-danger">Cancelled</span>
+        <t t-elif="registration">
+            <span t-if="registration.result == 'present'" class="badge text-bg-success">You attended</span>
+            <span t-elif="registration.answer == 'excuse'" class="badge text-bg-warning">Excused</span>
+            <span t-elif="registration.result == 'absent'" class="badge text-bg-secondary">You did not attend</span>
+            <span t-elif="registration.answer == 'attend'" class="badge text-bg-success">You will attend</span>
+            <span t-elif="registration._can_answer()" class="badge text-bg-info">Answer pending</span>
+        </t>
+    </template>
+
+    <template id="portal_meetings" name="My Meetings">
+        <t t-call="portal.portal_layout">
+            <h3 class="mb-3">Upcoming meetings</h3>
+            <p t-if="not upcoming" class="text-muted">There are no meetings summoned.</p>
+            <div t-if="upcoming" class="list-group mb-4">
+                <a t-foreach="upcoming" t-as="event" t-attf-href="/my/fraternity/meetings/{{event.id}}" class="list-group-item list-group-item-action">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <div>
+                            <div class="fw-bold" t-out="event.meeting_type_id.name"/>
+                            <div t-out="event.body_id.display_name"/>
+                            <div class="text-muted"><span t-field="event.date_begin" t-options="{'widget': 'datetime', 'format': 'EEEE d MMMM y, HH:mm', 'tz_name': event.date_tz}"/><t t-if="event.meeting_place"> · <t t-out="event.meeting_place"/></t></div>
+                        </div>
+                        <t t-call="fraternity_event.portal_meeting_result"><t t-set="registration" t-value="registrations.get(event)"/></t>
+                    </div>
+                </a>
+            </div>
+            <h3 class="mb-3">Your attendance</h3>
+            <p t-foreach="attendance" t-as="line" t-if="line[1]['meetings']">
+                <t t-out="line[0].body_id.display_name"/>: <strong><t t-out="line[1]['attended']"/> of <t t-out="line[1]['meetings']"/></strong> meetings in the last year (<t t-out="line[1]['rate']"/> %).
+            </p>
+            <p t-if="not held" class="text-muted">No meeting has been held yet.</p>
+            <div t-if="held" class="list-group">
+                <div t-foreach="held" t-as="event" class="list-group-item d-flex flex-wrap justify-content-between gap-2">
+                    <div>
+                        <a t-attf-href="/my/fraternity/meetings/{{event.id}}" t-out="event.name"/>
+                        <a t-foreach="minutes.get(event, [])" t-as="record" t-attf-href="/my/fraternity/minutes/{{record.id}}" class="ms-3 small"><t t-if="record.amends_id">Amendment</t><t t-else="">Minutes</t><t t-if="record.degree_id"> (<t t-out="record.degree_id.name"/>)</t></a>
+                    </div>
+                    <t t-call="fraternity_event.portal_meeting_result"><t t-set="registration" t-value="registrations.get(event)"/></t>
+                </div>
+            </div>
+            <div t-if="pager['page_count'] > 1" class="mt-3"><t t-call="portal.pager"/></div>
+        </t>
+    </template>
+
+    <template id="portal_meeting" name="Meeting">
+        <t t-call="portal.portal_layout">
+            <div t-if="error" class="alert alert-warning" role="alert" t-out="error"/>
+            <div class="d-flex flex-wrap justify-content-between gap-3">
+                <div>
+                    <h3 t-out="event.meeting_type_id.name"/>
+                    <p class="mb-1" t-out="event.body_id.display_name"/>
+                    <p class="mb-1"><span t-field="event.date_begin" t-options="{'widget': 'datetime', 'format': 'EEEE d MMMM y, HH:mm', 'tz_name': event.date_tz}"/></p>
+                    <p t-if="event.meeting_place" t-out="event.meeting_place"/>
+                    <t t-call="fraternity_event.portal_meeting_result"/>
+                </div>
+                <div t-if="code" class="text-center">
+                    <img t-att-src="code" alt="Your entry code" width="160" height="160"/>
+                    <div class="small text-muted">Your entry code. Show it at the door.</div>
+                </div>
+            </div>
+            <t t-if="agenda">
+                <h4 class="mt-4">Agenda</h4>
+                <ol>
+                    <li t-foreach="agenda" t-as="line" class="mb-2">
+                        <strong t-out="line['title']"/>
+                        <div t-if="line['text']" t-out="line['text']" style="white-space: pre-line"/>
+                        <div t-if="line['content']" t-out="line['content']"/>
+                    </li>
+                </ol>
+            </t>
+            <form t-if="registration and registration._can_answer()" t-attf-action="/my/fraternity/meetings/{{event.id}}/answer" method="post" class="card mt-4">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <div class="card-body">
+                    <h4>Will you attend?</h4>
+                    <p t-if="event.answer_deadline" class="text-muted">You can answer until <span t-field="event.answer_deadline"/>.</p>
+                    <div t-if="event.has_dinner" class="form-check mb-3">
+                        <input type="checkbox" class="form-check-input" id="dinner" name="dinner" value="1" t-att-checked="registration.dinner"/>
+                        <label class="form-check-label" for="dinner">I stay for dinner</label>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="excuse">If you cannot come, tell the secretary why (optional)</label>
+                        <input type="text" class="form-control" id="excuse" name="excuse" maxlength="300" t-att-value="registration.excuse"/>
+                    </div>
+                    <button type="submit" name="answer" value="attend" class="btn btn-primary">I will attend</button>
+                    <button type="submit" name="answer" value="excuse" class="btn btn-secondary">I cannot attend</button>
+                </div>
+            </form>
+            <t t-if="minutes">
+                <h4 class="mt-4">Minutes</h4>
+                <ul><li t-foreach="minutes" t-as="record"><a t-attf-href="/my/fraternity/minutes/{{record.id}}"><t t-if="record.amends_id">Amendment</t><t t-else="">Minutes</t> <t t-out="record.number"/><t t-if="record.degree_id"> (<t t-out="record.degree_id.name"/>)</t></a></li></ul>
+            </t>
+        </t>
+    </template>
+
+    <template id="portal_minutes" name="Minutes of a Meeting">
+        <t t-call="portal.portal_layout">
+            <h3><t t-if="minutes.amends_id">Amendment</t><t t-else="">Minutes</t> <t t-out="minutes.number"/></h3>
+            <p class="text-muted"><t t-out="event.body_id.display_name"/> · <t t-out="event.name"/><t t-if="minutes.degree_id"> · <t t-out="minutes.degree_id.name"/></t></p>
+            <div t-out="minutes.content"/>
+        </t>
+    </template>
+</odoo>

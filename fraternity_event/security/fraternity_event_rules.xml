@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+    Meetings are events, so the company rules of event.event and
+    event.registration already separate the bodies. A rule without a group
+    restricts everybody. The degree rule ends in the users of the degree, never
+    in a field of the user, which Odoo would cache.
+    -->
+    <record id="rule_registration_not_blocked" model="ir.rule">
+        <field name="name">Attendance: members whose data is not blocked</field>
+        <field name="model_id" ref="event.model_event_registration"/>
+        <field name="domain_force">['|', ('membership_id', '=', False), ('membership_id.blocked', '=', False)]</field>
+    </record>
+    <record id="rule_meeting_part_company" model="ir.rule">
+        <field name="name">Agenda: own company</field>
+        <field name="model_id" ref="model_fraternity_meeting_part"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_meeting_part_degree" model="ir.rule">
+        <field name="name">Agenda: hidden above the degree</field>
+        <field name="model_id" ref="model_fraternity_meeting_part"/>
+        <field name="domain_force">['|', ('degree_id', '=', False), ('degree_id.user_ids', 'in', user.id)]</field>
+    </record>
+    <record id="rule_minutes_company" model="ir.rule">
+        <field name="name">Minutes: own company</field>
+        <field name="model_id" ref="model_fraternity_minutes"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_minutes_degree" model="ir.rule">
+        <field name="name">Minutes: hidden above the degree</field>
+        <field name="model_id" ref="model_fraternity_minutes"/>
+        <field name="domain_force">['|', ('degree_id', '=', False), ('degree_id.user_ids', 'in', user.id)]</field>
+    </record>
+    <record id="rule_minutes_signature_company" model="ir.rule">
+        <field name="name">Signatures of minutes: own company</field>
+        <field name="model_id" ref="model_fraternity_minutes_signature"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_minutes_signature_degree" model="ir.rule">
+        <field name="name">Signatures of minutes: hidden above the degree</field>
+        <field name="model_id" ref="model_fraternity_minutes_signature"/>
+        <field name="domain_force">['|', ('degree_id', '=', False), ('degree_id.user_ids', 'in', user.id)]</field>
+    </record>
+
+    <!-- The event application gives these models no company rule. -->
+    <record id="rule_event_mail_company" model="ir.rule">
+        <field name="name">Event emails: own company</field>
+        <field name="model_id" ref="event.model_event_mail"/>
+        <field name="domain_force">[('event_id.company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_event_mail_registration_company" model="ir.rule">
+        <field name="name">Event emails by attendee: own company</field>
+        <field name="model_id" ref="event.model_event_mail_registration"/>
+        <field name="domain_force">[('registration_id.company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_event_mail_slot_company" model="ir.rule">
+        <field name="name">Event emails by slot: own company</field>
+        <field name="model_id" ref="event.model_event_mail_slot"/>
+        <field name="domain_force">[('scheduler_id.event_id.company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_event_slot_company" model="ir.rule">
+        <field name="name">Event slots: own company</field>
+        <field name="model_id" ref="event.model_event_slot"/>
+        <field name="domain_force">[('event_id.company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_event_registration_answer_company" model="ir.rule">
+        <field name="name">Event answers: own company</field>
+        <field name="model_id" ref="event.model_event_registration_answer"/>
+        <field name="domain_force">[('registration_id.company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_event_type_company" model="ir.rule">
+        <field name="name">Event templates: own company</field>
+        <field name="model_id" ref="event.model_event_type"/>
+        <field name="domain_force">[('fraternity_company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_event_type_mail_company" model="ir.rule">
+        <field name="name">Emails of event templates: own company</field>
+        <field name="model_id" ref="event.model_event_type_mail"/>
+        <field name="domain_force">[('event_type_id.fraternity_company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_event_type_ticket_company" model="ir.rule">
+        <field name="name">Tickets of event templates: own company</field>
+        <field name="model_id" ref="event.model_event_type_ticket"/>
+        <field name="domain_force">[('event_type_id.fraternity_company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_event_stage_company" model="ir.rule">
+        <field name="name">Event stages: own company</field>
+        <field name="model_id" ref="event.model_event_stage"/>
+        <field name="domain_force">[('fraternity_company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_event_tag_category_company" model="ir.rule">
+        <field name="name">Event tag categories: own company</field>
+        <field name="model_id" ref="event.model_event_tag_category"/>
+        <field name="domain_force">[('fraternity_company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_event_tag_company" model="ir.rule">
+        <field name="name">Event tags: own company</field>
+        <field name="model_id" ref="event.model_event_tag"/>
+        <field name="domain_force">[('fraternity_company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_event_question_company" model="ir.rule">
+        <field name="name">Event questions: own company</field>
+        <field name="model_id" ref="event.model_event_question"/>
+        <field name="domain_force">[('fraternity_company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_event_question_answer_company" model="ir.rule">
+        <field name="name">Answers offered by event questions: own company</field>
+        <field name="model_id" ref="event.model_event_question_answer"/>
+        <field name="domain_force">[('question_id.fraternity_company_id', 'in', company_ids + [False])]</field>
+    </record>
+</odoo>

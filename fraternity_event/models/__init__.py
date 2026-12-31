@@ -1,0 +1,15 @@
+from . import (
+    event_catalogue,
+    event_event,
+    event_mail,
+    event_registration,
+    fraternity_body,
+    fraternity_degree_award,
+    fraternity_meeting_part,
+    fraternity_meeting_type,
+    fraternity_member,
+    fraternity_membership,
+    fraternity_minutes,
+    mail_mail,
+    res_users,
+)
