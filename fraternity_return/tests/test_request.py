@@ -263,9 +263,12 @@ class TestRequest(ReturnCommon):
         self._answer(request, self.user_grand, "refuse", note="No")
         self.env["fraternity.request"]._gc_closed()
         self.assertTrue(request.exists())
-        request.answer_date = self.today - relativedelta(months=13)
+        granted = self._ask(self._create_candidate(self.lodge_a, "Fausto Norte Rey", email="fausto@example.com")).sudo()
+        self._answer(granted, self.user_grand, number="3001")
+        (request | granted).answer_date = self.today - relativedelta(months=13)
         self.env["fraternity.request"]._gc_closed()
         self.assertFalse(request.exists())
+        self.assertEqual((granted.subject_name, granted.birth_date), ("Fausto Norte Rey", False))
 
     def test_the_lodge_does_not_read_the_tasks_of_the_grand_one(self):
         user = self.user_grand

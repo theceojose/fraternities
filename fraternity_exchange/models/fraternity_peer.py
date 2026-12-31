@@ -285,7 +285,7 @@ class FraternityPeer(models.Model):
         return True
 
     def _accept_pairing(self, sender, data, document, signature):
-        """A system presents a code. It is spent whether it ends well or not.
+        """A system presents a code, which opens the door to one key only.
 
         :return: the connection, if the code was one of this system.
         """
@@ -342,7 +342,10 @@ class FraternityPeer(models.Model):
         """Close it for good."""
         self.check_access("write")
         self._check_can_manage()
-        self.sudo()._cut("revoked")
+        for peer in self.sudo():
+            peer._cut("revoked")
+            key, peer.key_id = peer.key_id, False
+            key.unlink()  # nothing will be signed with it again
         return True
 
     def _cut(self, state):
@@ -431,7 +434,10 @@ class FraternityPeer(models.Model):
 
     def _process_poll(self, payload):
         """The body below asks what there is for it, and says what it received."""
-        self.env["fraternity.exchange.registry"]._validate_fields(self._get_poll_fields(), payload, "poll")
+        try:
+            self.env["fraternity.exchange.registry"]._validate_fields(self._get_poll_fields(), payload, "poll")
+        except ValidationError as error:
+            raise self._refuse(_("The envelope is not valid or its time has passed."), str(error)) from error
         if payload["confirmed"] and not self.remote_confirmed:
             self.remote_confirmed = True
             self._refresh_state()

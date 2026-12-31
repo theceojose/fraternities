@@ -63,9 +63,62 @@ class TestGrandSide(ExchangeCommon):
             self._as(self.peer, self.user_grand).unlink()
         self._as(self.peer, self.user_grand).action_suspend()
         self._as(self.peer, self.user_grand).action_revoke()
-        self.assertEqual(self.peer.state, "revoked")
+        self.assertEqual((self.peer.state, self.peer.sudo().key_id.ids), ("revoked", []))
         with self.assertRaises(UserError):
             self._as(self.peer, self.user_grand).action_new_code()
+
+
+@tagged("post_install", "-at_install")
+class TestMatrix(ExchangeCommon):
+    """Each right of each access, and the wall between companies in each operation."""
+
+    # Rights to (read, write, create, unlink) of who works in the company.
+    RIGHTS = {
+        "fraternity.peer": {"secretary": "rwcu", "presiding": "r", "treasurer": "r", "supervisor": "r"},
+        "fraternity.exchange.message": {"secretary": "r", "presiding": "r", "treasurer": "", "supervisor": "r"},
+        "fraternity.exchange.nonce": {"secretary": "", "presiding": "", "treasurer": "", "supervisor": ""},
+        "fraternity.peer.snapshot": {"secretary": "r", "presiding": "r", "treasurer": "", "supervisor": "r"},
+        "fraternity.peer.file": {"secretary": "rwcu", "presiding": "rwcu", "treasurer": "", "supervisor": "r"},
+        "fraternity.peer.invoice": {"secretary": "rwcu", "presiding": "r", "treasurer": "rwcu", "supervisor": "r"},
+        "fraternity.peer.invoice.line": {"secretary": "rwcu", "presiding": "r", "treasurer": "rwcu", "supervisor": "r"},
+        "fraternity.peer.connect": {"secretary": "rwcu", "presiding": "", "treasurer": "", "supervisor": ""},
+        "fraternity.return.import.wizard": {"secretary": "rwcu", "presiding": "rwcu", "treasurer": "", "supervisor": ""},
+    }
+    OPERATIONS = {"r": "read", "w": "write", "c": "create", "u": "unlink"}
+
+    def test_rights(self):
+        users = {
+            "secretary": self.user_secretary_a,
+            "presiding": self.user_presiding_a,
+            "treasurer": self.user_treasurer_a,
+            "supervisor": self.user_supervisor,
+        }
+        portal = self._create_portal_user(self.novice_a)
+        for model, rights in self.RIGHTS.items():
+            for role, user in users.items():
+                allowed = "".join(key for key, operation in self.OPERATIONS.items() if self.env[model].with_user(user).has_access(operation))
+                self.assertEqual(allowed, rights[role], f"{model}, {role}")
+            self.assertFalse(self.env[model].with_user(portal).has_access("read"), model)
+
+    def test_the_wall_in_each_operation(self):
+        peer, _other = self._open_peer("superior", self.lodge_b)
+        peer.state = "draft"
+        records = {
+            "fraternity.peer": peer,
+            "fraternity.peer.file": self.env["fraternity.peer.file"].create({"peer_id": peer.id, "about": "x", "reason": "x"}),
+            "fraternity.peer.invoice": self.env["fraternity.peer.invoice"].create({"peer_id": peer.id, "name": "x", "line_ids": [(0, 0, {"name": "x", "quantity": 1, "price": 1})]}),
+            "fraternity.exchange.message": self.Message.create({"peer_id": peer.id, "direction": "in", "uuid": "x", "type": "return"}),
+            "fraternity.peer.snapshot": self.env["fraternity.peer.snapshot"].create({"peer_id": peer.id, "membership_uuid": "x"}),
+        }
+        records["fraternity.peer.invoice.line"] = records["fraternity.peer.invoice"].line_ids
+        for name, record in records.items():
+            rule = self.env["ir.rule"].with_user(self.user_secretary_a).with_context(allowed_company_ids=self.lodge_a.company_id.ids)
+            for operation in self.OPERATIONS.values():
+                domain = rule._compute_domain(name, operation)
+                self.assertFalse(record.filtered_domain(domain), f"{name}, {operation}")
+                own = self.env["ir.rule"].with_user(self.user_secretary_b).with_context(allowed_company_ids=self.lodge_b.company_id.ids)
+                self.assertTrue(record.filtered_domain(own._compute_domain(name, operation)), f"{name}, {operation}")
+            self.assertFalse(self._as(self.env[name], self.user_secretary_a).search([("id", "in", record.ids)]))
 
 
 @tagged("post_install", "-at_install")

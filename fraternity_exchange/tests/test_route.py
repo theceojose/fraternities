@@ -205,7 +205,8 @@ class TestRoute(ExchangeCommon, HttpCase):
         answer = {"uuid": letters[0]["uuid"], "state": "acknowledged", "sha256": message.sha256, "error": None}
         self.assertEqual(poll(answer), [])
         self.assertEqual((message.state, message.sudo().content), ("acknowledged", False))
-        self._assert_refused(other.letter("poll", {"confirmed": True}, change={"revision": 0}))
+        for payload in ({"confirmed": True}, {"confirmed": "yes", "answers": []}, {"confirmed": True, "answers": [{**answer, "state": "maybe"}]}):
+            self._assert_refused(other.letter("poll", payload))
 
     # The door --------------------------------------------------------------------------------
 

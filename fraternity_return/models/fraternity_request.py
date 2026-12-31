@@ -537,12 +537,18 @@ class FraternityRequest(models.Model):
 
     @api.autovacuum
     def _gc_closed(self):
-        """What was refused is kept as long as a rejected candidate."""
+        """What was refused is kept as long as a rejected candidate.
+
+        Of what was granted stays who it was about and the answer: the rest is
+        in the file of the member, if he entered.
+        """
         today = fields.Date.today()
-        closed = self.sudo().search([("state", "in", ("refused", "cancelled"))])
-        closed.filtered(
+        closed = self.sudo().search([("state", "in", CLOSED)]).filtered(
             lambda r: (r.answer_date or r.write_date.date()) + relativedelta(months=r.body_id._get_root().rejected_months) <= today
-        ).unlink()
+        )
+        granted = closed.filtered(lambda r: r.state == "granted" and (r.birth_date or r.nationality_id or r.details or r.reason))
+        granted.write({"birth_date": False, "nationality_id": False, "details": False, "reason": False})
+        closed.filtered(lambda r: r.state != "granted").unlink()
 
     # Exchange --------------------------------------------------------------
 
