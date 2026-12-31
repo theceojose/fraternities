@@ -7,4 +7,5 @@ from . import (
     test_mail,
     test_portal,
     test_treasury,
+    test_wall,
 )
