@@ -110,6 +110,21 @@ class TestRules(FraternityGrandCommon):
             values = {"name": "Changed"}
             self.assertTrue(self._writes(user, self.ours[model], values), model)
             self.assertFalse(self._writes(user, self.theirs[model], values), model)
+        # Record by record: the rule of each operation.
+        for model, user in (
+            ("fraternity.charter", self.user_grand_secretary),
+            ("fraternity.dues.template", self.user_grand_treasurer),
+            ("fraternity.district", self.user_grand_secretary),
+            ("fraternity.recognized.body", self.user_grand_secretary),
+            ("fraternity.diploma.template", self.user_grand_secretary),
+            ("fraternity.capita.rate", self.user_grand_treasurer),
+            ("fraternity.capita.run", self.user_grand_treasurer),
+            ("fraternity.visit", self.user_grand_secretary),
+        ):
+            for operation in ("write", "create", "unlink"):
+                for key, expected in (("ours", True), ("theirs", False)):
+                    record = self._as(self.records[key][model], user, all_companies=True)
+                    self.assertEqual(record.has_access(operation), expected, (model, operation, key))
         visit = {"report": "<p>y</p>"}
         self.assertTrue(self._writes(self.user_grand_secretary, self.ours["fraternity.visit"], visit))
         self.assertFalse(self._writes(self.user_provincial, self.ours["fraternity.visit"], visit))
@@ -190,6 +205,8 @@ class TestRules(FraternityGrandCommon):
         self.assertFalse(self._writes(self.user_treasurer_a, bank, {"acc_holder_name": "x"}))
         self.assertTrue(self._writes(self.user_grand_treasurer, partner, {"phone": "1"}))
         self.assertTrue(self._writes(self.user_treasurer_a, self.lodge_a.company_id.partner_id, {"phone": "1"}))
+        self.assertFalse(self._as(bank, self.user_treasurer_a).has_access("unlink"))
+        self.assertTrue(self._as(bank, self.user_grand_treasurer).has_access("unlink"))
         with self.assertRaises(AccessError):
             self._as(self.env["res.partner.bank"], self.user_treasurer_a).create({"acc_number": "TEST0002", "partner_id": partner.id})
 
