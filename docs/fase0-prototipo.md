@@ -80,3 +80,23 @@ Todos se declaran AGPL-3 salvo `account_budget_oca`, `account_statement_base`, `
 ## Lo que no se midió
 
 Varios usuarios a la vez, el envío de correos y la generación de PDF, los informes contables de OCA con 200 compañías, `auditlog` con reglas activas, la conciliación bancaria, varios años de historia y un servidor real con `fsync` activo.
+
+## Medida con los módulos terminados
+
+31 de diciembre de 2026, con los once módulos instalados, 200 logias y 6.000 miembros inventados, en
+la misma máquina y con `odoo-bin shell`. Los límites son los de arriba: una lista, menos de 1 s.
+Segundos, primera vez / mediana de cinco:
+
+| Operación | Primera | Mediana |
+|---|---|---|
+| Lista de miembros, secretario | 0,015 | 0,007 |
+| Lista de miembros, supervisión con 201 compañías | 0,033 | 0,026 |
+| Miembros agrupados por logia, supervisión | 0,022 | 0,022 |
+| Buscar por apellido, supervisión | 0,016 | 0,015 |
+| Contactos, secretario | 0,036 | 0,017 |
+| Lista de cuerpos, supervisión | 0,019 | 0,014 |
+| Abrir una afiliación, secretario | 0,010 | 0,005 |
+
+El secretario encuentra 33 contactos, los de su logia; con Odoo sin estos módulos veía 254.
+Los datos se crearon directamente en la base, sin planes contables. No se midió con varias personas
+a la vez.
