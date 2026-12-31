@@ -83,7 +83,9 @@ class EventRegistration(models.Model):
                 else:
                     raise UserError(_("Choose a member of the body, or write down a visitor."))
             prepared.append(vals)
-        return super().create(prepared)
+        registrations = super().create(prepared)
+        registrations._check_not_closed()
+        return registrations
 
     def write(self, vals):
         of_meetings = self.filtered("body_id")
@@ -92,11 +94,18 @@ class EventRegistration(models.Model):
         if of_meetings:
             if not self.env.su and {"event_id", "membership_id"} & vals.keys():
                 raise UserError(_("Remove the line and add the right one."))
+            if {"state", "answer", "active"} & vals.keys():
+                of_meetings._check_not_closed()
             vals = {key: value for key, value in vals.items() if key not in ("company_id", "partner_id", "email", "phone")}
             if "answer" in vals:
                 vals["answered_on"] = fields.Datetime.now() if vals["answer"] != "none" else False
             super(EventRegistration, of_meetings).write(vals)
         return result
+
+    def _check_not_closed(self):
+        """The minutes say how many attended."""
+        if not self.env.su and self.filtered(lambda r: r.body_id and r.meeting_state in ("held", "cancelled")):
+            raise UserError(_("The attendance is closed: press “Correct Attendance” in the meeting first."))
 
     @api.ondelete(at_uninstall=False)
     def _unlink_except_held(self):

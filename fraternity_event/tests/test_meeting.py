@@ -250,3 +250,49 @@ class TestMeeting(FraternityEventCommon):
         self.assertNotIn("Diego", registration.sudo().name)
         self.assertFalse(registration.sudo().membership_id)
         self.assertEqual(meeting.sudo().present_count, 2)
+
+    def test_defaults_do_not_choose_the_status(self):
+        [record] = self._rpc(
+            self.user_secretary_a,
+            "event.event",
+            "create",
+            [{"body_id": self.lodge_a.id, "meeting_type_id": self.meeting_type.id, "date_begin": "2026-01-02 19:00:00"}],
+            context={"default_meeting_state": "held", "default_summoned_on": "2020-01-01 00:00:00"},
+        )
+        meeting = self.env["event.event"].browse(record)
+        self.assertEqual((meeting.meeting_state, meeting.summoned_on), ("draft", False))
+
+    def test_the_attendance_is_closed_with_the_meeting(self):
+        """The minutes already say how many came."""
+        meeting = self._hold(self._meeting(-3), self.master_a | self.scribe_a)
+        user, absent = self.user_secretary_a, self._registration(meeting, self.novice_a)
+        for method, arguments in (
+            ("write", [absent.ids, {"state": "done"}]),
+            ("write", [absent.ids, {"answer": "excuse"}]),
+            ("action_set_done", [absent.ids]),
+            ("create", [[{"event_id": meeting.id, "is_visitor": True, "name": "Late visitor"}]]),
+        ):
+            with self.assertRaises(UserError), self.env.cr.savepoint():
+                self._rpc(user, "event.registration", method, *arguments)
+        self._rpc(user, "event.event", "action_correct_attendance", meeting.ids)
+        self._rpc(user, "event.registration", "action_set_done", absent.ids)
+        self.assertEqual(absent.result, "present")
+
+    def test_the_number_of_a_meeting_does_not_give_its_name(self):
+        there = self._meeting(5, body=self.lodge_b)
+        there.action_prepare_list()
+        for user in (self.user_secretary_a, self.user_presiding_a, self.user_treasurer_a):
+            for model, field, record in (
+                ("event.registration", "event_id", there),
+                ("fraternity.meeting.part", "event_id", there),
+                ("fraternity.minutes", "event_id", there),
+            ):
+                if not self._as(self.env[model], user).has_access("create"):
+                    continue
+                spec = {field: {"fields": {"display_name": {}}}}
+                for arguments, context in (
+                    (([], {field: record.id}, [field], spec), {}),
+                    (([], {}, [], spec), {f"default_{field}": record.id}),
+                ):
+                    with self.assertRaises(AccessError), self.env.cr.savepoint():
+                        self._rpc(user, model, "onchange", *arguments, context=context)

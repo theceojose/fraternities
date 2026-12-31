@@ -13,6 +13,10 @@ class FraternityMembership(models.Model):
     last_attendance = fields.Date(string="Last Attended", compute="_compute_attendance", compute_sudo=True)
     absence_warned_on = fields.Date(readonly=True, copy=False)
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        return super().create(self._with_protected_defaults(vals_list, {"absence_warned_on"}))
+
     def _compute_attendance(self):
         today = fields.Date.context_today(self)
         last = dict(

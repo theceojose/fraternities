@@ -1,3 +1,5 @@
+import base64
+
 from psycopg2 import IntegrityError
 
 from odoo.exceptions import AccessError, UserError, ValidationError
@@ -119,3 +121,63 @@ class TestMinutes(FraternityEventCommon):
     def test_form(self):
         for user in (self.user_secretary_a, self.user_presiding_a):
             Form(self._as(self.minutes, user))
+
+    def test_the_files_of_approved_minutes_are_closed(self):
+        """The scanned copy is a file, and the files were changed on their own."""
+        user, minutes = self.user_secretary_a, self.minutes
+        minutes.write({"document": base64.b64encode(b"scan"), "document_name": "scan.pdf"})
+        [image] = self._rpc(user, "ir.attachment", "create", [{"name": "x.png", "raw": b"x", "res_model": minutes._name, "res_id": minutes.id}])
+        scan = self.env["ir.attachment"].sudo().search(
+            [("res_model", "=", minutes._name), ("res_id", "=", minutes.id), ("res_field", "=", "document")]
+        )
+        self._rpc(user, "ir.attachment", "write", [image], {"name": "y.png"})  # a draft is still written
+        self._approve(minutes)
+        for approved_or_signed in ("approved", "signed"):
+            self.assertEqual(minutes.state, approved_or_signed)
+            for attachment in (scan.id, image):
+                self.assertTrue(self._rpc(user, "ir.attachment", "read", [attachment], ["name"]))
+                for method, arguments in (
+                    ("write", [{"datas": base64.b64encode(b"forged")}]),
+                    ("write", [{"res_id": 0}]),
+                    ("write", [{"res_field": False}]),
+                    ("unlink", []),
+                ):
+                    with self.assertRaises(AccessError), self.env.cr.savepoint():
+                        self._rpc(user, "ir.attachment", method, [attachment], *arguments)
+            for values in ({"res_field": "document"}, {}):
+                with self.assertRaises(AccessError), self.env.cr.savepoint():
+                    self._rpc(user, "ir.attachment", "create", [{"name": "z", "raw": b"z", "res_model": minutes._name, "res_id": minutes.id, **values}])
+            if approved_or_signed == "approved":
+                minutes.action_sign()
+                self._as(minutes, self.user_presiding_a).action_sign()
+        self.assertEqual(base64.b64decode(minutes.with_context(bin_size=False).document), b"scan")
+        self.assertFalse(minutes.altered)
+
+    def test_defaults_do_not_sign_nor_amend(self):
+        """They come from the context, or from "Set as default"."""
+        user = self.user_secretary_a
+        values = {"event_id": self.following.id, "content": "<p>x</p>"}
+        context = {"default_state": "signed", "default_amends_id": self.minutes.id}
+        [record] = self._rpc(user, "fraternity.minutes", "create", [values], context=context)
+        minutes = self.env["fraternity.minutes"].browse(record)
+        self.assertEqual((minutes.state, minutes.amends_id.id), ("draft", False))
+        minutes.unlink()
+        self._rpc(user, "ir.default", "set", "fraternity.minutes", "state", "signed", True)
+        [record] = self._rpc(user, "fraternity.minutes", "create", [values])
+        self.assertEqual(self.env["fraternity.minutes"].browse(record).state, "draft")
+
+    def test_nobody_learns_that_there_are_minutes_above_his_degree(self):
+        """The unique index answered before the rule did."""
+        self.env["fraternity.degree.award"].search(
+            [("member_id", "=", self.scribe_a.id), ("degree_id", "=", self.degree_3.id)]
+        ).write({"state": "cancelled"})
+        self.env.flush_all()
+        self.env.invalidate_all()
+        answers = set()
+        for meeting in (self.meeting, self.following):  # only the first one has them
+            with self.assertRaises(AccessError) as caught, self.env.cr.savepoint():
+                self._rpc(
+                    self.user_secretary_a, "fraternity.minutes", "create", [{"event_id": meeting.id}], context={"default_degree_id": self.degree_3.id}
+                )
+            answers.add(str(caught.exception))
+        self.assertEqual(len(answers), 1)
