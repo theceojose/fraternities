@@ -1,0 +1,3780 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* fraternity
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_degree_award.py:0
+msgid ""
+"%(months)s months are required since the previous degree: from %(date)s."
+msgstr ""
+"Hacen falta %(months)s meses desde el grado anterior: a partir del %(date)s."
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_movement_view_form
+msgid ""
+". Nothing changes until it arrives: write its reference and date below, and "
+"record the movement."
+msgstr ""
+". No cambia nada hasta que llegue: anote abajo su referencia y su fecha, y "
+"registre el movimiento."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_body.py:0
+msgid "A %(type)s cannot depend on a %(parent)s."
+msgstr ""
+"Un cuerpo de tipo %(type)s no puede depender de uno de tipo %(parent)s."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_body.py:0
+msgid "A body and the one it depends on must belong to the same order."
+msgstr "Un cuerpo y aquel del que depende tienen que ser de la misma orden."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_body.py:0
+msgid "A body cannot depend on itself."
+msgstr "Un cuerpo no puede depender de sí mismo."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/base_guard.py:0
+msgid "A calculated field cannot be written."
+msgstr "Un campo calculado no se puede escribir."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_candidate.py:0
+msgid "A candidate does not change body: withdraw the file and open another."
+msgstr "Un candidato no cambia de cuerpo: retire el expediente y abra otro."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_degree.py:0
+msgid "A degree cannot require itself."
+msgstr "Un grado no puede exigirse a sí mismo."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_degree_award.py:0
+msgid "A degree is approved and recorded with its buttons."
+msgstr "Un grado se aprueba y se registra con sus botones."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_degree_award.py:0
+msgid "A degree that has been approved or received is not deleted: cancel it."
+msgstr "Un grado aprobado o recibido no se borra: anúlelo."
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_degree__sequence
+msgid "A higher number is a higher degree of the same track."
+msgstr "Un número mayor es un grado superior del mismo recorrido."
+
+#. module: fraternity
+#: model_terms:ir.actions.act_window,help:fraternity.fraternity_membership_action
+msgid ""
+"A member arrives as a candidate, by affiliation with a member number, by "
+"transfer or in the initial load."
+msgstr ""
+"Un miembro llega como candidato, por afiliación con su matrícula, por "
+"traslado o en la carga inicial."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/res_partner.py:0
+msgid "A member is a person, not a company."
+msgstr "Un miembro es una persona, no una empresa."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_membership.py:0
+msgid ""
+"A membership with history is not deleted: record its end, and block its data"
+" if it applies."
+msgstr ""
+"Una afiliación con historial no se borra: registre su final y, si procede, "
+"bloquee sus datos."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_movement.py:0
+msgid "A movement is recorded with its button."
+msgstr "Un movimiento se registra con su botón."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_movement.py:0
+msgid "A recorded movement is not deleted: cancel it with another movement."
+msgstr "Un movimiento registrado no se borra: anúlelo con otro movimiento."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_movement.py:0
+msgid "A recorded movement is not edited: cancel it and record the right one."
+msgstr "Un movimiento registrado no se edita: anúlelo y registre el correcto."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_candidate.py:0
+msgid "A report does not change file."
+msgstr "Un informe no cambia de expediente."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/mail_thread.py:0
+msgid "A supervision access only reads."
+msgstr "Un acceso de supervisión solo lee."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/res_users.py:0
+msgid ""
+"A supervision access only reads: use another access to work in the superior "
+"body (“%s”)."
+msgstr ""
+"Un acceso de supervisión solo lee: use otro acceso para trabajar en el "
+"cuerpo superior («%s»)."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_transfer.py:0
+msgid "A transfer advances with its buttons."
+msgstr "Un traslado avanza con sus botones."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_transfer.py:0
+msgid "A transfer waits for an answer."
+msgstr "Un traslado espera respuesta."
+
+#. module: fraternity
+#: model:ir.model.constraint,message:fraternity.constraint_fraternity_access_user_uniq
+msgid "A user belongs to one office only."
+msgstr "Un usuario pertenece a un solo cargo."
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_transfer_view_form
+msgid "Accept"
+msgstr "Aceptar"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_candidate__state__accepted
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_transfer__state__accepted
+msgid "Accepted"
+msgstr "Aceptado"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_access__role
+msgid "Access"
+msgstr "Acceso"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office__access_role
+msgid "Access in Odoo"
+msgstr "Acceso en Odoo"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_body_view_form
+msgid "Accesses"
+msgstr "Accesos"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__message_needaction
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__message_needaction
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__message_needaction
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__message_needaction
+msgid "Action Needed"
+msgstr "Acción necesaria"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__active
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body_type__active
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__active
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree__active
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_meeting_type__active
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__active
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__active
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement_type__active
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office__active
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_order__active
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_body__state__active
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_membership__state__active
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement_type__membership_state__active
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement_type__standing_state__active
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_standing__state__active
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_membership_view_search
+msgid "Active"
+msgstr "Activo"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__member_count
+msgid "Active Members"
+msgstr "Miembros activos"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__activity_ids
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__activity_ids
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__activity_ids
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__activity_exception_decoration
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__activity_exception_decoration
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__activity_exception_decoration
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decoración de la actividad de excepción"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__activity_state
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__activity_state
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__activity_state
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__activity_state
+msgid "Activity State"
+msgstr "Estado de la actividad"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__activity_type_icon
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__activity_type_icon
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__activity_type_icon
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icono del tipo de actividad"
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/mail_mail.py:0
+msgid "Administration"
+msgstr "Administración"
+
+#. module: fraternity
+#: model:fraternity.movement.type,name:fraternity.movement_type_admission
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement_type__kind__admission
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_candidate_view_form
+msgid "Admission"
+msgstr "Admisión"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__admission_date
+msgid "Admission Date"
+msgstr "Fecha de admisión"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_candidate_view_form
+msgid "Admit"
+msgstr "Admitir"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_candidate__state__admitted
+msgid "Admitted"
+msgstr "Admitido"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.affiliate_view_form
+msgid "Affiliate"
+msgstr "Afiliar"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_fraternity_affiliate_wizard
+msgid "Affiliate a Member of the Order"
+msgstr "Afiliar a un miembro de la orden"
+
+#. module: fraternity
+#: model:ir.actions.act_window,name:fraternity.affiliate_action
+#: model:ir.ui.menu,name:fraternity.menu_affiliate
+msgid "Affiliate by Number"
+msgstr "Afiliar por matrícula"
+
+#. module: fraternity
+#: model:fraternity.movement.type,name:fraternity.movement_type_affiliation
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement_type__kind__affiliation
+msgid "Affiliation"
+msgstr "Afiliación"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_member__lang
+msgid ""
+"All the emails and documents sent to this contact will be translated in this"
+" language."
+msgstr ""
+"Todos los correos y documentos enviados a este contacto se traducirán a este"
+" idioma."
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body_type__parent_type_ids
+msgid "Allowed Parents"
+msgstr "Puede depender de"
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_access.py:0
+msgid "An access is opened and closed with its buttons."
+msgstr "Un acceso se abre y se cierra con sus botones."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_degree_award.py:0
+msgid "An approved degree is not edited: cancel it and propose it again."
+msgstr "Un grado aprobado no se edita: anúlelo y propóngalo de nuevo."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_office_term.py:0
+msgid "An installed officer is not replaced here: install the successor."
+msgstr "Un cargo instalado no se sustituye aquí: instale al sucesor."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_office_term.py:0
+msgid "An office held is part of the history and is not deleted."
+msgstr "Un cargo ejercido forma parte del historial y no se borra."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_office_term.py:0
+msgid "An officer is installed with the button."
+msgstr "Un cargo se instala con el botón."
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_movement_view_form
+msgid ""
+"Another movement will cancel this one, and both stay in the history. "
+"Continue?"
+msgstr ""
+"Otro movimiento anulará este, y los dos quedarán en el historial. "
+"¿Continuar?"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_transfer__answer
+msgid "Answer"
+msgstr "Respuesta"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__applied
+msgid "Applied"
+msgstr "Aplicado"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_office__kind__appointed
+msgid "Appointed"
+msgstr "De nombramiento"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_degree_award_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_degree_award_view_list
+msgid "Approve"
+msgstr "Aprobar"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_degree_award__state__approved
+msgid "Approved"
+msgstr "Aprobado"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_award__approved_by_id
+msgid "Approved By"
+msgstr "Aprobado por"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_body_view_search
+msgid "Archived"
+msgstr "Archivados"
+
+#. module: fraternity
+#: model:fraternity.movement.type,name:fraternity.movement_type_transfer_in
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement_type__kind__transfer_in
+msgid "Arrival by transfer"
+msgstr "Llegada por traslado"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_candidate_view_form
+msgid "Assign Number"
+msgstr "Asignar matrícula"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_ir_attachment
+msgid "Attachment"
+msgstr "Adjunto"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__message_attachment_count
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__message_attachment_count
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__message_attachment_count
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de adjuntos"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_meeting_type__counts_attendance
+msgid "Attendance counts towards the requirements of a degree."
+msgstr "La asistencia cuenta para los requisitos de un grado."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_degree_award.py:0
+msgid "Attendance is %(rate)d %% and %(min)d %% is required."
+msgstr "La asistencia es del %(rate)d %% y se exige el %(min)d %%."
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__authority
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement_type__authority
+msgid "Authority"
+msgstr "Autoridad"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__authorization
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement_type__authorization
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_movement_view_form
+msgid "Authorization"
+msgstr "Autorización"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__authorization_date
+msgid "Authorization Date"
+msgstr "Fecha de la autorización"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__authorization_file
+msgid "Authorization File"
+msgstr "Documento de la autorización"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__authorization_filename
+msgid "Authorization Filename"
+msgstr "Nombre del documento de la autorización"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__authorization_ref
+msgid "Authorization Received"
+msgstr "Autorización recibida"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_candidate__number_mode__auto
+msgid "Automatic"
+msgstr "Automático"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree__award_ids
+msgid "Awards"
+msgstr "Concesiones"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_movement_view_form
+msgid "Back to Draft"
+msgstr "Volver a borrador"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_candidate__state__ballot
+msgid "Ballot"
+msgstr "Votación"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__date_ballot
+msgid "Ballot Date"
+msgstr "Fecha de la votación"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_base
+msgid "Base"
+msgstr "Base"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__bears_dues
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement_type__bears_dues
+msgid "Bears Dues"
+msgstr "Paga cuota"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__birth_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__birth_date
+msgid "Birth Date"
+msgstr "Fecha de nacimiento"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__birth_place
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__birth_place
+msgid "Birth Place"
+msgstr "Lugar de nacimiento"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.block_wizard_view_form
+msgid "Block"
+msgstr "Bloquear"
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_member.py:0
+#: model:ir.model,name:fraternity.model_fraternity_block_wizard
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_member_view_form
+msgid "Block Data"
+msgstr "Bloquear datos"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_block_mixin__blocked
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__blocked
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate_report__blocked
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_award__blocked
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__blocked
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__blocked
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__blocked
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office_term__blocked
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_standing__blocked
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_transfer__blocked
+msgid "Blocked"
+msgstr "Bloqueado"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement_type__blocked_by_debt
+msgid "Blocked By Debt"
+msgstr "Bloqueado por deuda"
+
+#. module: fraternity
+#: model:ir.actions.act_window,name:fraternity.fraternity_body_action
+#: model:ir.model.fields,field_description:fraternity.field_res_company__fraternity_body_ids
+#: model:ir.ui.menu,name:fraternity.menu_bodies
+msgid "Bodies"
+msgstr "Cuerpos"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_fraternity_body
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_access__body_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_affiliate_wizard__body_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__body_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_award__body_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__body_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__body_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office_term__body_id
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_membership_view_search
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_office_term_view_search
+msgid "Body"
+msgstr "Cuerpo"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_order__body_term
+msgid "Body Term"
+msgstr "Nombre que da al cuerpo"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_fraternity_body_type
+msgid "Body Type"
+msgstr "Tipo de cuerpo"
+
+#. module: fraternity
+#: model:ir.actions.act_window,name:fraternity.fraternity_body_type_action
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office__body_type_ids
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_order__body_type_ids
+#: model:ir.ui.menu,name:fraternity.menu_body_types
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_order_view_form
+msgid "Body Types"
+msgstr "Tipos de cuerpo"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_degree_award__membership_id
+msgid "Body that confers the degree."
+msgstr "Cuerpo que confiere el grado."
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_body_type__number_policy__body
+msgid "By body"
+msgstr "Por cuerpo"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_body_type__number_policy__jurisdiction
+msgid "By jurisdiction"
+msgstr "Por jurisdicción"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__can_attend
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_standing__can_attend
+msgid "Can Attend"
+msgstr "Puede asistir"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__can_configure
+msgid "Can Configure"
+msgstr "Puede configurar"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_degree_award_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_office_term_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_transfer_view_form
+msgid "Cancel"
+msgstr "Anular"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_movement_view_form
+msgid "Cancel Movement"
+msgstr "Anular movimiento"
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_degree_award.py:0
+msgid "Cancel first the degrees that require this one."
+msgstr "Anule primero los grados que exigen este."
+
+#. module: fraternity
+#: model:fraternity.movement.type,name:fraternity.movement_type_cancellation
+msgid "Cancellation"
+msgstr "Anulación"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement_type__kind__cancellation
+msgid "Cancellation of another movement"
+msgstr "Anulación de otro movimiento"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_degree_award__state__cancelled
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement__state__cancelled
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_office_term__state__cancelled
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_transfer__state__cancelled
+msgid "Cancelled"
+msgstr "Anulado"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__reversed_by_id
+msgid "Cancelled By"
+msgstr "Anulado por"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__reverses_id
+msgid "Cancels"
+msgstr "Anula a"
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_movement.py:0
+msgid "Cancels: %s"
+msgstr "Anula: %s"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_fraternity_candidate
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate_report__candidate_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_number_wizard__candidate_id
+msgid "Candidate"
+msgstr "Candidato"
+
+#. module: fraternity
+#: model:ir.actions.act_window,name:fraternity.fraternity_candidate_action
+#: model:ir.ui.menu,name:fraternity.menu_candidates
+msgid "Candidates"
+msgstr "Candidatos"
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/wizards/award.py:0
+msgid "Choose members of one order only."
+msgstr "Elija miembros de una sola orden."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/wizards/affiliate.py:0
+msgid "Choose your own body."
+msgstr "Elija su propio cuerpo."
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__city
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__city
+msgid "City"
+msgstr "Ciudad"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_body_view_form
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_access__state__closed
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_body__state__closed
+msgid "Closed"
+msgstr "Cerrado"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__date_closed
+msgid "Closed On"
+msgstr "Cerrado el"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body_type__code
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_meeting_type__code
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement_type__code
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office__code
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_order__code
+msgid "Code"
+msgstr "Código"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_res_company
+msgid "Companies"
+msgstr "Compañías"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__superior_company_ids
+msgid "Companies Above It"
+msgstr "Compañías superiores"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__visible_company_ids
+#: model:ir.model.fields,field_description:fraternity.field_res_partner__fraternity_company_ids
+#: model:ir.model.fields,field_description:fraternity.field_res_users__fraternity_company_ids
+msgid "Companies That See It"
+msgstr "Compañías que lo ven"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__company_ids
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_standing__company_ids
+msgid "Companies of Its Bodies"
+msgstr "Compañías de sus cuerpos"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_access__company_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__company_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__company_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate_report__company_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_award__company_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__company_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__company_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office_term__company_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_transfer__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_res_partner__fraternity_ref_company_ids
+#: model:ir.model.fields,field_description:fraternity.field_res_users__fraternity_ref_company_ids
+msgid "Company of This Contact"
+msgstr "Compañía de este contacto"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_transfer__destination_company_id
+msgid "Company of the Destination"
+msgstr "Compañía del destino"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_movement_type_view_form
+msgid "Conditions"
+msgstr "Condiciones"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_degree__kind__initiatic
+msgid "Conferred"
+msgstr "Conferido"
+
+#. module: fraternity
+#: model:ir.ui.menu,name:fraternity.menu_config
+#: model:res.groups,name:fraternity.group_manager
+#: model:res.groups.privilege,name:fraternity.privilege_configuration
+msgid "Configuration"
+msgstr "Configuración"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_res_partner
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__partner_id
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_candidate_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_member_view_form
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate_report__content
+msgid "Content"
+msgstr "Contenido"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_res_users__fraternity_degree_ids
+msgid "Content reserved to a degree looks at this relation."
+msgstr "El contenido reservado a un grado consulta esta relación."
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__country_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__country_id
+msgid "Country"
+msgstr "País"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_meeting_type__counts_attendance
+msgid "Counts Attendance"
+msgstr "Cuenta la asistencia"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_res_partner__fraternity_owner_company_id
+#: model:ir.model.fields,field_description:fraternity.field_res_users__fraternity_owner_company_id
+msgid "Created For"
+msgstr "Creado para"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_access__create_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_affiliate_wizard__create_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_award_wizard__create_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_block_wizard__create_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__create_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body_type__create_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__create_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate_report__create_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree__create_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_award__create_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_rule__create_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_meeting_type__create_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__create_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__create_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__create_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement_type__create_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_number_wizard__create_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office__create_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office_term__create_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_order__create_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_password_request__create_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_standing__create_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_track__create_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_transfer__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_access__create_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_affiliate_wizard__create_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_award_wizard__create_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_block_wizard__create_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__create_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body_type__create_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__create_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate_report__create_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree__create_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_award__create_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_rule__create_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_meeting_type__create_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__create_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__create_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__create_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement_type__create_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_number_wizard__create_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office__create_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office_term__create_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_order__create_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_password_request__create_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_standing__create_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_track__create_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_transfer__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_membership_view_search
+msgid "Current"
+msgstr "Actuales"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_access__term_id
+msgid "Current Term"
+msgstr "Mandato actual"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_award_wizard__date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate_report__date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_award__date
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_movement_view_search
+msgid "Date"
+msgstr "Fecha"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__date_closed
+msgid "Date Closed"
+msgstr "Fecha de cierre"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_affiliate_wizard__date_effective
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__date_effective
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_transfer__date_effective
+msgid "Date Effective"
+msgstr "Fecha efectiva"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_block_mixin__purge_date
+#: model:ir.model.fields,help:fraternity.field_fraternity_candidate__purge_date
+#: model:ir.model.fields,help:fraternity.field_fraternity_member__purge_date
+#: model:ir.model.fields,help:fraternity.field_fraternity_membership__purge_date
+msgid "Day on which the blocked data is destroyed."
+msgstr "Día en que se destruyen los datos bloqueados."
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_meeting_type__notice_days
+msgid "Days of notice for the summons."
+msgstr "Días de antelación de la convocatoria."
+
+#. module: fraternity
+#: model:fraternity.movement.type,name:fraternity.movement_type_death
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement_type__kind__death
+msgid "Death"
+msgstr "Defunción"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_membership__public_state__deceased
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement_type__standing_state__deceased
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_standing__public_state__deceased
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_standing__state__deceased
+msgid "Deceased"
+msgstr "Fallecido"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_fraternity_degree
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_award__degree_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_rule__degree_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__degree_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_standing__degree_id
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_degree_award_view_search
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_membership_view_search
+msgid "Degree"
+msgstr "Grado"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_fraternity_degree_award
+msgid "Degree Received"
+msgstr "Grado recibido"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_fraternity_degree_rule
+msgid "Degree Rule"
+msgstr "Regla del grado"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_fraternity_track
+msgid "Degree Track"
+msgstr "Recorrido de grados"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_order__track_ids
+msgid "Degree Tracks"
+msgstr "Recorridos de grados"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__admission_degree_id
+msgid "Degree at Admission"
+msgstr "Grado en la admisión"
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_degree_award.py:0
+msgid "Degree required first: %s."
+msgstr "Grado que hace falta antes: %s."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/wizards/award.py:0
+#: model:ir.actions.act_window,name:fraternity.fraternity_degree_action
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_award_wizard__degree_ids
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__award_ids
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_track__degree_ids
+#: model:ir.ui.menu,name:fraternity.menu_degrees
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_member_view_form
+msgid "Degrees"
+msgstr "Grados"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_res_users__fraternity_degree_ids
+msgid "Degrees Held"
+msgstr "Grados que tiene"
+
+#. module: fraternity
+#: model:ir.actions.act_window,name:fraternity.fraternity_degree_award_action
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__degree_history
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__degree_history
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_transfer__degree_history
+#: model:ir.ui.menu,name:fraternity.menu_awards
+msgid "Degrees Received"
+msgstr "Grados recibidos"
+
+#. module: fraternity
+#: model:fraternity.movement.type,name:fraternity.movement_type_transfer_out
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement_type__kind__transfer_out
+msgid "Departure by transfer"
+msgstr "Salida por traslado"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__child_ids
+msgid "Dependent Bodies"
+msgstr "Cuerpos dependientes"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__parent_id
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_body_view_search
+msgid "Depends On"
+msgstr "Depende de"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_candidate__membership_kind__direct
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_membership__kind__direct
+msgid "Direct"
+msgstr "Directa"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_membership__kind
+msgid "Direct: member of the superior body without a local one."
+msgstr "Directo: miembro del cuerpo superior sin cuerpo local."
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.affiliate_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity.award_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity.block_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity.number_view_form
+msgid "Discard"
+msgstr "Descartar"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_discuss_channel
+msgid "Discussion Channel"
+msgstr "Canal de conversación"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_award__dispensation
+msgid "Dispensation"
+msgstr "Dispensa"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_rule__dispensation_authority
+msgid "Dispensation Authority"
+msgstr "Autoridad que dispensa"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_award__dispensation_reason
+msgid "Dispensation Reason"
+msgstr "Motivo de la dispensa"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_award__dispensation_ref
+msgid "Dispensation Received"
+msgstr "Dispensa recibida"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_discuss_channel__display_name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_access__display_name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_affiliate_wizard__display_name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_award_wizard__display_name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_block_mixin__display_name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_block_wizard__display_name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__display_name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body_type__display_name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__display_name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate_report__display_name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree__display_name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_award__display_name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_rule__display_name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_meeting_type__display_name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__display_name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__display_name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__display_name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement_type__display_name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_number_wizard__display_name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office__display_name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office_term__display_name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_order__display_name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_password_request__display_name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_reserved_name_mixin__display_name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_standing__display_name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_track__display_name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_transfer__display_name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_uuid_mixin__display_name
+#: model:ir.model.fields,field_description:fraternity.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:fraternity.field_ir_mail_server__display_name
+#: model:ir.model.fields,field_description:fraternity.field_ir_rule__display_name
+#: model:ir.model.fields,field_description:fraternity.field_mail_mail__display_name
+#: model:ir.model.fields,field_description:fraternity.field_mail_message__display_name
+#: model:ir.model.fields,field_description:fraternity.field_mail_thread__display_name
+#: model:ir.model.fields,field_description:fraternity.field_res_company__display_name
+#: model:ir.model.fields,field_description:fraternity.field_res_partner__display_name
+#: model:ir.model.fields,field_description:fraternity.field_res_users__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement_type__standing_state__dormant
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_standing__state__dormant
+msgid "Dormant"
+msgstr "En sueños"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement__state__draft
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_transfer__state__draft
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_movement_type_view_form
+msgid "Effect"
+msgstr "Efecto"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_office_term__state__draft
+msgid "Elected"
+msgstr "Elegido"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_office__kind__elective
+msgid "Elective"
+msgstr "Electivo"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__email
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__email
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__email
+msgid "Email"
+msgstr "Correo electrónico"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_mail_thread
+msgid "Email Thread"
+msgstr "Hilo de correo"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_access__login
+msgid "Email of the Office"
+msgstr "Correo del cargo"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_office__body_type_ids
+msgid "Empty: any body of the order."
+msgstr "Vacío: cualquier cuerpo de la orden."
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_degree_rule__jurisdiction_id
+msgid "Empty: it applies to every body that has no rule of its own."
+msgstr "Vacío: se aplica a todos los cuerpos que no tengan una regla propia."
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_movement_type__order_id
+msgid "Empty: the type is available to every order."
+msgstr "Vacío: el tipo sirve para todas las órdenes."
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_office_term_view_form
+msgid "End Without a Successor"
+msgstr "Terminar sin sucesor"
+
+#. module: fraternity
+#: model:fraternity.movement.type,name:fraternity.movement_type_lifting
+msgid "End of the suspension"
+msgstr "Fin de la suspensión"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_membership__state__ended
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement_type__membership_state__ended
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_office_term__state__ended
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_membership_view_search
+msgid "Ended"
+msgstr "Terminado"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office_term__date_end
+msgid "Ended On"
+msgstr "Terminado el"
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/res_partner.py:0
+msgid "Erased"
+msgstr "Borrado"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_degree_view_form
+msgid "Every body"
+msgstr "Todos los cuerpos"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement_type__standing_state__expelled
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_standing__state__expelled
+msgid "Expelled"
+msgstr "Expulsado"
+
+#. module: fraternity
+#: model:fraternity.movement.type,name:fraternity.movement_type_expulsion
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement_type__kind__expulsion
+msgid "Expulsion from the order"
+msgstr "Expulsión de la orden"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_movement__applied
+msgid "False while the effective date is in the future."
+msgstr "Sin marcar mientras la fecha efectiva sea futura."
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_candidate_report__favourable__yes
+msgid "Favourable"
+msgstr "Favorable"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_candidate_view_form
+msgid "File"
+msgstr "Expediente"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__message_follower_ids
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__message_follower_ids
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__message_follower_ids
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__message_partner_ids
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__message_partner_ids
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__message_partner_ids
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (contactos)"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_body__activity_type_icon
+#: model:ir.model.fields,help:fraternity.field_fraternity_candidate__activity_type_icon
+#: model:ir.model.fields,help:fraternity.field_fraternity_membership__activity_type_icon
+#: model:ir.model.fields,help:fraternity.field_fraternity_movement__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icono de Font Awesome, por ejemplo fa-tasks"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.affiliate_view_form
+msgid ""
+"For somebody who already belongs to another body of the jurisdiction. Ask "
+"the member for the number and a surname."
+msgstr ""
+"Para quien ya pertenece a otro cuerpo de la jurisdicción. Pida al miembro su"
+" matrícula y un apellido."
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__date_founded
+msgid "Founded On"
+msgstr "Fundado el"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_fraternity_order
+msgid "Fraternal Order"
+msgstr "Orden fraternal"
+
+#. module: fraternity
+#: model:ir.module.category,name:fraternity.module_category_fraternity
+#: model:ir.ui.menu,name:fraternity.menu_root
+msgid "Fraternity"
+msgstr "Fraternidad"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_mail_mail__fraternity_blocked
+#: model:ir.model.fields,field_description:fraternity.field_mail_message__fraternity_blocked
+msgid "Fraternity Blocked"
+msgstr "Bloqueado por la fraternidad"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_res_users__fraternity_is_reader
+msgid "Fraternity Is Reader"
+msgstr "Lector de la fraternidad"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_fraternity_block_mixin
+msgid "Fraternity: blocking before erasure"
+msgstr "Fraternidad: bloqueo antes del borrado"
+
+#. module: fraternity
+#: model:ir.actions.server,name:fraternity.cron_daily_ir_actions_server
+msgid "Fraternity: movements dated today and terms that are over"
+msgstr "Fraternidad: movimientos con fecha de hoy y mandatos vencidos"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_fraternity_reserved_name_mixin
+msgid "Fraternity: name that no email carries"
+msgstr "Fraternidad: nombre que no sale en ningún correo"
+
+#. module: fraternity
+#: model:res.groups,name:fraternity.group_officer
+msgid "Fraternity: officer of a body"
+msgstr "Fraternidad: oficial de un cuerpo"
+
+#. module: fraternity
+#: model:res.groups,name:fraternity.group_reader
+msgid "Fraternity: open the application"
+msgstr "Fraternidad: abrir la aplicación"
+
+#. module: fraternity
+#: model:ir.actions.server,name:fraternity.cron_password_ir_actions_server
+msgid "Fraternity: send the links to set a password"
+msgstr "Fraternidad: enviar los enlaces para poner la contraseña"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_fraternity_uuid_mixin
+msgid "Fraternity: stable identifier"
+msgstr "Fraternidad: identificador estable"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_transfer__body_id
+msgid "From"
+msgstr "Origen"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_candidate_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_member_view_form
+msgid "Full name"
+msgstr "Nombre completo"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__has_message
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__has_message
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__has_message
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__has_message
+msgid "Has Message"
+msgstr "Tiene mensajes"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__degree_id
+msgid "Highest Degree"
+msgstr "Grado más alto"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_access__member_id
+msgid "Holder"
+msgstr "Titular"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_affiliate_wizard__kind__honorary
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_degree__kind__honorary
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_membership__kind__honorary
+msgid "Honorary"
+msgstr "Honorario"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_order__body_term
+msgid "How the order calls a local body."
+msgstr "Cómo llama la orden a un cuerpo local."
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_order__member_term
+msgid "How the order calls a member."
+msgstr "Cómo llama la orden a un miembro."
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_discuss_channel__id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_access__id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_affiliate_wizard__id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_award_wizard__id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_block_mixin__id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_block_wizard__id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body_type__id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate_report__id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree__id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_award__id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_rule__id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_meeting_type__id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement_type__id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_number_wizard__id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office__id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office_term__id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_order__id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_password_request__id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_reserved_name_mixin__id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_standing__id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_track__id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_transfer__id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_uuid_mixin__id
+#: model:ir.model.fields,field_description:fraternity.field_ir_attachment__id
+#: model:ir.model.fields,field_description:fraternity.field_ir_mail_server__id
+#: model:ir.model.fields,field_description:fraternity.field_ir_rule__id
+#: model:ir.model.fields,field_description:fraternity.field_mail_mail__id
+#: model:ir.model.fields,field_description:fraternity.field_mail_message__id
+#: model:ir.model.fields,field_description:fraternity.field_mail_thread__id
+#: model:ir.model.fields,field_description:fraternity.field_res_company__id
+#: model:ir.model.fields,field_description:fraternity.field_res_partner__id
+#: model:ir.model.fields,field_description:fraternity.field_res_users__id
+msgid "ID"
+msgstr "ID"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__activity_exception_icon
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__activity_exception_icon
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__activity_exception_icon
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__activity_exception_icon
+msgid "Icon"
+msgstr "Icono"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_body__activity_exception_icon
+#: model:ir.model.fields,help:fraternity.field_fraternity_candidate__activity_exception_icon
+#: model:ir.model.fields,help:fraternity.field_fraternity_membership__activity_exception_icon
+#: model:ir.model.fields,help:fraternity.field_fraternity_movement__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icono que indica una actividad de excepción."
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_body__message_needaction
+#: model:ir.model.fields,help:fraternity.field_fraternity_candidate__message_needaction
+#: model:ir.model.fields,help:fraternity.field_fraternity_membership__message_needaction
+#: model:ir.model.fields,help:fraternity.field_fraternity_movement__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, hay mensajes nuevos que requieren su atención."
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_body__message_has_error
+#: model:ir.model.fields,help:fraternity.field_fraternity_body__message_has_sms_error
+#: model:ir.model.fields,help:fraternity.field_fraternity_candidate__message_has_error
+#: model:ir.model.fields,help:fraternity.field_fraternity_candidate__message_has_sms_error
+#: model:ir.model.fields,help:fraternity.field_fraternity_membership__message_has_error
+#: model:ir.model.fields,help:fraternity.field_fraternity_membership__message_has_sms_error
+#: model:ir.model.fields,help:fraternity.field_fraternity_movement__message_has_error
+#: model:ir.model.fields,help:fraternity.field_fraternity_movement__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes no se han podido entregar."
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_movement_type__standing_state
+msgid ""
+"If set, the movement is valid in the whole order and in every body of the "
+"member."
+msgstr ""
+"Si se indica, el movimiento vale en toda la orden y en todos los cuerpos del"
+" miembro."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/controllers/main.py:0
+msgid ""
+"If the address has an account, you will receive a message with the "
+"instructions."
+msgstr ""
+"Si la dirección tiene una cuenta, recibirá un mensaje con las instrucciones."
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__image_1920
+msgid "Image"
+msgstr "Imagen"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__image_128
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__image_128
+msgid "Image 128"
+msgstr "Imagen 128"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_office_term_view_search
+msgid "In Office"
+msgstr "En ejercicio"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_membership__public_state__active
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_standing__public_state__active
+msgid "In good standing"
+msgstr "A plomo"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_office_term__state__active
+msgid "In office"
+msgstr "En ejercicio"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office__incompatible_office_ids
+msgid "Incompatible With"
+msgstr "Incompatible con"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_award__initial_load
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office_term__initial_load
+msgid "Initial Load"
+msgstr "Carga inicial"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement_type__kind__initial
+msgid "Initial load"
+msgstr "Carga inicial"
+
+#. module: fraternity
+#: model:fraternity.movement.type,name:fraternity.movement_type_initial
+msgid "Initial load: active"
+msgstr "Carga inicial: activo"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_office_term_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_office_term_view_list
+msgid "Install"
+msgstr "Instalar"
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_access.py:0
+msgid "Install first the officer who will use this access."
+msgstr "Instale primero a quien va a usar este acceso."
+
+#. module: fraternity
+#: model_terms:ir.actions.act_window,help:fraternity.fraternity_order_action
+msgid "Install the module of an order, or create one here"
+msgstr "Instale el módulo de una orden o cree una aquí"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office_term__date_start
+msgid "Installed On"
+msgstr "Instalado el"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_office__single_holder
+msgid "Installing a member ends the term of the previous one."
+msgstr "Instalar a un miembro termina el mandato del anterior."
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_body_type__level__intermediate
+msgid "Intermediate body"
+msgstr "Cuerpo intermedio"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_candidate__state__investigation
+msgid "Investigation"
+msgstr "Investigación"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_fraternity_candidate_report
+msgid "Investigation Report"
+msgstr "Informe de investigación"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__report_ids
+msgid "Investigation Reports"
+msgstr "Informes de investigación"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate_report__investigator_id
+msgid "Investigator"
+msgstr "Investigador"
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/discuss_channel.py:0
+msgid ""
+"Invite the members of a channel one by one: a group has users of every body."
+msgstr ""
+"Invite a los miembros de un canal uno a uno: un grupo tiene usuarios de "
+"todos los cuerpos."
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_transfer__is_destination
+msgid "Is Destination"
+msgstr "Es el destino"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__message_is_follower
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__message_is_follower
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__message_is_follower
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_transfer__is_origin
+msgid "Is Origin"
+msgstr "Es el origen"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_movement_view_form
+msgid "It Was Refused"
+msgstr "Fue denegado"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_movement_type__blocked_by_debt
+msgid "It cannot be recorded while the member owes dues to the body."
+msgstr "No se puede registrar mientras el miembro deba cuotas al cuerpo."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_office_term.py:0
+msgid "It is incompatible with the office “%s” that the member holds."
+msgstr "Es incompatible con el cargo «%s» que tiene el miembro."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_movement.py:0
+msgid "It may last until %s at the latest."
+msgstr "Puede durar hasta el %s como máximo."
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_movement_view_form
+msgid "It needs the authorization of"
+msgstr "Necesita la autorización de"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_track__is_main
+msgid "Its highest degree is shown as the member's degree."
+msgstr "Su grado más alto es el que se muestra como grado del miembro."
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_body__visible_company_ids
+msgid "Its own company and those of the bodies below it."
+msgstr "Su propia compañía y las de los cuerpos que dependen de él."
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_rule__jurisdiction_id
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_body_view_form
+msgid "Jurisdiction"
+msgstr "Jurisdicción"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__keeps_portal
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement_type__keeps_portal
+msgid "Keeps Portal"
+msgstr "Conserva el portal"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_affiliate_wizard__kind
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree__kind
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__kind
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__kind
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement_type__kind
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office__kind
+msgid "Kind"
+msgstr "Clase"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__lang
+msgid "Language"
+msgstr "Idioma"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_access__write_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_affiliate_wizard__write_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_award_wizard__write_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_block_wizard__write_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__write_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body_type__write_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__write_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate_report__write_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree__write_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_award__write_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_rule__write_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_meeting_type__write_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__write_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__write_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__write_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement_type__write_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_number_wizard__write_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office__write_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office_term__write_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_order__write_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_password_request__write_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_standing__write_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_track__write_uid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_transfer__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_access__write_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_affiliate_wizard__write_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_award_wizard__write_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_block_wizard__write_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__write_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body_type__write_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__write_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate_report__write_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree__write_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_award__write_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_rule__write_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_meeting_type__write_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__write_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__write_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__write_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement_type__write_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_number_wizard__write_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office__write_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office_term__write_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_order__write_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_password_request__write_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_standing__write_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_track__write_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_transfer__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_membership__state_until
+#: model:ir.model.fields,help:fraternity.field_fraternity_movement__date_end
+msgid "Last day of a leave or of a temporary suspension."
+msgstr "Último día de una retirada temporal o de una suspensión temporal."
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__date_end
+msgid "Left On"
+msgstr "Baja el"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__level
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body_type__level
+msgid "Level"
+msgstr "Nivel"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_degree_award__initial_load
+msgid "Loaded from an earlier register: the requirements were not checked."
+msgstr "Cargado de un registro anterior: no se comprobaron los requisitos."
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_body_view_search
+msgid "Local Bodies"
+msgstr "Cuerpos locales"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_body_type__level__local
+msgid "Local body"
+msgstr "Cuerpo local"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_password_request__login
+msgid "Login"
+msgstr "Usuario"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_ir_mail_server
+msgid "Mail Server"
+msgstr "Servidor de correo"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_access__login
+msgid "Mailbox of the body, not of the person."
+msgstr "Buzón del cuerpo, no de la persona."
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_track__is_main
+msgid "Main Track"
+msgstr "Recorrido principal"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_candidate__number_mode__manual
+msgid "Manual"
+msgstr "Manual"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement_type__max_months
+msgid "Maximum Duration (months)"
+msgstr "Duración máxima (meses)"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_membership__public_state__restricted
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_standing__public_state__restricted
+msgid "May not attend"
+msgstr "No puede asistir"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__meeting_place
+msgid "Meeting Place"
+msgstr "Lugar de reunión"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_fraternity_meeting_type
+msgid "Meeting Type"
+msgstr "Tipo de reunión"
+
+#. module: fraternity
+#: model:ir.actions.act_window,name:fraternity.fraternity_meeting_type_action
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_order__meeting_type_ids
+#: model:ir.ui.menu,name:fraternity.menu_meeting_types
+msgid "Meeting Types"
+msgstr "Tipos de reunión"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_order_view_form
+msgid "Meetings"
+msgstr "Reuniones"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_fraternity_member
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_block_wizard__member_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_award__member_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__member_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__member_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office_term__member_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_standing__member_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_transfer__member_id
+#: model:ir.model.fields,field_description:fraternity.field_res_partner__fraternity_member_ids
+#: model:ir.model.fields,field_description:fraternity.field_res_users__fraternity_member_ids
+msgid "Member"
+msgstr "Miembro"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__member_name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office_term__member_name
+msgid "Member Name"
+msgstr "Nombre del miembro"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_affiliate_wizard__number
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__number
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__number
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_number_wizard__number
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_standing__number
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_transfer__member_number
+msgid "Member Number"
+msgstr "Matrícula"
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_candidate.py:0
+#: model:ir.model,name:fraternity.model_fraternity_number_wizard
+msgid "Member Number Received"
+msgstr "Matrícula recibida"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__member_sequence_id
+msgid "Member Number Sequence"
+msgstr "Secuencia de matrículas"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body_type__number_policy
+msgid "Member Numbering"
+msgstr "Numeración de los miembros"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__member_number_mode
+msgid "Member Numbers"
+msgstr "Matrículas"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__date_start
+msgid "Member Since"
+msgstr "Miembro desde"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_order__member_term
+msgid "Member Term"
+msgstr "Nombre que da al miembro"
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_body.py:0
+msgid "Member numbers: %s"
+msgstr "Matrículas: %s"
+
+#. module: fraternity
+#: model:ir.actions.act_window,name:fraternity.fraternity_membership_action
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_award_wizard__membership_ids
+#: model:ir.ui.menu,name:fraternity.menu_members
+#: model:ir.ui.menu,name:fraternity.menu_memberships
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_body_view_form
+msgid "Members"
+msgstr "Miembros"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_body_type__quorum
+msgid "Members that must attend for a meeting to be valid."
+msgstr "Miembros que tienen que asistir para que una reunión sea válida."
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_fraternity_membership
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__membership_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_award__membership_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__membership_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office_term__membership_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_transfer__membership_id
+msgid "Membership"
+msgstr "Afiliación"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__membership_kind
+msgid "Membership Kind"
+msgstr "Clase de afiliación"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_order__membership_properties_definition
+msgid "Membership Properties"
+msgstr "Propiedades de la afiliación"
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_member.py:0
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__membership_ids
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__membership_ids
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_member_view_form
+msgid "Memberships"
+msgstr "Afiliaciones"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_mail_message
+msgid "Message"
+msgstr "Mensaje"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__message_has_error
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__message_has_error
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__message_has_error
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de entrega del mensaje"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_transfer__reason
+msgid "Message for the Destination"
+msgstr "Mensaje para el destino"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__message_ids
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__message_ids
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__message_ids
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_rule__min_age
+msgid "Minimum Age"
+msgstr "Edad mínima"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_rule__min_attendance
+msgid "Minimum Attendance (%)"
+msgstr "Asistencia mínima (%)"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office__min_degree_id
+msgid "Minimum Degree"
+msgstr "Grado mínimo"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body_type__min_members
+msgid "Minimum Members"
+msgstr "Miembros mínimos"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_rule__min_months
+msgid "Minimum Months"
+msgstr "Meses mínimos"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_award__minutes_ref
+msgid "Minutes"
+msgstr "Acta"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_movement_view_search
+msgid "Month"
+msgstr "Mes"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_degree_rule__min_months
+msgid ""
+"Months since the previous degree of the track, or since the required one."
+msgstr "Meses desde el grado anterior del recorrido, o desde el que se exige."
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_body__retention_months
+msgid "Months that blocked data is kept before it is destroyed."
+msgstr "Meses que se conservan los datos bloqueados antes de destruirlos."
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_body__rejected_months
+msgid "Months that the minimum data of a rejected candidate is kept."
+msgstr "Meses que se conservan los datos mínimos de un candidato rechazado."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_member.py:0
+msgid ""
+"Move the notes of the contact to the membership first: every body of the "
+"member would read them."
+msgstr ""
+"Pase primero las notas del contacto a la afiliación: las leerían todos los "
+"cuerpos del miembro."
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_fraternity_movement
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_movement_type_view_form
+msgid "Movement"
+msgstr "Movimiento"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_fraternity_movement_type
+msgid "Movement Type"
+msgstr "Tipo de movimiento"
+
+#. module: fraternity
+#: model:ir.actions.act_window,name:fraternity.fraternity_movement_type_action
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_order__movement_type_ids
+#: model:ir.ui.menu,name:fraternity.menu_movement_types
+msgid "Movement Types"
+msgstr "Tipos de movimiento"
+
+#. module: fraternity
+#: model:ir.actions.act_window,name:fraternity.fraternity_movement_action
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__movement_ids
+#: model:ir.ui.menu,name:fraternity.menu_movements
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_membership_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_order_view_form
+msgid "Movements"
+msgstr "Movimientos"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__my_activity_date_deadline
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__my_activity_date_deadline
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__my_activity_date_deadline
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Plazo de mi actividad"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body_type__name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree__name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_meeting_type__name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement_type__name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office__name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_order__name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_track__name
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_transfer__member_name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_body_view_form
+msgid "Name of the body"
+msgstr "Nombre del cuerpo"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_order_view_form
+msgid "Name of the order"
+msgstr "Nombre de la orden"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__nationality_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__nationality_id
+msgid "Nationality"
+msgstr "Nacionalidad"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_rule__needs_registration
+msgid "Needs Member Number"
+msgstr "Necesita matrícula"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_meeting_type__needs_quorum
+msgid "Needs Quorum"
+msgstr "Necesita quórum"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement_type__authorization__registration
+msgid "Needs a member number first"
+msgstr "Necesita antes la matrícula"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement_type__authorization__authorization
+msgid "Needs an authorization"
+msgstr "Necesita una autorización"
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_membership.py:0
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_membership_view_form
+msgid "New Movement"
+msgstr "Nuevo movimiento"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__activity_date_deadline
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__activity_date_deadline
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__activity_date_deadline
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Plazo de la siguiente actividad"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__activity_summary
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__activity_summary
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__activity_summary
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__activity_summary
+msgid "Next Activity Summary"
+msgstr "Resumen de la siguiente actividad"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__activity_type_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__activity_type_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__activity_type_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipo de la siguiente actividad"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_body__member_number_mode__auto
+msgid "Next number of the sequence"
+msgstr "Número siguiente de la secuencia"
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/wizards/affiliate.py:0
+msgid "No member matches that number and surname."
+msgstr "Ningún miembro coincide con esa matrícula y ese apellido."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_movement.py:0
+msgid "No more extensions are allowed."
+msgstr "No se admiten más prórrogas."
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.block_wizard_view_form
+msgid ""
+"Nobody will read this person's data, not even the superior body. It is "
+"destroyed on the date below."
+msgstr ""
+"Nadie leerá los datos de esta persona, tampoco el cuerpo superior. Se "
+"destruyen en la fecha indicada abajo."
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_degree_award_view_search
+msgid "Not Received Yet"
+msgstr "Sin recibir todavía"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_membership_view_form
+msgid "Notes"
+msgstr "Notas"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__note
+msgid "Notes of the Body"
+msgstr "Notas del cuerpo"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_meeting_type__notice_days
+msgid "Notice Days"
+msgstr "Días de antelación"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__number_mode
+msgid "Number Mode"
+msgstr "Modo de numeración"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_candidate_view_form
+msgid "Number Received"
+msgstr "Matrícula recibida"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__body_number
+msgid "Number in the Body"
+msgstr "Número en el cuerpo"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__message_needaction_counter
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__message_needaction_counter
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__message_needaction_counter
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__message_has_error_counter
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__message_has_error_counter
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__message_has_error_counter
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_body__message_needaction_counter
+#: model:ir.model.fields,help:fraternity.field_fraternity_candidate__message_needaction_counter
+#: model:ir.model.fields,help:fraternity.field_fraternity_membership__message_needaction_counter
+#: model:ir.model.fields,help:fraternity.field_fraternity_movement__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_body__message_has_error_counter
+#: model:ir.model.fields,help:fraternity.field_fraternity_candidate__message_has_error_counter
+#: model:ir.model.fields,help:fraternity.field_fraternity_membership__message_has_error_counter
+#: model:ir.model.fields,help:fraternity.field_fraternity_movement__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de entrega"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_transfer__destination_number
+msgid "Number of the Destination"
+msgstr "Número del cuerpo de destino"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_degree_award__minutes_ref
+msgid "Number of the minutes that record it."
+msgstr "Número del acta que lo recoge."
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__number
+msgid "Number on the Roll"
+msgstr "Número en el registro"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_movement__authorization_ref
+msgid "Number or reference of the letter."
+msgstr "Número o referencia de la carta."
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__occupation
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__occupation
+msgid "Occupation"
+msgstr "Profesión"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_membership__number
+#: model:ir.model.fields,help:fraternity.field_fraternity_transfer__member_number
+msgid "Of the jurisdiction or of the body, as the type of body says."
+msgstr "De la jurisdicción o del cuerpo, según el tipo de cuerpo."
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_fraternity_office
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_access__office_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office_term__office_id
+#: model:ir.model.fields,field_description:fraternity.field_res_users__fraternity_access_ids
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_office_term_view_search
+msgid "Office"
+msgstr "Cargo"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_fraternity_office_term
+msgid "Office Held"
+msgstr "Cargo ejercido"
+
+#. module: fraternity
+#: model:res.groups.privilege,name:fraternity.privilege_office
+msgid "Office in a Body"
+msgstr "Cargo en un cuerpo"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_fraternity_access
+msgid "Officer Access"
+msgstr "Acceso de un cargo"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__access_ids
+msgid "Officer Accesses"
+msgstr "Accesos de los cargos"
+
+#. module: fraternity
+#: model:ir.actions.act_window,name:fraternity.fraternity_office_term_action
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__term_ids
+#: model:ir.ui.menu,name:fraternity.menu_terms
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_body_view_form
+msgid "Officers"
+msgstr "Oficiales"
+
+#. module: fraternity
+#: model:ir.actions.act_window,name:fraternity.fraternity_office_action
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__term_ids
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_order__office_ids
+#: model:ir.ui.menu,name:fraternity.menu_offices
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_member_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_order_view_form
+msgid "Offices"
+msgstr "Cargos"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_membership__state__leave
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement_type__membership_state__leave
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement_type__standing_state__leave
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_standing__state__leave
+msgid "On leave"
+msgstr "En retirada temporal"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_body_view_form
+msgid ""
+"One user for each office, with the mailbox of the body. It passes to the "
+"successor when the new officer is installed."
+msgstr ""
+"Un usuario por cada cargo, con el buzón del cuerpo. Pasa al sucesor cuando "
+"se instala al nuevo oficial."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_movement.py:0
+msgid "Only a draft or waiting movement can be recorded."
+msgstr "Solo se registra un movimiento en borrador o a la espera."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_transfer.py:0
+msgid "Only a draft transfer can be deleted."
+msgstr "Solo se puede borrar un traslado en borrador."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_movement.py:0
+msgid "Only a movement that waits for an answer can be refused."
+msgstr "Solo se puede denegar un movimiento que espera respuesta."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_movement.py:0
+msgid "Only a movement that waits for an answer goes back to draft."
+msgstr "Solo vuelve a borrador un movimiento que espera respuesta."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_degree_award.py:0
+msgid "Only a proposed degree can be approved."
+msgstr "Solo se puede aprobar un grado propuesto."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_movement.py:0
+msgid "Only a recorded movement can be cancelled."
+msgstr "Solo se puede anular un movimiento registrado."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_candidate.py:0
+msgid "Only an accepted candidate can be admitted."
+msgstr "Solo se puede admitir a un candidato aceptado."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_transfer.py:0
+msgid "Only an active member can be transferred."
+msgstr "Solo se puede trasladar a un miembro activo."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_office_term.py:0
+msgid "Only an elected officer can be installed."
+msgstr "Solo se puede instalar a un oficial elegido."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_office_term.py:0
+msgid "Only an elected officer who has not been installed can be cancelled."
+msgstr "Solo se puede anular a un oficial elegido que no se haya instalado."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_office_term.py:0
+msgid "Only an office that is held can end."
+msgstr "Solo puede terminar un cargo en ejercicio."
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement_type__authorization__none
+msgid "Only reported"
+msgstr "Solo se comunica"
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_transfer.py:0
+msgid "Only the body of destination answers a requested transfer."
+msgstr "Un traslado solicitado solo lo contesta el cuerpo de destino."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_transfer.py:0
+msgid "Only the body of origin can cancel a transfer that has no answer."
+msgstr "Un traslado sin respuesta solo lo anula el cuerpo de origen."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_transfer.py:0
+msgid "Only the body of origin can request a draft transfer."
+msgstr "Un traslado en borrador solo lo solicita el cuerpo de origen."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_member.py:0
+msgid "Only the data of somebody who has left every body can be blocked."
+msgstr ""
+"Solo se pueden bloquear los datos de quien ha dejado todos los cuerpos."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_degree_award.py:0
+msgid "Only the presiding officer approves a degree."
+msgstr "Un grado solo lo aprueba quien preside."
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_membership_view_form
+msgid "Only this body reads these notes."
+msgstr "Estas notas solo las lee este cuerpo."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_body.py:0
+msgid "Only whoever configures the system changes this data of a body."
+msgstr "Estos datos de un cuerpo solo los cambia quien configura el sistema."
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_access__state__active
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_body_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_candidate_view_search
+msgid "Open"
+msgstr "Abierto"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_body_view_form
+msgid "Open Access"
+msgstr "Abrir acceso"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate_report__favourable
+msgid "Opinion"
+msgstr "Opinión"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_award_wizard__order_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__order_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body_type__order_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__order_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree__order_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_award__order_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_meeting_type__order_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__order_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__order_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement_type__order_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office__order_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office_term__order_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_standing__order_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_track__order_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_transfer__order_id
+msgid "Order"
+msgstr "Orden"
+
+#. module: fraternity
+#: model:ir.actions.act_window,name:fraternity.fraternity_order_action
+#: model:ir.ui.menu,name:fraternity.menu_orders
+msgid "Orders"
+msgstr "Órdenes"
+
+#. module: fraternity
+#: model:res.groups,comment:fraternity.group_manager
+msgid ""
+"Orders, bodies, officer accesses and data blocking. It does not read "
+"members."
+msgstr ""
+"Órdenes, cuerpos, accesos de los cargos y bloqueo de datos. No lee a los "
+"miembros."
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement_type__kind__other
+msgid "Other"
+msgstr "Otro"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_mail_mail
+msgid "Outgoing Mails"
+msgstr "Correos salientes"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office_term__overdue
+msgid "Overdue"
+msgstr "Vencido"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__parent_path
+msgid "Parent Path"
+msgstr "Ruta del superior"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_fraternity_password_request
+msgid "Password Request"
+msgstr "Petición de contraseña"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_access__state__paused
+msgid "Paused: the holder may not attend"
+msgstr "En pausa: el titular no puede asistir"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_membership__state__pending
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: fraternity
+#: model:ir.actions.act_window,name:fraternity.fraternity_member_action
+#: model:ir.ui.menu,name:fraternity.menu_people
+msgid "People"
+msgstr "Personas"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_candidate_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_member_view_form
+msgid "Person"
+msgstr "Persona"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_candidate__state__petition
+msgid "Petition"
+msgstr "Solicitud"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__date_petition
+msgid "Petition Date"
+msgstr "Fecha de la solicitud"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__phone
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__phone
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__phone
+msgid "Phone"
+msgstr "Teléfono"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office_term__date_planned_end
+msgid "Planned End"
+msgstr "Fin previsto"
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_access.py:0
+#: model:res.groups,name:fraternity.group_presiding
+msgid "Presiding officer"
+msgstr "Quien preside"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_affiliate_wizard__kind__principal
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_candidate__membership_kind__principal
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_membership__kind__principal
+msgid "Principal"
+msgstr "Principal"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__properties
+msgid "Properties"
+msgstr "Propiedades"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.award_wizard_view_form
+msgid "Propose"
+msgstr "Proponer"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_membership_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_membership_view_list
+msgid "Propose Degree"
+msgstr "Proponer grado"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_fraternity_award_wizard
+msgid "Propose Degrees"
+msgstr "Proponer grados"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_degree_award__state__draft
+msgid "Proposed"
+msgstr "Propuesto"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_block_mixin__purge_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_block_wizard__purge_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__purge_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__purge_date
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__purge_date
+msgid "Purge Date"
+msgstr "Fecha de destrucción"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body_type__quorum
+msgid "Quorum"
+msgstr "Quórum"
+
+#. module: fraternity
+#: model:res.groups,comment:fraternity.group_presiding
+msgid "Reads everything of one body and approves degrees."
+msgstr "Lee todo lo de un cuerpo y aprueba los grados."
+
+#. module: fraternity
+#: model:res.groups,comment:fraternity.group_supervisor
+msgid "Reads the bodies of its companies, and changes nothing."
+msgstr "Lee los cuerpos de sus compañías y no cambia nada."
+
+#. module: fraternity
+#: model:res.groups,comment:fraternity.group_reader
+msgid "Reads the catalogue. The other groups include it."
+msgstr "Lee el catálogo. Los demás grupos lo incluyen."
+
+#. module: fraternity
+#: model:res.groups,comment:fraternity.group_treasurer
+msgid "Reads the members of one body and charges their dues."
+msgstr "Lee los miembros de un cuerpo y cobra sus cuotas."
+
+#. module: fraternity
+#: model:res.groups,comment:fraternity.group_officer
+msgid "Reads the members of the own body."
+msgstr "Lee los miembros de su cuerpo."
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__reason
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement_type__reason_required
+msgid "Reason Required"
+msgstr "Exige motivo"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_movement_view_form
+msgid "Reason. Only this body reads it."
+msgstr "Motivo. Solo lo lee este cuerpo."
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_degree_award__state__done
+msgid "Received"
+msgstr "Recibido"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_candidate__number
+msgid "Received or assigned before the admission ceremony."
+msgstr "Recibida o asignada antes de la ceremonia de admisión."
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_movement_view_form
+msgid "Record"
+msgstr "Registrar"
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_membership.py:0
+msgid "Record Degree"
+msgstr "Registrar grado"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_ir_rule
+msgid "Record Rule"
+msgstr "Regla de registro"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_degree_award_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_degree_award_view_list
+msgid "Record as Received"
+msgstr "Registrar como recibido"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement__state__done
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_movement_view_search
+msgid "Recorded"
+msgstr "Registrado"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__date_recorded
+msgid "Recorded On"
+msgstr "Registrado el"
+
+#. module: fraternity
+#: model:res.groups,comment:fraternity.group_secretary
+msgid ""
+"Records members, movements, degrees, offices and candidates of one body."
+msgstr ""
+"Registra los miembros, movimientos, grados, cargos y candidatos de un "
+"cuerpo."
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_degree_award__dispensation_ref
+msgid "Reference of the letter that grants it."
+msgstr "Referencia de la carta que la concede."
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_transfer_view_form
+msgid "Refuse"
+msgstr "Denegar"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement__state__refused
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_transfer__state__refused
+msgid "Refused"
+msgstr "Denegado"
+
+#. module: fraternity
+#: model:ir.ui.menu,name:fraternity.menu_records
+msgid "Register"
+msgstr "Registro"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__registration_ref
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_number_wizard__reference
+msgid "Registration Letter"
+msgstr "Carta de registro"
+
+#. module: fraternity
+#: model:fraternity.movement.type,name:fraternity.movement_type_reinstatement
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement_type__kind__reinstatement
+msgid "Reinstatement"
+msgstr "Reincorporación"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_candidate_view_form
+msgid "Reject"
+msgstr "Rechazar"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_candidate__state__rejected
+msgid "Rejected"
+msgstr "Rechazado"
+
+#. module: fraternity
+#: model:fraternity.movement.type,name:fraternity.movement_type_exclusion
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement_type__kind__exclusion
+msgid "Removal for non-payment or absence"
+msgstr "Baja por impago o por ausencia"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement_type__max_renewals
+msgid "Renewals Allowed"
+msgstr "Prórrogas admitidas"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_candidate_view_form
+msgid "Reports"
+msgstr "Informes"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_transfer_view_form
+msgid "Request"
+msgstr "Solicitar"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_transfer__state__requested
+msgid "Requested"
+msgstr "Solicitado"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree__prerequisite_degree_ids
+msgid "Required Degrees"
+msgstr "Grados exigidos"
+
+#. module: fraternity
+#: model:fraternity.movement.type,name:fraternity.movement_type_resignation
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement_type__kind__resignation
+msgid "Resignation"
+msgstr "Baja voluntaria"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__activity_user_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__activity_user_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__activity_user_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__activity_user_id
+msgid "Responsible User"
+msgstr "Usuario responsable"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__retention_months
+msgid "Retention Months"
+msgstr "Meses de conservación"
+
+#. module: fraternity
+#: model:fraternity.movement.type,name:fraternity.movement_type_return
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement_type__kind__return
+msgid "Return to activity"
+msgstr "Vuelta a la actividad"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree__rule_ids
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_degree_view_form
+msgid "Rules"
+msgstr "Reglas"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__message_has_sms_error
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__message_has_sms_error
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__message_has_sms_error
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de entrega del SMS"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.number_view_form
+msgid "Save"
+msgstr "Guardar"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_affiliate_wizard__kind__secondary
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_membership__kind__secondary
+msgid "Secondary"
+msgstr "Secundaria"
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_access.py:0
+#: model:res.groups,name:fraternity.group_secretary
+msgid "Secretary"
+msgstr "Secretario"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_candidate_view_form
+msgid "Send to Ballot"
+msgstr "Llevar a votación"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body_type__sequence
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree__sequence
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_meeting_type__sequence
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement_type__sequence
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office__sequence
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office_term__office_sequence
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_order__sequence
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_track__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_order__code
+msgid "Short technical name, for example 'craft'."
+msgstr "Nombre técnico corto, por ejemplo «craft»."
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office__single_holder
+msgid "Single Holder"
+msgstr "Un solo titular"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_degree_award__dispensation
+msgid "Some requirement is not met and the authority has dispensed with it."
+msgstr "No se cumple algún requisito y la autoridad lo ha dispensado."
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__sponsor_ids
+msgid "Sponsors"
+msgstr "Padrinos"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_candidate_view_search
+msgid "Stage"
+msgstr "Etapa"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__standing_ids
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__standing_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_standing__public_state
+msgid "Standing"
+msgstr "Situación"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_fraternity_standing
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__public_state
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement_type__standing_state
+msgid "Standing in the Order"
+msgstr "Situación en la orden"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_candidate_view_form
+msgid "Start Investigation"
+msgstr "Empezar la investigación"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_access__state
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__state
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__state
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_award__state
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__state_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__state
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__state
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office_term__state
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_standing__state
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_transfer__state
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_membership_view_search
+msgid "State"
+msgstr "Estado"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__state_since
+msgid "State Since"
+msgstr "En este estado desde"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__state_until
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_standing__state_until
+msgid "State Until"
+msgstr "En este estado hasta"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement_type__membership_state
+msgid "State in the Body"
+msgstr "Estado en el cuerpo"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_movement_type__membership_state
+msgid "State of the membership after the movement. Empty: it does not change."
+msgstr "Estado de la afiliación después del movimiento. Vacío: no cambia."
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_body__activity_state
+#: model:ir.model.fields,help:fraternity.field_fraternity_candidate__activity_state
+#: model:ir.model.fields,help:fraternity.field_fraternity_membership__activity_state
+#: model:ir.model.fields,help:fraternity.field_fraternity_movement__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Estado según las actividades\n"
+"Vencida: el plazo ya ha pasado\n"
+"Hoy: el plazo es hoy\n"
+"Prevista: actividades futuras."
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__street
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__street
+msgid "Street"
+msgstr "Calle"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__street2
+msgid "Street2"
+msgstr "Calle 2"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_degree__kind__study
+msgid "Study"
+msgstr "Estudio"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_body_type__level__superior
+msgid "Superior body"
+msgstr "Cuerpo superior"
+
+#. module: fraternity
+#: model:res.groups.privilege,name:fraternity.privilege_supervision
+msgid "Supervision"
+msgstr "Supervisión"
+
+#. module: fraternity
+#: model:res.groups,name:fraternity.group_supervisor
+msgid "Supervision (read only)"
+msgstr "Supervisión (solo lectura)"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_affiliate_wizard__surname
+msgid "Surname"
+msgstr "Apellido"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_body__state__suspended
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_membership__state__suspended
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement_type__membership_state__suspended
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement_type__standing_state__suspended
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_standing__state__suspended
+msgid "Suspended"
+msgstr "Suspendido"
+
+#. module: fraternity
+#: model:fraternity.movement.type,name:fraternity.movement_type_suspension
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement_type__kind__suspension
+msgid "Suspension"
+msgstr "Suspensión"
+
+#. module: fraternity
+#: model:fraternity.movement.type,name:fraternity.movement_type_leave
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement_type__kind__leave
+msgid "Temporary leave"
+msgstr "Retirada temporal"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_candidate_view_form
+msgid "The Ballot Accepts"
+msgstr "La votación acepta"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_office_term_view_form
+msgid ""
+"The access of the office will be closed until another officer is installed. "
+"Continue?"
+msgstr ""
+"El acceso del cargo quedará cerrado hasta que se instale a otro oficial. "
+"¿Continuar?"
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_transfer.py:0
+msgid "The body of origin has a pending step: ask its secretary."
+msgstr ""
+"El cuerpo de origen tiene un trámite pendiente: pregunte a su secretario."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_candidate.py:0
+msgid "The candidate has not been accepted yet."
+msgstr "El candidato todavía no ha sido aceptado."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_candidate.py:0
+#: code:addons/fraternity/models/fraternity_degree_award.py:0
+msgid "The ceremony has not taken place yet."
+msgstr "La ceremonia no se ha celebrado todavía."
+
+#. module: fraternity
+#: model:ir.model.constraint,message:fraternity.constraint_fraternity_body_type_code_uniq
+msgid "The code of a body type must be unique in its order."
+msgstr "El código de un tipo de cuerpo tiene que ser único en su orden."
+
+#. module: fraternity
+#: model:ir.model.constraint,message:fraternity.constraint_fraternity_meeting_type_code_uniq
+msgid "The code of a meeting type must be unique in its order."
+msgstr "El código de un tipo de reunión tiene que ser único en su orden."
+
+#. module: fraternity
+#: model:ir.model.constraint,message:fraternity.constraint_fraternity_movement_type_code_uniq
+msgid "The code of a movement type must be unique in its order."
+msgstr "El código de un tipo de movimiento tiene que ser único en su orden."
+
+#. module: fraternity
+#: model:ir.model.constraint,message:fraternity.constraint_fraternity_office_code_uniq
+msgid "The code of an office must be unique in its order."
+msgstr "El código de un cargo tiene que ser único en su orden."
+
+#. module: fraternity
+#: model:ir.model.constraint,message:fraternity.constraint_fraternity_order_code_uniq
+msgid "The code of an order must be unique."
+msgstr "El código de una orden tiene que ser único."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_body.py:0
+msgid "The company of a body must be independent, not a branch."
+msgstr ""
+"La compañía de un cuerpo tiene que ser independiente, no una sucursal."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_body.py:0
+msgid "The company of a body with memberships cannot change."
+msgstr "No se puede cambiar la compañía de un cuerpo que tiene afiliaciones."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/res_partner.py:0
+msgid ""
+"The contact is shared with the other bodies of the member: write it in the "
+"membership."
+msgstr ""
+"El contacto se comparte con los demás cuerpos del miembro: escríbalo en la "
+"afiliación."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_member.py:0
+msgid "The contact of a member cannot be replaced."
+msgstr "El contacto de un miembro no se puede sustituir."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_member.py:0
+msgid ""
+"The contact of a member cannot be that of an internal user: offices use an "
+"access of their own."
+msgstr ""
+"El contacto de un miembro no puede ser el de un usuario interno: los cargos "
+"usan su propio acceso."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/res_partner.py:0
+msgid "The contact of a member cannot depend on another contact."
+msgstr "El contacto de un miembro no puede depender de otro contacto."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_degree_award.py:0
+msgid "The degree and the body must belong to the same order."
+msgstr "El grado y el cuerpo tienen que ser de la misma orden."
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_degree_rule__needs_registration
+msgid "The degree cannot be recorded until the candidate has a member number."
+msgstr ""
+"El grado no se puede registrar hasta que el candidato tenga matrícula."
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_degree_award_view_form
+msgid "The degree will be cancelled. Continue?"
+msgstr "El grado quedará anulado. ¿Continuar?"
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_access.py:0
+msgid ""
+"The holder of the office may not attend: install another officer first."
+msgstr ""
+"El titular del cargo no puede asistir: instale primero a otro oficial."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_office_term.py:0
+msgid "The installation has not taken place yet."
+msgstr "La instalación no se ha celebrado todavía."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_candidate.py:0
+msgid "The investigator must belong to the body."
+msgstr "El investigador tiene que pertenecer al cuerpo."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_candidate.py:0
+msgid "The jurisdiction gives the numbers: type in the one received."
+msgstr "La jurisdicción da las matrículas: escriba la que ha recibido."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/wizards/block.py:0
+msgid "The jurisdiction keeps the data until %s at least."
+msgstr "La jurisdicción conserva los datos hasta el %s como mínimo."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_movement.py:0
+msgid "The last day is before the first one."
+msgstr "El último día es anterior al primero."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_membership.py:0
+msgid "The leave or suspension is over: record the return or its extension."
+msgstr ""
+"La retirada temporal o la suspensión ha vencido: registre la vuelta o su "
+"prórroga."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/wizards/affiliate.py:0
+msgid "The member already belongs to this body."
+msgstr "El miembro ya pertenece a este cuerpo."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_membership.py:0
+msgid "The member already has another number in the order."
+msgstr "El miembro ya tiene otra matrícula en la orden."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_degree_award.py:0
+msgid "The member already has the degree “%s”."
+msgstr "El miembro ya tiene el grado «%s»."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/res_partner.py:0
+msgid ""
+"The member already uses the portal: only the member can change this email."
+msgstr "El miembro ya usa el portal: este correo solo lo puede cambiar él."
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_movement_type__bears_dues
+msgid "The member is charged dues after this movement."
+msgstr "Al miembro se le cobran cuotas después de este movimiento."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_degree_award.py:0
+msgid "The member is not active on that date."
+msgstr "El miembro no está activo en esa fecha."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_office_term.py:0
+msgid "The member is not active."
+msgstr "El miembro no está activo."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_member.py:0
+msgid "The member is shared with his other bodies: block the data instead."
+msgstr ""
+"El miembro se comparte con sus otros cuerpos: bloquee los datos en su lugar."
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_movement_type__keeps_portal
+msgid "The member keeps the portal after this movement."
+msgstr "El miembro conserva el portal después de este movimiento."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_membership.py:0
+#: code:addons/fraternity/models/fraternity_standing.py:0
+msgid "The member number %s is already in use."
+msgstr "La matrícula %s ya está en uso."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_degree_award.py:0
+#: code:addons/fraternity/models/fraternity_movement.py:0
+msgid "The member number is missing: it must be received before the ceremony."
+msgstr "Falta la matrícula: hay que recibirla antes de la ceremonia."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_membership.py:0
+msgid "The membership belongs to another body."
+msgstr "La afiliación pertenece a otro cuerpo."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_degree_award.py:0
+msgid "The minimum age is %s."
+msgstr "La edad mínima es %s."
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_candidate__wait_until
+msgid ""
+"The minimum data is kept until this day, to respect the wait before a new "
+"petition."
+msgstr ""
+"Los datos mínimos se conservan hasta este día, para respetar la espera antes"
+" de otra solicitud."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_membership.py:0
+msgid ""
+"The movement “%(type)s” of %(date)s would no longer be possible: cancel it "
+"first."
+msgstr ""
+"El movimiento «%(type)s» del %(date)s dejaría de ser posible: anúlelo "
+"primero."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_candidate.py:0
+msgid "The number cannot be typed in at this stage."
+msgstr "La matrícula no se puede escribir en esta etapa."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_office_term.py:0
+msgid "The office and the body must belong to the same order."
+msgstr "El cargo y el cuerpo tienen que ser de la misma orden."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_office_term.py:0
+msgid "The office requires the degree “%s”."
+msgstr "El cargo exige el grado «%s»."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_office_term.py:0
+msgid "The office “%s” does not exist in this type of body."
+msgstr "El cargo «%s» no existe en este tipo de cuerpo."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_access.py:0
+msgid "The office “%s” gives no access in Odoo."
+msgstr "El cargo «%s» no da acceso a Odoo."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_candidate.py:0
+msgid "The order has no movement type for admissions."
+msgstr "La orden no tiene ningún tipo de movimiento para las admisiones."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/wizards/block.py:0
+msgid ""
+"The person has also belonged to another body: ask the superior body to block"
+" the data."
+msgstr ""
+"La persona ha pertenecido también a otro cuerpo: pida al cuerpo superior que"
+" bloquee los datos."
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_office_term_view_form
+msgid ""
+"The planned term is over. The officer keeps the access until the successor "
+"is installed."
+msgstr ""
+"El mandato previsto ha vencido. El oficial conserva el acceso hasta que se "
+"instale al sucesor."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_degree_award.py:0
+msgid "The presiding officer must approve the degree first."
+msgstr "Primero tiene que aprobar el grado quien preside."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/base_guard.py:0
+#: code:addons/fraternity/models/mail_thread.py:0
+msgid "The record chosen does not exist or belongs to another body."
+msgstr "El registro elegido no existe o es de otro cuerpo."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_candidate.py:0
+msgid "The registration has not been authorized yet."
+msgstr "La inscripción todavía no está autorizada."
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_candidate_view_form
+msgid "The reports and the personal data will be deleted. Continue?"
+msgstr "Se borrarán los informes y los datos personales. ¿Continuar?"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_candidate_view_form
+msgid ""
+"The reports are deleted when the file is closed. Write only the result of "
+"the ballot, never the votes."
+msgstr ""
+"Los informes se borran al cerrar el expediente. Escriba solo el resultado de"
+" la votación, nunca los votos."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_candidate.py:0
+msgid "The sponsors must belong to the body."
+msgstr "Los padrinos tienen que pertenecer al cuerpo."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_standing.py:0
+msgid "The standing of a member only changes through a recorded movement."
+msgstr "La situación de un miembro solo cambia con un movimiento registrado."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_movement.py:0
+msgid ""
+"The standing of the member in the order does not allow it: ask the superior "
+"body."
+msgstr ""
+"La situación del miembro en la orden no lo permite: consulte al cuerpo "
+"superior."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_movement.py:0
+msgid ""
+"The standing of this member in the order has changed: review the membership."
+msgstr ""
+"La situación de este miembro en la orden ha cambiado: revise la afiliación."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_office_term.py:0
+msgid "The term of an officer is over: install the successor or extend it."
+msgstr ""
+"El mandato de un oficial ha vencido: instale al sucesor o prorróguelo."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_transfer.py:0
+msgid "The transfer can no longer be edited."
+msgstr "El traslado ya no se puede editar."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_movement.py:0
+msgid "The type of the movement belongs to another order."
+msgstr "El tipo del movimiento es de otra orden."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_mixins.py:0
+msgid "The unique identifier of a record cannot be changed."
+msgstr "El identificador único de un registro no se puede cambiar."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/res_users.py:0
+msgid "The user of an office works in one company only: “%s”."
+msgstr "El usuario de un cargo trabaja en una sola compañía: «%s»."
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_body_view_form
+msgid "The user will not be able to sign in. Continue?"
+msgstr "El usuario no podrá entrar. ¿Continuar?"
+
+#. module: fraternity
+#: model_terms:ir.actions.act_window,help:fraternity.fraternity_membership_action
+msgid "There are no members yet"
+msgstr "Todavía no hay miembros"
+
+#. module: fraternity
+#: model:ir.model.constraint,message:fraternity.constraint_fraternity_body_company_name_uniq
+msgid "There is already a body with this name and number."
+msgstr "Ya hay un cuerpo con este nombre y este número."
+
+#. module: fraternity
+#: model:ir.model.constraint,message:fraternity.constraint_fraternity_degree_rule_degree_uniq
+msgid "There is already a rule for this degree and body."
+msgstr "Ya hay una regla para este grado y este cuerpo."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_transfer.py:0
+msgid "There is no other active body with that number."
+msgstr "No hay otro cuerpo activo con ese número."
+
+#. module: fraternity
+#: model:ir.model.constraint,message:fraternity.constraint_fraternity_standing_member_order_uniq
+msgid "There is one standing per member and order."
+msgstr "Hay una sola situación por miembro y orden."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_mixins.py:0
+msgid "These fields only change through a recorded movement: %s"
+msgstr "Estos campos solo cambian con un movimiento registrado: %s"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.block_wizard_view_form
+msgid "This cannot be undone from here. Continue?"
+msgstr "Esto no se puede deshacer desde aquí. ¿Continuar?"
+
+#. module: fraternity
+#: model:ir.model.constraint,message:fraternity.constraint_fraternity_member_partner_uniq
+msgid "This contact already belongs to a member."
+msgstr "Este contacto ya es de un miembro."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_candidate.py:0
+msgid "This file is closed with its buttons, not deleted."
+msgstr "Este expediente se cierra con sus botones, no se borra."
+
+#. module: fraternity
+#: model:ir.model.constraint,message:fraternity.constraint_fraternity_body_uuid_uniq
+#: model:ir.model.constraint,message:fraternity.constraint_fraternity_candidate_uuid_uniq
+#: model:ir.model.constraint,message:fraternity.constraint_fraternity_degree_award_uuid_uniq
+#: model:ir.model.constraint,message:fraternity.constraint_fraternity_member_uuid_uniq
+#: model:ir.model.constraint,message:fraternity.constraint_fraternity_membership_uuid_uniq
+#: model:ir.model.constraint,message:fraternity.constraint_fraternity_movement_uuid_uniq
+#: model:ir.model.constraint,message:fraternity.constraint_fraternity_office_term_uuid_uniq
+#: model:ir.model.constraint,message:fraternity.constraint_fraternity_transfer_uuid_uniq
+#: model:ir.model.constraint,message:fraternity.constraint_fraternity_uuid_mixin_uuid_uniq
+msgid "This identifier is already in use."
+msgstr "Este identificador ya está en uso."
+
+#. module: fraternity
+#: model:ir.model.constraint,message:fraternity.constraint_fraternity_membership_member_body_uniq
+msgid ""
+"This member already has a membership in the body: record a movement in it."
+msgstr ""
+"Este miembro ya tiene una afiliación en el cuerpo: registre un movimiento en"
+" ella."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_membership.py:0
+msgid "This member already has a principal membership in the order."
+msgstr "Este miembro ya tiene una afiliación principal en la orden."
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_membership_view_form
+msgid ""
+"This member may not attend: ask the superior body before any other step."
+msgstr ""
+"Este miembro no puede asistir: consulte al cuerpo superior antes de "
+"cualquier otro paso."
+
+#. module: fraternity
+#: model:ir.model.constraint,message:fraternity.constraint_fraternity_movement_reverses_uniq
+msgid "This movement is already cancelled."
+msgstr "Este movimiento ya está anulado."
+
+#. module: fraternity
+#: model:ir.model.constraint,message:fraternity.constraint_fraternity_access_body_office_uniq
+msgid "This office already has an access in the body."
+msgstr "Este cargo ya tiene un acceso en el cuerpo."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_candidate.py:0
+msgid "This person may not ask again until %s."
+msgstr "Esta persona no puede volver a solicitarlo hasta el %s."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_candidate.py:0
+msgid "This step is not possible from the current stage."
+msgstr "Este paso no es posible desde la etapa actual."
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_body__superior_company_ids
+msgid ""
+"Those of the bodies it depends on: a superior body knows which ones it has."
+msgstr ""
+"Las de los cuerpos de los que depende: un cuerpo superior sabe cuáles tiene."
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_transfer__destination_id
+msgid "To"
+msgstr "Destino"
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_degree_award.py:0
+msgid ""
+"To go on, record the dispensation of %s, with its reason and its reference."
+msgstr ""
+"Para continuar, registre la dispensa de %s, con su motivo y su referencia."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_degree_award.py:0
+msgid "To go on, record the dispensation, with its reason and its reference."
+msgstr "Para continuar, registre la dispensa, con su motivo y su referencia."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/wizards/affiliate.py:0
+msgid "Too many attempts that did not match: try again in an hour."
+msgstr "Demasiados intentos sin coincidencia: pruebe dentro de una hora."
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree__track_id
+msgid "Track"
+msgstr "Recorrido"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_order_view_form
+msgid "Tracks"
+msgstr "Recorridos"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_fraternity_transfer
+msgid "Transfer"
+msgstr "Traslado"
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_transfer.py:0
+msgid "Transfer accepted by the destination."
+msgstr "Traslado aceptado por el destino."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_transfer.py:0
+msgid "Transfer of %s"
+msgstr "Traslado de %s"
+
+#. module: fraternity
+#: model:ir.actions.act_window,name:fraternity.fraternity_transfer_action
+#: model:ir.ui.menu,name:fraternity.menu_transfers
+msgid "Transfers"
+msgstr "Traslados"
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_access.py:0
+#: model:res.groups,name:fraternity.group_treasurer
+msgid "Treasurer"
+msgstr "Tesorero"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__type_id
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__type_id
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_body_view_search
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_movement_view_search
+msgid "Type"
+msgstr "Tipo"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_body__activity_exception_decoration
+#: model:ir.model.fields,help:fraternity.field_fraternity_candidate__activity_exception_decoration
+#: model:ir.model.fields,help:fraternity.field_fraternity_membership__activity_exception_decoration
+#: model:ir.model.fields,help:fraternity.field_fraternity_movement__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo de la actividad de excepción del registro."
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_body__member_number_mode__manual
+msgid "Typed in when it is received"
+msgstr "Se escribe cuando se recibe"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_candidate_report__favourable__no
+msgid "Unfavourable"
+msgstr "Desfavorable"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__uuid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__uuid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_award__uuid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__uuid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__uuid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__uuid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_office_term__uuid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_transfer__uuid
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_uuid_mixin__uuid
+msgid "Unique Identifier"
+msgstr "Identificador único"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree_award__unmet_requirements
+msgid "Unmet Requirements"
+msgstr "Requisitos sin cumplir"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__date_end
+msgid "Until"
+msgstr "Hasta"
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_access.py:0
+msgid "Use a mailbox of the body: this one belongs to a member."
+msgstr "Use un buzón del cuerpo: este es de un miembro."
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_res_users
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_access__user_id
+msgid "User"
+msgstr "Usuario"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_degree__user_ids
+msgid "Users Holding It"
+msgstr "Usuarios que lo tienen"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__rejected_months
+msgid "Wait After Rejection (months)"
+msgstr "Espera después de un rechazo (meses)"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__wait_until
+msgid "Wait Until"
+msgstr "Espera hasta"
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_movement_view_search
+msgid "Waiting"
+msgstr "A la espera"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_movement__state__waiting
+msgid "Waiting for authorization"
+msgstr "A la espera de autorización"
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_body__website_message_ids
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__website_message_ids
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_membership__website_message_ids
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_movement__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_body__website_message_ids
+#: model:ir.model.fields,help:fraternity.field_fraternity_candidate__website_message_ids
+#: model:ir.model.fields,help:fraternity.field_fraternity_membership__website_message_ids
+#: model:ir.model.fields,help:fraternity.field_fraternity_movement__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicación del sitio web"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_access__role
+#: model:ir.model.fields,help:fraternity.field_fraternity_office__access_role
+msgid "What the user of this office may do."
+msgstr "Lo que puede hacer el usuario de este cargo."
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_movement__authority
+#: model:ir.model.fields,help:fraternity.field_fraternity_movement_type__authority
+msgid "Who grants the authorization, for example the Grand Master."
+msgstr "Quién concede la autorización, por ejemplo el Gran Maestro."
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_degree_rule__dispensation_authority
+msgid "Who may dispense with the requirements."
+msgstr "Quién puede dispensar de los requisitos."
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.fraternity_candidate_view_form
+msgid "Withdraw"
+msgstr "Retirar"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_candidate__state__withdrawn
+msgid "Withdrawn"
+msgstr "Retirado"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_standing__state__unattached
+msgid "Without a body"
+msgstr "Sin cuerpo"
+
+#. module: fraternity
+#: model:ir.model.fields.selection,name:fraternity.selection__fraternity_access__state__draft
+msgid "Without a user"
+msgstr "Sin usuario"
+
+#. module: fraternity
+#: model:ir.model.fields,help:fraternity.field_fraternity_member__degree_history
+#: model:ir.model.fields,help:fraternity.field_fraternity_transfer__degree_history
+msgid "Without the body that conferred them."
+msgstr "Sin el cuerpo que los confirió."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_candidate.py:0
+msgid "Write the date of the admission."
+msgstr "Escriba la fecha de la admisión."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/res_partner.py:0
+msgid ""
+"Write the note in the membership: the contact is shared with the other "
+"bodies of the member."
+msgstr ""
+"Escriba la nota en la afiliación: el contacto se comparte con los demás "
+"cuerpos del miembro."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_movement.py:0
+msgid "Write the reason."
+msgstr "Escriba el motivo."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_movement.py:0
+msgid "Write until when it lasts: %s at the latest."
+msgstr "Escriba hasta cuándo dura: %s como máximo."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/ir_rule.py:0
+msgid "You are not allowed to access this record."
+msgstr "No tiene permiso para abrir este registro."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/mail_mail.py:0
+msgid "You have a new notice"
+msgstr "Tiene un aviso nuevo"
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/mail_mail.py:0
+msgid "You have a new notice. Sign in to read it."
+msgstr "Tiene un aviso nuevo. Entre para leerlo."
+
+#. module: fraternity
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_candidate__zip
+#: model:ir.model.fields,field_description:fraternity.field_fraternity_member__zip
+msgid "Zip"
+msgstr "Código postal"
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_movement.py:0
+msgid ""
+"“%(type)s” is not possible: on that date the membership is “%(state)s”."
+msgstr ""
+"«%(type)s» no es posible: en esa fecha la afiliación está en «%(state)s»."
