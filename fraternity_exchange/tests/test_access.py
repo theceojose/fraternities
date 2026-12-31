@@ -103,7 +103,8 @@ class TestMatrix(ExchangeCommon):
     def test_not_even_an_administrator(self):
         peer, _other = self._open_peer()
         admin = self.env.ref("base.user_admin")
-        rules = self.env["ir.rule"].with_user(admin).with_context(allowed_company_ids=(admin.company_ids | self.grand.company_id).ids)
+        admin.company_ids += self.grand.company_id
+        rules = self._as(self.env["ir.rule"], admin, all_companies=True)
         other = peer.key_id.copy({"fraternity_exchange": False})
         for operation in self.OPERATIONS.values():
             domain = rules._compute_domain("certificate.key", operation)
