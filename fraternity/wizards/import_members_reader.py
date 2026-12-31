@@ -168,6 +168,9 @@ def to_amount(env, value):
             return 0.0
         digits = re.sub(r"[\s€$£]", "", text)
         comma, point = digits.rfind(","), digits.rfind(".")
+        if re.fullmatch(r"-?\d{1,3},\d{3}", digits):
+            # One thousand or one unit: 1,234 was read as 1.23.
+            raise ValueError(env._("“%s” is not an amount: write it as 25,50.", text[:30]))
         if comma > point:
             digits = digits.replace(".", "").replace(",", ".")
         elif comma >= 0 or re.fullmatch(r"-?\d{1,3}(\.\d{3})+", digits):

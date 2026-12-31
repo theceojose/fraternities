@@ -15,6 +15,7 @@ from . import (
     test_replay,
     test_reset_password,
     test_transfer,
+    test_twins,
     test_visibility,
     test_wall,
 )
