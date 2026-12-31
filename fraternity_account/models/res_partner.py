@@ -59,6 +59,14 @@ class ResPartner(models.Model):
         self.env["payment.token"].sudo().with_context(active_test=False).search([("partner_id", "in", partners.ids)]).write(
             {"payment_details": False, "active": False}
         )
-        banks = self.env["res.partner.bank"].sudo().with_context(active_test=False).search([("partner_id", "in", partners.ids)])
-        (moves | payments.move_id).filtered(lambda move: move.partner_bank_id in banks).partner_bank_id = False
-        banks.unlink()
+        # Odoo archives a bank account instead of deleting it.
+        self.env.flush_all()
+        self.env.cr.execute(
+            """
+            UPDATE res_partner_bank
+               SET acc_number = 'X' || id, sanitized_acc_number = 'X' || id, acc_holder_name = NULL, active = FALSE
+             WHERE partner_id = ANY(%s)
+            """,
+            [partners.ids],
+        )
+        self.env.invalidate_all()

@@ -51,6 +51,7 @@ class FraternityCharityEntry(models.Model):
 
     def write(self, vals):
         if not self.env.su:
+            self.check_access("write")
             if {"state", "move_id"} & vals.keys():
                 raise AccessError(_("The entry is recorded with its button."))
             if vals and self.filtered(lambda entry: entry.state != "draft"):

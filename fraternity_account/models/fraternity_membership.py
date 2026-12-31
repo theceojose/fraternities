@@ -151,7 +151,7 @@ class FraternityMembership(models.Model):
                 ("company_id", "in", companies.ids),
                 ("is_reconciled", "=", False),
                 ("amount", ">", 0),
-                ("parent_state", "=", "posted"),
+                ("move_id.state", "=", "posted"),
             ]
         ):
             result[line.partner_id.id, line.company_id.id] += abs(line.amount_residual)
@@ -391,9 +391,11 @@ class FraternityMembership(models.Model):
             body = self.env["ir.qweb"].with_context(lang=partner.lang)._render(
                 "fraternity_account.dues_reminder", {"url": f"{membership.get_base_url()}/my/invoices"}
             )
+            sender = membership.body_id._get_officer_users("treasurer")[:1] or self.env.user
             # Without model or record: the headers of the email would name them.
             self.env["mail.mail"].sudo().create(
                 {
+                    "email_from": sender.email,
                     "subject": record.env._("You have a pending payment"),
                     "body_html": body,
                     "recipient_ids": [(4, partner.id)],

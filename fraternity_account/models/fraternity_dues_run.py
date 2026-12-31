@@ -81,6 +81,7 @@ class FraternityDuesRun(models.Model):
 
     def write(self, vals):
         if not self.env.su:
+            self.check_access("write")
             if "state" in vals:
                 raise AccessError(_("The dues are issued with their button."))
             if vals and self.filtered(lambda run: run.state != "draft"):

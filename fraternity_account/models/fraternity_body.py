@@ -49,6 +49,9 @@ class FraternityBody(models.Model):
             lines.payment_account_id = journal.default_account_id
         for payment_type in ("inbound", "outbound"):
             bank._assign_outsanding_account_to_payment_method_lines(payment_type, chart_template=company.chart_template)
+        # The mailboxes that Odoo invents for the journals carry the name of the
+        # company, and nobody uses them here.
+        env["account.journal"].search([("company_id", "=", company.id), ("alias_id", "!=", False)]).alias_id.alias_name = False
         if acc_number and not bank.bank_account_id:
             bank.set_bank_account(acc_number)
         treasury = env["fraternity.treasury"].create(
