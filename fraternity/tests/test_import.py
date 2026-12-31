@@ -300,6 +300,21 @@ class TestImport(ImportCommon):
                 {"body_id": self.lodge_a.id, "name": "x", "type_id": self.env.ref("fraternity.movement_type_initial").id}
             )
 
+    def test_the_forms_open(self):
+        form = Form(self._as(self.env["fraternity.import.wizard"], self.user_secretary_a))
+        self.assertEqual(form.body_id, self.lodge_a)
+        form.file = base64.b64encode(self._csv([self._row()])).decode()
+        wizard = form.save()
+        wizard.filename = "list.csv"  # the web client writes it with the file
+        wizard.action_check()
+        self.assertEqual(Form(wizard).load_count, 1)
+        movement = Form(
+            self._as(self.env["fraternity.movement"], self.user_secretary_a).with_context(
+                default_membership_id=self._membership(self.novice_a, self.lodge_a).id
+            )
+        )
+        self.assertNotIn(self.env.ref("fraternity.movement_type_initial"), movement.available_type_ids)
+
     # One person ------------------------------------------------------------
 
     def _form(self, user=None, **values):
