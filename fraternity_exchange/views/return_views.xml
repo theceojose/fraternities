@@ -11,6 +11,8 @@
             </button>
             <xpath expr="//field[@name='sent_date']" position="after"><field name="exchange_state" invisible="not exchange_state"/><field name="from_outside" invisible="not from_outside"/></xpath>
             <xpath expr="//sheet" position="before">
+                <field name="check_pending" invisible="1"/>
+                <div class="alert alert-info" role="alert" invisible="not check_pending or state != 'sent'">It has just arrived: in a moment it will be compared with the register, or press “Check Again”.</div>
                 <div class="alert alert-warning" role="alert" invisible="not register_note or state != 'sent'"><field name="register_note" readonly="1"/></div>
                 <div class="alert alert-info" role="alert" invisible="state != 'queued'">Pending: the superior body has not acknowledged it yet. It will be tried again by itself.</div>
             </xpath>

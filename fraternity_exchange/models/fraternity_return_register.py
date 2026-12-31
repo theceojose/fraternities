@@ -1,12 +1,20 @@
 """What a return from outside changes in the register of the superior body."""
 
+import logging
+
+from psycopg2 import IntegrityError
+
 from odoo import SUPERUSER_ID, _, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.tools import mute_logger
 
 from odoo.addons.fraternity.models.fraternity_movement import ALLOWED_FROM
 from odoo.addons.fraternity.wizards.import_members_reader import plain
 
 from ..envelope import canonical, digest
+
+
+_logger = logging.getLogger(__name__)
 
 
 class CheckOnly(Exception):
@@ -17,6 +25,7 @@ class FraternityReturn(models.Model):
     _inherit = "fraternity.return"
 
     register_note = fields.Text(string="Found by the Check", readonly=True, copy=False)
+    check_pending = fields.Boolean(readonly=True, copy=False, index=True, help="It has just arrived: the check runs in a moment.")
 
     # Checking and accepting ------------------------------------------------------
 
@@ -24,9 +33,17 @@ class FraternityReturn(models.Model):
     def _from_payload(self, payload, body):
         record = super()._from_payload(payload, body)
         if not record.from_outside:
-            record.from_outside = True
-            record._check_register()
+            # The check takes time: whoever sends the return does not wait for it.
+            record.write({"from_outside": True, "check_pending": True})
+            self.env.ref("fraternity_exchange.ir_cron_check").sudo()._trigger()
         return record
+
+    @api.model
+    def _cron_check(self):
+        pending = self.sudo().search([("check_pending", "=", True), ("state", "=", "sent")], order="id")
+        for index, record in enumerate(pending, start=1):
+            record._check_register()
+            self.env["ir.cron"]._commit_progress(1, remaining=len(pending) - index)
 
     def action_check_register(self):
         """Look again, for example after granting a request."""
@@ -51,7 +68,9 @@ class FraternityReturn(models.Model):
             record.line_ids.write({"error": False})
             for line, problem in problems.items():
                 line.error = problem
-            record.register_note = record._compare_with_register() if record.type == "annual" else False
+            record.write(
+                {"check_pending": False, "register_note": record._compare_with_register() if record.type == "annual" else False}
+            )
 
     def _after_answer(self):
         result = super()._after_answer()
@@ -87,18 +106,22 @@ class FraternityReturn(models.Model):
             if not apply:
                 continue
             try:
-                with self.env.cr.savepoint():
+                with mute_logger("odoo.sql_db"), self.env.cr.savepoint():
                     apply(line, line.data)
             except (UserError, AccessError) as error:
                 problems[line.with_env(self.env)] = str(error)
+            except IntegrityError as error:
+                _logger.info("Line %s of a return does not fit in the register: %s", line.id, error)
+                problems[line.with_env(self.env)] = _("It contradicts something that is already in the register.")
         return problems
 
     # Members ------------------------------------------------------------------------
 
     def _find_membership(self, data):
-        return self.env["fraternity.membership"].with_context(active_test=False).search(
-            [("uuid", "=", data["membership_uuid"]), ("body_id", "=", self.body_id.id)]
-        )
+        membership = self.env["fraternity.membership"].with_context(active_test=False).search([("uuid", "=", data["membership_uuid"])])
+        if membership and membership.body_id != self.body_id:
+            raise UserError(_("The identifier is already in use."))
+        return membership
 
     def _get_membership(self, data):
         membership = self._find_membership(data)
@@ -164,7 +187,11 @@ class FraternityReturn(models.Model):
 
     def _apply_movement(self, line, data):
         Movement = self.env["fraternity.movement"]
-        if Movement.search_count([("uuid", "=", data["uuid"]), ("body_id", "=", self.body_id.id)], limit=1):
+        known = Movement.search([("uuid", "=", data["uuid"])])
+        if known and known.body_id != self.body_id:
+            raise UserError(_("The identifier is already in use."))
+        if known:
+            line.write({"movement_id": known.id, "membership_id": known.membership_id.id})
             return
         if data.get("reverses"):
             movement = Movement.search([("uuid", "=", data["reverses"]), ("body_id", "=", self.body_id.id)])

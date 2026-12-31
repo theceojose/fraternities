@@ -32,7 +32,10 @@ class TestImport(ExchangeCommon):
 
     def _load(self, *args, **kwargs):
         action = self._wizard(*args, **kwargs).action_import()
-        return self.env[action["res_model"]].search(action["domain"])
+        records = self.env[action["res_model"]].search(action["domain"])
+        if records._name == "fraternity.return":
+            records._check_register()
+        return records
 
     ROWS = [
         ["Gema Sur Paz", "8001", "Initial load: active", "15/01/2020"],

@@ -181,7 +181,9 @@ def main():
         return record
 
     def received():
-        return grand.one("fraternity.return", [("state", "=", "sent")], "revision", "line_ids", "type")
+        arrived = grand.one("fraternity.return", [("state", "=", "sent")])["id"]
+        grand.press("fraternity.return", arrived, "action_check_register")  # the cron does it in a moment
+        return grand.call("fraternity.return", "read", [arrived], ["revision", "register_note"])[0]
 
     # Pairing ----------------------------------------------------------------------
     body = grand.one("fraternity.body", [("number", "=", "12")])["id"]
@@ -303,7 +305,7 @@ def main():
     same(grand.sql("SELECT count(*) FROM fraternity_office_term WHERE state = 'active'"), "3", "the roll of officers is in the register")
     exchange()
     annual = declare("annual", date_from=str(TODAY.replace(month=1, day=1)))
-    arrived = grand.one("fraternity.return", [("state", "=", "sent")], "register_note")
+    arrived = received()
     same(arrived["register_note"], False, "the annual return agrees with the register")
     grand.press("fraternity.return", arrived["id"], "action_accept")
     exchange()
@@ -405,6 +407,11 @@ def main():
         verdict = json.loads(json.loads(answer)["document"])["payload"]["answer"]["state"]
         same((status, verdict), (200, "rejected"), f"rejected and signed: {name}")
     same(grand.register(), before, "none of them changes the register")
+    facts = grand.sql("SELECT count(*), max(id) FROM fraternity_movement")
+    status, answer = Middle.deliver(json.dumps(letters["a movement twice"]).encode(), grand.port)
+    same(status, 200, "facts that were already declared, in another return")
+    grand.press("fraternity.return", received()["id"], "action_accept")
+    same(grand.sql("SELECT count(*), max(id) FROM fraternity_movement"), facts, "are not recorded again")
     kept = int(grand.sql("SELECT count(*) FROM fraternity_exchange_message WHERE direction = 'in' AND state = 'rejected'"))
     check(kept >= 9, f"{kept} refusals are recorded")
     for name, raw in (("not JSON", b"x" * 100), ("a list", b"[]"), ("deep", b"[" * 100000), ("no fields", b"{}")):

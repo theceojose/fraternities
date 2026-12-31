@@ -441,7 +441,8 @@ class FraternityPeer(models.Model):
         for answer in payload["answers"]:
             for message in messages.filtered(lambda m, answer=answer: m.uuid == answer["uuid"]):
                 message._register_answer(answer)
-        self._collect()
+        if not self._pending("out"):
+            self._collect()
         letters, size, waiting = [], 0, self._pending("out")
         for message in waiting:
             size += len(message.content)

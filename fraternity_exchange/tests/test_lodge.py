@@ -111,6 +111,17 @@ class TestLodge(ExchangeCommon):
         self.assertIn("Name of the person", self.peer.sent_fields)
         self.assertNotIn("Amount per member", self.peer.sent_fields)
 
+    def test_the_crons(self):
+        record = self._send_return("officers")
+        with self.enter_registry_test_mode():
+            self.env.ref("fraternity_exchange.ir_cron_exchange").method_direct_trigger()
+            self.assertEqual(record.state, "sent")
+            peer, _other = self._open_peer()
+            received = self.env["fraternity.return"]._from_payload(self._return_payload("officers"), peer.body_id)
+            self.assertTrue(received.check_pending)
+            self.env.ref("fraternity_exchange.ir_cron_check").method_direct_trigger()
+            self.assertFalse(received.check_pending)
+
     # Arriving ----------------------------------------------------------------------------------
 
     def _down(self, kind, payload, **options):

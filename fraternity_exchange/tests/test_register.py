@@ -24,7 +24,11 @@ class TestRegister(ExchangeCommon):
             names[name].append(line)
         payload = self._return_payload(kind, **names, **values)
         self.env["fraternity.exchange.registry"]._validate("return", payload)
-        return self.env["fraternity.return"]._from_payload(payload, body or self.lodge_c)
+        record = self.env["fraternity.return"]._from_payload(payload, body or self.lodge_c)
+        self.assertTrue(record.check_pending)
+        record._check_register()
+        self.assertFalse(record.check_pending)
+        return record
 
     def _load(self):
         record = self._receive(
@@ -126,6 +130,22 @@ class TestRegister(ExchangeCommon):
         for text, line in cases.items():
             record = self._receive(("movement", line))
             self.assertIn(text, record.line_ids.error or "", text)
+
+    def test_identifiers_of_somebody_else(self):
+        """They are not guessed, and even so they open nothing."""
+        self._load()
+        membership = self._membership(self.master_a, self.lodge_a)
+        award, movement = self.master_a.award_ids[0], membership.movement_ids[0]
+        ours = {"membership_uuid": membership.uuid, "member_uuid": self.master_a.uuid}
+        record = self._receive(
+            ("movement", self._movement_line({**self.gema, **ours})),
+            ("movement", self._movement_line(self.gema, "resignation", str(self.day), uuid=movement.uuid)),
+            ("movement", self._movement_line(self.gema, "cancellation", str(self.day), reverses=movement.uuid)),
+            ("degree", self._degree_line(self.gema, self.degree_1, uuid=award.uuid, cancelled=True)),
+            ("degree", self._degree_line({**self.gema, **ours}, self.degree_study)),
+        )
+        self.assertEqual(len(record.line_ids.filtered("error")), 5, record.line_ids.mapped("error"))
+        self.assertEqual((award.state, movement.state, membership.state), ("done", "done", "active"))
 
     def test_a_cancelled_movement(self):
         self._load()

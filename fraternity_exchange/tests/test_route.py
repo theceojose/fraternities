@@ -181,7 +181,8 @@ class TestRoute(ExchangeCommon, HttpCase):
         person = {**self._person("1001", member.name), "membership_uuid": membership.uuid, "member_uuid": member.uuid}
         self._deliver(other, "return", self._return_payload(movement=[self._movement_line(person, "resignation", str(self.day))]))
         record = self.env["fraternity.return"].search([("body_id", "=", self.lodge_c.id)])
-        self.assertIn("not a member of the body", record.line_ids.error)
+        record._check_register()
+        self.assertIn("identifier is already in use", record.line_ids.error)
         self.assertEqual(membership.state, "active")
 
     def test_poll_delivers_and_repeats_until_acknowledged(self):
@@ -248,6 +249,11 @@ class TestRoute(ExchangeCommon, HttpCase):
         for field in ("content", "pem_key"):
             with self.assertRaises(AccessError):
                 key.with_user(admin).with_context(allowed_company_ids=(admin.company_ids | key.company_id).ids).read([field])
+        files = self.env["ir.attachment"].sudo().search([("res_model", "=", key._name), ("res_id", "=", key.id), ("res_field", "!=", False)])
+        self.assertTrue(files)
+        for file in files:
+            with self.assertRaises(AccessError):
+                file.with_user(admin).with_context(allowed_company_ids=(admin.company_ids | key.company_id).ids).read(["raw"])
         for user in (admin, self.user_grand):
             for field in ("key_id", "code_hash", "remote_key", "local_uuid", "remote_uuid"):
                 with self.assertRaises(AccessError):

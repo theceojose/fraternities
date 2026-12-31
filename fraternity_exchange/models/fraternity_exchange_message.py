@@ -3,9 +3,12 @@ import uuid
 
 from dateutil.relativedelta import relativedelta
 
+from psycopg2 import IntegrityError
+
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.orm.models import NO_ACCESS
+from odoo.tools import mute_logger
 
 from ..envelope import MAX_CONTENT, build, canonical, digest, load
 
@@ -200,12 +203,15 @@ class FraternityExchangeMessage(models.Model):
         else:
             message = Message.create({**values, "peer_id": peer.id, "direction": "in", "uuid": data["uuid"]})
         try:
-            with self.env.cr.savepoint():
+            with mute_logger("odoo.sql_db"), self.env.cr.savepoint():
                 peer._dispatch(data["type"], data["payload"])
         except (UserError, AccessError) as error:
             # Written for a person: the other body corrects it and sends it again.
             _logger.info("Exchange: document %s of peer %s rejected: %s", data["uuid"], peer.id, error)
             message.write({"state": "rejected", "error": str(error), "date_done": False})
+        except IntegrityError as error:
+            _logger.warning("Exchange: document %s of peer %s does not fit: %s", data["uuid"], peer.id, error)
+            message.write({"state": "rejected", "error": _("It contradicts something that is already here."), "date_done": False})
         else:
             message.write({"state": "acknowledged", "error": False, "date_done": fields.Datetime.now()})
         return message._get_answer()
@@ -239,6 +245,8 @@ class FraternityExchangeMessage(models.Model):
 
     @api.autovacuum
     def _gc_refused(self):
-        """What was refused stays three months."""
+        """What was refused stays three months, and the content not longer."""
         limit = fields.Datetime.now() - relativedelta(months=3)
-        self.sudo().search([("type", "=", "refused"), ("create_date", "<", limit)]).unlink()
+        old = self.sudo().search([("create_date", "<", limit), ("state", "in", ("rejected", "failed"))])
+        old.filtered(lambda m: m.type == "refused").unlink()
+        old.exists().filtered("content").write({"content": False})

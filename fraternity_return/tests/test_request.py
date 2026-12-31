@@ -267,3 +267,11 @@ class TestRequest(ReturnCommon):
         domain = [("res_model", "=", "fraternity.body"), ("res_id", "=", self.grand.id)]
         self.assertTrue(self._as(self.env["mail.activity"], user).search(domain))
         self.assertFalse(self._as(self.env["mail.activity"], self.user_secretary_a).search(domain))
+        with self.assertRaises(AccessError):
+            self._rpc(self.user_secretary_a, "mail.activity", "read", self.grand.activity_ids.ids, ["summary"])
+
+    def test_everybody_reads_only_the_answers_he_is_writing(self):
+        request = self._ask(self._create_candidate(self.lodge_a))
+        wizard = self._as(self.env["fraternity.request.answer.wizard"], self.user_grand).create({"request_id": request.id, "note": "Mine"})
+        with self.assertRaises(AccessError):
+            self._rpc(self.user_secretary_a, wizard._name, "read", wizard.ids, ["note"])
