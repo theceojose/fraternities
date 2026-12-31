@@ -24,7 +24,7 @@
                     <tr><td>Pending at the start</td><td class="text-end"><span t-out="data['members']['opening']" t-options="money"/></td></tr>
                     <tr><td>Invoiced in the period</td><td class="text-end"><span t-out="data['members']['issued']" t-options="money"/></td></tr>
                     <tr><td>Given back with credit notes</td><td class="text-end"><span t-out="-data['members']['credited']" t-options="money"/></td></tr>
-                    <tr><td>Collected</td><td class="text-end"><span t-out="-data['members']['collected']" t-options="money"/></td></tr>
+                    <tr><td>Payments received</td><td class="text-end"><span t-out="-data['members']['collected']" t-options="money"/></td></tr>
                     <tr class="fw-bold"><td>Pending at the end</td><td class="text-end"><span t-out="data['members']['pending']" t-options="money"/></td></tr>
                 </tbody>
             </table>

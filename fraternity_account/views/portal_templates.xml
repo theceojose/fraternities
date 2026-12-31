@@ -20,7 +20,7 @@
     </template>
     <template id="portal_my_invoices" name="Invoices: whose they are" inherit_id="account.portal_my_invoices">
         <xpath expr="//th[@name='invoice_number']" position="after">
-            <th t-if="invoices and len({data['invoice'].company_id.id for data in invoices}) > 1" name="invoice_body">From</th>
+            <th t-if="invoices and len({data['invoice'].company_id.id for data in invoices}) > 1" name="invoice_body">Issuer</th>
         </xpath>
         <xpath expr="//t[@t-foreach='invoices']/tr/td[1]" position="after">
             <td t-if="len({data['invoice'].company_id.id for data in invoices}) > 1" t-out="invoice.company_id.sudo().name"/>

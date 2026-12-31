@@ -24,7 +24,7 @@ class FraternityDuesCharge(models.Model):
     payee = fields.Selection(related="plan_id.payee", store=True)
     month = fields.Date(required=True, help="First day of the month.")
     amount = fields.Monetary(required=True)
-    run_id = fields.Many2one("fraternity.dues.run", string="Issue", ondelete="cascade", index=True)
+    run_id = fields.Many2one("fraternity.dues.run", string="Batch", ondelete="cascade", index=True)
     invoice_line_id = fields.Many2one("account.move.line", ondelete="restrict", index=True)
     move_id = fields.Many2one(related="invoice_line_id.move_id", string="Invoice", store=True, index=True)
     credit_move_id = fields.Many2one("account.move", string="Credit Note", ondelete="restrict", index=True)
