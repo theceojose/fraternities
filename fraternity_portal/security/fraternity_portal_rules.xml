@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_portal_summary_own" model="ir.rule">
+        <field name="name">Portal summaries: own ones</field>
+        <field name="model_id" ref="model_fraternity_portal_summary"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+    </record>
+    <record id="rule_propose_email_own" model="ir.rule">
+        <field name="name">Email proposals: own ones</field>
+        <field name="model_id" ref="model_fraternity_propose_email_wizard"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <!--
+    The portal user is shared by the bodies of the member. Odoo shows it to
+    every internal user of any of its companies, with its main company, who
+    created it and the last sign-in, and that tells about the other bodies.
+    -->
+    <record id="rule_user_share_hidden" model="ir.rule">
+        <field name="name">Portal users: only for whoever manages users</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="domain_force">[(1, '=', 1)] if user.has_group('base.group_erp_manager') else ['|', ('share', '=', False), ('id', '=', user.id)]</field>
+    </record>
+</odoo>

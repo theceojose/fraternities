@@ -1,0 +1,756 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* fraternity_portal
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 09:49+0000\n"
+"PO-Revision-Date: 2026-12-31 09:49+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/models/fraternity_membership.py:0
+msgid ""
+"%s: the invitation could not be sent. Check the mail server and send it "
+"again."
+msgstr ""
+"%s: no se pudo enviar la invitación. Revise el servidor de correo y envíela "
+"de nuevo."
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_email
+msgid ""
+". To accept it, write your password below and send the form. If it is not "
+"yours, discard it."
+msgstr ""
+". Para aceptarlo, escriba abajo su contraseña y envíe el formulario. Si no "
+"es suyo, descártelo."
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_email_confirm
+msgid ". We will tell the previous address."
+msgstr ". Avisaremos a la dirección anterior."
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.propose_email_view_form
+msgid ""
+"A member who signs in with the current address has to accept the new one in "
+"the portal. Until then the current address stays."
+msgstr ""
+"Si el miembro ya entra con la dirección actual, tiene que aceptar la nueva "
+"en el portal. Hasta entonces se mantiene la actual."
+
+#. module: fraternity_portal
+#: model:ir.model.fields.selection,name:fraternity_portal.selection__fraternity_body__portal_member_states__leave
+msgid "Active members and those on leave"
+msgstr "Miembros activos y en retirada temporal"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_fraternity
+msgid "All your bodies see these data."
+msgstr "Todas sus logias ven estos datos."
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/models/res_partner.py:0
+msgid ""
+"An access has been opened for you. Choose your password to enter. The link "
+"expires in a few days."
+msgstr ""
+"Se le ha abierto un acceso. Elija su contraseña para entrar. El enlace "
+"caduca en unos días."
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/models/res_partner.py:0
+msgid "An access has been opened for you. Sign in with your usual password."
+msgstr "Se le ha abierto un acceso. Entre con su contraseña de siempre."
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/controllers/portal.py:0
+msgid "Ask your secretary to correct the name."
+msgstr "Pida a su secretario que corrija el nombre."
+
+#. module: fraternity_portal
+#: model:ir.model,name:fraternity_portal.model_fraternity_body
+msgid "Body"
+msgstr "Cuerpo"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_email_confirm
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.propose_email_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.fraternity_membership_view_form
+msgid "Cancel Card"
+msgstr "Anular carnet"
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/controllers/portal.py:0
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_card
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_fraternity
+msgid "Card"
+msgstr "Carnet"
+
+#. module: fraternity_portal
+#: model:ir.actions.act_window,name:fraternity_portal.propose_email_action
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.fraternity_membership_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.propose_email_view_form
+msgid "Change Email"
+msgstr "Cambiar correo"
+
+#. module: fraternity_portal
+#: model:ir.model,name:fraternity_portal.model_fraternity_propose_email_wizard
+msgid "Change the Email of a Member"
+msgstr "Cambiar el correo de un miembro"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.address_form_fields
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_fraternity
+msgid "Change the email address"
+msgstr "Cambiar el correo"
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/models/res_users.py:0
+msgid "Change your email address in its page of the portal."
+msgstr "Cambie su correo en su página del portal."
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_card_check
+msgid "Check of a card"
+msgstr "Comprobación de un carnet"
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/models/res_partner.py:0
+msgid "Choose the password"
+msgstr "Elegir la contraseña"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_summary_view_form
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.fraternity_membership_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.fraternity_membership_view_list
+msgid "Close Portal"
+msgstr "Quitar portal"
+
+#. module: fraternity_portal
+#: model:ir.model.fields,field_description:fraternity_portal.field_fraternity_membership__portal_token
+msgid "Code of the Card"
+msgstr "Código del carnet"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_card
+msgid "Code of the card"
+msgstr "Código del carnet"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.fraternity_body_view_form
+msgid ""
+"Conditions for the members of this body and of those below it. Left empty, "
+"each body decides who uses the portal. They are checked when the portal of a"
+" member is opened and when the membership changes."
+msgstr ""
+"Condiciones para los miembros de este cuerpo y de los que dependen de él. Si"
+" se dejan vacías, cada cuerpo decide quién usa el portal. Se comprueban al "
+"activar el portal de un miembro y cuando cambia su afiliación."
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_email_confirm
+msgid "Confirm"
+msgstr "Confirmar"
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/models/res_partner.py:0
+msgid "Confirm the address"
+msgstr "Confirmar la dirección"
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/models/res_partner.py:0
+msgid "Confirm your email address"
+msgstr "Confirme su correo"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_email_confirm
+msgid "Confirm your new address"
+msgstr "Confirme su nueva dirección"
+
+#. module: fraternity_portal
+#: model:ir.model,name:fraternity_portal.model_res_partner
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_fraternity
+msgid "Contact data"
+msgstr "Datos de contacto"
+
+#. module: fraternity_portal
+#: model:ir.model.fields,field_description:fraternity_portal.field_fraternity_portal_summary__create_uid
+#: model:ir.model.fields,field_description:fraternity_portal.field_fraternity_propose_email_wizard__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: fraternity_portal
+#: model:ir.model.fields,field_description:fraternity_portal.field_fraternity_portal_summary__create_date
+#: model:ir.model.fields,field_description:fraternity_portal.field_fraternity_propose_email_wizard__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_fraternity
+msgid "Degrees"
+msgstr "Grados"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_email
+msgid "Discard"
+msgstr "Descartar"
+
+#. module: fraternity_portal
+#: model:ir.model.fields,field_description:fraternity_portal.field_fraternity_body__display_name
+#: model:ir.model.fields,field_description:fraternity_portal.field_fraternity_membership__display_name
+#: model:ir.model.fields,field_description:fraternity_portal.field_fraternity_portal_summary__display_name
+#: model:ir.model.fields,field_description:fraternity_portal.field_fraternity_propose_email_wizard__display_name
+#: model:ir.model.fields,field_description:fraternity_portal.field_res_partner__display_name
+#: model:ir.model.fields,field_description:fraternity_portal.field_res_users__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_fraternity
+msgid "Edit"
+msgstr "Editar"
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/controllers/portal.py:0
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_email_confirm
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_email
+msgid "Email address"
+msgstr "Correo electrónico"
+
+#. module: fraternity_portal
+#: model:ir.model.fields,help:fraternity_portal.field_fraternity_body__portal_member_states
+#: model:ir.model.fields,help:fraternity_portal.field_fraternity_body__portal_min_degree_id
+msgid "Empty: each body decides."
+msgstr "Vacío: cada cuerpo decide."
+
+#. module: fraternity_portal
+#: model:ir.model.fields,field_description:fraternity_portal.field_res_users__fraternity_needs_password
+msgid "Password Not Chosen Yet"
+msgstr "Pendiente de elegir contraseña"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_email_confirm
+msgid "From now on you will sign in with"
+msgstr "A partir de ahora entrará con"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_card
+msgid "Get a new code"
+msgstr "Pedir un código nuevo"
+
+#. module: fraternity_portal
+#: model:ir.model.fields,field_description:fraternity_portal.field_fraternity_membership__has_portal_card
+msgid "Has a Card"
+msgstr "Tiene carnet"
+
+#. module: fraternity_portal
+#: model:ir.model.fields,field_description:fraternity_portal.field_fraternity_body__id
+#: model:ir.model.fields,field_description:fraternity_portal.field_fraternity_membership__id
+#: model:ir.model.fields,field_description:fraternity_portal.field_fraternity_portal_summary__id
+#: model:ir.model.fields,field_description:fraternity_portal.field_fraternity_propose_email_wizard__id
+#: model:ir.model.fields,field_description:fraternity_portal.field_res_partner__id
+#: model:ir.model.fields,field_description:fraternity_portal.field_res_users__id
+msgid "ID"
+msgstr "ID"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_email
+msgid ""
+"If the address can be used, it will receive a message with a link that is "
+"valid for 24 hours. Open it in this device, or sign in first in the other "
+"one."
+msgstr ""
+"Si la dirección se puede usar, recibirá un mensaje con un enlace que vale 24"
+" horas. Ábralo en este dispositivo o, si usa otro, inicie sesión antes en "
+"él."
+
+#. module: fraternity_portal
+#: model:ir.model.fields.selection,name:fraternity_portal.selection__fraternity_membership__portal_state__active
+msgid "In use"
+msgstr "En uso"
+
+#. module: fraternity_portal
+#: model:ir.model.fields.selection,name:fraternity_portal.selection__fraternity_membership__portal_state__invited
+msgid "Invited"
+msgstr "Invitado"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.fraternity_membership_view_search
+msgid "Invited to the Portal"
+msgstr "Invitados al portal"
+
+#. module: fraternity_portal
+#: model:ir.model.fields,help:fraternity_portal.field_fraternity_membership__portal_state
+msgid ""
+"Invited: the member has not entered yet since this body opened the portal."
+msgstr ""
+"Invitado: el miembro aún no ha entrado desde que este cuerpo le activó el "
+"portal."
+
+#. module: fraternity_portal
+#: model:ir.model.fields,field_description:fraternity_portal.field_fraternity_portal_summary__write_uid
+#: model:ir.model.fields,field_description:fraternity_portal.field_fraternity_propose_email_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: fraternity_portal
+#: model:ir.model.fields,field_description:fraternity_portal.field_fraternity_portal_summary__write_date
+#: model:ir.model.fields,field_description:fraternity_portal.field_fraternity_propose_email_wizard__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_card_check
+msgid "May attend"
+msgstr "Puede asistir"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_card_check
+msgid "May not attend"
+msgstr "No puede asistir"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_card_check
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_card
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_fraternity
+msgid "Member number"
+msgstr "Matrícula"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_fraternity
+msgid "Member since"
+msgstr "Miembro desde"
+
+#. module: fraternity_portal
+#: model:ir.model,name:fraternity_portal.model_fraternity_membership
+#: model:ir.model.fields,field_description:fraternity_portal.field_fraternity_propose_email_wizard__membership_id
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_fraternity
+msgid "Membership"
+msgstr "Afiliación"
+
+#. module: fraternity_portal
+#: model:ir.model.fields,field_description:fraternity_portal.field_fraternity_body__portal_min_degree_id
+msgid "Minimum Degree for the Portal"
+msgstr "Grado mínimo para el portal"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_breadcrumbs
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_home
+msgid "My membership"
+msgstr "Mi afiliación"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.fraternity_membership_view_form
+msgid "New Card Code"
+msgstr "Nuevo código del carnet"
+
+#. module: fraternity_portal
+#: model:ir.model.fields,field_description:fraternity_portal.field_fraternity_propose_email_wizard__email
+msgid "New Email"
+msgstr "Correo nuevo"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_email
+msgid "New address"
+msgstr "Dirección nueva"
+
+#. module: fraternity_portal
+#: model:ir.model.fields,field_description:fraternity_portal.field_fraternity_portal_summary__problems
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_summary_view_form
+msgid "Not Opened, or Not Told"
+msgstr "No activados o sin avisar"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_fraternity
+msgid "Offices"
+msgstr "Cargos"
+
+#. module: fraternity_portal
+#: model:ir.model.fields.selection,name:fraternity_portal.selection__fraternity_body__portal_member_states__active
+msgid "Only active members"
+msgstr "Solo miembros activos"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_card
+msgid "Only an officer can read this code."
+msgstr "Solo un oficial puede leer este código."
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.fraternity_membership_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.fraternity_membership_view_list
+msgid "Open Portal"
+msgstr "Activar portal"
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/models/fraternity_membership.py:0
+msgid "Open the portal of the member first."
+msgstr "Primero active el portal del miembro."
+
+#. module: fraternity_portal
+#: model:ir.model.fields,field_description:fraternity_portal.field_fraternity_portal_summary__opened
+msgid "Opened"
+msgstr "Activados"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_card
+msgid "Photo"
+msgstr "Foto"
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/models/fraternity_membership.py:0
+#: model:ir.model.fields,field_description:fraternity_portal.field_fraternity_membership__portal_state
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.fraternity_body_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.fraternity_membership_view_form
+msgid "Portal"
+msgstr "Portal"
+
+#. module: fraternity_portal
+#: model:ir.model,name:fraternity_portal.model_fraternity_portal_summary
+msgid "Portal Summary"
+msgstr "Resumen del portal"
+
+#. module: fraternity_portal
+#: model:ir.model.fields,field_description:fraternity_portal.field_fraternity_membership__portal_proposed_email
+msgid "Proposed Email"
+msgstr "Correo propuesto"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_fraternity
+msgid "Protect your access with two-step sign-in."
+msgstr "Proteja su acceso con la verificación en dos pasos."
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_fraternity
+msgid "Review it"
+msgstr "Revisarlo"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.fraternity_membership_view_form
+msgid "Send Invitation Again"
+msgstr "Enviar otra vez la invitación"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_email
+msgid "Send the confirmation"
+msgstr "Enviar la confirmación"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_fraternity
+msgid "Show it when you visit another body"
+msgstr "Enséñelo cuando visite otra logia"
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/models/res_partner.py:0
+msgid "Sign in"
+msgstr "Iniciar sesión"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_fraternity
+msgid "Situation"
+msgstr "Estado"
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/models/res_partner.py:0
+msgid ""
+"Somebody asked to use this address to sign in. If it was you, confirm it "
+"within 24 hours. If it was not you, ignore this message."
+msgstr ""
+"Alguien ha pedido usar esta dirección para iniciar sesión. Si ha sido usted,"
+" confírmelo antes de 24 horas. Si no, ignore este mensaje."
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_fraternity
+msgid "Standing in the order"
+msgstr "Situación en la orden"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_email
+msgid "The address has been changed. Use it from now on to sign in."
+msgstr "El correo ha cambiado. Úselo desde ahora para iniciar sesión."
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.fraternity_membership_view_form
+msgid "The card will stop working until you give it a new code. Continue?"
+msgstr ""
+"El carnet dejará de funcionar hasta que le dé un código nuevo. ¿Continuar?"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_card
+msgid "The codes you have printed or saved will stop working."
+msgstr "Los códigos que haya impreso o guardado dejarán de funcionar."
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.fraternity_membership_view_form
+msgid "The current code of the card will stop working. Continue?"
+msgstr "El código actual del carnet dejará de funcionar. ¿Continuar?"
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/controllers/portal.py:0
+msgid "The email address is changed in its own page."
+msgstr "El correo se cambia en su propia página."
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/models/fraternity_membership.py:0
+msgid ""
+"The invitation could not be sent. Check the mail server and send it again."
+msgstr ""
+"No se pudo enviar la invitación. Revise el servidor de correo y envíela de "
+"nuevo."
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.fraternity_membership_view_form
+msgid ""
+"The invitation goes to the email address on file. Is it the personal address"
+" of the member?"
+msgstr ""
+"La invitación se enviará al correo que consta en la ficha. ¿Es la dirección "
+"personal del miembro?"
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/controllers/portal.py:0
+#: code:addons/fraternity_portal/models/res_users.py:0
+msgid "The link is not valid or has expired. Ask for another one."
+msgstr "El enlace no es válido o ha caducado. Pida otro."
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/models/fraternity_membership.py:0
+msgid "The member has left the body."
+msgstr "El miembro ya no pertenece al cuerpo."
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.fraternity_membership_view_form
+msgid "The member has not accepted it yet."
+msgstr "El miembro aún no lo ha aceptado."
+
+#. module: fraternity_portal
+#: model:ir.model.fields,help:fraternity_portal.field_res_users__fraternity_needs_password
+msgid "The member has not chosen a password since the access was opened."
+msgstr "El miembro no ha elegido contraseña desde que se abrió el acceso."
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.fraternity_membership_view_form
+msgid "The member will no longer see this body in the portal. Continue?"
+msgstr "El miembro dejará de ver este cuerpo en el portal. ¿Continuar?"
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/models/fraternity_membership.py:0
+msgid "The membership is not in force yet."
+msgstr "La afiliación aún no está en vigor."
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/controllers/portal.py:0
+msgid "The password is not correct."
+msgstr "La contraseña no es correcta."
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/models/fraternity_membership.py:0
+msgid "The portal of a member is opened and closed with its buttons."
+msgstr "El portal de un miembro se activa y se quita con sus botones."
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/models/fraternity_membership.py:0
+msgid "The standing of the member does not allow it."
+msgstr "La situación del miembro no lo permite."
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/models/fraternity_body.py:0
+msgid "The superior body asks for the degree “%s”."
+msgstr "El cuerpo superior exige el grado «%s»."
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/models/fraternity_body.py:0
+msgid ""
+"The superior body does not allow it while the membership is not active."
+msgstr ""
+"El cuerpo superior no lo permite mientras la afiliación no esté activa."
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/models/fraternity_membership.py:0
+msgid "There is no email address on file."
+msgstr "No consta ningún correo electrónico."
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.fraternity_membership_view_list
+msgid "These members will no longer see this body in the portal. Continue?"
+msgstr "Estos miembros dejarán de ver este cuerpo en el portal. ¿Continuar?"
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/models/res_partner.py:0
+msgid ""
+"This address is no longer used to sign in to your account. If you did not "
+"ask for the change, tell the administration at once."
+msgstr ""
+"Esta dirección ya no sirve para entrar en su cuenta. Si no pidió el cambio, "
+"avise cuanto antes a la administración."
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_card
+msgid "This card has been cancelled. Ask your secretary for a new one."
+msgstr "Este carnet está anulado. Pida otro a su secretario."
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/models/fraternity_membership.py:0
+msgid ""
+"This email address cannot be used to sign in: ask the member for a personal "
+"one."
+msgstr ""
+"Este correo no se puede usar para iniciar sesión: pida al miembro uno "
+"personal."
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/models/res_partner.py:0
+msgid ""
+"This email is not changed here: use the button “Change Email” of the "
+"membership."
+msgstr ""
+"Este correo no se cambia aquí: use el botón «Cambiar correo» de la "
+"afiliación."
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/controllers/portal.py:0
+msgid "This is already your address."
+msgstr "Esa ya es su dirección."
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_fraternity
+msgid "Turn it on"
+msgstr "Activarla"
+
+#. module: fraternity_portal
+#: model:ir.model,name:fraternity_portal.model_res_users
+#: model:ir.model.fields,field_description:fraternity_portal.field_fraternity_portal_summary__user_id
+msgid "User"
+msgstr "Usuario"
+
+#. module: fraternity_portal
+#: model:ir.model.fields,field_description:fraternity_portal.field_fraternity_body__portal_member_states
+msgid "Who May Use the Portal"
+msgstr "Quién puede usar el portal"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.fraternity_membership_view_search
+msgid "Without Portal"
+msgstr "Sin portal"
+
+#. module: fraternity_portal
+#: model:ir.model.fields.selection,name:fraternity_portal.selection__fraternity_membership__portal_state__off
+msgid "Without portal"
+msgstr "Sin portal"
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/controllers/portal.py:0
+#: code:addons/fraternity_portal/wizards/propose_email.py:0
+msgid "Write a valid email address."
+msgstr "Escriba un correo electrónico válido."
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/models/res_partner.py:0
+msgid "You have a new notice"
+msgstr "Tiene un aviso nuevo"
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/models/res_partner.py:0
+msgid "You have a new notice. Sign in to read it."
+msgstr "Tiene un aviso nuevo. Inicie sesión para leerlo."
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_email
+msgid "You sign in and recover your password with"
+msgstr "Usted entra y recupera su contraseña con"
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/models/res_partner.py:0
+msgid "Your access"
+msgstr "Su acceso"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_home
+msgid "Your data, your card and what your bodies share with you"
+msgstr "Sus datos, su carnet y lo que sus logias comparten con usted"
+
+#. module: fraternity_portal
+#. odoo-python
+#: code:addons/fraternity_portal/models/res_partner.py:0
+msgid "Your email address has changed"
+msgstr "Su correo ha cambiado"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_email
+msgid "Your password"
+msgstr "Su contraseña"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_fraternity
+msgid "Your secretary proposes another email address for you."
+msgstr "Su secretario le propone otra dirección de correo."
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_email
+msgid "proposes"
+msgstr "propone"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_fraternity
+msgid "today"
+msgstr "hoy"
+
+#. module: fraternity_portal
+#: model_terms:ir.ui.view,arch_db:fraternity_portal.portal_my_fraternity
+msgid "· until"
+msgstr "· hasta"
