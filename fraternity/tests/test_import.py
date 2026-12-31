@@ -210,9 +210,10 @@ class TestImport(ImportCommon):
                 self._row(**{"Full Name": "Noé Prueba", "Member Since": "", "Sparkbearer": ""}),
                 self._row(**{"Full Name": "Óscar Prueba", "Email": "nowhere"}),
                 self._row(**{"Full Name": "Marcos Prueba"}),
+                self._row(**{"Full Name": "Pablo Prueba", "Opening Debt": "1,234"}),
             ]
         )
-        self.assertEqual([row for row, _message in errors], [2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13])
+        self.assertEqual([row for row, _message in errors], [2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14])
         self.assertIn("31/12/2020", errors[0][1])
         self.assertIn("formula", errors[2][1])
         self.assertIn("Benito Norte Sanz", errors[6][1])

@@ -64,6 +64,12 @@ msgstr "Un candidato no cambia de cuerpo: retire el expediente y abra otro."
 
 #. module: fraternity
 #. odoo-python
+#: code:addons/fraternity/models/base_guard.py:0
+msgid "A default value cannot create other records."
+msgstr "Un valor por defecto no puede crear otros registros."
+
+#. module: fraternity
+#. odoo-python
 #: code:addons/fraternity/models/fraternity_degree.py:0
 msgid "A degree cannot require itself."
 msgstr "Un grado no puede exigirse a sí mismo."
@@ -930,6 +936,11 @@ msgstr "Defunción"
 #: model:ir.model.fields.selection,name:fraternity.selection__fraternity_standing__state__deceased
 msgid "Deceased"
 msgstr "Fallecido"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_ir_default
+msgid "Default Values"
+msgstr "Valores por defecto"
 
 #. module: fraternity
 #: model:ir.model,name:fraternity.model_fraternity_degree
@@ -3634,6 +3645,11 @@ msgstr "Use un buzón del cuerpo: este es de un miembro."
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_access__user_id
 msgid "User"
 msgstr "Usuario"
+
+#. module: fraternity
+#: model:ir.model,name:fraternity.model_mail_presence
+msgid "User/Guest Presence"
+msgstr "Conexión del usuario/invitado"
 
 #. module: fraternity
 #: model:ir.model.fields,field_description:fraternity.field_fraternity_degree__user_ids

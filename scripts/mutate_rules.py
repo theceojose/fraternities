@@ -9,7 +9,7 @@ that no test notices ("SURVIVES") is a rule that nobody is watching.
     scripts/mutate_rules.py DATABASE -- ODOO_COMMAND   # odoo-bin with --addons-path and the connection
 
 Options: --module, --tags (tests to run, the quick ones first; separate the
-stages with a space), --jobs, --only TEXT. It uses the PG* variables of psql.
+stages with a space), --rules (without the access rights), --jobs, --only TEXT. It uses the PG* variables of psql.
 """
 
 import argparse
@@ -71,7 +71,7 @@ def run(database, index, name, sql, stages, odoo):
             command = [*odoo, "-d", copy, "--test-tags", tags, "--stop-after-init", "--http-interface=127.0.0.1", "--http-port", str(22000 + (os.getpid() * 7 + index) % 30000)]
             result = subprocess.run(command, capture_output=True, text=True, check=False)
             if result.returncode:
-                failed = re.findall(r"(?:FAIL|ERROR): (\w+\.\w+)", result.stdout + result.stderr)
+                failed = re.findall(r"(?:FAIL|ERROR): (?:Subtest )?(\w+\.\w+)", result.stdout + result.stderr)
                 if not failed:
                     raise RuntimeError(f"{name}: Odoo did not start\n{result.stderr[-2000:]}")
                 return name, failed
@@ -91,9 +91,12 @@ def main():
     parser.add_argument("--tags", default="")
     parser.add_argument("--jobs", type=int, default=2)
     parser.add_argument("--only", default="")
+    parser.add_argument("--rules", action="store_true")
     options = parser.parse_args(argv[:split])
     stages = options.tags.split() or [f"/{options.module}"]
-    mutations = [*rule_mutations(options.database, options.module), *access_mutations(options.database, options.module)]
+    mutations = [*rule_mutations(options.database, options.module)]
+    if not options.rules:
+        mutations += access_mutations(options.database, options.module)
     mutations = [(name, sql) for name, sql in mutations if options.only in name]
     survivors = 0
     with concurrent.futures.ThreadPoolExecutor(options.jobs) as pool:

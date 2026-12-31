@@ -104,8 +104,11 @@ class FraternityMinutes(models.Model):
     def create(self, vals_list):
         if not self.env.su and any(self._protected_fields & vals.keys() for vals in vals_list):
             raise AccessError(_("Minutes move forward with their buttons."))
+        vals_list = self._with_protected_defaults(vals_list, self._protected_fields)
+        # The degree may also come from the defaults.
+        degree = self.default_get(["degree_id"])
         for vals in vals_list:
-            self._check_own_degree(vals)
+            self._check_own_degree({**degree, **vals})
         return super().create(vals_list)
 
     def write(self, vals):

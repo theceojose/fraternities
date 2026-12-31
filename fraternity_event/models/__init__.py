@@ -10,6 +10,7 @@ from . import (
     fraternity_member,
     fraternity_membership,
     fraternity_minutes,
+    ir_attachment,
     mail_mail,
     res_users,
 )

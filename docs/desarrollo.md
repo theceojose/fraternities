@@ -52,7 +52,7 @@ Si creas a mano una compañía española en el entorno local, Odoo intenta insta
 
 ## ¿Vigila alguna prueba cada regla?
 
-`scripts/mutate_rules.py` copia una base instalada, quita o afloja una regla de acceso cada vez y ejecuta las pruebas. Una regla que se puede quitar sin que falle nada («SURVIVES») no la vigila nadie. Tarda unos veinte minutos con tres procesos, así que se usa al cambiar `security/`, no en el CI.
+`scripts/mutate_rules.py` copia una base instalada, quita o afloja una regla de acceso cada vez y ejecuta las pruebas. Una regla que se puede quitar sin que falle nada («SURVIVES») no la vigila nadie. Tarda unos veinte minutos con tres procesos, así que se usa al cambiar `security/`, no en el CI. `--module` elige el módulo, `--rules` deja fuera los permisos de `ir.model.access.csv` y `--only TEXTO` limita los cambios.
 
 ```bash
 KEEP_DB=1 scripts/run_tests.sh fraternity

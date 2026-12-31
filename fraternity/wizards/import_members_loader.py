@@ -3,7 +3,7 @@ import io
 import logging
 from collections import defaultdict
 
-from odoo import api, fields, models
+from odoo import SUPERUSER_ID, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
 from .import_members_reader import plain, plain_key, read_table, to_amount, to_date, to_text
@@ -565,13 +565,16 @@ class FraternityMemberLoader(models.AbstractModel):
         return membership, recorded
 
     def _create_member(self, body, row):
-        partner = self.env["res.partner"].create(
+        # As the superuser: the contact and the member are shared by all the
+        # bodies, and the defaults of the user must not get into them.
+        root = self.with_user(SUPERUSER_ID).env
+        partner = root["res.partner"].create(
             {
                 **{key: row[key] for key in ("name", "email", "phone", "street", "zip", "city")},
                 "fraternity_owner_company_id": body.company_id.id,
             }
         )
-        return self.env["fraternity.member"].create({"partner_id": partner.id, "birth_date": row["birth_date"]})
+        return root["fraternity.member"].create({"partner_id": partner.id, "birth_date": row["birth_date"]}).with_env(self.env)
 
     def _record(self, membership, movement_type, day, **values):
         """Recorded fact of the past: the waits of today do not apply."""

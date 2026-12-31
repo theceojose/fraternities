@@ -197,6 +197,8 @@ class FraternityDocument(models.Model):
             if not self.env.su and self._protected_fields & vals.keys():
                 raise AccessError(_("A document is published and withdrawn with its buttons."))
             self._check_own_degree(vals)
+        # One by one: each document begins a series of its own.
+        vals_list = [self._with_protected_defaults([vals], self._protected_fields)[0] for vals in vals_list]
         documents = super().create(vals_list)
         documents._bind_attachments()
         return documents
@@ -331,9 +333,11 @@ class FraternityDocument(models.Model):
         # receipts are those of other companies. The permission is checked above.
         documents = self.sudo()
         documents.write({"state": "published", "published_date": fields.Date.context_today(self), "published_by_id": self.env.uid})
-        documents.search(
-            [("series", "in", documents.mapped("series")), ("state", "=", "published"), ("id", "not in", documents.ids)]
-        ).write({"state": "replaced"})
+        for document in documents:
+            # Only its own versions: the series of a document can be read by whoever receives it.
+            documents.search(
+                [("series", "=", document.series), ("body_id", "=", document.body_id.id), ("state", "=", "published"), ("id", "!=", document.id)]
+            ).write({"state": "replaced"})
         documents._distribute()
         return True
 

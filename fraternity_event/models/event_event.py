@@ -7,6 +7,11 @@ from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.fields import Domain
 from odoo.tools import format_date
 
+from odoo.addons.fraternity.models.base_guard import REFERENCE_MODELS
+
+# Their names say when a body meets and who attends.
+REFERENCE_MODELS.update({"event.event", "event.registration"})
+
 # What the event application would tell in public, or fill in from a template.
 EMPTY_ON_MEETINGS = ("organizer_id", "address_id", "description", "event_url", "event_type_id", "ticket_instructions")
 # The system writes these on a meeting, whatever the user sends.
@@ -200,7 +205,7 @@ class EventEvent(models.Model):
                 if vals.get("date_begin") and not vals.get("date_end"):
                     vals["date_end"] = fields.Datetime.to_datetime(vals["date_begin"]) + timedelta(hours=2)
             prepared.append(vals)
-        events = super().create(prepared)
+        events = super().create(self._with_protected_defaults(prepared, self._meeting_protected_fields))
         events.filtered("body_id")._set_meeting_name()
         return events
 

@@ -47,7 +47,7 @@ class FraternityCharityEntry(models.Model):
     def create(self, vals_list):
         if not self.env.su and any({"state", "move_id"} & vals.keys() for vals in vals_list):
             raise AccessError(_("The entry is recorded with its button."))
-        return super().create(vals_list)
+        return super().create(self._with_protected_defaults(vals_list, {"state", "move_id"}))
 
     def write(self, vals):
         if not self.env.su:
@@ -71,7 +71,7 @@ class FraternityCharityEntry(models.Model):
             treasury = self.env["fraternity.treasury"].search([("body_id", "=", entry.body_id.id)], limit=1)
             if not treasury.charity_journal_id:
                 raise UserError(_("Set up first the treasury of the body."))
-            if entry.kind == "out" and entry.currency_id.compare_amounts(entry.amount, treasury.charity_balance) > 0:
+            if entry.kind == "out" and not entry._is_in_fund(treasury):
                 raise UserError(_("The charity fund does not have that much."))
             label = _("Charity fund: collected") if entry.kind == "in" else _("Charity fund: %s", entry.concept)
             amount = entry.amount if entry.kind == "in" else -entry.amount
@@ -98,12 +98,24 @@ class FraternityCharityEntry(models.Model):
             entry.sudo().write({"state": "posted", "move_id": move.id})
         return True
 
+    def _is_in_fund(self, treasury):
+        """Whether the amount of this entry can be taken out of the fund."""
+        self.ensure_one()
+        # sudo: only to wait for whoever is recording another entry right now.
+        treasury.sudo().lock_for_update()
+        treasury.invalidate_recordset(["charity_balance"])  # it changes with each entry
+        return self.currency_id.compare_amounts(self.amount, treasury.charity_balance) <= 0
+
     def action_cancel(self):
         self.check_access("write")
         for entry in self:
             if entry.state != "posted":
                 raise UserError(_("Only a recorded entry can be cancelled."))
+            if entry.kind == "in" and not entry._is_in_fund(
+                self.env["fraternity.treasury"].search([("body_id", "=", entry.body_id.id)], limit=1)
+            ):
+                raise UserError(_("Part of this money has already been given: record the right amount first, and then cancel this entry."))
+            entry.sudo().state = "cancelled"  # first, because it protects the journal entry
             entry.move_id.button_draft()
             entry.move_id.button_cancel()
-            entry.sudo().state = "cancelled"
         return True

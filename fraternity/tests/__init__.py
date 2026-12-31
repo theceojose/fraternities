@@ -11,9 +11,11 @@ from . import (
     test_leaks,
     test_mail_neutral,
     test_membership,
+    test_public,
     test_replay,
     test_reset_password,
     test_transfer,
+    test_twins,
     test_visibility,
     test_wall,
 )

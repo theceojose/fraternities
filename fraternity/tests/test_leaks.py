@@ -7,6 +7,8 @@ from odoo.exceptions import AccessError, UserError
 from odoo.tests import new_test_user, tagged
 from odoo.tools import mute_logger
 
+from odoo.addons.fraternity.models.base_guard import REFERENCE_MODELS
+
 from .common import CANARY, CANARY_FACTORIES, FraternityCommon, register_canary
 
 _logger = logging.getLogger(__name__)
@@ -171,10 +173,17 @@ class LeakMixin:
         }
         for name in sorted(self.env.registry):
             model = self.env[name]
-            if name.startswith("fraternity.") and not model._abstract and not model._transient and "company_id" in model._fields:
+            if name in foreign or not (name.startswith("fraternity.") or name in REFERENCE_MODELS):
+                continue
+            if not model._abstract and not model._transient and "company_id" in model._fields:
                 records = model.sudo().with_context(active_test=False).search([("company_id", "=", company.id)])
+                if name == "ir.attachment":  # its company is that of whoever wrote it
+                    records = model.sudo().search([("name", "=", f"{CANARY} file")])
+                if name == "res.partner.bank":
+                    records = model.sudo().search([("partner_id", "=", self.master_b.partner_id.id)])
                 if records:
-                    foreign[name] = records
+                    # First those that the test can recognise by their name.
+                    foreign[name] = records.sorted(lambda r: CANARY.lower() not in (r.display_name or "").lower())
         return foreign
 
     def _find_open_references(self, user):

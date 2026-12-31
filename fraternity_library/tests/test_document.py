@@ -187,6 +187,24 @@ class TestDocument(LibraryCommon, MailCase):
         self.assertTrue(reader.has_access("read"))
         self.assertFalse(reader.version_ids)
 
+    def test_a_lodge_does_not_replace_what_the_superior_body_published(self):
+        """With its series as a default, publishing here withdrew it there."""
+        above = self._create_document(self.grand, user=self.user_grand, audience="below")
+        above.action_publish()
+        user = self.user_secretary_a
+        [received] = self._rpc(user, "fraternity.document", "read", above.ids, ["series"])
+        values = {"name": "x", "body_id": self.lodge_a.id, "category_id": self.category.id, "summary": "x"}
+        context = {"default_series": received["series"], "default_version": 7, "default_published_by_id": user.id, "default_state": "published"}
+        records = self._rpc(user, "fraternity.document", "create", [values, {**values, "name": "y"}], context=context)
+        documents = self.env["fraternity.document"].browse(records)
+        self.assertEqual(set(documents.mapped("state")), {"draft"})
+        self.assertEqual(documents.mapped("version"), [1, 1])
+        self.assertEqual(len(set(documents.mapped("series")) | {above.series}), 3)
+        documents[0].sudo().series, documents[0].sudo().version = above.series, 7  # whatever way it came
+        self.env.flush_all()
+        self._rpc(user, "fraternity.document", "action_publish", records)
+        self.assertEqual(above.state, "published")
+
     def test_withdrawn_is_hidden_from_everybody_else(self):
         document = self._create_document(self.grand, user=self.user_grand, audience="below")
         document.action_publish()

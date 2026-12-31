@@ -107,6 +107,35 @@ class ResPartner(models.Model):
             partner.same_vat_partner_id = partner.same_vat_partner_id._fraternity_readable()
             partner.same_company_registry_partner_id = partner.same_company_registry_partner_id._fraternity_readable()
 
+    @api.depends("fraternity_member_ids")
+    def _compute_im_status(self):
+        """Whether the contact has a user, and when he was here last: a body
+        read there that the member uses the portal of another one. Not even
+        computed for him: his users would stay in the cache, for the next field
+        that is read."""
+        members = self._fraternity_is_member()
+        super(ResPartner, self - members)._compute_im_status()
+        members.im_status = "im_partner"
+        members.offline_since = False
+
+    @api.depends("fraternity_member_ids")
+    def _compute_is_public(self):
+        members = self._fraternity_is_member()
+        super(ResPartner, self - members)._compute_is_public()
+        members.is_public = False
+
+    def _compute_has_message(self):
+        super()._compute_has_message()
+        self._fraternity_is_member().has_message = False
+
+    def _search_has_message(self, operator, value):
+        domain = super()._search_has_message(operator, value)
+        if domain is NotImplemented:
+            return domain
+        # sudo: only to leave them out.
+        members = self.env["fraternity.member"].sudo().with_context(active_test=False)._search([])
+        return Domain(domain) & Domain("id", "not in", members.subselect("partner_id"))
+
     def _mail_get_operation_for_mail_message_operation(self, message_operation):
         """The history of a member's contact says which bodies he belongs to."""
         return super(ResPartner, self - self._fraternity_is_member())._mail_get_operation_for_mail_message_operation(

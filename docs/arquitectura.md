@@ -29,13 +29,22 @@ está lo que el código da por hecho.
    con permisos de superusuario, así que quien guarda el número de un registro ajeno lee su
    nombre. `base_guard.py` lo impide en todos los modelos para los contactos, usuarios, compañías
    y `fraternity.*`, y tampoco deja escribir un campo calculado. Un método que enlaza registros de
-   dos logias comprueba primero el acceso y después usa `sudo()`.
+   dos logias comprueba primero el acceso y después usa `sudo()`. **Un módulo que trae otros
+   modelos con datos de una logia los añade a `REFERENCE_MODELS`**, como hace la tesorería con
+   facturas, apuntes y cuentas bancarias. Un filtro que pasa por esos modelos también cumple sus
+   reglas.
 9. **Lo compartido no dice quién lo tocó.** El miembro, su situación, su afiliación, su contacto y
    su usuario ocultan `create_uid` y `write_uid`. Un aviso que cruza de una logia a otra se crea
    con `with_user(SUPERUSER_ID)`, porque la actividad guarda quién la creó.
 10. **Los campos con las compañías de un registro compartido** llevan `groups="base.group_system"`:
    su número basta para saber que el miembro está en otra logia.
-11. **Cada módulo registra sus textos en la prueba de fugas** con `register_canary`
+   Lo que Odoo calcula a partir de los usuarios de un contacto (si está conectado, cuándo entró)
+   tampoco se calcula para un miembro. `TestTwins` compara campo a campo a quien está en una logia
+   con quien está en dos.
+11. **Los modelos de Odoo y de OCA que llegan sin pared** la reciben en
+   `fraternity_account/models/ir_rule.py` (`WITHOUT_WALL`). Los presupuestos y los informes `mis.*`
+   solo los lee quien tiene un permiso de contabilidad.
+12. **Cada módulo registra sus textos en la prueba de fugas** con `register_canary`
    (`fraternity/tests/common.py`), escritos con el usuario de la logia B y con `_rpc`, que llama
    como el navegador. La prueba lee, busca, intenta poner el número de un registro ajeno en cada
    campo y pulsa los botones `action_*` de los modelos `fraternity.*`.

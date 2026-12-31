@@ -34,6 +34,20 @@ class AccountMove(models.Model):
             if move.fraternity_membership_id not in memberships or not move.fraternity_membership_id:
                 move.fraternity_membership_id = (memberships.filtered(lambda m: m.state != "ended") or memberships)[:1]
 
+    @api.constrains("partner_id", "fraternity_membership_id")
+    def _check_dues_member(self):
+        """The debt would go to one member and the months stay in another."""
+        for move in self:
+            memberships = move.sudo().fraternity_charge_ids.membership_id
+            if memberships and (move.fraternity_membership_id != memberships or move.partner_id != memberships.member_id.partner_id):
+                raise ValidationError(_("An invoice of dues does not change member: cancel it and issue the dues again."))
+
+    def button_draft(self):
+        # sudo: only to know whether the charity fund wrote these entries.
+        if self.env["fraternity.charity.entry"].sudo().search_count([("move_id", "in", self.ids), ("state", "=", "posted")], limit=1):
+            raise UserError(_("This entry is of the charity fund: cancel it there."))
+        return super().button_draft()
+
     @api.ondelete(at_uninstall=False)
     def _unlink_except_dues(self):
         if self.sudo().fraternity_charge_ids:
@@ -95,3 +109,13 @@ class AccountMoveLine(models.Model):
     def _unlink_except_dues(self):
         if self.sudo().fraternity_charge_ids:
             raise UserError(_("An invoice of dues is not deleted: cancel it."))
+
+
+class AccountMoveReversal(models.TransientModel):
+    _inherit = "account.move.reversal"
+
+    def reverse_moves(self, is_modify=False):
+        """The new invoice would not have the months, and nobody would count them."""
+        if is_modify and self.sudo().move_ids.fraternity_charge_ids:
+            raise UserError(_("To correct an invoice of dues, cancel it and issue the dues again."))
+        return super().reverse_moves(is_modify=is_modify)
