@@ -132,6 +132,16 @@ class TestRules(FraternityGrandCommon):
         self.assertTrue(self._sees(self.user_secretary_a, self.ours["fraternity.body.export"]))
         self.assertFalse(self._sees(self.user_secretary_c, self.ours["fraternity.body.export"]))
 
+    def test_the_export_is_of_the_own_lodge(self):
+        for body, allowed in ((self.lodge_a, True), (self.lodge_b, False)):
+            create = self._as(self.env["fraternity.body.export"], self.user_secretary_a, all_companies=True).create
+            values = {"body_id": body.id, "reason": "A reason long enough", "requested_by_id": self.user_secretary_a.id}
+            if allowed:
+                self.assertTrue(create(values))
+            else:
+                with self.assertRaises(AccessError):
+                    create(values)
+
     def test_the_contact_and_the_bank_of_the_superior_body(self):
         partner = self.grand.company_id.partner_id
         bank = self.env["res.partner.bank"].create({"acc_number": "TEST0001", "partner_id": partner.id})
