@@ -817,8 +817,8 @@ msgstr "Lugar"
 
 #. module: fraternity_event
 #: model_terms:ir.ui.view,arch_db:fraternity_event.report_summons
-msgid "Please answer before"
-msgstr "Responda antes del"
+msgid "Please answer no later than"
+msgstr "Responda, como muy tarde, el"
 
 #. module: fraternity_event
 #: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting

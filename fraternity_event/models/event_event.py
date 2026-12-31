@@ -237,7 +237,7 @@ class EventEvent(models.Model):
         for meeting in self:
             for lang, _label in self.env["res.lang"].get_installed():
                 name = meeting.meeting_type_id.with_context(lang=lang).name or _("Meeting")
-                day = format_date(self.env, meeting.meeting_date, lang_code=lang, date_format="d MMMM y")
+                day = format_date(self.env, meeting.meeting_date, lang_code=lang, date_format="long")
                 super(EventEvent, meeting.with_context(lang=lang)).write({"name": f"{name} · {day}"})
 
     @api.ondelete(at_uninstall=False)
