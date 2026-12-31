@@ -32,6 +32,9 @@ def _create_base_records(case):
     )
     env["fraternity.transfer"].create({"membership_id": membership.id, "destination_number": "12", "reason": f"{CANARY} message"})
     env["res.partner"].with_company(body.company_id).create({"name": f"{CANARY} supplier"})
+    env["fraternity.affiliate.wizard"].with_user(case.user_secretary_b).create(
+        {"body_id": body.id, "number": f"{CANARY} 7", "surname": f"{CANARY} surname"}
+    )
     env["ir.attachment"].create({"name": f"{CANARY} file", "raw": b"x", "res_model": membership._name, "res_id": membership.id})
 
 

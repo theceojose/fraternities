@@ -11,6 +11,7 @@
         "security/fraternity_groups.xml",
         "security/ir.model.access.csv",
         "security/fraternity_rules.xml",
+        "security/fraternity_wizard_rules.xml",
         "data/ir_config_parameter.xml",
         "data/ir_cron.xml",
         "data/movement_type.xml",
