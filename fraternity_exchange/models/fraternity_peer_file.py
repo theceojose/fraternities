@@ -43,7 +43,9 @@ class FraternityPeerFile(models.Model):
         copy=False,
     )
     note = fields.Text(string="Answer", copy=False)
-    file = fields.Binary(attachment=True, copy=False)
+    # The supervision reads candidates and minutes with a reason of its own, and
+    # this one was written by another officer.
+    file = fields.Binary(attachment=True, copy=False, groups="fraternity.group_secretary,fraternity.group_presiding")
     file_name = fields.Char(copy=False)
     expires = fields.Date(string="Available Until", readonly=True, copy=False)
 

@@ -97,6 +97,29 @@ class FraternityPeerInvoice(models.Model):
                     or [(0, 0, {"name": _("Nothing to charge"), "quantity": 0, "price": 0})],
                 }
             ).action_send()
+        self._collect_undone(peer)
+
+    @api.model
+    def _collect_undone(self, peer):
+        """What was charged and undone goes down again with the opposite sign.
+
+        Otherwise the lodge would add it to the notice that comes in its place.
+        """
+        for notice in self.sudo().search([("peer_id", "=", peer.id), ("state", "=", "sent"), ("source", "=like", "fraternity.capita.statement,%")]):
+            statement = self.env["fraternity.capita.statement"].sudo().browse(int(notice.source.split(",")[1])).exists()
+            source = f"undone,{notice.id}"
+            if statement.state == "done" or self.sudo().search_count([("source", "=", source)], limit=1):
+                continue
+            self.sudo().create(
+                {
+                    "peer_id": peer.id,
+                    "source": source,
+                    "name": _("Undone: %s", notice.name),
+                    "date": notice.date,
+                    "currency_id": notice.currency_id.id,
+                    "line_ids": [(0, 0, {"name": line.name, "quantity": -line.quantity, "price": line.price}) for line in notice.line_ids],
+                }
+            ).action_send()
 
     # Exchange ------------------------------------------------------------------
 
@@ -194,7 +217,9 @@ class FraternityPeerInvoiceLine(models.Model):
 
     def write(self, vals):
         self._check_draft()
-        return super().write(vals)
+        result = super().write(vals)
+        self._check_draft()  # neither the notice to which it goes now
+        return result
 
     @api.ondelete(at_uninstall=False)
     def _check_draft(self):

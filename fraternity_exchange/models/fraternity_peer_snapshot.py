@@ -68,7 +68,7 @@ class FraternityPeerSnapshot(models.Model):
         )
         if memberships:
             payload = {"date": fields.Datetime.to_string(fields.Datetime.now()), "members": [self._prepare_member(m) for m in memberships]}
-            Message._queue(peer, "copy", payload, subject="copy")
+            Message._queue(peer, "copy", payload, subject="copy", by_hand=False)
 
     @api.model
     def _prepare_member(self, membership):

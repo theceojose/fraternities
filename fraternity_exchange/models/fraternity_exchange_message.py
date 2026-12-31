@@ -3,10 +3,10 @@ import uuid
 
 from dateutil.relativedelta import relativedelta
 
-from psycopg2 import IntegrityError
+from psycopg2 import IntegrityError, OperationalError
 
 from odoo import _, api, fields, models
-from odoo.exceptions import AccessError, UserError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.orm.models import NO_ACCESS
 from odoo.tools import mute_logger
 
@@ -79,17 +79,26 @@ class FraternityExchangeMessage(models.Model):
     # Leaving -----------------------------------------------------------------
 
     @api.model
-    def _queue(self, peer, kind, payload, record=None, subject=None, revision=1):
+    def _queue(self, peer, kind, payload, record=None, subject=None, revision=1, by_hand=True):
         """Leave a document in the queue. Only declared fields can enter it.
 
         :param subject: what it is about. A pending document about the same
             thing is replaced: only the last version matters.
+        :param by_hand: False if nobody is there to read an error. One that
+            cannot be sent is then kept as not delivered, and stops no other.
         """
-        self.env["fraternity.exchange.registry"]._validate(kind, payload)
+        problem = False
+        try:
+            self.env["fraternity.exchange.registry"]._validate(kind, payload)
+        except ValidationError as error:
+            if by_hand:
+                raise
+            problem = str(error)
         if subject:
             peer._pending("out").filtered(lambda m: m.type == kind and m.subject == subject and m.state != "sent").unlink()
         content = canonical(payload)
-        too_big = len(content) > MAX_CONTENT
+        if not problem and len(content) > MAX_CONTENT:
+            problem = _("The document is too big to be sent.")
         message = self.sudo().create(
             {
                 "peer_id": peer.id,
@@ -98,16 +107,16 @@ class FraternityExchangeMessage(models.Model):
                 "type": kind,
                 "revision": revision,
                 "subject": subject,
-                "content": False if too_big else content,
+                "content": False if problem else content,
                 "sha256": digest(content),
-                "state": "failed" if too_big else "pending",
-                "error": _("The document is too big to be sent.") if too_big else False,
+                "state": "failed" if problem else "pending",
+                "error": problem,
                 "next_attempt": fields.Datetime.now(),
                 "res_model": record._name if record else False,
                 "res_id": record.id if record else False,
             }
         )
-        if too_big:
+        if problem:
             message._notify(_("A document could not be sent to the other system."))
         return message
 
@@ -161,6 +170,15 @@ class FraternityExchangeMessage(models.Model):
             if record is not None and hasattr(record, "_exchange_rejected"):
                 record._exchange_rejected(self.error)
 
+    def _abandon(self, reason):
+        """The connection is closed: what had not left is forgotten, and its
+        record goes back to whoever wrote it."""
+        for message in self:
+            message.write({"state": "failed", "error": reason, "content": False})
+            record = message._get_record()
+            if record is not None and hasattr(record, "_exchange_rejected"):
+                record._exchange_rejected(reason)
+
     def action_retry(self):
         """Send again something that was not delivered or was rejected."""
         self.check_access("read")
@@ -207,11 +225,16 @@ class FraternityExchangeMessage(models.Model):
                 peer._dispatch(data["type"], data["payload"])
         except (UserError, AccessError) as error:
             # Written for a person: the other body corrects it and sends it again.
-            _logger.info("Exchange: document %s of peer %s rejected: %s", data["uuid"], peer.id, error)
+            _logger.info("Exchange: document %s of peer %s rejected: %r", data["uuid"], peer.id, str(error))
             message.write({"state": "rejected", "error": str(error), "date_done": False})
         except IntegrityError as error:
             _logger.warning("Exchange: document %s of peer %s does not fit: %s", data["uuid"], peer.id, error)
             message.write({"state": "rejected", "error": _("It contradicts something that is already here."), "date_done": False})
+        except OperationalError:
+            raise  # two at the same time: Odoo repeats the whole letter
+        except Exception:  # noqa: BLE001 - it would come again for ever, and stop those behind it
+            _logger.exception("Exchange: document %s of peer %s could not be read", data["uuid"], peer.id)
+            message.write({"state": "rejected", "error": _("The other system could not read it: tell whoever administers it."), "date_done": False})
         else:
             message.write({"state": "acknowledged", "error": False, "date_done": fields.Datetime.now()})
         return message._get_answer()

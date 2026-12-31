@@ -3127,6 +3127,12 @@ msgstr "El contacto de un miembro no puede depender de otro contacto."
 
 #. module: fraternity
 #. odoo-python
+#: code:addons/fraternity/wizards/import_members_loader.py:0
+msgid "The date of the debts is in the future."
+msgstr "La fecha de las deudas está en el futuro."
+
+#. module: fraternity
+#. odoo-python
 #: code:addons/fraternity/models/fraternity_degree_award.py:0
 msgid "The degree and the body must belong to the same order."
 msgstr "El grado y el cuerpo tienen que ser de la misma orden."

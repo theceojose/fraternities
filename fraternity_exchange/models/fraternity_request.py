@@ -2,6 +2,7 @@ import base64
 import json
 
 from odoo import _, api, fields, models
+from odoo.exceptions import AccessError
 
 
 class FraternityExchangeStatus(models.AbstractModel):
@@ -10,8 +11,22 @@ class FraternityExchangeStatus(models.AbstractModel):
     _name = "fraternity.exchange.status"
     _description = "Fraternity: delivery of a record"
 
+    # Written by the connection and by its check, and read by whoever answers.
+    _exchange_protected = {"from_outside"}
+
     from_outside = fields.Boolean(string="From Another System", readonly=True, copy=False)
     exchange_state = fields.Char(string="Delivery", compute="_compute_exchange_state", compute_sudo=True)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        if not self.env.su and any(self._exchange_protected & vals.keys() for vals in vals_list):
+            raise AccessError(_("Only the connection with the other system writes this."))
+        return super().create(self._with_protected_defaults(vals_list, self._exchange_protected))
+
+    def write(self, vals):
+        if not self.env.su and self._exchange_protected & vals.keys():
+            raise AccessError(_("Only the connection with the other system writes this."))
+        return super().write(vals)
 
     @api.depends("state")
     def _compute_exchange_state(self):
@@ -107,6 +122,8 @@ class FraternityReturn(models.Model):
     state = fields.Selection(
         selection_add=[("queued", "Pending: not acknowledged yet"), ("sent",)], ondelete={"queued": lambda records: records.write({"state": "sent"})}
     )
+
+    _exchange_protected = {"from_outside", "register_note", "check_pending"}
 
     export_file = fields.Binary(compute="_compute_export_file", groups="fraternity.group_secretary")
 

@@ -101,7 +101,9 @@ class FraternityCloseBodyWizard(models.TransientModel):
         return {"type": "ir.actions.act_window_close"}
 
     def _end_memberships(self, memberships):
-        if not self.type_id:
+        # An expulsion or a death would follow the person to his other bodies.
+        movement_type = self.type_id
+        if movement_type.membership_state != "ended" or movement_type.kind not in ("resignation", "other"):
             raise UserError(_("Choose the movement that ends the memberships."))
         for membership in memberships:
             movement = self.env["fraternity.movement"].create(

@@ -228,6 +228,19 @@ class FraternitySupervisedMixin(models.AbstractModel):
     @api.model
     def _read_group(self, domain, groupby=(), aggregates=(), having=(), offset=0, limit=None, order=None):
         result = super()._read_group(domain, groupby, aggregates, having, offset, limit, order)
-        if groupby:
-            self._log_supervision("list")
+        self._log_supervision("list")
+        return result
+
+    # A filter also answers questions, although no value is read.
+
+    @api.model
+    def search_fetch(self, *args, **kwargs):
+        records = super().search_fetch(*args, **kwargs)
+        records._log_supervision("read")
+        return records
+
+    @api.model
+    def search_count(self, *args, **kwargs):
+        result = super().search_count(*args, **kwargs)
+        self._log_supervision("list")
         return result

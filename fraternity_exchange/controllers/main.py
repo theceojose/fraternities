@@ -6,6 +6,7 @@ from collections import defaultdict, deque
 from werkzeug.exceptions import RequestEntityTooLarge
 
 from odoo import SUPERUSER_ID, http
+from odoo.exceptions import UserError
 from odoo.http import request
 
 from ..envelope import MAX_BYTES, PATH, EnvelopeError
@@ -90,6 +91,10 @@ class FraternityExchange(http.Controller):
             return self._answer({"error": "too big"}, 413)
         except EnvelopeError as error:
             _logger.warning("Exchange: letter from %s refused: %s", address, error)
+            return self._refuse(address)
+        except UserError as error:
+            # Something of this system. Odoo would send its text.
+            _logger.error("Exchange: letter from %s without an answer: %r", address, str(error))
             return self._refuse(address)
         except ConnectionError:
             return self._answer({"error": "busy"}, 503)

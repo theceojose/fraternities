@@ -1091,9 +1091,19 @@ msgid "Kept Until"
 msgstr "Se guarda hasta"
 
 #. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_membership__kind_history
+msgid "Kind History"
+msgstr "Clases anteriores"
+
+#. module: fraternity_grand
 #: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant_log__res_model
 msgid "Kind of Record"
 msgstr "Clase de registro"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_membership__kind_history
+msgid "Kinds that it has had, each with the day on which it stopped being so: the months already charged do not change."
+msgstr "Clases que ha tenido, cada una con el día en que dejó de serlo: los meses ya cobrados no cambian."
 
 #. module: fraternity_grand
 #: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant_log__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body_export__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_line__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_rate__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_statement__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_charter__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_close_body_wizard__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma_template__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_district__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_dues_template__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_grand_block_wizard__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_recognized_body__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_visit__write_uid

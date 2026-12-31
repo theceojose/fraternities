@@ -8,6 +8,15 @@ class FraternityBody(models.Model):
         "fraternity.peer", "body_id", string="Connections", groups="fraternity.group_secretary,fraternity.group_presiding,fraternity.group_supervisor"
     )
 
+    def _works_here(self):
+        """Whether its officers work in this system, and not in another one."""
+        self.ensure_one()
+        body = self.sudo()
+        return bool(
+            body.access_ids.filtered(lambda access: access.state in ("active", "paused"))
+            or ("answers_requests" in body._fields and body.answers_requests)
+        )
+
     def _must_report_movements(self):
         """With its own Odoo, the superior body only knows what it is told."""
         self.ensure_one()

@@ -54,6 +54,23 @@ class TestReports(FraternityGrandOcaCommon):
         with self.assertRaises(AccessError):
             self._compare(self.user_treasurer_a, self.lodge_a)
 
+    def test_the_reports_of_the_system(self):
+        """The ones that come with it are for all; those that name lodges, or are of somebody, are not."""
+        values = {"name": "Report", "report_id": self.env.ref("fraternity_grand_oca.mis_report_bodies").id, "company_id": False}
+        period = [(0, 0, {"name": "Year", "mode": "fix", "source": "actuals", "manual_date_from": "2026-01-01", "manual_date_to": "2026-12-31"})]
+        Instance = self.env["mis.report.instance"]
+        for author, companies, visible in (
+            (self.env.ref("base.user_root"), self.env["res.company"], True),
+            (self.env.ref("base.user_root"), self.lodge_a.company_id, False),
+            (self.user_grand_treasurer_supervision, self.env["res.company"], False),
+        ):
+            instance = Instance.with_user(author).sudo().create(
+                {**values, "multi_company": bool(companies), "company_ids": [(6, 0, companies.ids)], "period_ids": period}
+            )
+            # The period of a report has no company of its own to stop it before this rule.
+            for record in (instance, instance.period_ids):
+                self.assertEqual(bool(self._allowed(record, self.user_treasurer_a, "read")), visible, f"{author.login} {companies.name} {record._name}")
+
     def test_the_province_compares_its_own(self):
         with self.assertRaises(AccessError):
             self._compare(self.user_provincial_supervision, self.lodge_a)

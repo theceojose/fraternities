@@ -2,7 +2,7 @@
 
 import logging
 
-from psycopg2 import IntegrityError
+from psycopg2 import IntegrityError, OperationalError
 
 from odoo import SUPERUSER_ID, _, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
@@ -15,6 +15,12 @@ from ..envelope import canonical, digest
 
 
 _logger = logging.getLogger(__name__)
+
+
+def is_same_person(name, other):
+    """Whether two names share a surname: the first name may be written in many ways."""
+    words, others = plain(name), plain(other)
+    return words == others or bool(set(words[1:]) & set(others[1:]))
 
 
 class CheckOnly(Exception):
@@ -113,6 +119,11 @@ class FraternityReturn(models.Model):
             except IntegrityError as error:
                 _logger.info("Line %s of a return does not fit in the register: %s", line.id, error)
                 problems[line.with_env(self.env)] = _("It contradicts something that is already in the register.")
+            except OperationalError:
+                raise  # somebody else writes at the same time: Odoo repeats it all
+            except Exception:  # noqa: BLE001 - a strange line must not stop the returns of the rest
+                _logger.exception("Line %s of a return could not be read", line.id)
+                problems[line.with_env(self.env)] = _("It could not be read: tell whoever administers the system.")
         return problems
 
     # Members ------------------------------------------------------------------------
@@ -142,9 +153,12 @@ class FraternityReturn(models.Model):
             found = found.with_context(active_test=False).filtered(
                 lambda m: any(body._get_root() == root for body in m.membership_ids.body_id)
             )
-            if found and not set(plain(data["member_name"])[1:]) & set(plain(found[:1].name)[1:]):
+            if found and not is_same_person(data["member_name"], found[:1].name):
                 raise UserError(_("The member number %s belongs to another person.", number))
             member = found[:1]
+        elif member and not is_same_person(data["member_name"], member.name):
+            # Whoever reviews the return reads this name, and not that of the register.
+            raise UserError(_("The identifier belongs to another person of the register."))
         if member.blocked:
             raise UserError(_("The data of this person is blocked."))
         return member
@@ -174,10 +188,29 @@ class FraternityReturn(models.Model):
         if data.get("member_number") and not membership._has_number():
             membership._set_number(data["member_number"])
 
-    def _find_granted(self, kind, **values):
-        """Request of the body that this superior body granted."""
+    def _find_granted(self, kind, data, **values):
+        """Request of the body that this superior body granted, for this person."""
         domain = [("body_id", "=", self.body_id.id), ("kind", "=", kind), ("state", "=", "granted")]
-        return self.env["fraternity.request"].search(domain + [(name, "=", value) for name, value in values.items()], limit=1)
+        requests = self.env["fraternity.request"].search(domain + [(name, "=", value) for name, value in values.items()])
+        return requests.filtered(
+            # A candidate and whoever arrives had no identifier as members when it was asked for.
+            lambda r: is_same_person(r.subject_name, data["member_name"])
+            if kind in ("registration", "entry")
+            else r.subject_uuid == data["member_uuid"]
+        )[:1]
+
+    def _is_old(self, date):
+        """Whether a fact is of before the body began to declare.
+
+        The first load brings the history without its requests and its waits.
+        What has happened later follows the rules, whatever the body says.
+        """
+        first = self.env["fraternity.return"].search(
+            [("body_id", "=", self.body_id.id), ("type", "=", "movements"), ("state", "in", ("accepted", "rectified")), ("id", "!=", self.id)],
+            order="sent_date, id",
+            limit=1,
+        )
+        return not first or fields.Date.to_date(date) < first.sent_date.date()
 
     def _is_connected(self):
         """Its requests came through the connection, so they can be checked."""
@@ -206,6 +239,8 @@ class FraternityReturn(models.Model):
             raise UserError(_("The movement “%s” does not exist in this register.", data["type"]))
         if fields.Date.to_date(data["date"]) > fields.Date.context_today(self):
             raise UserError(_("Its date has not arrived yet."))
+        if movement_type.kind == "initial" and not self._is_old(data["date"]):
+            raise UserError(_("The initial load is for what happened before the first return: declare the movement that it was."))
         enters = movement_type.kind in ("initial", "admission", "affiliation", "transfer_in")
         membership = self._open_membership(data) if enters else self._get_membership(data)
         if enters:
@@ -239,17 +274,19 @@ class FraternityReturn(models.Model):
         """The number and the authorization are those that were given here."""
         if movement_type.authorization == "registration":
             number = data.get("member_number")
-            if not number or (self._is_connected() and not self._find_granted("registration", number_given=number)):
+            if not number or (self._is_connected() and not self._find_granted("registration", data, number_given=number)):
                 raise UserError(_("The member number was not given by this body: the registration must be asked for first."))
         elif movement_type.authorization == "authorization":
             reference = data.get("authorization")
-            granted = any(self._find_granted(kind, answer_ref=reference) for kind in ("movement", "entry")) if reference else False
+            granted = reference and any(
+                self._find_granted(kind, data, answer_ref=reference, movement_type_id=movement_type.id) for kind in ("movement", "entry")
+            )
             if not reference or (self._is_connected() and not granted):
                 raise UserError(_("The authorization is missing: it must be asked for first."))
 
     def _complete_person(self, membership, data):
         """The birth date came with the registration request."""
-        request = self._find_granted("registration", number_given=data.get("member_number")) if data.get("member_number") else None
+        request = self._find_granted("registration", data, number_given=data["member_number"]) if data.get("member_number") else None
         member = membership.member_id
         if request and not member.birth_date:
             member.write({"birth_date": request.birth_date, "nationality_id": request.nationality_id.id})
@@ -266,35 +303,41 @@ class FraternityReturn(models.Model):
         held = membership.member_id.award_ids.filtered(lambda a: a.state == "done" and a.degree_id == degree)
         line.membership_id = membership
         if data["cancelled"]:
-            if (award or held).state == "done":
-                (award or held).action_cancel()
+            award = award or held.filtered(lambda a: a.body_id == self.body_id)
+            if held and not award:
+                raise UserError(_("The degree was received in another body: only that one cancels it."))
+            if award.state == "done":
+                award.action_cancel()
             return
         if award or held:
             line.award_id = award or held
             return
         if fields.Date.to_date(data["date"]) > fields.Date.context_today(self):
             raise UserError(_("Its date has not arrived yet."))
+        if membership.state == "ended":
+            raise UserError(_("This person is not a member of the body in the register: declare the entry first."))
+        is_old = data["initial_load"] and self._is_old(data["date"])
         award = Award.create(
             {
                 "uuid": data["uuid"],
                 "membership_id": membership.id,
                 "degree_id": degree.id,
                 "date": data["date"],
-                "initial_load": data["initial_load"],
+                "initial_load": is_old,
                 "dispensation": bool(data.get("dispensation")),
                 "dispensation_ref": data.get("dispensation"),
                 "dispensation_reason": _("Declared by the body.") if data.get("dispensation") else False,
             }
         )
-        if not data["initial_load"]:
+        if not is_old:
             problems = award._get_problems()
             reference = data.get("dispensation")
-            if not reference or (self._is_connected() and not self._find_granted("dispensation", answer_ref=reference)):
+            if not reference or (self._is_connected() and not self._find_granted("dispensation", data, answer_ref=reference, degree_id=degree.id)):
                 problems += award._get_unmet_requirements()
             if problems:
                 raise UserError(" ".join(problems))
         award.write({"state": "done"})
-        if not data["initial_load"]:
+        if not is_old:
             award._after_done()
         line.award_id = award
 
@@ -376,7 +419,7 @@ class FraternityReturn(models.Model):
         Message = self.env["fraternity.exchange.message"].sudo()
         last = Message.search([("peer_id", "=", peer.id), ("type", "=", "register"), ("direction", "=", "out")], order="id desc", limit=1)
         if memberships and last.sha256 != digest(canonical(payload)):
-            Message._queue(peer, "register", payload, subject="register")
+            Message._queue(peer, "register", payload, subject="register", by_hand=False)
 
     @api.model
     def _get_standing_told(self, membership):

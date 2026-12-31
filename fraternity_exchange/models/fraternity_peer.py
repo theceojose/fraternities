@@ -15,7 +15,6 @@ from ..envelope import EnvelopeError
 _logger = logging.getLogger(__name__)
 
 CODE_HOURS = 48
-MAX_ROUNDS = 20
 MAX_BATCH = 20
 OPEN_STATES = ("pairing", "confirmed")
 
@@ -198,6 +197,18 @@ class FraternityPeer(models.Model):
         if not self.env.su and (not officer or self.sudo().company_id - self.env.companies):
             raise AccessError(_("Only the secretary of the body manages its connection."))
 
+    def _check_other_system(self):
+        """Each body works in one system, this one or the other.
+
+        A lodge of this system would play its superior body with a server of
+        its own, and grant what it asks for. And a superior body would write in
+        the register of a lodge that has its secretary here.
+        """
+        for peer in self.sudo():
+            other = peer.body_id._get_authority()[0] if peer.role == "superior" else peer.body_id
+            if other._works_here():
+                raise UserError(_("The body “%s” already works in this system: it needs no connection.", other.display_name))
+
     # Pairing -------------------------------------------------------------------
 
     def _reset_keys(self):
@@ -240,6 +251,7 @@ class FraternityPeer(models.Model):
             raise UserError(_("The superior body gives the code."))
         if self.state in ("confirmed", "revoked"):
             raise UserError(_("Suspend the connection first: the other system has to be recognised again."))
+        self._check_other_system()
         code = envelope.new_code()
         peer = self.sudo()
         peer._reset_keys()
@@ -276,6 +288,7 @@ class FraternityPeer(models.Model):
             raise UserError(_("This connection cannot start now."))
         if not peer.url:
             raise UserError(_("Write the address of the superior body."))
+        peer._check_other_system()
         peer._reset_keys()
         text = envelope.build(peer.local_uuid, None, "pair", {"code": code, "public_key": peer._get_public_key()})
         # Who answers is not known yet: that is what the fingerprint is for.
@@ -311,6 +324,7 @@ class FraternityPeer(models.Model):
         """The secretary has read the numbers to the other one, and they match."""
         self.check_access("write")
         self._check_can_manage()
+        self._check_other_system()
         for peer in self.sudo():
             if peer.state != "pairing":
                 raise UserError(_("There is no fingerprint to compare now."))
@@ -344,6 +358,7 @@ class FraternityPeer(models.Model):
         self._check_can_manage()
         for peer in self.sudo():
             peer._cut("revoked")
+            peer._pending("out")._abandon(_("The connection has been closed."))
             key, peer.key_id = peer.key_id, False
             key.unlink()  # nothing will be signed with it again
         return True
@@ -388,6 +403,8 @@ class FraternityPeer(models.Model):
         sender, document, signature = envelope.split(envelope.load(raw))
         peer = self.sudo().search([("remote_uuid", "=", sender), ("role", "=", "subordinate")], order="id desc", limit=1)
         if not peer:
+            if len(document) > envelope.MAX_PAIRING:
+                raise EnvelopeError("unknown sender")
             data = envelope.open_document(document)
             if data["sender"] != sender:
                 raise EnvelopeError("another sender")
@@ -481,6 +498,7 @@ class FraternityPeer(models.Model):
         declared = Registry._get_types().get(kind)
         if not declared or declared["direction"] != ("up" if self.role == "subordinate" else "down"):
             raise UserError(_("This kind of document is not accepted."))
+        self._check_other_system()
         Registry._validate(kind, payload)
         getattr(Registry.env[declared["model"]].sudo(), declared["reader"])(payload, self.body_id)
 
@@ -496,7 +514,7 @@ class FraternityPeer(models.Model):
         try:
             base = envelope.check_url(self.url, local)
             envelope.check_host(base, local)
-            with requests.post(
+            with envelope.open_session() as session, session.post(
                 base + envelope.PATH,
                 data=envelope.canonical(self._sign_letter(document)).encode(),
                 headers={"Content-Type": "application/json", "User-Agent": "fraternity-exchange/1"},
@@ -565,7 +583,10 @@ class FraternityPeer(models.Model):
     def _poll(self):
         """Say that we are here, and take what waits for this body.
 
-        :return: True if there is more.
+        What is taken now is acknowledged in the next call, once it is saved:
+        the other system erases what it knows that has arrived.
+
+        :return: True if another call is needed soon.
         """
         Message = self.env["fraternity.exchange.message"].sudo()
         received = Message.search([("peer_id", "=", self.id), ("direction", "=", "in"), ("type", "!=", "refused"), ("answered", "=", False)], limit=100)
@@ -576,6 +597,7 @@ class FraternityPeer(models.Model):
         if set(payload) != {"confirmed", "letters", "more"} or not isinstance(payload["letters"], list):
             raise UserError(_("The answer does not come from the system that was recognised."))
         received.answered = True
+        before = self.state
         if payload["confirmed"] is True and not self.remote_confirmed:
             self.remote_confirmed = True
             self._refresh_state()
@@ -583,7 +605,7 @@ class FraternityPeer(models.Model):
             return False
         for letter in payload["letters"]:
             self._take_letter(letter)
-        return bool(payload["letters"])  # to acknowledge them at once
+        return bool(payload["letters"]) or before != "confirmed"
 
     def _take_letter(self, letter):
         try:
@@ -625,9 +647,8 @@ class FraternityPeer(models.Model):
                         except UserError as error:
                             message._register_failure(str(error))
                             raise
-                for _round in range(MAX_ROUNDS):
-                    if not peer._poll():
-                        break
+                if peer._poll():
+                    peer._trigger_soon()
                 peer.write({"last_contact": now, "last_error": False})
             except UserError as error:
                 peer.last_error = str(error)

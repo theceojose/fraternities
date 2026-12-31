@@ -1,10 +1,13 @@
 import binascii
 import secrets
+from datetime import timedelta
 
 from odoo import SUPERUSER_ID, _, fields, models, tools
 from odoo.exceptions import AccessError, UserError
+from odoo.orm.models import NO_ACCESS
 
 EMAIL_SCOPE = "fraternity-portal-email"
+MAX_LINKS = 3  # in an hour, to any address
 
 
 class ResUsers(models.Model):
@@ -13,6 +16,8 @@ class ResUsers(models.Model):
     fraternity_needs_password = fields.Boolean(
         string="Password Not Chosen Yet", copy=False, groups="base.group_system", help="The member has not chosen a password since the access was opened."
     )
+
+    fraternity_email_links = fields.Json(copy=False, groups=NO_ACCESS, help="Moments of the last links to change the email.")
 
     def write(self, vals):
         if not self.env.su and {"name", "email", "login"} & vals.keys():
@@ -103,6 +108,12 @@ class ResUsers(models.Model):
         """
         self.ensure_one()
         user = self.sudo()
+        # Otherwise a member could fill any mailbox with the messages of this server.
+        now = fields.Datetime.now()
+        recent = [moment for moment in user.fraternity_email_links or [] if moment > fields.Datetime.to_string(now - timedelta(hours=1))]
+        if len(recent) >= MAX_LINKS:
+            raise UserError(_("You have already asked for several links: look at the messages received, or wait an hour."))
+        user.fraternity_email_links = [*recent, fields.Datetime.to_string(now)]
         if user.partner_id._is_fraternity_login_taken(email):
             return
         token = tools.misc.hash_sign(

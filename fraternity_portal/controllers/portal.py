@@ -163,13 +163,16 @@ class FraternityPortal(CustomerPortal):
             return self._fraternity_email_page(email=email, error=_("Write a valid email address."))
         if address == email_normalize(user.partner_id.email or "") and address == user.login:
             return self._fraternity_email_page(email=email, error=_("This is already your address."))
+        Users = request.env["res.users"]
         try:
-            request.env["res.users"]._check_credentials(
-                {"login": user.login, "password": password, "type": "password"}, {"interactive": True}
-            )
+            with Users._assert_can_auth(user=user.login):  # after some mistakes it waits, as the page to sign in
+                Users._check_credentials({"login": user.login, "password": password, "type": "password"}, {"interactive": True})
         except AccessDenied:
             return self._fraternity_email_page(email=email, error=_("The password is not correct."))
-        user._fraternity_request_email(address)
+        try:
+            user._fraternity_request_email(address)
+        except UserError as error:
+            return self._fraternity_email_page(email=email, error=str(error))
         return self._fraternity_email_page(sent=True)
 
     @route("/my/fraternity/email/dismiss/<int:membership_id>", type="http", auth="user", website=True, methods=["POST"])

@@ -514,11 +514,16 @@ class FraternityMemberLoader(models.AbstractModel):
     def _enter(self, body, row, movement_type, balance_date, member=None, authorization=None):
         """Create the membership of a row with all its history.
 
+        :param balance_date: day until which the debt of the row is the whole
+            truth, also when it is zero. False if nobody has said it.
         :param member: the person, if already in the register: the contact
             data of the row is then ignored.
         :return: the membership, and whether the debt has been recorded.
         """
         _ = self.env._
+        if balance_date and balance_date > fields.Date.context_today(self):
+            # The months until that day are not charged.
+            raise ValidationError(_("The date of the debts is in the future."))
         if not member:
             member = self._create_member(body, row)
         elif self.env["fraternity.membership"].with_context(active_test=False).search_count(

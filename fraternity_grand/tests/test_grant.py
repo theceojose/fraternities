@@ -131,6 +131,37 @@ class TestAccessGrant(FraternityGrandCommon):
         self._rpc(self.supervisor, "fraternity.candidate", "name_search", "Lucas")
         self.assertEqual(grant.log_ids.res_id, self.candidate.id)
 
+    def test_a_question_is_registered(self):
+        """Neither the filter of a search nor a count read any value, and they tell it."""
+        for call, operation in (
+            (("search", [("name", "ilike", "luc")]), "read"),
+            (("search_count", [("name", "ilike", "luc")]), "list"),
+            (("search_count", [("name", "ilike", "nobody")]), "list"),
+        ):
+            grant = self._grant(self.supervisor, self.lodge_c)
+            self.env.invalidate_all()
+            self._rpc(self.supervisor, "fraternity.candidate", *call)
+            self.assertEqual(grant.log_ids.operation, operation, str(call))
+            grant.sudo().log_ids.unlink()
+
+    def test_the_degree_is_asked_too(self):
+        """A reason does not open the minutes of a degree that the officer does not hold."""
+        self._grant(self.supervisor, self.lodge_c, "minutes")
+        for degree, visible in ((self.degree_3, True), (self.degree_study, False)):
+            self.minutes.degree_id = degree
+            for record in (self.minutes, self.signature):
+                self.assertEqual(bool(self._read(record)), visible, degree.name)
+
+    def test_a_lodge_that_changes_province_is_closed_at_once(self):
+        for subject in ("candidates", "minutes"):
+            self._grant(self.supervisor, self.lodge_c, subject)
+        self.lodge_c.parent_id = self.grand
+        self.env.flush_all()
+        for record in (self.candidate, self.report, self.minutes, self.signature):
+            self.assertFalse(self._read(record))
+        with self.assertRaises(AccessError):
+            self._grant(self.supervisor, self.lodge_c)
+
     def test_a_file_opened_by_its_address_is_registered(self):
         file = self.env["ir.attachment"].create({"name": "petition.pdf", "raw": b"x", "res_model": "fraternity.candidate", "res_id": self.candidate.id})
         binary = self.env(user=self.supervisor.id, context={"allowed_company_ids": self.supervisor.company_ids.ids})["ir.binary"]

@@ -315,6 +315,9 @@ class FraternityRequest(models.Model):
             problems.append(_("The dispensation is asked for before the degree is approved."))
         if not self._get_origin() and not self.reason:
             problems.append(_("Write what you ask for."))
+        if self.deadline < fields.Date.context_today(self):
+            # From that day the opinion of the body in the middle is not waited for.
+            problems.append(_("The answer is needed by a day that has already passed: write another one."))
         return problems
 
     def action_send(self):

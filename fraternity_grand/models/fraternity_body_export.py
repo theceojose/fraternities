@@ -189,7 +189,7 @@ class FraternityBodyExport(models.Model):
                 continue
             if name in ACCOUNT_MODELS:
                 # sudo with the company of the body as the only condition.
-                records = self.env[name].sudo().with_context(active_test=False)
+                records = self.env[name].sudo().with_context(active_test=False).with_company(company)
                 yield name, records.search([(ACCOUNT_MODELS[name], "in", company.ids)], order="id")
                 continue
             field = OFFICER_MODELS.get(name, "company_id")
@@ -207,6 +207,8 @@ class FraternityBodyExport(models.Model):
             and field.type not in ("binary", "one2many", "properties_definition")
             and records._has_field_access(field, "read")
             and (field.type != "many2many" or records.env[field.comodel_name].has_access("read"))
+            # Several companies may share an account: the lodge reads only itself.
+            and not (field.type == "many2many" and field.comodel_name == "res.company")
         ]
         output = io.StringIO()
         writer = csv.writer(output)
@@ -227,7 +229,7 @@ class FraternityBodyExport(models.Model):
             value = ", ".join(line.display_name or "" for line in lines)
         elif isinstance(value, bool):
             return "1"
-        if isinstance(value, str) and value.startswith(("=", "+", "-", "@")):
+        if isinstance(value, str) and value.startswith(("=", "+", "-", "@", "\t", "\r")):
             return f"'{value}"  # a sheet would run it as a formula
         return value
 

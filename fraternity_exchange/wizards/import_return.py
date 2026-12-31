@@ -139,6 +139,8 @@ class FraternityReturnImportWizard(models.TransientModel):
             raise AccessError(_("Only the superior body loads the file of a body below it."))
         if self.env["fraternity.peer"]._for_body(body, "subordinate").filtered(lambda p: p.state == "confirmed"):
             raise UserError(_("This body is connected: what it declares arrives by itself."))
+        if body._works_here():
+            raise UserError(_("The body “%s” works in this system: its officers declare it themselves.", body.display_name))
         content = base64.b64decode(self.with_context(bin_size=False).file or b"")
         if len(content) > MAX_BYTES:
             raise UserError(_("The file is too big: %s MB at the most.", MAX_BYTES // 1024 // 1024))

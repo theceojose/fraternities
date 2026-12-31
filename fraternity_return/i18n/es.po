@@ -16,6 +16,12 @@ msgstr ""
 
 #. module: fraternity_return
 #. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "%s (from an earlier register)"
+msgstr "%s (de un registro anterior)"
+
+#. module: fraternity_return
+#. odoo-python
 #: code:addons/fraternity_return/models/fraternity_origin.py:0
 msgid ""
 "A dispensation is for a proposed degree that does not meet some requirement."
@@ -1377,6 +1383,13 @@ msgstr "La respuesta es de una solicitud que no existe."
 #: code:addons/fraternity_return/models/fraternity_return.py:0
 msgid "The answer is about a return that does not exist."
 msgstr "La respuesta es de un retorno que no existe."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid ""
+"The answer is needed by a day that has already passed: write another one."
+msgstr "La respuesta se necesita para un día que ya ha pasado: escribe otro."
 
 #. module: fraternity_return
 #. odoo-python
