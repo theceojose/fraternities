@@ -44,7 +44,7 @@ def say(**values):
 
 
 def lodges():
-    return env["res.company"].search([("name", "=like", "Lodge %")], order="id")
+    return env["res.company"].search([("name", "=like", "Lodge %")], order="name")
 
 
 def mine(records):
@@ -67,41 +67,62 @@ def commit_with_retry(func):
     raise RuntimeError("Too many collisions")
 
 
-def step_companies():
-    start = time.monotonic()
-    env["res.company"].create(
-        [
-            {
-                "name": f"Lodge {n:03d}",
-                "country_id": env.ref("base.es").id,
-                "currency_id": env.ref("base.EUR").id,
-            }
-            for n in range(1, COMPANIES + 1)
-        ]
+def create_lodge(name):
+    """Create a company with its chart of accounts.
+
+    Both go in one transaction: when a company with a country is committed
+    without a chart, Odoo loads the default one of the country by itself.
+    """
+    company = env["res.company"].create(
+        {
+            "name": name,
+            "country_id": env.ref("base.es").id,
+            "currency_id": env.ref("base.EUR").id,
+        }
     )
-    env.cr.commit()
-    say(companies=COMPANIES, seconds=round(time.monotonic() - start, 2))
-
-
-def load_chart(company):
     env["account.chart.template"].try_loading(CHART, company, install_demo=False)
+    # The template brings a bank journal but no cash journal.
+    env["account.journal"].create({"name": "Cash", "code": "CSH1", "type": "cash", "company_id": company.id})
+    return company
 
 
-def step_charts():
-    todo = [company for company in mine(lodges()) if not company.chart_template]
+def step_first():
+    """The first Spanish company, created with nothing but its country."""
+    Module = env["ir.module.module"]
+    installed = set(Module.search([("state", "=", "installed")]).mapped("name"))
+    start = time.monotonic()
+    company = env["res.company"].create({"name": "Lodge 001", "country_id": env.ref("base.es").id})
+    company_id = company.id
+    env.transaction.reset()
+    env.cr.commit()
+    seconds = time.monotonic() - start
+    env.transaction.reset()
+    now = set(env["ir.module.module"].search([("state", "=", "installed")]).mapped("name"))
+    company = env["res.company"].browse(company_id)
+    say(seconds=round(seconds, 1), chart=company.chart_template, new_modules=sorted(now - installed))
+    company.currency_id = env.ref("base.EUR")
+    start = time.monotonic()
+    env["account.chart.template"].try_loading(CHART, company, install_demo=False)
+    env["account.journal"].create({"name": "Cash", "code": "CSH1", "type": "cash", "company_id": company.id})
+    env.cr.commit()
+    say(chart=company.chart_template, change_seconds=round(time.monotonic() - start, 1))
+
+
+def step_companies():
+    existing = set(lodges().mapped("name"))
+    todo = [name for n in range(1, COMPANIES + 1) if (name := f"Lodge {n:03d}") not in existing]
     times = []
-    for company in todo:
+    for name in mine(todo):
         start = time.monotonic()
-        commit_with_retry(lambda company=company: load_chart(company))
+        commit_with_retry(lambda name=name: create_lodge(name))
         times.append(time.monotonic() - start)
         env.invalidate_all()
-    if times:
-        say(
-            charts=len(times),
-            total=round(sum(times), 1),
-            first_5=round(statistics.mean(times[:5]), 2),
-            last_5=round(statistics.mean(times[-5:]), 2),
-        )
+    say(
+        companies=len(times),
+        total=round(sum(times), 1),
+        first_5=round(statistics.mean(times[:5]), 2),
+        last_5=round(statistics.mean(times[-5:]), 2),
+    )
 
 
 def step_people():
@@ -314,14 +335,7 @@ def step_measure():
     for n in range(1, 4):
         env.invalidate_all()
         start = time.monotonic()
-        company = env["res.company"].create(
-            {
-                "name": f"Extra {int(time.time())}-{n}",
-                "country_id": env.ref("base.es").id,
-                "currency_id": env.ref("base.EUR").id,
-            }
-        )
-        load_chart(company)
+        company = create_lodge(f"Extra {int(time.time())}-{n}")
         env.cr.commit()
         times.append(time.monotonic() - start)
     journals = env["account.journal"].search([("company_id", "=", company.id)])
@@ -331,8 +345,8 @@ def step_measure():
 
 
 {
+    "first": step_first,
     "companies": step_companies,
-    "charts": step_charts,
     "people": step_people,
     "invoices": step_invoices,
     "measure": step_measure,

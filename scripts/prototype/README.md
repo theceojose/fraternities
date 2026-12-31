@@ -9,11 +9,13 @@ El script se ejecuta por pasos con `odoo-bin shell` sobre una base **desechable*
 ```bash
 run() { odoo-bin shell -d prototipo --no-http --addons-path=... < scripts/prototype/perf_prototype.py; }
 
-PROTO_STEP=companies run
-for i in 0 1 2; do PROTO_STEP=charts PROTO_WORKER=$i/3 run & done; wait     # planes contables
+PROTO_STEP=first run                                                        # primera logia
+for i in 0 1 2; do PROTO_STEP=companies PROTO_WORKER=$i/3 run & done; wait  # las demás
 PROTO_STEP=people run
 for i in 0 1 2; do PROTO_STEP=invoices PROTO_WORKER=$i/3 run & done; wait   # un mes de cuotas
 PROTO_STEP=measure run
 ```
+
+Hay que usar la imagen de `docker/` o un entorno con el paquete `phonenumbers`: al crear la primera compañía española, Odoo instala por su cuenta `account_peppol`, que lo necesita y no está en `requirements.txt`.
 
 `PROTO_COMPANIES` cambia el número de logias (200 por defecto) para una prueba corta.
