@@ -1,3 +1,4 @@
+import base64
 import io
 import logging
 from collections import defaultdict
@@ -89,7 +90,7 @@ class FraternityMemberLoader(models.AbstractModel):
         return [self.with_context(lang=code) for code in dict.fromkeys(codes)]
 
     def _get_titles(self, order):
-        titles = {}
+        titles = {key: key for key in self._get_columns(order)}  # also the technical name
         for loader in self._in_every_language():
             for key, title in loader._get_columns(order.with_env(loader.env)).items():
                 titles.setdefault(plain_key(title), key)
@@ -100,8 +101,9 @@ class FraternityMemberLoader(models.AbstractModel):
         choices = {"kind": {}, "state": {}, "reason": {}, "office": {}}
         Type = self.env["fraternity.movement.type"]
         reasons = Type._available_for(body.order_id).filtered(
-            lambda t: t.membership_state == "ended" and t.kind != "transfer_in"
+            lambda t: t.membership_state == "ended"
         )
+        reasons = Type._find("resignation", body.order_id) | reasons  # the default goes first
         offices = self.env["fraternity.office"].search([("order_id", "=", body.order_id.id)]).filtered(
             lambda o: not o.body_type_ids or body.type_id in o.body_type_ids
         )
@@ -480,10 +482,14 @@ class FraternityMemberLoader(models.AbstractModel):
         )
         return memberships, requests, without_debt
 
-    def _load_file(self, body, content, filename, balance_date=None):
-        """Load a file at once, for scripts and demo data."""
+    @api.model
+    def _load_file(self, body, file, filename, balance_date=None):
+        """Load a file at once, for scripts and demo data.
+
+        :param file: in base64, as a binary field holds it.
+        """
         self._check_body(body)
-        rows, messages = self._parse(body, content, filename)
+        rows, messages = self._parse(body, base64.b64decode(file), filename)
         messages += self._check(body, rows)
         errors = [f"{row}: {text}" for row, level, text in messages if level == "error"]
         if errors:

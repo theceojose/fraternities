@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- An office gives access in Odoo only if it has an access role. -->
+
+    <!-- Offices of a lodge. Nobody holds two at the same time in the same one. -->
+    <record id="office_worshipful_master" model="fraternity.office">
+        <field name="name">Venerable Maestro</field>
+        <field name="code">worshipful_master</field>
+        <field name="sequence" eval="10"/>
+        <field name="body_type_ids" eval="[(6, 0, [ref('body_type_lodge'), ref('body_type_triangle')])]"/>
+        <field name="kind">elective</field>
+        <field name="single_holder" eval="True"/>
+        <field name="min_degree_id" ref="degree_master"/>
+        <field name="access_role">presiding</field>
+        <field name="order_id" ref="order_masonry"/>
+    </record>
+    <record id="office_senior_warden" model="fraternity.office">
+        <field name="name">Primer Vigilante</field>
+        <field name="code">senior_warden</field>
+        <field name="sequence" eval="20"/>
+        <field name="body_type_ids" eval="[(6, 0, [ref('body_type_lodge'), ref('body_type_triangle')])]"/>
+        <field name="kind">appointed</field>
+        <field name="single_holder" eval="True"/>
+        <field name="min_degree_id" ref="degree_master"/>
+        <field name="incompatible_office_ids" eval="[(6, 0, [ref('office_worshipful_master')])]"/>
+        <field name="order_id" ref="order_masonry"/>
+    </record>
+    <record id="office_junior_warden" model="fraternity.office">
+        <field name="name">Segundo Vigilante</field>
+        <field name="code">junior_warden</field>
+        <field name="sequence" eval="30"/>
+        <field name="body_type_ids" eval="[(6, 0, [ref('body_type_lodge'), ref('body_type_triangle')])]"/>
+        <field name="kind">appointed</field>
+        <field name="single_holder" eval="True"/>
+        <field name="min_degree_id" ref="degree_master"/>
+        <field name="incompatible_office_ids" eval="[(6, 0, [ref('office_worshipful_master'), ref('office_senior_warden')])]"/>
+        <field name="order_id" ref="order_masonry"/>
+    </record>
+    <record id="office_orator" model="fraternity.office">
+        <field name="name">Orador</field>
+        <field name="code">orator</field>
+        <field name="sequence" eval="40"/>
+        <field name="body_type_ids" eval="[(6, 0, [ref('body_type_lodge'), ref('body_type_triangle')])]"/>
+        <field name="kind">appointed</field>
+        <field name="single_holder" eval="True"/>
+        <field name="min_degree_id" ref="degree_master"/>
+        <field name="incompatible_office_ids" eval="[(6, 0, [ref('office_worshipful_master'), ref('office_senior_warden'), ref('office_junior_warden')])]"/>
+        <field name="order_id" ref="order_masonry"/>
+    </record>
+    <record id="office_secretary" model="fraternity.office">
+        <field name="name">Secretario</field>
+        <field name="code">secretary</field>
+        <field name="sequence" eval="50"/>
+        <field name="body_type_ids" eval="[(6, 0, [ref('body_type_lodge'), ref('body_type_triangle')])]"/>
+        <field name="kind">appointed</field>
+        <field name="single_holder" eval="True"/>
+        <field name="min_degree_id" ref="degree_master"/>
+        <field name="access_role">secretary</field>
+        <field name="incompatible_office_ids" eval="[(6, 0, [ref('office_worshipful_master'), ref('office_senior_warden'), ref('office_junior_warden'), ref('office_orator')])]"/>
+        <field name="order_id" ref="order_masonry"/>
+    </record>
+    <record id="office_treasurer" model="fraternity.office">
+        <field name="name">Tesorero</field>
+        <field name="code">treasurer</field>
+        <field name="sequence" eval="60"/>
+        <field name="body_type_ids" eval="[(6, 0, [ref('body_type_lodge'), ref('body_type_triangle')])]"/>
+        <field name="kind">elective</field>
+        <field name="single_holder" eval="True"/>
+        <field name="min_degree_id" ref="degree_master"/>
+        <field name="access_role">treasurer</field>
+        <field name="incompatible_office_ids" eval="[(6, 0, [ref('office_worshipful_master'), ref('office_senior_warden'), ref('office_junior_warden'), ref('office_orator'), ref('office_secretary')])]"/>
+        <field name="order_id" ref="order_masonry"/>
+    </record>
+    <record id="office_master_of_ceremonies" model="fraternity.office">
+        <field name="name">Maestro de Ceremonias</field>
+        <field name="code">master_of_ceremonies</field>
+        <field name="sequence" eval="70"/>
+        <field name="body_type_ids" eval="[(6, 0, [ref('body_type_lodge'), ref('body_type_triangle')])]"/>
+        <field name="kind">appointed</field>
+        <field name="single_holder" eval="True"/>
+        <field name="min_degree_id" ref="degree_master"/>
+        <field name="incompatible_office_ids" eval="[(6, 0, [ref('office_worshipful_master'), ref('office_senior_warden'), ref('office_junior_warden'), ref('office_orator'), ref('office_secretary'), ref('office_treasurer')])]"/>
+        <field name="order_id" ref="order_masonry"/>
+    </record>
+    <record id="office_first_expert" model="fraternity.office">
+        <field name="name">Primer Experto</field>
+        <field name="code">first_expert</field>
+        <field name="sequence" eval="80"/>
+        <field name="body_type_ids" eval="[(6, 0, [ref('body_type_lodge'), ref('body_type_triangle')])]"/>
+        <field name="kind">appointed</field>
+        <field name="single_holder" eval="True"/>
+        <field name="min_degree_id" ref="degree_master"/>
+        <field name="incompatible_office_ids" eval="[(6, 0, [ref('office_worshipful_master'), ref('office_senior_warden'), ref('office_junior_warden'), ref('office_orator'), ref('office_secretary'), ref('office_treasurer'), ref('office_master_of_ceremonies')])]"/>
+        <field name="order_id" ref="order_masonry"/>
+    </record>
+    <record id="office_second_expert" model="fraternity.office">
+        <field name="name">Segundo Experto</field>
+        <field name="code">second_expert</field>
+        <field name="sequence" eval="90"/>
+        <field name="body_type_ids" eval="[(6, 0, [ref('body_type_lodge'), ref('body_type_triangle')])]"/>
+        <field name="kind">appointed</field>
+        <field name="single_holder" eval="True"/>
+        <field name="min_degree_id" ref="degree_master"/>
+        <field name="incompatible_office_ids" eval="[(6, 0, [ref('office_worshipful_master'), ref('office_senior_warden'), ref('office_junior_warden'), ref('office_orator'), ref('office_secretary'), ref('office_treasurer'), ref('office_master_of_ceremonies'), ref('office_first_expert')])]"/>
+        <field name="order_id" ref="order_masonry"/>
+    </record>
+    <record id="office_almoner" model="fraternity.office">
+        <field name="name">Hospitalario</field>
+        <field name="code">almoner</field>
+        <field name="sequence" eval="100"/>
+        <field name="body_type_ids" eval="[(6, 0, [ref('body_type_lodge'), ref('body_type_triangle')])]"/>
+        <field name="kind">appointed</field>
+        <field name="single_holder" eval="True"/>
+        <field name="min_degree_id" ref="degree_master"/>
+        <field name="incompatible_office_ids" eval="[(6, 0, [ref('office_worshipful_master'), ref('office_senior_warden'), ref('office_junior_warden'), ref('office_orator'), ref('office_secretary'), ref('office_treasurer'), ref('office_master_of_ceremonies'), ref('office_first_expert'), ref('office_second_expert')])]"/>
+        <field name="order_id" ref="order_masonry"/>
+    </record>
+    <record id="office_inner_guard" model="fraternity.office">
+        <field name="name">Guarda Templo</field>
+        <field name="code">inner_guard</field>
+        <field name="sequence" eval="110"/>
+        <field name="body_type_ids" eval="[(6, 0, [ref('body_type_lodge'), ref('body_type_triangle')])]"/>
+        <field name="kind">appointed</field>
+        <field name="single_holder" eval="True"/>
+        <field name="min_degree_id" ref="degree_master"/>
+        <field name="incompatible_office_ids" eval="[(6, 0, [ref('office_worshipful_master'), ref('office_senior_warden'), ref('office_junior_warden'), ref('office_orator'), ref('office_secretary'), ref('office_treasurer'), ref('office_master_of_ceremonies'), ref('office_first_expert'), ref('office_second_expert'), ref('office_almoner')])]"/>
+        <field name="order_id" ref="order_masonry"/>
+    </record>
+    <record id="office_outer_guard" model="fraternity.office">
+        <field name="name">Cubridor</field>
+        <field name="code">outer_guard</field>
+        <field name="sequence" eval="120"/>
+        <field name="body_type_ids" eval="[(6, 0, [ref('body_type_lodge'), ref('body_type_triangle')])]"/>
+        <field name="kind">appointed</field>
+        <field name="single_holder" eval="True"/>
+        <field name="min_degree_id" ref="degree_master"/>
+        <field name="incompatible_office_ids" eval="[(6, 0, [ref('office_worshipful_master'), ref('office_senior_warden'), ref('office_junior_warden'), ref('office_orator'), ref('office_secretary'), ref('office_treasurer'), ref('office_master_of_ceremonies'), ref('office_first_expert'), ref('office_second_expert'), ref('office_almoner'), ref('office_inner_guard')])]"/>
+        <field name="order_id" ref="order_masonry"/>
+    </record>
+
+    <!-- Offices of the Grand Lodge and of a Provincial Grand Lodge. Without access
+    for now: that of the Grand Lodge comes with its own module. -->
+    <record id="office_grand_master" model="fraternity.office">
+        <field name="name">Gran Maestro</field>
+        <field name="code">grand_master</field>
+        <field name="sequence" eval="210"/>
+        <field name="body_type_ids" eval="[(6, 0, [ref('body_type_grand_lodge')])]"/>
+        <field name="kind">elective</field>
+        <field name="single_holder" eval="True"/>
+        <field name="min_degree_id" ref="degree_master"/>
+        <field name="order_id" ref="order_masonry"/>
+    </record>
+    <record id="office_deputy_grand_master" model="fraternity.office">
+        <field name="name">Diputado Gran Maestro</field>
+        <field name="code">deputy_grand_master</field>
+        <field name="sequence" eval="220"/>
+        <field name="body_type_ids" eval="[(6, 0, [ref('body_type_grand_lodge')])]"/>
+        <field name="kind">appointed</field>
+        <field name="single_holder" eval="True"/>
+        <field name="min_degree_id" ref="degree_master"/>
+        <field name="order_id" ref="order_masonry"/>
+    </record>
+    <record id="office_grand_secretary" model="fraternity.office">
+        <field name="name">Gran Secretario</field>
+        <field name="code">grand_secretary</field>
+        <field name="sequence" eval="230"/>
+        <field name="body_type_ids" eval="[(6, 0, [ref('body_type_grand_lodge')])]"/>
+        <field name="kind">appointed</field>
+        <field name="single_holder" eval="True"/>
+        <field name="min_degree_id" ref="degree_master"/>
+        <field name="order_id" ref="order_masonry"/>
+    </record>
+    <record id="office_grand_treasurer" model="fraternity.office">
+        <field name="name">Gran Tesorero</field>
+        <field name="code">grand_treasurer</field>
+        <field name="sequence" eval="240"/>
+        <field name="body_type_ids" eval="[(6, 0, [ref('body_type_grand_lodge')])]"/>
+        <field name="kind">elective</field>
+        <field name="single_holder" eval="True"/>
+        <field name="min_degree_id" ref="degree_master"/>
+        <field name="order_id" ref="order_masonry"/>
+    </record>
+    <record id="office_grand_orator" model="fraternity.office">
+        <field name="name">Gran Orador</field>
+        <field name="code">grand_orator</field>
+        <field name="sequence" eval="250"/>
+        <field name="body_type_ids" eval="[(6, 0, [ref('body_type_grand_lodge')])]"/>
+        <field name="kind">elective</field>
+        <field name="single_holder" eval="True"/>
+        <field name="min_degree_id" ref="degree_master"/>
+        <field name="order_id" ref="order_masonry"/>
+    </record>
+    <record id="office_provincial_grand_master" model="fraternity.office">
+        <field name="name">Gran Maestro Provincial</field>
+        <field name="code">provincial_grand_master</field>
+        <field name="sequence" eval="310"/>
+        <field name="body_type_ids" eval="[(6, 0, [ref('body_type_provincial')])]"/>
+        <field name="kind">appointed</field>
+        <field name="single_holder" eval="True"/>
+        <field name="min_degree_id" ref="degree_master"/>
+        <field name="order_id" ref="order_masonry"/>
+    </record>
+    <record id="office_provincial_grand_secretary" model="fraternity.office">
+        <field name="name">Gran Secretario Provincial</field>
+        <field name="code">provincial_grand_secretary</field>
+        <field name="sequence" eval="320"/>
+        <field name="body_type_ids" eval="[(6, 0, [ref('body_type_provincial')])]"/>
+        <field name="kind">appointed</field>
+        <field name="single_holder" eval="True"/>
+        <field name="min_degree_id" ref="degree_master"/>
+        <field name="order_id" ref="order_masonry"/>
+    </record>
+    <record id="office_provincial_grand_treasurer" model="fraternity.office">
+        <field name="name">Gran Tesorero Provincial</field>
+        <field name="code">provincial_grand_treasurer</field>
+        <field name="sequence" eval="330"/>
+        <field name="body_type_ids" eval="[(6, 0, [ref('body_type_provincial')])]"/>
+        <field name="kind">appointed</field>
+        <field name="single_holder" eval="True"/>
+        <field name="min_degree_id" ref="degree_master"/>
+        <field name="order_id" ref="order_masonry"/>
+    </record>
+</odoo>

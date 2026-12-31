@@ -217,7 +217,9 @@ class TestImport(ImportCommon):
         self.assertIn("formula", errors[2][1])
         self.assertIn("Benito Norte Sanz", errors[6][1])
         with self.assertRaises(UserError):
-            self.env["fraternity.member.loader"]._load_file(self.lodge_a, self._csv([self._row(**{"State": "Asleep"})]), "x.csv")
+            self.env["fraternity.member.loader"]._load_file(
+                self.lodge_a, base64.b64encode(self._csv([self._row(**{"State": "Asleep"})])), "x.csv"
+            )
 
     def test_a_list_with_errors_is_not_loaded(self):
         wizard = self._wizard(self._csv([self._row(), self._row(**{"Full Name": "Fabio"})]))

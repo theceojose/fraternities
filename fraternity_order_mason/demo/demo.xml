@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- An invented jurisdiction. The bodies, the people and the addresses do not exist. -->
+    <record id="demo_company_grand" model="res.company"><field name="name">Gran Logia de Farolandia (demo)</field></record>
+    <record id="demo_company_lodge_1" model="res.company"><field name="name">Logia Faro del Norte n.º 1 (demo)</field></record>
+    <record id="demo_company_lodge_2" model="res.company"><field name="name">Logia Cumbre Serena n.º 2 (demo)</field></record>
+
+    <record id="demo_grand_lodge" model="fraternity.body">
+        <field name="name">Gran Logia de Farolandia</field>
+        <field name="type_id" ref="body_type_grand_lodge"/>
+        <field name="company_id" ref="demo_company_grand"/>
+        <field name="date_founded">1990-05-05</field>
+    </record>
+    <record id="demo_lodge_1" model="fraternity.body">
+        <field name="name">Faro del Norte</field>
+        <field name="number">1</field>
+        <field name="type_id" ref="body_type_lodge"/>
+        <field name="parent_id" ref="demo_grand_lodge"/>
+        <field name="company_id" ref="demo_company_lodge_1"/>
+        <field name="date_founded">1991-02-12</field>
+        <field name="meeting_place">Calle Inventada, 1, Villafarol</field>
+    </record>
+    <record id="demo_lodge_2" model="fraternity.body">
+        <field name="name">Cumbre Serena</field>
+        <field name="number">2</field>
+        <field name="type_id" ref="body_type_lodge"/>
+        <field name="parent_id" ref="demo_grand_lodge"/>
+        <field name="company_id" ref="demo_company_lodge_2"/>
+        <field name="date_founded">1995-10-20</field>
+        <field name="meeting_place">Avenida Imaginaria, 2, Montefigurado</field>
+    </record>
+
+    <!-- The members enter as any lodge would load its own list. The files are
+    also an example of what the import accepts. -->
+    <function model="fraternity.member.loader" name="_load_file">
+        <value model="fraternity.body" eval="obj(ref('demo_lodge_1'))"/>
+        <value type="base64" file="fraternity_order_mason/demo/logia_1.csv"/>
+        <value>logia_1.csv</value>
+    </function>
+    <function model="fraternity.member.loader" name="_load_file">
+        <value model="fraternity.body" eval="obj(ref('demo_lodge_2'))"/>
+        <value type="base64" file="fraternity_order_mason/demo/logia_2.csv"/>
+        <value>logia_2.csv</value>
+    </function>
+    <!-- One of the second list is already in the first lodge: he waited for the
+    Grand Lodge, and it has answered. -->
+    <function model="fraternity.entry.request" name="write">
+        <value model="fraternity.entry.request" eval="obj().search([('body_id', '=', ref('demo_lodge_2')), ('state', '=', 'waiting')]).ids"/>
+        <value eval="{'authorization_ref': 'GL 1/2026 (demo)', 'authorization_date': '2026-10-01'}"/>
+    </function>
+    <function model="fraternity.entry.request" name="action_confirm">
+        <value model="fraternity.entry.request" eval="obj().search([('body_id', '=', ref('demo_lodge_2')), ('state', '=', 'waiting')]).ids"/>
+    </function>
+
+    <record id="demo_candidate" model="fraternity.candidate">
+        <field name="name">Ximeno Espuma Aspirante</field>
+        <field name="body_id" ref="demo_lodge_1"/>
+        <field name="email">ximeno.espuma@example.com</field>
+        <field name="phone">600 000 099</field>
+        <field name="city">Villafarol</field>
+        <field name="birth_date">1991-04-23</field>
+        <field name="occupation">Farero</field>
+        <field name="date_petition">2026-10-05</field>
+        <field name="sponsor_ids" eval="[(6, 0, obj().env['fraternity.membership'].search([('body_id', '=', ref('demo_lodge_1')), ('number', 'in', ('1004', '1006'))]).ids)]" model="fraternity.membership"/>
+    </record>
+    <function model="fraternity.candidate" name="action_investigate"><value eval="[ref('demo_candidate')]"/></function>
+
+    <!-- Accesses of the officers. Password of the demo: see README.md. -->
+    <record id="demo_access_venerable_1" model="fraternity.access">
+        <field name="body_id" ref="demo_lodge_1"/>
+        <field name="office_id" ref="office_worshipful_master"/>
+        <field name="login">venerable.logia1@example.com</field>
+    </record>
+    <record id="demo_access_secretario_1" model="fraternity.access">
+        <field name="body_id" ref="demo_lodge_1"/>
+        <field name="office_id" ref="office_secretary"/>
+        <field name="login">secretario.logia1@example.com</field>
+    </record>
+    <record id="demo_access_tesorero_1" model="fraternity.access">
+        <field name="body_id" ref="demo_lodge_1"/>
+        <field name="office_id" ref="office_treasurer"/>
+        <field name="login">tesorero.logia1@example.com</field>
+    </record>
+    <record id="demo_access_venerable_2" model="fraternity.access">
+        <field name="body_id" ref="demo_lodge_2"/>
+        <field name="office_id" ref="office_worshipful_master"/>
+        <field name="login">venerable.logia2@example.com</field>
+    </record>
+    <record id="demo_access_secretario_2" model="fraternity.access">
+        <field name="body_id" ref="demo_lodge_2"/>
+        <field name="office_id" ref="office_secretary"/>
+        <field name="login">secretario.logia2@example.com</field>
+    </record>
+    <record id="demo_access_tesorero_2" model="fraternity.access">
+        <field name="body_id" ref="demo_lodge_2"/>
+        <field name="office_id" ref="office_treasurer"/>
+        <field name="login">tesorero.logia2@example.com</field>
+    </record>
+    <function model="fraternity.access" name="action_open">
+        <value eval="[ref('demo_access_venerable_1'), ref('demo_access_secretario_1'), ref('demo_access_tesorero_1'), ref('demo_access_venerable_2'), ref('demo_access_secretario_2'), ref('demo_access_tesorero_2')]"/>
+        <value name="context" eval="{'install_mode': True}"/>
+    </function>
+    <function model="res.users" name="write">
+        <value model="res.users" eval="obj().env['fraternity.access'].browse([ref('demo_access_venerable_1'), ref('demo_access_secretario_1'), ref('demo_access_tesorero_1'), ref('demo_access_venerable_2'), ref('demo_access_secretario_2'), ref('demo_access_tesorero_2')]).user_id.ids"/>
+        <value eval="{'password': 'demo'}"/>
+    </function>
+    <record id="demo_user_supervisor" model="res.users">
+        <field name="name">Supervisión · Gran Logia de Farolandia</field>
+        <field name="login">supervision.granlogia@example.com</field>
+        <field name="password">demo</field>
+        <field name="company_id" ref="demo_company_grand"/>
+        <field name="company_ids" eval="[(6, 0, [ref('demo_company_grand'), ref('demo_company_lodge_1'), ref('demo_company_lodge_2')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('fraternity.group_supervisor')])]"/>
+    </record>
+</odoo>

@@ -1,3 +1,4 @@
+import base64
 from datetime import date
 
 from odoo.exceptions import ValidationError
@@ -104,12 +105,12 @@ class TestInventedOrder(ImportCommon):
         ]
         content = self._csv(rows, header)
         loader = self.env["fraternity.member.loader"]
-        memberships, requests, _debts = loader._load_file(self.see, content, "garden.csv")
+        memberships, requests, _debts = loader._load_file(self.see, base64.b64encode(content), "garden.csv")
         self.assertEqual(memberships.mapped("number"), ["12", "13"], "The number 12 of the orchard is another one.")
         self.assertFalse(requests)
         self.assertEqual(memberships.mapped("degree_id"), self.lesson_1 | self.lesson_2)
         self.assertEqual(memberships.mapped("kind"), ["direct", "direct"])
-        self.assertFalse(loader._load_file(self.see, content, "garden.csv")[0])
+        self.assertFalse(loader._load_file(self.see, base64.b64encode(content), "garden.csv")[0])
 
 
 @tagged("post_install", "-at_install")
