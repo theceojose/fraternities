@@ -208,6 +208,12 @@ class TestRequest(ReturnCommon):
         with self.assertRaises(AccessError):
             request.write({"state": "granted"})
 
+    def test_a_lodge_asks_only_for_itself(self):
+        for body in (self.grand, self.lodge_b):
+            for model in ("fraternity.request", "fraternity.return"):
+                with self.assertRaises(AccessError):
+                    self._rpc(self.user_secretary_a, model, "create", [{"body_id": body.id}])
+
     def test_origin_of_another_kind(self):
         candidate = self._create_candidate(self.lodge_a)
         with self.assertRaises(ValidationError):

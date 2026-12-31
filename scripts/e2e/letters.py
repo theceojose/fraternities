@@ -37,5 +37,10 @@ result = {
     "a list of another type": letter("return", {**again, "type": "officers"}),
     "a movement twice": letter("return", again),
 }
+# The same document, signed ten times.
+request = env["fraternity.request"].new({"body_id": peer.body_id.id, "kind": "other", "reason": "Ten times", "deadline": "2030-01-01"})
+payload = {**request._to_payload(), "uuid": str(uuid.uuid4()), "reference": "S/10", "sent_date": "2026-01-02 10:00:00"}
+identifier = str(uuid.uuid4())
+result["parallel"] = [letter("request", payload, identifier=identifier) for _index in range(10)]
 with open(os.path.join(os.environ["WORK"], "letters.json"), "w") as output:
     json.dump(result, output)

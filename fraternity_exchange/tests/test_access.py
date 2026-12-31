@@ -137,3 +137,27 @@ class TestLibrary(ExchangeCommon):
         own = self._publish(audience="own")
         with self.assertRaises(UserError):
             self.Library._from_receipts({"uuid": own.uuid, "acknowledged": True, "members": []}, self.lodge_a)
+
+
+@tagged("post_install", "-at_install")
+class TestCapitation(ExchangeCommon):
+    """Only with the module of the Grand Lodge installed."""
+
+    def test_the_capitation_that_was_issued_goes_down(self):
+        if "fraternity.capita.statement" not in self.env:
+            self.skipTest("The module of the Grand Lodge is not installed")
+        month = self.today.replace(day=1)
+        rate = self.env["fraternity.capita.rate"].create({"name": "Members", "body_id": self.grand.id, "amount": 8.0})
+        run = self.env["fraternity.capita.run"].create({"body_id": self.grand.id, "month": month})
+        self.env["fraternity.capita.statement"].create(
+            {"run_id": run.id, "body_id": self.lodge_c.id, "line_ids": [(0, 0, {"month": month, "rate_id": rate.id, "count": 5, "previous": 0})]}
+        )
+        peer, _other = self._open_peer()
+        Invoice = self.env["fraternity.peer.invoice"]
+        Invoice._collect(peer)
+        self.assertFalse(Invoice.search([("peer_id", "=", peer.id)]), "a draft does not leave")
+        run.sudo().state = "done"
+        Invoice._collect(peer)
+        Invoice._collect(peer)
+        notice = Invoice.search([("peer_id", "=", peer.id)])
+        self.assertEqual((notice.state, notice.amount, notice.line_ids.name), ("sent", 40.0, "Members"))

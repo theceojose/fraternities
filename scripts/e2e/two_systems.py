@@ -10,6 +10,7 @@ import threading
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -412,8 +413,15 @@ def main():
     same(status, 200, "facts that were already declared, in another return")
     grand.press("fraternity.return", received()["id"], "action_accept")
     same(grand.sql("SELECT count(*), max(id) FROM fraternity_movement"), facts, "are not recorded again")
+    pool = ThreadPoolExecutor(10)
+    for name, sent in (("one letter", [letters["parallel"][0]] * 10), ("one document in ten letters", letters["parallel"])):
+        statuses = [status for status, _ in pool.map(lambda letter: Middle.deliver(json.dumps(letter).encode(), grand.port), sent)]
+        check(statuses.count(200) >= 1 and (statuses.count(200) == 1 or name != "one letter"), f"{name} at the same time: {sorted(statuses)}")
+        same(grand.call("fraternity.request", "search_count", [("reason", "=", "Ten times")]), 1, "enters once")
     kept = int(grand.sql("SELECT count(*) FROM fraternity_exchange_message WHERE direction = 'in' AND state = 'rejected'"))
     check(kept >= 9, f"{kept} refusals are recorded")
+    grand.stop()  # and so the count of refusals begins again
+    grand.start()
     for name, raw in (("not JSON", b"x" * 100), ("a list", b"[]"), ("deep", b"[" * 100000), ("no fields", b"{}")):
         same(Middle.deliver(raw, grand.port)[0], 403, f"refused: {name}")
     status, _answer = Middle.deliver(b"0" * (12 * 1024 * 1024 + 10), grand.port)
@@ -447,9 +455,10 @@ def main():
     declared = lodge.call("fraternity.request", "create", {"kind": "other", "reason": "Another hall"})
     lodge.press("fraternity.request", declared, "action_send")
     before = grand.register()
+    moment = grand.sql("SELECT to_char(now() AT TIME ZONE 'UTC' - interval '1 second', 'YYYY-MM-DD HH24:MI:SS')")
     check(exchange()["last_error"], "a suspended lodge is refused")
     same(grand.register(), before, "and nothing enters")
-    check(grand.one("fraternity.exchange.message", [("error", "ilike", "not open")]), "the attempt is recorded")
+    check(grand.one("fraternity.exchange.message", [("type", "=", "refused"), ("create_date", ">=", moment)]), "the attempt is recorded")
     lodge.press("fraternity.peer", peer_lodge, "action_suspend")
     pair()
     for system, peer in ((lodge, peer_lodge), (grand, peer_grand)):

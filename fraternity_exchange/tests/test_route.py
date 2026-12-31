@@ -93,7 +93,7 @@ class TestRoute(ExchangeCommon, HttpCase):
             self._new_code(peer)
         self._as(peer, self.user_grand).action_suspend()
         self._assert_refused(other.letter("request", self._request_payload()))
-        self.assertEqual(peer.message_ids[0].error, "The connection is not open.")
+        self.assertEqual((peer.message_ids.type, peer.message_ids.state), ("refused", "rejected"), "and it is recorded")
         code = self._new_code(peer)
         self._assert_refused(other.letter("request", self._request_payload()))
         response = self._send(self._pair_letter(FakeSystem(), code))
@@ -213,6 +213,40 @@ class TestRoute(ExchangeCommon, HttpCase):
         _peer, other = self._open_peer()
         self.env["ir.config_parameter"].set_param("fraternity_exchange.allow_local_http", False)
         self._assert_refused(other.letter("request", self._request_payload()))
+
+    def test_a_header_does_not_make_it_https(self):
+        _peer, other = self._open_peer()
+        self.env["ir.config_parameter"].set_param("fraternity_exchange.allow_local_http", False)
+        for headers in ({"X-Forwarded-Proto": "https"}, {"Forwarded": "proto=https"}, {"X-Forwarded-For": "127.0.0.1", "X-Forwarded-Host": "x"}):
+            response = self._send(other.letter("request", self._request_payload()), headers=headers)
+            self.assertEqual((response.status_code, response.content), (403, REFUSED))
+
+    def test_strange_letters(self):
+        """What a parser takes in different ways."""
+        peer, other = self._open_peer()
+        good = other.letter("request", self._request_payload())
+        text = good["document"]
+        strange = {
+            "half of a character": json.dumps({**good, "document": "\ud800"}),
+            "half of a character inside": json.dumps(other.sign(text.replace("Gema", "\\ud800"))),
+            "an enormous number": json.dumps(other.sign(text.replace('"revision":1', '"revision":' + "9" * 5000))),
+            "infinite": json.dumps(other.sign(text.replace('"revision":1', '"revision":1e999'))),
+            "a repeated name": json.dumps(other.sign(text.replace('"revision":1', '"revision":1,"revision":2'))),
+            "a list as a letter": json.dumps([good]),
+            "a repeated name outside": '{"sender":"x",' + json.dumps(good)[1:-1] + ',"document":"{}"}',
+            "a signature in two lines": json.dumps({**good, "signature": good["signature"][:44] + "\n" + good["signature"][44:]}),
+            "a signature with spaces": json.dumps({**good, "signature": good["signature"][:-2] + "  "}),
+            "UTF-16": json.dumps(good).encode("utf-16"),
+        }
+        for reason, letter in strange.items():
+            limiter.clear()
+            self._assert_refused(letter, reason)
+        self.assertFalse(self.env["fraternity.request"].search([("body_id", "=", self.lodge_c.id)]))
+        # A zero that is well written, for a document that is valid in all the rest.
+        limiter.clear()
+        answer = self._deliver(other, "request", self._request_payload(subject_name="a\x00b"))
+        self.assertEqual(answer["state"], "rejected")
+        self.assertEqual(peer.state, "confirmed")
 
     def test_only_json_by_post(self):
         self.assertIn(self.url_open(envelope.PATH).status_code, (404, 405))

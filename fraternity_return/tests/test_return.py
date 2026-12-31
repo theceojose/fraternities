@@ -129,6 +129,7 @@ class TestReturn(ReturnCommon):
 
     def test_who_reads_and_who_answers(self):
         record = self._new_return("officers")
+        record.sudo().superior_body_id = self.grand  # known before it is sent, for whatever reason
         Return = self.env["fraternity.return"]
         for user in (self.user_grand, self.user_secretary_b):
             self.assertFalse(self._as(Return, user).search([("id", "=", record.id)]))
@@ -139,6 +140,7 @@ class TestReturn(ReturnCommon):
         self.assertTrue(self._as(Return, self.user_grand).search([("id", "=", record.id)]))
         self.assertTrue(self._as(self.env["fraternity.return.line"], self.user_grand).search([("return_id", "=", record.id)]))
         self.assertFalse(self._as(Return, self.user_secretary_b).search([("id", "=", record.id)]))
+        self.assertFalse(self._as(self.env["fraternity.return.line"], self.user_secretary_b).search([("return_id", "=", record.id)]))
         for user in (self.user_secretary_a, self.user_presiding_a, self.user_secretary_b, self.user_supervisor):
             with self.assertRaises(AccessError):
                 self._rpc(user, "fraternity.return", "action_accept", record.ids)
@@ -147,6 +149,18 @@ class TestReturn(ReturnCommon):
             self._rpc(grand_presiding, "fraternity.return", "action_approve", record.ids)
         self._rpc(grand_presiding, "fraternity.return", "action_accept", record.ids)
         self.assertEqual(record.state, "accepted")
+
+    def test_the_drafts_of_another_lodge(self):
+        record = self._new_return("officers")
+        request = self.env["fraternity.request"].create({"body_id": self.lodge_a.id, "kind": "other", "reason": "Ours"})
+        for draft in (record, request):
+            for user in (self.user_secretary_b, self.user_grand):
+                for method, args in (("write", [{"date_to": str(self.today)}]), ("write", [{"deadline": str(self.today)}]), ("unlink", [])):
+                    if method == "write" and args[0].keys() - draft._fields.keys():
+                        continue
+                    with self.assertRaises(AccessError, msg=f"{draft._name} {method}"):
+                        self._rpc(user, draft._name, method, draft.ids, *args)
+            self.assertTrue(draft.exists())
 
     def test_protected_fields(self):
         Return = self._as(self.env["fraternity.return"], self.user_secretary_a)
