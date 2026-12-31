@@ -41,8 +41,9 @@ class FraternityMovement(models.Model):
         required=True,
         ondelete="restrict",
         tracking=True,
-        domain="[('order_id', 'in', [False, order_id]), ('kind', '!=', 'cancellation')]",
+        domain="[('id', 'in', available_type_ids)]",
     )
+    available_type_ids = fields.Many2many("fraternity.movement.type", compute="_compute_available_type_ids")
     kind = fields.Selection(related="type_id.kind", store=True)
     date_effective = fields.Date(required=True, default=fields.Date.context_today, tracking=True)
     date_recorded = fields.Datetime(string="Recorded On", readonly=True, copy=False)
@@ -63,6 +64,7 @@ class FraternityMovement(models.Model):
         tracking=True,
         index=True,
     )
+    initial_load = fields.Boolean(readonly=True, copy=False, help="Loaded from an earlier register, without checks.")
     applied = fields.Boolean(readonly=True, copy=False, help="False while the effective date is in the future.")
     authorization = fields.Selection(related="type_id.authorization")
     authority = fields.Char(related="type_id.authority")
@@ -75,6 +77,12 @@ class FraternityMovement(models.Model):
 
     _reverses_uniq = models.Constraint("UNIQUE(reverses_id)", "This movement is already cancelled.")
 
+    @api.depends("order_id")
+    def _compute_available_type_ids(self):
+        for order, movements in self.grouped("order_id").items():
+            types = self.env["fraternity.movement.type"]._available_for(order)
+            movements.available_type_ids = types.filtered(lambda t: t.kind not in ("cancellation", "initial"))
+
     @api.depends("type_id.name", "membership_id.display_name")
     def _compute_display_name(self):
         for movement in self:
@@ -82,7 +90,7 @@ class FraternityMovement(models.Model):
                 part for part in (movement.type_id.name, movement.membership_id.display_name) if part
             )
 
-    _protected_fields = {"state", "applied", "date_recorded", "reverses_id", "reversed_by_id"}
+    _protected_fields = {"state", "applied", "initial_load", "date_recorded", "reverses_id", "reversed_by_id"}
     _frozen_fields = {"membership_id", "type_id", "date_effective", "date_end", "reason"}
 
     @api.model_create_multi
@@ -116,6 +124,8 @@ class FraternityMovement(models.Model):
         self.ensure_one()
         problems = []
         kind = self.type_id.kind
+        if self.type_id not in self.type_id.sudo()._available_for(self.order_id):
+            problems.append(_("The order uses other movement types in place of “%s”.", self.type_id.name))
         allowed = ALLOWED_FROM.get(kind)
         state = self.membership_id._fold(self.date_effective)["state"]
         if allowed and state not in allowed:
@@ -164,6 +174,8 @@ class FraternityMovement(models.Model):
             movement.check_access("write")
             if movement.state not in ("draft", "waiting"):
                 raise UserError(_("Only a draft or waiting movement can be recorded."))
+            if movement.kind == "initial" and not self.env.su:
+                raise UserError(_("Somebody who was already a member is added with its own form."))
             problems = movement._get_problems()
             if problems:
                 raise ValidationError("\n".join(problems))

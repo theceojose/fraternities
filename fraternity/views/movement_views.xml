@@ -22,7 +22,7 @@
                 <div class="alert alert-info" role="alert" invisible="state != 'waiting'">It needs the authorization of <field name="authority" class="oe_inline"/>. Nothing changes until it arrives: write its reference and date below, and record the movement.</div>
                 <sheet>
                     <group>
-                        <group><field name="membership_id" readonly="state != 'draft'" options="{'no_create': True}"/><field name="order_id" invisible="1"/><field name="kind" invisible="1"/><field name="type_id" readonly="state != 'draft'" options="{'no_create': True}"/><field name="date_effective" readonly="state != 'draft'"/><field name="date_end" readonly="state != 'draft'" invisible="kind not in ('leave', 'suspension') and not date_end"/></group>
+                        <group><field name="membership_id" readonly="state != 'draft'" options="{'no_create': True}"/><field name="available_type_ids" invisible="1"/><field name="kind" invisible="1"/><field name="type_id" readonly="state != 'draft'" options="{'no_create': True}"/><field name="date_effective" readonly="state != 'draft'"/><field name="date_end" readonly="state != 'draft'" invisible="kind not in ('leave', 'suspension') and not date_end"/></group>
                         <group><field name="date_recorded" invisible="not date_recorded"/><field name="applied" invisible="state != 'done' or applied"/><field name="reverses_id" invisible="not reverses_id"/><field name="reversed_by_id" invisible="not reversed_by_id"/></group>
                     </group>
                     <group string="Authorization" name="authorization" invisible="authorization == 'none'">

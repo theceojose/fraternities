@@ -27,6 +27,7 @@
                 <header>
                     <button name="action_new_movement" type="object" string="New Movement" class="btn-primary" groups="fraternity.group_secretary"/>
                     <button name="action_award_degree" type="object" string="Propose Degree" invisible="state != 'active'" groups="fraternity.group_secretary"/>
+                    <button name="action_open_number_wizard" type="object" string="Write Its Number" invisible="number" groups="fraternity.group_secretary"/>
                     <field name="state" widget="statusbar" statusbar_visible="pending,active,ended"/>
                 </header>
                 <div class="alert alert-warning" role="alert" invisible="public_state != 'restricted'">This member may not attend: ask the superior body before any other step.</div>

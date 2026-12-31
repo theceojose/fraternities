@@ -227,6 +227,25 @@ class FraternityMembership(models.Model):
         self.ensure_one()
         return bool(self.sudo().number)
 
+    def _set_received_number(self, number):
+        """Number of somebody who was loaded without it."""
+        self.ensure_one()
+        self.check_access("write")
+        if self._has_number():
+            raise UserError(_("The member already has a number."))
+        self._set_number(number.strip())
+
+    def action_open_number_wizard(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Member Number Received"),
+            "res_model": "fraternity.number.wizard",
+            "view_mode": "form",
+            "target": "new",
+            "context": {"default_membership_id": self.id},
+        }
+
     def action_new_movement(self):
         self.ensure_one()
         return {

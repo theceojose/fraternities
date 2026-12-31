@@ -18,7 +18,7 @@
         <field name="name">fraternity.number.wizard.form</field>
         <field name="model">fraternity.number.wizard</field>
         <field name="arch" type="xml">
-            <form><group><field name="candidate_id" invisible="1"/><field name="number"/><field name="reference"/></group><footer><button name="action_save" type="object" string="Save" class="btn-primary"/><button special="cancel" string="Discard"/></footer></form>
+            <form><group><field name="candidate_id" invisible="1"/><field name="membership_id" invisible="1"/><field name="number"/><field name="reference" invisible="membership_id"/></group><footer><button name="action_save" type="object" string="Save" class="btn-primary"/><button special="cancel" string="Discard"/></footer></form>
         </field>
     </record>
 </odoo>
