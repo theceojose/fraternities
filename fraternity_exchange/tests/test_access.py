@@ -100,6 +100,16 @@ class TestMatrix(ExchangeCommon):
                 self.assertEqual(allowed, rights[role], f"{model}, {role}")
             self.assertFalse(self.env[model].with_user(portal).has_access("read"), model)
 
+    def test_not_even_an_administrator(self):
+        peer, _other = self._open_peer()
+        admin = self.env.ref("base.user_admin")
+        rules = self.env["ir.rule"].with_user(admin).with_context(allowed_company_ids=(admin.company_ids | self.grand.company_id).ids)
+        other = peer.key_id.copy({"fraternity_exchange": False})
+        for operation in self.OPERATIONS.values():
+            domain = rules._compute_domain("certificate.key", operation)
+            self.assertEqual((peer.key_id | other).filtered_domain(domain), other, operation)
+            self.assertFalse(self.env["fraternity.exchange.nonce"].with_user(admin).has_access(operation))
+
     def test_the_wall_in_each_operation(self):
         peer, _other = self._open_peer("superior", self.lodge_b)
         peer.state = "draft"
