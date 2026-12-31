@@ -88,6 +88,8 @@ class FraternityBodyExport(models.Model):
     def create(self, vals_list):
         """Who asks, and when, is not chosen."""
         if not self.env.su:
+            if any(not (vals.get("reason") or "").strip() for vals in vals_list):
+                raise UserError(_("Write the reason."))
             now = fields.Datetime.now()
             default = self.default_get(["body_id"]).get("body_id")
             vals_list = [

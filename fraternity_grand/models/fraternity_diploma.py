@@ -62,6 +62,7 @@ class FraternityDiplomaTemplate(models.Model):
     def _take_number(self):
         """The next number, without gaps: another request waits for this one."""
         self.ensure_one()
+        self.flush_recordset(["next_number"])
         self.env.cr.execute("SELECT next_number FROM fraternity_diploma_template WHERE id = %s FOR UPDATE", [self.id])
         number = self.env.cr.fetchone()[0]
         self.invalidate_recordset(["next_number"])

@@ -6,7 +6,7 @@
     "author": "José Luis Hernández",
     "website": "https://github.com/theceojose/fraternities",
     "license": "LGPL-3",
-    "depends": ["fraternity_account", "fraternity_event", "fraternity_library"],
+    "depends": ["fraternity_return", "fraternity_account", "fraternity_event", "fraternity_library"],
     "data": [
         "security/fraternity_grand_groups.xml",
         "security/ir.model.access.csv",
@@ -19,6 +19,7 @@
         "views/diploma_views.xml",
         "views/capita_views.xml",
         "views/export_views.xml",
+        "views/request_views.xml",
         "views/body_views.xml",
         "views/menus.xml",
     ],

@@ -90,6 +90,13 @@ class FraternityAccess(models.Model):
             values["company_ids"] = [(6, 0, self.body_id._get_supervised_companies().ids)]
         return values
 
+    def action_open(self):
+        """Once somebody can answer in the superior body, its answers count."""
+        result = super().action_open()
+        for access in self.filtered(lambda a: a.role == "grand_secretary" and a.kind == "working" and a.state == "active"):
+            access.body_id.sudo().answers_requests = True
+        return result
+
     def _sync(self, open_it=False):
         waiting = self.sudo().filtered(lambda a: a.open_when_installed and a.state == "draft" and not open_it)
         ready = waiting.filtered(lambda a: a._get_current_term().membership_id.standing_id.can_attend)

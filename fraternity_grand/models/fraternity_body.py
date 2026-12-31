@@ -63,8 +63,8 @@ class FraternityBody(models.Model):
     def _get_managing_body(self):
         """The body that answers here the requests of this one, or none."""
         self.ensure_one()
-        root = self._get_root()
-        return root if root != self.sudo() and root.level == "superior" and root.answers_requests else self.sudo().browse()
+        superior = self._get_authority()[0]
+        return superior.filtered("answers_requests")
 
     def _warn_role(self, role, summary, note=False):
         """Leave a task to an officer of the body, once."""
@@ -113,9 +113,13 @@ class FraternityBody(models.Model):
             record.review_notes = "\n".join(body._get_review_notes()) or False
 
     def _count_pending(self):
+        """What waits for the superior body, once: the request, or what has none."""
         self.ensure_one()
-        waiting = [("body_id", "=", self.id), ("state", "=", "waiting")]
-        return self.env["fraternity.movement"].search_count(waiting) + self.env["fraternity.entry.request"].search_count(waiting)
+        waiting = self.env["fraternity.request"].search_count([("body_id", "=", self.id), ("state", "in", ("sent", "informed"))])
+        for model in ("fraternity.movement", "fraternity.entry.request"):
+            records = self.env[model].search([("body_id", "=", self.id), ("state", "=", "waiting")])
+            waiting += len(records.filtered(lambda r: not r.request_ids.filtered(lambda request: request.state in ("sent", "informed"))))
+        return waiting
 
     def _get_review_notes(self):
         """Warnings, never blocks: what the rules ask and is not met."""

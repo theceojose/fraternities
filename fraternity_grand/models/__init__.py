@@ -6,6 +6,8 @@ from . import (
     fraternity_dues_template,
     fraternity_access_grant,
     fraternity_candidate,
+    fraternity_movement_type,
+    fraternity_request,
     fraternity_minutes,
     fraternity_document,
     fraternity_visit,
