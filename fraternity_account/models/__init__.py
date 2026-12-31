@@ -1,5 +1,6 @@
 from . import res_users
 from . import res_partner
+from . import ir_rule
 from . import fraternity_treasury
 from . import fraternity_dues_plan
 from . import fraternity_dues_exemption

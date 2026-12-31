@@ -93,6 +93,41 @@ class TestAttacks(FraternityAccountCommon):
         self.assertNotEqual(found.id, other)
         self.assertEqual(found.sudo().fraternity_company_id, company)
 
+    def test_letters_sent_by_post_are_of_each_body(self):
+        """Odoo shows every internal user the name and the address of all."""
+        if "snailmail.letter" not in self.env:
+            self.skipTest("The letters by post are not installed")
+        self._issue(self.user_treasurer_b, date(2026, 1, 1), date(2026, 1, 31), body=self.lodge_b)
+        move = self._charges(self._membership(self.master_b, self.lodge_b)).move_id
+        letter = self.env["snailmail.letter"].with_company(self.lodge_b.company_id).create(
+            {"model": "account.move", "res_id": move.id, "partner_id": move.partner_id.id}
+        )
+        for user in (self.user_secretary_a, self.user_treasurer_a, self.user_presiding_a):
+            self.assertFalse(self._rpc(user, "snailmail.letter", "search", []))
+            self._refused(user, "snailmail.letter", "read", letter.ids, ["partner_id"])
+        self.assertEqual(self._rpc(self.user_treasurer_b, "snailmail.letter", "search", []), letter.ids)
+
+    def test_budgets_and_reports_are_not_for_everybody(self):
+        """The modules of OCA open them to any internal user."""
+        found = 0
+        for model, values in (
+            ("mis.report", {"name": "x"}),
+            ("mis.report.style", {"name": "x"}),
+            ("account.age.report.configuration", {"name": "x", "line_ids": [(0, 0, {"name": "x", "inferior_limit": 30})]}),
+            ("crossovered.budget", {"name": "x", "date_from": "2026-01-01", "date_to": "2026-12-31"}),
+        ):
+            if model not in self.env:
+                continue
+            found += 1
+            record = self.env[model].with_company(self.lodge_a.company_id).create(values)
+            for user in (self.user_secretary_a, self.user_presiding_a):
+                self.assertFalse(self._as(self.env[model], user)._filtered_access("read"), model)
+                self.assertFalse(self._as(record, user)._filtered_access("read"), model)
+            for user in (self.user_secretary_a, self.user_presiding_a, self.user_supervisor):
+                self.assertFalse(self._as(record, user)._filtered_access("write"), model)
+        if not found:
+            self.skipTest("None of these modules is installed")
+
     # Protected states -----------------------------------------------------
 
     def test_defaults_do_not_choose_a_state(self):
