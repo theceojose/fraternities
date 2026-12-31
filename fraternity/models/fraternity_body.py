@@ -52,8 +52,8 @@ class FraternityBody(models.Model):
         store=True,
         recursive=True,
         compute_sudo=True,
-        groups="base.group_system",
         help="Those of the bodies it depends on: a superior body knows which ones it has.",
+        groups="base.group_system",
     )
     state = fields.Selection(
         [("active", "Active"), ("suspended", "Suspended"), ("closed", "Closed")],

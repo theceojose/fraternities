@@ -37,8 +37,8 @@ def _create_base_records(case):
     env["fraternity.affiliate.wizard"].with_user(case.user_secretary_b).create(
         {"body_id": body.id, "number": f"{CANARY} 7", "surname": f"{CANARY} surname"}
     )
-    env["ir.default"].sudo().set("res.partner", "function", f"{CANARY} default", company_id=body.company_id.id)
     env["ir.attachment"].create({"name": f"{CANARY} file", "raw": b"x", "res_model": membership._name, "res_id": membership.id})
+    env["ir.default"].sudo().set("res.partner", "function", f"{CANARY} default", company_id=body.company_id.id)
     # What follows is done by the secretary of B himself, as his browser does:
     # Odoo writes his name in the records that both lodges share.
     user = case.user_secretary_b
