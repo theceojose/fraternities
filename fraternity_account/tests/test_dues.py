@@ -327,6 +327,24 @@ class TestDues(FraternityAccountCommon):
         self.assertTrue(loader._import_opening_balance(membership, 45.5, date(2026, 3, 31)))
         self.assertEqual(membership.dues_opening_move_id.amount_total, 45.5)
 
+    def test_who_owed_nothing_is_charged_from_the_same_day(self):
+        """The plan begins in January, and the balances of the list are of the end of March."""
+        loader = self._as(self.env["fraternity.member.loader"], self.user_secretary_a)
+        row = {**loader._new_row(), "kind": "principal", "date_joined": date(2020, 1, 15), "action": "new"}
+        rows = [{**row, "row": 2, "name": "Nadia Norte Luz", "debt": 0.0}, {**row, "row": 3, "name": "Olga Norte Mar", "debt": 45.5}]
+        memberships, _requests, without_debt = loader._load(self.lodge_a, rows, date(2026, 3, 31))
+        self.assertFalse(without_debt)
+        self.assertEqual(memberships.sudo().mapped("dues_opening_date"), [date(2026, 3, 31)] * 2)
+        self._issue(self.user_treasurer_a, date(2026, 1, 1), date(2026, 5, 31))
+        for membership in memberships:
+            self.assertEqual([charge.month.month for charge in self._charges(membership)], [4, 5], membership.member_name)
+        # Nobody chooses to be free for years.
+        with self.assertRaises(UserError):
+            loader._load(self.lodge_a, [{**rows[0], "name": "Quima Norte Rey"}], date.today() + relativedelta(months=2))
+        # Without a treasury there are no dues yet.
+        memberships, _requests, _without = self.env["fraternity.member.loader"]._load(self.grand, [{**rows[0], "name": "Pilar Alta Luz"}], date(2026, 3, 31))
+        self.assertFalse(memberships.sudo().dues_opening_date)
+
     def test_opening_balance(self):
         membership = self._membership(self.novice_a, self.lodge_a)
         move = membership._create_opening_balance(120.0, date(2026, 3, 31))
