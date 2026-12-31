@@ -19,13 +19,14 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_create_body" type="object" string="Create the Body" class="btn-primary" invisible="state not in ('draft', 'failed') or not id" groups="fraternity.group_manager,fraternity_grand.group_grand_secretary" confirm="The body, its company and its accounts will be created. It takes about ten seconds, and the chart of accounts cannot be changed later. Continue?"/>
-                    <button name="action_queue" type="object" string="Put in the Queue" invisible="state not in ('draft', 'failed') or not id" groups="fraternity.group_manager,fraternity_grand.group_grand_secretary"/>
+                    <button name="action_create_body" type="object" string="Create the Body" class="btn-primary" invisible="state not in ('draft', 'failed')" groups="fraternity.group_manager,fraternity_grand.group_grand_secretary" confirm="The body, its company and its accounts will be created. It takes about ten seconds, and the chart of accounts cannot be changed later. Continue?"/>
+                    <button name="action_queue" type="object" string="Put in the Queue" invisible="state not in ('draft', 'failed')" groups="fraternity.group_manager,fraternity_grand.group_grand_secretary"/>
                     <button name="action_unqueue" type="object" string="Take Out of the Queue" invisible="state != 'queued'" groups="fraternity.group_manager,fraternity_grand.group_grand_secretary"/>
+                    <button name="action_add_officer" type="object" string="Add a First Officer" class="btn-primary" invisible="state != 'done'" groups="fraternity.group_manager,fraternity_grand.group_grand_secretary"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,queued,done"/>
                 </header>
                 <sheet>
-                    <field name="company_id" invisible="1"/><field name="order_id" invisible="1"/>
+                    <field name="company_id" invisible="1"/><field name="order_id" invisible="1"/><field name="type_level" invisible="1"/>
                     <div class="alert alert-danger" role="alert" invisible="not error"><field name="error"/></div>
                     <div class="oe_title"><h1><field name="name" placeholder="Name of the body" readonly="state == 'done'"/></h1></div>
                     <group>
@@ -44,9 +45,10 @@
                         </group>
                         <group string="Mailboxes of the Officers">
                             <field name="presiding_login" readonly="state == 'done'"/><field name="secretary_login" readonly="state == 'done'"/><field name="treasurer_login" readonly="state == 'done'"/>
+                            <field name="supervision_login" readonly="state == 'done'" invisible="type_level != 'intermediate'"/>
                         </group>
                     </group>
-                    <p class="text-muted">Use mailboxes of the lodge, not of the persons. Each access opens by itself, and its invitation leaves, when its first officer is added in <i>Configuration › Add a First Officer</i>.</p>
+                    <p class="text-muted">Use mailboxes of the lodge, not of the persons. Each access opens by itself, and its invitation leaves, when its first officer is added with the button <i>Add a First Officer</i>, which appears here once the body exists.</p>
                 </sheet>
             </form>
         </field>

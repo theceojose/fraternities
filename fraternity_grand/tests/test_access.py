@@ -1,5 +1,5 @@
 from odoo.exceptions import AccessError, UserError, ValidationError
-from odoo.tests import tagged
+from odoo.tests import Form, tagged
 
 from .common import FraternityGrandCommon
 
@@ -24,6 +24,24 @@ class TestSuperiorAccess(FraternityGrandCommon):
         self.assertFalse(self.env["fraternity.membership"].with_user(user).has_access("read"))
         self.assertFalse(self.env["fraternity.candidate"].with_user(user).has_access("read"))
         self.assertFalse(self.env["account.move"].with_user(user).has_access("write"))
+
+    def test_the_reports_of_each_lodge(self):
+        """The menu of the supervision of the accounts opens."""
+        self.lodge_a._setup_treasury("generic_coa")
+        Report = self._as(self.env["fraternity.treasury.report"], self.user_grand_treasurer_supervision, all_companies=True)
+        self.assertIn(self.lodge_a.name, Report.create({"body_id": self.lodge_a.id}).content)
+        for user in (self.user_grand_secretary, self.user_secretary_a):
+            with self.assertRaises(AccessError):
+                self._as(self.env["fraternity.treasury.report"], user).create({"body_id": self.lodge_a.id}).content
+
+    def test_the_grand_secretary_writes_the_rules(self):
+        """On the screen: the page of the jurisdiction, without what is of the administrator."""
+        with Form(self._as(self.grand, self.user_grand_secretary), view="fraternity.fraternity_body_view_form") as form:
+            form.debt_months = 3
+            form.capita_auto = "prepare"
+            with self.assertRaises(AssertionError):
+                form.retention_months = 1
+        self.assertEqual((self.grand.debt_months, self.grand.capita_auto), (3, "prepare"))
 
     def test_roles_come_from_the_code_of_the_office(self):
         self.assertEqual(self.office_grand_master.access_role, "grand_master")

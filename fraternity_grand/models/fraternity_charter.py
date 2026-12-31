@@ -4,12 +4,20 @@ from odoo import SUPERUSER_ID, _, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools.misc import clean_context
 
+from .fraternity_access import DUTIES
+
 _logger = logging.getLogger(__name__)
 
 # Two companies cannot be created at the same time: Odoo writes in the same
 # user, and the charts of accounts in the same shared records.
 CREATION_LOCK = 7401902
-MAILBOXES = {"presiding": "presiding_login", "secretary": "secretary_login", "treasurer": "treasurer_login"}
+# Mailbox of the charter -> what its office does in the body, and the use of the access.
+MAILBOXES = {
+    "presiding_login": ("presiding", "working"),
+    "secretary_login": ("secretary", "working"),
+    "treasurer_login": ("treasurer", "working"),
+    "supervision_login": ("secretary", "supervision"),
+}
 
 
 class FraternityCharter(models.Model):
@@ -44,6 +52,7 @@ class FraternityCharter(models.Model):
         ondelete="restrict",
         domain="[('order_id', '=', order_id), ('level', '!=', 'superior')]",
     )
+    type_level = fields.Selection(related="type_id.level")
     parent_id = fields.Many2one(
         "fraternity.body",
         string="Depends On",
@@ -66,6 +75,11 @@ class FraternityCharter(models.Model):
     presiding_login = fields.Char(string="Mailbox of the Presiding Officer", copy=False)
     secretary_login = fields.Char(string="Mailbox of the Secretary", copy=False)
     treasurer_login = fields.Char(string="Mailbox of the Treasurer", copy=False)
+    supervision_login = fields.Char(
+        string="Second Mailbox of the Secretary",
+        copy=False,
+        help="For an intermediate body: another user, with another mailbox, that reads its lodges and writes nothing.",
+    )
     state = fields.Selection(
         [("draft", "Draft"), ("queued", "In the queue"), ("done", "Created"), ("failed", "It could not be created")],
         required=True,
@@ -237,15 +251,32 @@ class FraternityCharter(models.Model):
 
     def _create_accesses(self, body):
         """They open by themselves when the first officers are installed."""
-        for role, field in MAILBOXES.items():
+        for field, (duty, kind) in MAILBOXES.items():
             login = (self[field] or "").strip()
-            if not login:
+            if not login or (kind == "supervision" and body.level != "intermediate"):
                 continue
-            office = self.env["fraternity.office"].search([("order_id", "=", body.order_id.id), ("access_role", "=", role)]).filtered(
-                lambda o: not o.body_type_ids or body.type_id in o.body_type_ids
-            )[:1]
+            office = self._find_office(body, duty)
             if not office:
-                raise ValidationError(_("No office of this type of body has the access “%s”.", dict(self.env["fraternity.office"]._selection_access_role())[role]))
+                raise ValidationError(_("No office of this type of body has the access “%s”.", dict(self.env["fraternity.office"]._selection_access_role())[duty]))
             self.env["fraternity.access"].create(
-                {"body_id": body.id, "office_id": office.id, "login": login, "open_when_installed": True}
+                {"body_id": body.id, "office_id": office.id, "login": login, "kind": kind, "open_when_installed": True}
             )
+
+    def _find_office(self, body, duty):
+        """The office of this type of body that does that work, whatever its role is called."""
+        roles = [duty, *(role for role, work in DUTIES.items() if work == duty)]
+        offices = self.env["fraternity.office"].search([("order_id", "=", body.order_id.id), ("access_role", "in", roles)])
+        own = offices.filtered(lambda o: body.type_id in o.body_type_ids)
+        return (own or offices.filtered(lambda o: not o.body_type_ids and o.access_role == duty))[:1]
+
+    # First officers ------------------------------------------------------------
+
+    def action_add_officer(self):
+        """Who signs in for the first time in the new body, and invites the rest."""
+        self.ensure_one()
+        self._check_can_create()
+        if not self.body_id:
+            raise UserError(_("Create the body first."))
+        action = self.env["ir.actions.act_window"]._for_xml_id("fraternity.member_add_action")
+        action.update(name=_("Add a First Officer"), context={"default_body_id": self.sudo().body_id.id})
+        return action

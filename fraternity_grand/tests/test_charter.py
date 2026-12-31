@@ -1,7 +1,7 @@
 from unittest.mock import patch
 
 from odoo.exceptions import AccessError, UserError, ValidationError
-from odoo.tests import tagged
+from odoo.tests import Form, tagged
 
 from .common import FraternityGrandCommon
 
@@ -70,6 +70,72 @@ class TestCharter(FraternityGrandCommon):
         charter = self._charter(parent_id=self.province.id)
         charter.action_create_body()
         self.assertIn(charter.sudo().body_id.company_id, self.user_provincial_supervision.company_ids)
+
+    def test_a_province_with_its_secretary(self):
+        """Its offices have other names, and its secretary has two users."""
+        charter = self._charter(
+            name="Western Lantern", number="P2", type_id=self.type_province.id, treasurer_login=False,
+            secretary_login="lantern.w@office.example.com", supervision_login="lantern.w.reads@office.example.com",
+        )  # fmt: skip
+        charter.action_create_body()
+        body = charter.sudo().body_id
+        self.assertEqual(body.access_ids.office_id, self.office_provincial_secretary)
+        self.assertEqual(set(body.access_ids.mapped("kind")), {"working", "supervision"})
+        self._first_officer(charter, self.office_provincial_secretary, "4101").action_add()
+        self.assertEqual(body.access_ids.mapped("state"), ["active", "active"])
+
+    def _first_officer(self, charter, office, number, user=None, name="Mateo Puerto Roca", **values):
+        action = self._as(charter, user or self.user_grand_secretary).action_add_officer()
+        Wizard = self._as(self.env["fraternity.member.add.wizard"], user or self.user_grand_secretary)
+        form = Form(Wizard.with_context(**action["context"]))
+        form.name, form.number, form.date_joined, form.office_id = name, number, "2015-01-15", office
+        for field, value in values.items():
+            form[field] = value
+        for index, day in enumerate(("2015-01-15", "2016-01-15", "2017-01-15")):
+            with form.degree_line_ids.edit(index) as line:
+                line.date = day
+        return form.save()
+
+    def test_the_first_officers(self):
+        """The Grand Secretary puts them, once each, and never reads the lodge."""
+        charter = self._charter()
+        with self.assertRaises(UserError):
+            charter.action_add_officer()
+        charter.action_create_body()
+        body = charter.sudo().body_id
+        before = self.user_grand_secretary.company_ids
+        self._first_officer(charter, self.office_secretary, "4001").action_add()
+        self.assertEqual(body.access_ids.filtered(lambda a: a.role == "secretary").state, "active")
+        self.assertEqual(body.term_ids.mapped("state"), ["active"])
+        self.assertEqual(self.user_grand_secretary.company_ids, before)
+        self.assertFalse(self._as(self.env["fraternity.membership"], self.user_grand_secretary).search([("body_id", "=", body.id)]))
+        # The second secretary is a matter of the lodge, and so is everybody else.
+        for office, number in ((self.office_secretary, "4003"), (self.env["fraternity.office"], "4004")):
+            wizard = self._first_officer(charter, self.office_treasurer, number, name="Otro Puerto Faro")
+            wizard.office_id = office
+            with self.assertRaises(UserError):
+                wizard.action_add()
+        wizard = self._first_officer(charter, self.office_treasurer, "4005", name="Otro Puerto Faro")
+        wizard.state = "leave"
+        with self.assertRaises(ValidationError):
+            wizard.action_add()
+        # Whoever is already in another body waits for the answer.
+        action = self._first_officer(charter, self.office_treasurer, "3002", name="Gaspar Este Lira").action_add()
+        self.assertEqual(action["tag"], "display_notification")
+        self.assertEqual(self.env["fraternity.entry.request"].search([("body_id", "=", body.id)]).state, "waiting")
+
+    def test_nobody_else_puts_first_officers(self):
+        charter = self._charter()
+        charter.action_create_body()
+        for user in (self.user_grand_master, self.user_grand_secretary_supervision, self.user_secretary_a):
+            with self.assertRaises(AccessError):
+                self._as(charter, user).action_add_officer()
+        # Nor in a lodge that did not come from a charter of the own body.
+        for user, body in ((self.user_grand_secretary, self.lodge_b), (self.user_secretary_a, charter.sudo().body_id), (self.user_secretary_a, self.lodge_b)):
+            with self.assertRaises(AccessError):
+                self._as(self.env["fraternity.member.add.wizard"], user).create(
+                    {"body_id": body.id, "name": "Mateo Puerto Roca", "number": "4001", "date_joined": "2015-01-15", "office_id": self.office_secretary.id}
+                ).action_add()
 
     def test_who_creates(self):
         with self.assertRaises(AccessError):

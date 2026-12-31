@@ -25,7 +25,7 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_prepare" type="object" string="Count" class="btn-primary" invisible="state != 'draft' or statement_ids or not id" groups="fraternity.group_treasurer"/>
+                    <button name="action_prepare" type="object" string="Count" class="btn-primary" invisible="state != 'draft' or statement_ids" groups="fraternity.group_treasurer"/>
                     <button name="action_prepare" type="object" string="Count Again" invisible="state != 'draft' or not statement_ids" groups="fraternity.group_treasurer"/>
                     <button name="action_issue" type="object" string="Issue the Invoices" class="btn-primary" invisible="state != 'draft' or not statement_ids" groups="fraternity.group_treasurer"/>
                     <button name="action_undo" type="object" string="Undo" invisible="state != 'done'" confirm="The invoices of this month will be cancelled. Continue?" groups="fraternity.group_treasurer"/>

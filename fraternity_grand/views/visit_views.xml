@@ -13,7 +13,7 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_deliver" type="object" string="Deliver" class="btn-primary" invisible="state != 'draft' or not id" groups="fraternity_grand.group_grand_secretary,fraternity_grand.group_grand_master,fraternity_grand.group_provincial_secretary"/>
+                    <button name="action_deliver" type="object" string="Deliver" class="btn-primary" invisible="state != 'draft'" groups="fraternity_grand.group_grand_secretary,fraternity_grand.group_grand_master,fraternity_grand.group_provincial_secretary"/>
                     <button name="action_back_to_draft" type="object" string="Take Back" invisible="state != 'done'" groups="fraternity_grand.group_grand_secretary,fraternity_grand.group_grand_master,fraternity_grand.group_provincial_secretary"/>
                     <field name="state" widget="statusbar"/>
                 </header>
