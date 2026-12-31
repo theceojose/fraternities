@@ -323,3 +323,14 @@ class TestPortalAccess(LeakMixin, FraternityCommon, MailCase):
                 content = str(mail.get(part) or "").replace("/my/fraternity/email/confirm/", "").lower()
                 for word in ("lamp of the north", "lighthouse", "lightkeeper", CANARY.lower(), "fraternity", "great light"):
                     self.assertNotIn(word, content, part)
+
+    def test_a_default_does_not_open_the_portal_of_a_new_member(self):
+        """Nor chooses the code of the card. "Set as default" also applies there."""
+        user = self.user_secretary_a
+        self._rpc(user, "ir.default", "set", "fraternity.membership", "portal_state", "active", True)
+        [wizard] = self._rpc(
+            user, "fraternity.member.add.wizard", "create", [{"name": "Hugo Prueba Sol", "date_joined": "2020-01-01", "number": "1700"}]
+        )
+        self._rpc(user, "fraternity.member.add.wizard", "action_add", [wizard])
+        membership = self.env["fraternity.member"].search([("name", "=", "Hugo Prueba Sol")]).membership_ids
+        self.assertEqual((membership.portal_state, membership.portal_token), ("off", False))
