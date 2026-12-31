@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_grand" name="Superior Body" parent="fraternity.menu_root" sequence="60" groups="group_grand_master,group_grand_secretary,group_grand_treasurer,group_provincial_secretary,group_accounts_supervisor,fraternity.group_supervisor,fraternity.group_manager"/>
+    <menuitem id="menu_body_overview" parent="menu_grand" action="body_overview_action" sequence="10" groups="fraternity.group_supervisor"/>
+    <menuitem id="menu_membership_pivot" parent="menu_grand" action="membership_pivot_action" sequence="12" groups="fraternity.group_supervisor"/>
+    <menuitem id="menu_charter" parent="menu_grand" action="charter_action" sequence="20" groups="group_grand_secretary,group_grand_master,fraternity.group_supervisor,fraternity.group_manager"/>
+    <menuitem id="menu_close_body" parent="menu_grand" action="close_body_action" sequence="25" groups="group_grand_secretary,fraternity.group_manager"/>
+    <menuitem id="menu_grand_block" parent="menu_grand" action="grand_block_action" sequence="27" groups="group_grand_secretary"/>
+    <menuitem id="menu_access_grant" parent="menu_grand" action="access_grant_action" sequence="30" groups="fraternity.group_supervisor"/>
+    <menuitem id="menu_diploma" parent="menu_grand" action="diploma_action" sequence="40" groups="group_grand_secretary,group_grand_master,fraternity.group_supervisor"/>
+    <menuitem id="menu_visit" parent="menu_grand" action="visit_action" sequence="50" groups="group_grand_secretary,group_grand_master,group_provincial_secretary,fraternity.group_supervisor"/>
+    <menuitem id="menu_district" parent="menu_grand" action="district_action" sequence="55" groups="group_grand_secretary,group_grand_master,group_provincial_secretary,fraternity.group_supervisor"/>
+    <menuitem id="menu_capita_run" parent="menu_grand" action="capita_run_action" sequence="60" groups="group_grand_treasurer,group_grand_secretary,group_accounts_supervisor,fraternity.group_supervisor"/>
+    <menuitem id="menu_capita_statement" parent="menu_grand" action="capita_statement_action" sequence="62" groups="group_grand_treasurer,group_accounts_supervisor,fraternity.group_supervisor"/>
+    <menuitem id="menu_grand_config" name="Rules" parent="menu_grand" sequence="90" groups="group_grand_secretary,group_grand_treasurer,fraternity.group_manager"/>
+    <menuitem id="menu_capita_rate" parent="menu_grand_config" action="capita_rate_action" sequence="10" groups="group_grand_treasurer"/>
+    <menuitem id="menu_dues_template" parent="menu_grand_config" action="dues_template_action" sequence="20"/>
+    <menuitem id="menu_diploma_template" parent="menu_grand_config" action="diploma_template_action" sequence="30" groups="group_grand_secretary,fraternity.group_manager"/>
+    <menuitem id="menu_recognized_body" parent="menu_grand_config" action="recognized_body_action" sequence="40" groups="group_grand_secretary"/>
+
+    <!-- The lodge reads who has entered, and its own capitation. -->
+    <menuitem id="menu_access_grant_body" parent="fraternity.menu_records" action="access_grant_action" sequence="60" groups="fraternity.group_secretary,fraternity.group_presiding"/>
+    <menuitem id="menu_visit_body" parent="fraternity.menu_records" action="visit_action" sequence="65" groups="fraternity.group_presiding"/>
+    <menuitem id="menu_diploma_body" parent="fraternity.menu_records" action="diploma_action" sequence="25" groups="fraternity.group_secretary,fraternity.group_presiding"/>
+    <menuitem id="menu_capita_statement_body" parent="fraternity_account.menu_treasury" action="capita_statement_action" sequence="45" groups="fraternity.group_treasurer,fraternity.group_presiding"/>
+
+    <menuitem id="menu_body_export" parent="fraternity.menu_records" action="body_export_action" sequence="90" groups="fraternity.group_secretary,fraternity.group_presiding"/>
+
+    <!-- A second treasurer that only reads. -->
+    <record id="fraternity_account.menu_treasury" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('group_accounts_supervisor'))]"/></record>
+    <record id="fraternity_account.menu_dues_run" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('group_accounts_supervisor'))]"/></record>
+    <record id="fraternity_account.menu_dues_charge" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('group_accounts_supervisor'))]"/></record>
+    <record id="fraternity_account.menu_dues_plan" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('group_accounts_supervisor'))]"/></record>
+</odoo>

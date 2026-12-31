@@ -1,0 +1,18 @@
+from . import (
+    fraternity_access,
+    fraternity_office,
+    fraternity_body,
+    fraternity_charter,
+    fraternity_dues_template,
+    fraternity_access_grant,
+    fraternity_candidate,
+    fraternity_minutes,
+    fraternity_document,
+    fraternity_visit,
+    fraternity_recognized_body,
+    fraternity_diploma,
+    fraternity_capita,
+    fraternity_body_export,
+    ir_attachment,
+    res_partner,
+)
