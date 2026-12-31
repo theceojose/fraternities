@@ -155,7 +155,11 @@ class FraternityPeer(models.Model):
     def create(self, vals_list):
         if not self.env.su and any(self._protected_fields & vals.keys() for vals in vals_list):
             raise AccessError(_("A connection advances with its buttons."))
-        return super().create(self._with_protected_defaults(vals_list, self._protected_fields - {"message_ids"}))
+        hidden = {name for name in self._protected_fields if self._fields[name].groups == NO_ACCESS}
+        peers = super().create(self._with_protected_defaults(vals_list, self._protected_fields - hidden - {"message_ids"}))
+        if not self.env.su:
+            peers.sudo().write(dict.fromkeys(hidden, False))  # whatever the context said
+        return peers
 
     def write(self, vals):
         if not self.env.su:
@@ -402,7 +406,7 @@ class FraternityPeer(models.Model):
         if not self.env["fraternity.exchange.nonce"].sudo()._use(peer, data["nonce"]):
             raise peer._refuse(_("The document has been sent twice by somebody else."), "replay")
         peer.write({"last_contact": fields.Datetime.now(), "last_error": False})
-        return peer._sign_answer(data, peer._process(data, signature))
+        return peer._sign_answer(data, peer._process(data, base64.b64encode(signature).decode()))
 
     def _refuse(self, reason, log):
         """Keep it, and return the error to raise."""

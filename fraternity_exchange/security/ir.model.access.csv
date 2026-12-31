@@ -1,6 +1,7 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_fraternity_peer_secretary,fraternity.peer secretary,model_fraternity_peer,fraternity.group_secretary,1,1,1,1
 access_fraternity_peer_presiding,fraternity.peer presiding,model_fraternity_peer,fraternity.group_presiding,1,0,0,0
+access_fraternity_peer_treasurer,fraternity.peer treasurer,model_fraternity_peer,fraternity.group_treasurer,1,0,0,0
 access_fraternity_peer_supervisor,fraternity.peer supervisor,model_fraternity_peer,fraternity.group_supervisor,1,0,0,0
 access_fraternity_exchange_message_secretary,fraternity.exchange.message secretary,model_fraternity_exchange_message,fraternity.group_secretary,1,0,0,0
 access_fraternity_exchange_message_presiding,fraternity.exchange.message presiding,model_fraternity_exchange_message,fraternity.group_presiding,1,0,0,0

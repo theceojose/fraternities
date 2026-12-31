@@ -33,7 +33,7 @@ class FraternityPeerInvoice(models.Model):
     note = fields.Text()
     file = fields.Binary(string="Invoice in PDF", attachment=True, copy=False)
     file_name = fields.Char(copy=False)
-    source = fields.Char(readonly=True, copy=False, index=True, groups="base.group_system", help="Statement of the Grand Lodge it comes from.")
+    source = fields.Char(readonly=True, copy=False, index=True, help="Statement of the Grand Lodge it comes from.")
     state = fields.Selection([("draft", "Draft"), ("sent", "Sent"), ("received", "Received")], required=True, default="draft", readonly=True, copy=False)
 
     _once = models.Constraint("UNIQUE(peer_id, uuid)", "This notice already exists.")
