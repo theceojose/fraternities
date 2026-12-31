@@ -14,6 +14,7 @@
         "data/mis_report.xml",
         "views/views.xml",
     ],
+    "demo": ["demo/demo.xml"],
     "post_init_hook": "post_init_hook",
     "auto_install": True,
     "installable": True,
