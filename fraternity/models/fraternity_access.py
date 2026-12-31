@@ -65,6 +65,14 @@ class FraternityAccess(models.Model):
             "presiding": (_("Presiding officer"), "fraternity.group_presiding"),
         }
 
+    def _has_duty(self, duty):
+        """Whether it does now the work of "secretary", "treasurer" or "presiding".
+
+        Hook: a role of another module may do it too, under another name.
+        """
+        self.ensure_one()
+        return self.state == "active" and self.role == duty
+
     def _get_groups(self):
         self.ensure_one()
         xmlid = self._get_roles()[self.role][1]

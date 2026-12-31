@@ -420,9 +420,8 @@ class FraternityDocument(models.Model):
 
     def _get_secretary_users(self, bodies):
         """Body -> user of its secretary, who hands it to those without portal."""
-        accesses = self.env["fraternity.access"].sudo().search(
-            [("body_id", "in", bodies.ids), ("role", "=", "secretary"), ("state", "=", "active")]
-        )
+        accesses = self.env["fraternity.access"].sudo().search([("body_id", "in", bodies.ids), ("state", "=", "active")])
+        accesses = accesses.filtered(lambda access: access._has_duty("secretary"))
         holders = self.sudo().degree_id.user_ids
         return {
             access.body_id.id: access.user_id for access in accesses if not self.sudo().degree_id or access.user_id in holders

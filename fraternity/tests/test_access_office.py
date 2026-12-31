@@ -43,6 +43,17 @@ class TestOfficerAccess(FraternityCommon):
         self.assertTrue(self.scribe_a.term_ids.overdue)
         self.assertTrue(self._membership(self.scribe_a, self.lodge_a).activity_ids)
 
+    def test_a_role_may_do_the_duty_of_another(self):
+        """What a module that adds a role needs to receive the tasks of the secretary."""
+        body, user = self.lodge_a, self.user_treasurer_a
+        self.assertEqual(body._get_officer_users("secretary"), self.user_secretary_a)
+        has_duty = type(self.access_treasurer_a)._has_duty
+        self.patch(
+            type(self.access_treasurer_a), "_has_duty", lambda access, duty: duty == "secretary" if access.user_id == user else has_duty(access, duty)
+        )
+        self.assertEqual(body._get_officer_users("secretary"), self.user_secretary_a | user)
+        self.assertFalse(body._get_officer_users("treasurer"))
+
     def test_ending_without_a_successor_closes_the_access(self):
         self.scribe_a.term_ids.action_end()
         self.assertFalse(self.user_secretary_a.active)

@@ -45,6 +45,10 @@ class LibraryCommon(FraternityCommon):
             groups="fraternity.group_secretary",
             company_id=cls.grand.company_id.id,
         )
+        # With the module of the superior bodies, only this group publishes for them.
+        grand_secretary = cls.env.ref("fraternity_grand.group_grand_secretary", raise_if_not_found=False)
+        if grand_secretary:
+            cls.user_grand.group_ids += grand_secretary
 
     @classmethod
     def _create_document(cls, body, name="Letter seven", user=None, file=True, **values):

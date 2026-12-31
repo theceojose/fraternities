@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="access_grant_view_list" model="ir.ui.view">
+        <field name="name">fraternity.access.grant.list</field>
+        <field name="model">fraternity.access.grant</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="not is_open"><field name="date_start"/><field name="body_id"/><field name="subject"/><field name="office"/><field name="reason"/><field name="date_end"/><field name="log_count"/><field name="is_open" widget="boolean_toggle" readonly="1"/></list>
+        </field>
+    </record>
+    <record id="access_grant_view_form" model="ir.ui.view">
+        <field name="name">fraternity.access.grant.form</field>
+        <field name="model">fraternity.access.grant</field>
+        <field name="arch" type="xml">
+            <form edit="0">
+                <header>
+                    <button name="action_open_records" type="object" string="Read the Records" class="btn-primary" invisible="not is_open" groups="fraternity_grand.group_reserved_supervisor"/>
+                    <button name="action_end" type="object" string="Close Now" invisible="not is_open" groups="fraternity_grand.group_reserved_supervisor"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-info" role="alert" invisible="id">The body reads your reason at once, who you are, and each record that you open.</div>
+                    <group>
+                        <group><field name="body_id" options="{'no_create': True}" readonly="id"/><field name="subject" readonly="id"/></group>
+                        <group invisible="not id"><field name="office"/><field name="user_id"/><field name="date_start"/><field name="date_end"/><field name="is_open"/></group>
+                    </group>
+                    <group><field name="reason" readonly="id"/></group>
+                    <field name="log_ids" invisible="not id"><list><field name="date"/><field name="operation"/><field name="record_name"/></list></field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="access_grant_view_search" model="ir.ui.view">
+        <field name="name">fraternity.access.grant.search</field>
+        <field name="model">fraternity.access.grant</field>
+        <field name="arch" type="xml">
+            <search><field name="body_id"/><field name="reason"/><filter name="open" string="Open" domain="[('is_open', '=', True)]"/><filter name="candidates" string="Candidates" domain="[('subject', '=', 'candidates')]"/><filter name="minutes" string="Minutes" domain="[('subject', '=', 'minutes')]"/><group><filter name="group_body" string="Body" context="{'group_by': 'body_id'}"/></group></search>
+        </field>
+    </record>
+    <record id="access_grant_action" model="ir.actions.act_window">
+        <field name="name">Openings by the Superior Body</field><field name="res_model">fraternity.access.grant</field><field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Nobody of the superior body has opened the candidates or the minutes</p><p>To do it, the supervision writes a reason here. The lodge reads it.</p></field>
+    </record>
+
+    <record id="access_grant_log_view_list" model="ir.ui.view">
+        <field name="name">fraternity.access.grant.log.list</field>
+        <field name="model">fraternity.access.grant.log</field>
+        <field name="arch" type="xml">
+            <list><field name="date"/><field name="grant_id"/><field name="user_id"/><field name="operation"/><field name="record_name"/></list>
+        </field>
+    </record>
+</odoo>

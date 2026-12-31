@@ -159,7 +159,9 @@ class FraternityMinutes(models.Model):
         signature in the sense of the law.
         """
         self.check_access("read")
-        access = self.env.user.sudo().fraternity_access_ids.filtered(lambda a: a.state == "active" and a.role in SIGNING_ROLES)
+        access = self.env.user.sudo().fraternity_access_ids.filtered(
+            lambda a: any(a._has_duty(duty) for duty in SIGNING_ROLES)
+        )
         for minutes in self:
             office = access.filtered(lambda a, minutes=minutes: a.body_id == minutes.body_id)[:1]
             if not office:

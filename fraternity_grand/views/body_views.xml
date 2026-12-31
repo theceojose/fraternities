@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="body_view_form" model="ir.ui.view">
+        <field name="name">fraternity.body.form.grand</field>
+        <field name="model">fraternity.body</field>
+        <field name="inherit_id" ref="fraternity.fraternity_body_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='access_ids']/list/field[@name='role']" position="after">
+                <field name="kind"/><field name="open_when_installed" optional="hide"/>
+            </xpath>
+            <xpath expr="//page[@name='jurisdiction']/group" position="inside">
+                <field name="answers_requests"/><field name="grant_days"/>
+                <field name="debt_policy"/><field name="debt_months" invisible="debt_policy == 'none'"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Capitation" name="capita" invisible="level == 'local'" groups="fraternity.group_manager,fraternity.group_treasurer">
+                    <group><field name="capita_auto"/><field name="capita_product_id" options="{'no_create': True}"/></group>
+                </page>
+                <page string="Supervision" name="supervision" groups="fraternity.group_officer,fraternity.group_supervisor,fraternity_grand.group_accounts_supervisor">
+                    <field name="capita_currency_id" invisible="1"/>
+                    <group>
+                        <group><field name="vacant_offices"/><field name="pending_count"/><field name="review_notes"/></group>
+                        <group invisible="level != 'local'"><field name="capita_up_to_date"/><field name="capita_debt" invisible="not capita_debt"/><field name="capita_overdue_since" invisible="not capita_overdue_since"/></group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="body_overview_view_list" model="ir.ui.view">
+        <field name="name">fraternity.body.list.overview</field>
+        <field name="model">fraternity.body</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-warning="review_notes" decoration-muted="state == 'closed'">
+                <field name="number"/><field name="name"/><field name="parent_id" optional="show"/><field name="member_count" sum="Total"/><field name="capita_currency_id" column_invisible="1"/><field name="capita_up_to_date"/><field name="capita_debt" optional="show"/><field name="vacant_office_count"/><field name="vacant_offices" optional="hide"/><field name="pending_count"/><field name="review_notes" optional="show"/><field name="state" widget="badge" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="body_overview_action" model="ir.actions.act_window">
+        <field name="name">Lodges at a Glance</field><field name="res_model">fraternity.body</field><field name="view_mode">list,form</field>
+        <field name="domain">[('level', '=', 'local'), ('company_id', 'in', allowed_company_ids)]</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('body_overview_view_list')}), (0, 0, {'view_mode': 'form', 'view_id': ref('fraternity.fraternity_body_view_form')})]"/>
+        <field name="help" type="html"><p>Choose in the menu of companies, at the top, the lodges that you want to see.</p></field>
+    </record>
+    <record id="membership_view_pivot" model="ir.ui.view">
+        <field name="name">fraternity.membership.pivot</field>
+        <field name="model">fraternity.membership</field>
+        <field name="arch" type="xml">
+            <pivot string="Members by Degree"><field name="body_id" type="row"/><field name="degree_id" type="col"/></pivot>
+        </field>
+    </record>
+    <record id="membership_pivot_action" model="ir.actions.act_window">
+        <field name="name">Members by Degree</field><field name="res_model">fraternity.membership</field><field name="view_mode">pivot,list,form</field>
+        <field name="domain">[('state', '=', 'active')]</field>
+        <field name="view_id" ref="membership_view_pivot"/>
+    </record>
+</odoo>

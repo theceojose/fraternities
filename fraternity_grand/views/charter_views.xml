@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="charter_view_list" model="ir.ui.view">
+        <field name="name">fraternity.charter.list</field>
+        <field name="model">fraternity.charter</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="state == 'failed'" decoration-muted="state == 'done'">
+                <header>
+                    <button name="action_queue" type="object" string="Put in the Queue" groups="fraternity.group_manager,fraternity_grand.group_grand_secretary"/>
+                </header>
+                <field name="reference"/><field name="date"/><field name="name"/><field name="number"/><field name="type_id"/><field name="parent_id" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-warning="state == 'queued'" decoration-danger="state == 'failed'"/>
+            </list>
+        </field>
+    </record>
+    <record id="charter_view_form" model="ir.ui.view">
+        <field name="name">fraternity.charter.form</field>
+        <field name="model">fraternity.charter</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_create_body" type="object" string="Create the Body" class="btn-primary" invisible="state not in ('draft', 'failed') or not id" groups="fraternity.group_manager,fraternity_grand.group_grand_secretary" confirm="The body, its company and its accounts will be created. It takes about ten seconds, and the chart of accounts cannot be changed later. Continue?"/>
+                    <button name="action_queue" type="object" string="Put in the Queue" invisible="state not in ('draft', 'failed') or not id" groups="fraternity.group_manager,fraternity_grand.group_grand_secretary"/>
+                    <button name="action_unqueue" type="object" string="Take Out of the Queue" invisible="state != 'queued'" groups="fraternity.group_manager,fraternity_grand.group_grand_secretary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,queued,done"/>
+                </header>
+                <sheet>
+                    <field name="company_id" invisible="1"/><field name="order_id" invisible="1"/>
+                    <div class="alert alert-danger" role="alert" invisible="not error"><field name="error"/></div>
+                    <div class="oe_title"><h1><field name="name" placeholder="Name of the body" readonly="state == 'done'"/></h1></div>
+                    <group>
+                        <group string="Charter">
+                            <field name="reference" readonly="state == 'done'"/><field name="date" readonly="state == 'done'"/>
+                            <field name="grantor_id" readonly="state == 'done'" options="{'no_create': True}"/>
+                            <field name="document" filename="document_name"/><field name="document_name" invisible="1"/>
+                        </group>
+                        <group string="Body">
+                            <field name="number" readonly="state == 'done'"/><field name="type_id" readonly="state == 'done'" options="{'no_create': True}"/>
+                            <field name="parent_id" readonly="state == 'done'" options="{'no_create': True}"/><field name="meeting_place" readonly="state == 'done'"/>
+                            <field name="body_id" invisible="not body_id"/>
+                        </group>
+                        <group string="Treasury">
+                            <field name="country_id" readonly="state == 'done'" options="{'no_create': True}"/><field name="chart_template" readonly="state == 'done'"/><field name="acc_number" readonly="state == 'done'"/>
+                        </group>
+                        <group string="Mailboxes of the Officers">
+                            <field name="presiding_login" readonly="state == 'done'"/><field name="secretary_login" readonly="state == 'done'"/><field name="treasurer_login" readonly="state == 'done'"/>
+                        </group>
+                    </group>
+                    <p class="text-muted">Use mailboxes of the lodge, not of the persons. Each access opens by itself, and its invitation leaves, when its first officer is added in <i>Configuration › Add a First Officer</i>.</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="charter_view_search" model="ir.ui.view">
+        <field name="name">fraternity.charter.search</field>
+        <field name="model">fraternity.charter</field>
+        <field name="arch" type="xml">
+            <search><field name="name"/><field name="reference"/><field name="number"/><filter name="open" string="Not Created" domain="[('state', '!=', 'done')]"/></search>
+        </field>
+    </record>
+    <record id="charter_action" model="ir.actions.act_window">
+        <field name="name">Charters</field><field name="res_model">fraternity.charter</field><field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Write the charter of a new lodge</p><p>From it the system creates the lodge, its company, its accounts and the accesses of its officers.</p></field>
+    </record>
+
+    <record id="dues_template_view_list" model="ir.ui.view">
+        <field name="name">fraternity.dues.template.list</field>
+        <field name="model">fraternity.dues.template</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="currency_id" column_invisible="1"/><field name="amount"/><field name="period"/><field name="payee"/><field name="for_principal"/><field name="for_secondary"/><field name="for_honorary"/><field name="for_direct" optional="hide"/><field name="exempt_years" optional="hide"/><field name="exempt_age" optional="hide"/><field name="body_id" optional="hide" options="{'no_create': True}"/></list>
+        </field>
+    </record>
+    <record id="dues_template_action" model="ir.actions.act_window">
+        <field name="name">Dues of a New Lodge</field><field name="res_model">fraternity.dues.template</field><field name="view_mode">list</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Concepts that each new lodge starts with</p><p>Its treasurer changes them later. The ones already created do not change.</p></field>
+    </record>
+
+    <record id="close_body_view_form" model="ir.ui.view">
+        <field name="name">fraternity.close.body.wizard.form</field>
+        <field name="model">fraternity.close.body.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="order_id" invisible="1"/>
+                <div class="alert alert-warning" role="alert" invisible="not pending"><field name="pending"/></div>
+                <group>
+                    <group><field name="body_id" options="{'no_create': True}"/><field name="date"/><field name="member_count"/></group>
+                    <group>
+                        <field name="way_out"/>
+                        <field name="type_id" invisible="way_out != 'end'" required="way_out == 'end'" options="{'no_create': True}"/>
+                        <field name="destination_id" invisible="way_out != 'transfer'" required="way_out == 'transfer'" options="{'no_create': True}"/>
+                    </group>
+                </group>
+                <field name="reason" placeholder="Reason, for the record of the body"/>
+                <p class="text-muted">The accesses are closed and the company is archived. Nothing is deleted.</p>
+                <footer>
+                    <button name="action_close" type="object" string="Close the Body" class="btn-primary" confirm="The officers will not be able to sign in. Continue?"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="close_body_action" model="ir.actions.act_window">
+        <field name="name">Close a Lodge</field><field name="res_model">fraternity.close.body.wizard</field><field name="view_mode">form</field><field name="target">new</field>
+    </record>
+</odoo>

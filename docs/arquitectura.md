@@ -95,9 +95,26 @@ logia, y se abre solo cuando se levanta. Si el titular causa baja en el cuerpo, 
 | `membership._after_refresh()` | Abrir o cerrar el portal |
 | `membership._notify_officers(rol, texto)` | Dejar una tarea a un cargo |
 | `access._get_roles()` | Añadir un tipo de acceso |
+| `access._has_duty(tarea)` | Que un tipo nuevo haga además de secretario, tesorero o presidente de su cuerpo |
 | `member._block()`, `member._purge()` | Bloquear y destruir los datos de cada módulo |
 | `member._get_reserved_records()` | Añadir los registros cuyos mensajes se ocultan al bloquear |
 | `standing._fold(fecha, ignoring=)` | Saber su situación en la orden en una fecha |
+
+### Con un cuerpo superior (`fraternity_grand`)
+
+| Pieza | Para qué |
+|---|---|
+| `access.kind` | Un cargo superior tiene dos accesos: `working` escribe en su compañía y `supervision` lee las de debajo. `_update_supervision()` la mantiene al día |
+| `body._get_managing_body()` | El cuerpo que contesta aquí los trámites, o ninguno. Sin él, el secretario anota la carta a mano |
+| `fraternity.authority.mixin` | Saber, por el nombre de la autoridad, si contesta el Gran Maestro o el Gran Secretario |
+| `body._get_review_notes()` | Añadir un aviso a la lista de logias de la supervisión |
+| `body._is_stopped_by_debt()` | Si la deuda de capitación para sus solicitudes, y el texto que lo explica |
+| `fraternity.supervised.mixin` | Modelo reservado que la supervisión solo lee con un motivo. Declara `_supervised_subject`, y necesita su permiso de lectura y su regla con `('date_end', '>', 'now')` |
+| `charter._create_body()` | Crear un cuerpo listo para usar. Un módulo que añada ajustes a cada cuerpo nuevo lo hereda |
+
+La palabra `now` de una regla la evalúa Odoo en cada consulta, después de su caché: por eso una
+apertura termina a su hora. Una fecha calculada con `context_today()` en la regla se quedaría
+guardada.
 
 ## Portal
 
