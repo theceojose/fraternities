@@ -90,6 +90,7 @@ logia, y se abre solo cuando se levanta. Si el titular causa baja en el cuerpo, 
 | `degree.award._is_dispensed()`, `_get_attendance_rate(desde)`, `_after_done()` | Dispensa, asistencia y diploma |
 | `entry_request._is_authorized()`, `_after_waiting()` | Lo mismo para una solicitud de ingreso |
 | `fraternity.member.loader`: `_import_opening_balance(afiliación, importe, fecha)` | Guardar la deuda anterior de una carga; devuelve `True` si la guarda |
+| `fraternity.member.loader`: `_enter(..., balance_date, ...)` | Alta de una fila. La fecha dice hasta cuándo está todo en el saldo, aunque sea cero; `False` si nadie lo ha dicho |
 | `fraternity.movement.type._available_for(orden)` | Tipos que usa una orden: los suyos sustituyen a los generales de su clase |
 | `membership._bears_dues_on(fecha)`, `_fold(fecha)` | Saber cómo estaba en un mes pasado |
 | `membership._after_refresh()` | Abrir o cerrar el portal |
@@ -115,6 +116,31 @@ logia, y se abre solo cuando se levanta. Si el titular causa baja en el cuerpo, 
 La palabra `now` de una regla la evalúa Odoo en cada consulta, después de su caché: por eso una
 apertura termina a su hora. Una fecha calculada con `context_today()` en la regla se quedaría
 guardada.
+
+### Con otro Odoo (`fraternity_exchange`)
+
+- **Un cuerpo trabaja en un solo sistema.** `body._works_here()` dice si sus cargos entran en este.
+  Entonces no se le abre una conexión ni se carga un fichero suyo: una logia se contestaría a sí
+  misma con un servidor propio, y la Gran Logia escribiría en el registro de una logia de la casa.
+- **Nada se da por recibido antes de guardarlo.** El otro sistema borra lo que sabe que ha llegado,
+  así que lo que se recoge en una llamada se confirma en la siguiente.
+- **Un error imprevisto rechaza un documento, no para la cola.** Lo mismo con una línea de un
+  retorno. Lo que se envía sin nadie delante va con `_queue(..., by_hand=False)`: si no se puede
+  enviar queda como no entregado y el secretario recibe una tarea.
+- **Lo que declara una logia vale para ella.** Un retorno solo anula grados que ella dio; una
+  autorización, un número o una dispensa valen para la persona, el movimiento y el grado con que
+  se pidieron; y como «carga inicial» solo entra lo anterior a su primer retorno (`_is_old`).
+- **El identificador (`uuid`) no lo elige nadie**: solo lo escriben, como superusuario, los métodos
+  que traen un registro de fuera.
+- `from_outside`, `check_pending` y `register_note` los protege `_exchange_protected`.
+
+### Capitación y supervisión
+
+- El tipo de un miembro (principal, honorario…) se mira en el mes que se cobra, con
+  `membership._kind_on(día)`: cambiarlo hoy no devuelve lo ya cobrado.
+- Un usuario de supervisión tiene los grados del cargo que lo usa. Solo los tiene todos el que se
+  crea a mano, sin cargo.
+- Con un motivo abierto queda registrada también la búsqueda y el recuento, aunque no lean nada.
 
 ## Portal
 

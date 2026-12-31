@@ -160,6 +160,40 @@ class TestHostileLodge(ExchangeCommon):
             with self.assertRaises(AccessError):
                 self._rpc(self.user_secretary_a, model, "write", record.ids, values)
 
+    def test_a_notice_that_was_sent_does_not_change(self):
+        Notice = self.env["fraternity.peer.invoice"]
+        line = {"name": "Members", "quantity": 1, "price": 8.0}
+        sent, draft = (Notice.create({"peer_id": self.peer.id, "name": name, "line_ids": [(0, 0, line)]}) for name in ("CAP/1", "CAP/2"))
+        sent.action_send()
+        purser = self._create_officer_user("purser.grand", self.grand, "treasurer")
+        for method, args in (
+            ("create", [{**line, "invoice_id": sent.id}]),
+            ("write", [draft.line_ids.ids, {"invoice_id": sent.id}]),
+            ("write", [sent.line_ids.ids, {"quantity": 5}]),
+            ("unlink", [sent.line_ids.ids]),
+        ):
+            with self.assertRaises(UserError, msg=f"{method} {args}"):
+                self._rpc(purser, "fraternity.peer.invoice.line", method, *args)
+        self.assertEqual(sent.amount, 8.0)
+
+    def test_the_hidden_fields_are_no_filter_either(self):
+        """Neither the order, nor the groups: each answer would tell a letter of the secret."""
+        user, name = self.user_grand, "fraternity.peer"
+        for field in ("code_hash", "local_uuid", "remote_uuid", "remote_key", "key_id"):
+            for call in (
+                lambda field=field: self._rpc(user, name, "search", [(field, "!=", False)]),
+                lambda field=field: self._rpc(user, name, "search", [], order=field),
+                lambda field=field: self._rpc(user, name, "read_group", [], [], [field]),
+                lambda field=field: self._rpc(user, name, "copy", self.peer.ids, {field: "x"}),
+            ):
+                with self.assertRaises(AccessError, msg=field):
+                    call()
+        for field in ("content", "subject", "res_model"):
+            with self.assertRaises(AccessError):
+                self._rpc(user, "fraternity.exchange.message", "search", [(field, "ilike", "a")])
+        with self.assertRaises(AccessError):
+            self._rpc(user, name, "search", [("key_id.pem_key", "!=", False)])
+
     def test_a_supervisor_does_not_open_the_files(self):
         """The reason was written by the officer who asked, and not by the supervision."""
         record = self.env["fraternity.peer.file"].create(

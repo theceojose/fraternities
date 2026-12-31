@@ -225,3 +225,16 @@ class TestCapitation(ExchangeCommon):
         Invoice._collect(peer)
         notice = Invoice.search([("peer_id", "=", peer.id)])
         self.assertEqual((notice.state, notice.amount, notice.line_ids.name), ("sent", 40.0, "Members"))
+        # Issued by mistake, undone, and charged again.
+        run.sudo().state = "cancelled"
+        self.env.flush_all()
+        again = run.create({"body_id": self.grand.id, "month": month})
+        self.env["fraternity.capita.statement"].create(
+            {"run_id": again.id, "body_id": self.lodge_c.id, "line_ids": [(0, 0, {"month": month, "rate_id": rate.id, "count": 4, "previous": 0})]}
+        )
+        again.sudo().state = "done"
+        Invoice._collect(peer)
+        Invoice._collect(peer)
+        notices = Invoice.search([("peer_id", "=", peer.id)], order="id")
+        self.assertEqual(notices.mapped("amount"), [40.0, 32.0, -40.0])
+        self.assertEqual(len(peer.message_ids.filtered(lambda m: m.type == "invoice")), 3)

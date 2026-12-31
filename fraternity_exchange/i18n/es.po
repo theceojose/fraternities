@@ -2144,6 +2144,12 @@ msgstr "Total"
 
 #. module: fraternity_exchange
 #. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_invoice.py:0
+msgid "Undone: %s"
+msgstr "Deshecha: %s"
+
+#. module: fraternity_exchange
+#. odoo-python
 #: code:addons/fraternity_exchange/models/fraternity_exchange_message.py:0
 msgid "Unknown"
 msgstr "Desconocido"
