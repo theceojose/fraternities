@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_home" name="Fraternity documents" inherit_id="portal.portal_my_home" priority="60">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+            <!-- Whoever is not a member does not find the card in the page. -->
+            <t t-set="fraternity_library_member" t-value="bool(request.env.user.sudo().partner_id.fraternity_member_ids)"/>
+            <t t-if="fraternity_library_member" t-set="portal_client_category_enable" t-value="True"/>
+        </xpath>
+        <div id="portal_client_category" position="inside">
+            <t t-if="fraternity_library_member" t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/web/static/img/folder.svg'"/>
+                <t t-set="title">Documents</t>
+                <t t-set="url" t-value="'/my/fraternity/documents'"/>
+                <t t-set="text">Read what has been published for you</t>
+                <t t-set="placeholder_count" t-value="'fraternity_document_count'"/>
+            </t>
+        </div>
+    </template>
+
+    <template id="portal_breadcrumbs" name="Fraternity documents: path" inherit_id="portal.portal_breadcrumbs" priority="60">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'fraternity_documents'" t-attf-class="breadcrumb-item #{'' if document else 'active'}">
+                <a t-if="document" href="/my/fraternity/documents">Documents</a>
+                <t t-else="">Documents</t>
+            </li>
+            <li t-if="page_name == 'fraternity_documents' and document" class="breadcrumb-item active text-truncate"><span t-field="document.name"/></li>
+        </xpath>
+    </template>
+
+    <template id="portal_documents" name="Fraternity documents: list">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar"><t t-set="title">Documents</t></t>
+            <form t-if="bodies" method="get" action="/my/fraternity/documents" class="row g-2 mb-3">
+                <div class="col-md"><select name="body" class="form-select" aria-label="Body"><option value="">All bodies</option><option t-foreach="bodies" t-as="item" t-att-value="item.id" t-att-selected="item.id == body"><t t-out="item.display_name"/></option></select></div>
+                <div class="col-md"><select name="category" class="form-select" aria-label="Category"><option value="">All categories</option><option t-foreach="categories" t-as="item" t-att-value="item.id" t-att-selected="item.id == category"><t t-out="item.name"/></option></select></div>
+                <div class="col-md"><select name="year" class="form-select" aria-label="Year"><option value="">All years</option><option t-foreach="years" t-as="item" t-att-value="item" t-att-selected="item == year"><t t-out="item"/></option></select></div>
+                <div class="col-md-auto"><button type="submit" class="btn btn-secondary">Filter</button></div>
+            </form>
+            <div t-if="not documents" class="alert alert-info">There are no documents for you.</div>
+            <t t-if="documents" t-call="portal.portal_table">
+                <thead><tr><th>Document</th><th>Category</th><th>Published by</th><th class="text-end">Date</th></tr></thead>
+                <tbody>
+                    <tr t-foreach="documents" t-as="document">
+                        <t t-set="unread" t-value="document not in read_documents"/>
+                        <td><a t-attf-href="/my/fraternity/documents/#{document.id}" t-att-class="'fw-bold' if unread else ''"><span t-field="document.name"/></a> <span t-if="unread" class="badge text-bg-primary">New</span></td>
+                        <td><span t-field="document.category_id.name"/></td>
+                        <td><span t-out="document.body_id.display_name"/></td>
+                        <td class="text-end"><span t-field="document.published_date"/></td>
+                    </tr>
+                </tbody>
+            </t>
+        </t>
+    </template>
+
+    <template id="portal_document" name="Fraternity documents: one">
+        <t t-call="portal.portal_layout">
+            <div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
+                <div>
+                    <h2 class="mb-1"><span t-field="document.name"/></h2>
+                    <div class="text-muted"><span t-field="document.category_id.name"/> · <span t-out="document.body_id.display_name"/> · <span t-field="document.published_date"/><t t-if="document.version > 1"> · Version <span t-field="document.version"/></t></div>
+                </div>
+                <div t-if="document.needs_ack">
+                    <span t-if="acknowledged" class="badge text-bg-success">Acknowledged</span>
+                    <form t-else="" method="post" t-attf-action="/my/fraternity/documents/#{document.id}/acknowledge">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <button type="submit" class="btn btn-primary">I have read it</button>
+                    </form>
+                </div>
+            </div>
+            <p t-if="document.summary" t-field="document.summary"/>
+            <ul t-if="document.attachment_ids" class="list-group">
+                <li t-foreach="document.attachment_ids" t-as="attachment" class="list-group-item"><a t-attf-href="/my/fraternity/documents/#{document.id}/file/#{attachment.id}"><i class="fa fa-download me-2" aria-hidden="true"/><span t-out="attachment.name"/></a></li>
+            </ul>
+        </t>
+    </template>
+</odoo>

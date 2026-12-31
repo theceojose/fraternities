@@ -1,0 +1,791 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* fraternity_library
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 09:51+0000\n"
+"PO-Revision-Date: 2026-12-31 09:51+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: fraternity_library
+#: model_terms:ir.ui.view,arch_db:fraternity_library.portal_documents
+msgid "<option value=\"\">All bodies</option>"
+msgstr "<option value=\"\">Todos los cuerpos</option>"
+
+#. module: fraternity_library
+#: model_terms:ir.ui.view,arch_db:fraternity_library.portal_documents
+msgid "<option value=\"\">All categories</option>"
+msgstr "<option value=\"\">Todas las categorías</option>"
+
+#. module: fraternity_library
+#: model_terms:ir.ui.view,arch_db:fraternity_library.portal_documents
+msgid "<option value=\"\">All years</option>"
+msgstr "<option value=\"\">Todos los años</option>"
+
+#. module: fraternity_library
+#: model_terms:ir.ui.view,arch_db:fraternity_library.document_view_form
+msgid "<span class=\"o_stat_text\">Members of My Body</span>"
+msgstr "<span class=\"o_stat_text\">Miembros de mi cuerpo</span>"
+
+#. module: fraternity_library
+#: model_terms:ir.ui.view,arch_db:fraternity_library.document_view_form
+msgid "<span class=\"o_stat_text\">Read, by Body</span>"
+msgstr "<span class=\"o_stat_text\">Leído, por cuerpo</span>"
+
+#. module: fraternity_library
+#. odoo-python
+#: code:addons/fraternity_library/models/fraternity_document.py:0
+msgid "A body only publishes for itself and for those below it."
+msgstr "Un cuerpo solo publica para sí mismo y para los que dependen de él."
+
+#. module: fraternity_library
+#. odoo-python
+#: code:addons/fraternity_library/models/fraternity_document.py:0
+msgid "A document is published and withdrawn with its buttons."
+msgstr "Un documento se publica y se retira con sus botones."
+
+#. module: fraternity_library
+#. odoo-python
+#: code:addons/fraternity_library/models/fraternity_document.py:0
+msgid "A document that has been published is not deleted: withdraw it."
+msgstr "Un documento que se ha publicado no se borra: retírelo."
+
+#. module: fraternity_library
+#: model_terms:ir.ui.view,arch_db:fraternity_library.document_view_form
+msgid "Acknowledge for My Body"
+msgstr "Acusar recibo por mi cuerpo"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__ack_count
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_summary__ack_count
+#: model:ir.model.fields.selection,name:fraternity_library.selection__fraternity_document_receipt__state__acknowledged
+#: model_terms:ir.ui.view,arch_db:fraternity_library.portal_document
+#: model_terms:ir.ui.view,arch_db:fraternity_library.summary_view_list
+msgid "Acknowledged"
+msgstr "Con acuse"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_receipt__ack_date
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_summary__body_ack_date
+msgid "Acknowledged On"
+msgstr "Acuse recibido el"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_category__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__audience
+msgid "Addressed To"
+msgstr "Dirigido a"
+
+#. module: fraternity_library
+#. odoo-python
+#: code:addons/fraternity_library/models/fraternity_document.py:0
+msgid "Administration"
+msgstr "Administración"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__published_by_id
+msgid "Approved By"
+msgstr "Aprobado por"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__needs_ack
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_receipt__needs_ack
+#: model_terms:ir.ui.view,arch_db:fraternity_library.document_view_search
+msgid "Ask for Acknowledgement"
+msgstr "Pedir acuse de recibo"
+
+#. module: fraternity_library
+#. odoo-python
+#: code:addons/fraternity_library/models/fraternity_document.py:0
+msgid "Attach a file or write a summary first."
+msgstr "Adjunte antes un archivo o escriba un resumen."
+
+#. module: fraternity_library
+#. odoo-python
+#: code:addons/fraternity_library/models/fraternity_document.py:0
+msgid "Attach a file, not a link."
+msgstr "Adjunte un archivo, no un enlace."
+
+#. module: fraternity_library
+#: model:ir.model,name:fraternity_library.model_ir_attachment
+msgid "Attachment"
+msgstr "Adjunto"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_receipt__blocked
+msgid "Blocked"
+msgstr "Bloqueado"
+
+#. module: fraternity_library
+#. odoo-python
+#: code:addons/fraternity_library/models/fraternity_document.py:0
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__target_body_ids
+msgid "Bodies"
+msgstr "Cuerpos"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_receipt__body_id
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_summary__body_id
+#: model_terms:ir.ui.view,arch_db:fraternity_library.portal_documents
+#: model_terms:ir.ui.view,arch_db:fraternity_library.receipt_view_search
+msgid "Body"
+msgstr "Cuerpo"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__branch_id
+msgid "Branch"
+msgstr "Rama"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__can_acknowledge
+msgid "Can Acknowledge"
+msgstr "Puede acusar recibo"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__category_id
+#: model_terms:ir.ui.view,arch_db:fraternity_library.document_view_search
+#: model_terms:ir.ui.view,arch_db:fraternity_library.portal_documents
+msgid "Category"
+msgstr "Categoría"
+
+#. module: fraternity_library
+#. odoo-python
+#: code:addons/fraternity_library/models/fraternity_document_receipt.py:0
+msgid "Choose members, not the body."
+msgstr "Elija miembros, no el cuerpo."
+
+#. module: fraternity_library
+#. odoo-python
+#: code:addons/fraternity_library/models/fraternity_document.py:0
+msgid "Choose the bodies that receive the document."
+msgstr "Elija los cuerpos que reciben el documento."
+
+#. module: fraternity_library
+#. odoo-python
+#: code:addons/fraternity_library/models/fraternity_document.py:0
+msgid "Choose the branch that receives the document."
+msgstr "Elija la rama que recibe el documento."
+
+#. module: fraternity_library
+#: model:ir.model.fields.selection,name:fraternity_library.selection__fraternity_document__audience__chosen
+msgid "Chosen bodies"
+msgstr "Algunos cuerpos"
+
+#. module: fraternity_library
+#: model:fraternity.document.category,name:fraternity_library.category_circular
+msgid "Circular"
+msgstr "Circular"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__reader_company_ids
+msgid "Companies That Read It"
+msgstr "Compañías que lo leen"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__company_id
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_receipt__company_id
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_summary__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__create_uid
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_category__create_uid
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_receipt__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__create_date
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_category__create_date
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_receipt__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: fraternity_library
+#: model_terms:ir.ui.view,arch_db:fraternity_library.document_view_search
+msgid "Current"
+msgstr "Vigentes"
+
+#. module: fraternity_library
+#: model_terms:ir.ui.view,arch_db:fraternity_library.portal_documents
+msgid "Date"
+msgstr "Fecha"
+
+#. module: fraternity_library
+#: model:ir.model.fields.selection,name:fraternity_library.selection__fraternity_document_receipt__state__delivered
+msgid "Delivered"
+msgstr "Entregado"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_receipt__delivered_date
+msgid "Delivered On"
+msgstr "Entregado el"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_summary__delivered_count
+#: model_terms:ir.ui.view,arch_db:fraternity_library.receipt_view_list
+msgid "Delivered by Hand"
+msgstr "Entregado en mano"
+
+#. module: fraternity_library
+#: model_terms:ir.ui.view,arch_db:fraternity_library.summary_view_list
+msgid "Delivered by hand"
+msgstr "Entregado en mano"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__display_name
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_category__display_name
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_receipt__display_name
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_summary__display_name
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_membership__display_name
+#: model:ir.model.fields,field_description:fraternity_library.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:fraternity_library.field_ir_binary__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: fraternity_library
+#: model:ir.model,name:fraternity_library.model_fraternity_document
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_receipt__document_id
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_summary__document_id
+#: model_terms:ir.ui.view,arch_db:fraternity_library.document_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity_library.portal_documents
+#: model_terms:ir.ui.view,arch_db:fraternity_library.receipt_view_search
+msgid "Document"
+msgstr "Documento"
+
+#. module: fraternity_library
+#: model:ir.actions.act_window,name:fraternity_library.category_action
+#: model:ir.ui.menu,name:fraternity_library.menu_categories
+msgid "Document Categories"
+msgstr "Categorías de documentos"
+
+#. module: fraternity_library
+#: model:ir.model,name:fraternity_library.model_fraternity_document_category
+msgid "Document Category"
+msgstr "Categoría de documento"
+
+#. module: fraternity_library
+#: model:ir.model,name:fraternity_library.model_fraternity_document_receipt
+msgid "Document Receipt"
+msgstr "Acuse de un documento"
+
+#. module: fraternity_library
+#: model:ir.model,name:fraternity_library.model_fraternity_document_summary
+msgid "Document Receipts by Body"
+msgstr "Acuses de un documento por cuerpo"
+
+#. module: fraternity_library
+#: model:ir.actions.act_window,name:fraternity_library.document_action
+#: model:ir.ui.menu,name:fraternity_library.menu_documents
+#: model_terms:ir.ui.view,arch_db:fraternity_library.portal_breadcrumbs
+#: model_terms:ir.ui.view,arch_db:fraternity_library.portal_documents
+#: model_terms:ir.ui.view,arch_db:fraternity_library.portal_my_home
+msgid "Documents"
+msgstr "Documentos"
+
+#. module: fraternity_library
+#: model:ir.model.fields.selection,name:fraternity_library.selection__fraternity_document__state__draft
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: fraternity_library
+#: model_terms:ir.ui.view,arch_db:fraternity_library.document_view_search
+msgid "Drafts"
+msgstr "Borradores"
+
+#. module: fraternity_library
+#: model_terms:ir.actions.act_window,help:fraternity_library.receipt_action
+msgid "Everybody has received the documents"
+msgstr "Todos han recibido los documentos"
+
+#. module: fraternity_library
+#: model:ir.model,name:fraternity_library.model_ir_binary
+msgid "File streaming helper model for controllers"
+msgstr "Modelo auxiliar para servir archivos desde los controladores"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__attachment_ids
+msgid "Files"
+msgstr "Archivos"
+
+#. module: fraternity_library
+#: model_terms:ir.ui.view,arch_db:fraternity_library.portal_documents
+msgid "Filter"
+msgstr "Filtrar"
+
+#. module: fraternity_library
+#: model:ir.model.fields,help:fraternity_library.field_fraternity_document__branch_id
+msgid "For example, a provincial grand lodge."
+msgstr "Por ejemplo, una gran logia provincial."
+
+#. module: fraternity_library
+#: model:fraternity.document.category,name:fraternity_library.category_form
+msgid "Form"
+msgstr "Formulario"
+
+#. module: fraternity_library
+#: model_terms:ir.actions.act_window,help:fraternity_library.receipt_action
+msgid ""
+"Here you see the members who do not use the portal. Give them the document "
+"or read it in a meeting, and mark it."
+msgstr "Aquí se ven los miembros que no usan el portal. Entrégueles el documento o léalo en una reunión, y márquelo."
+
+#. module: fraternity_library
+#: model_terms:ir.ui.view,arch_db:fraternity_library.portal_document
+msgid "I have read it"
+msgstr "Lo he leído"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__id
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_category__id
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_receipt__id
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_summary__id
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_membership__id
+#: model:ir.model.fields,field_description:fraternity_library.field_ir_attachment__id
+#: model:ir.model.fields,field_description:fraternity_library.field_ir_binary__id
+msgid "ID"
+msgstr "ID"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__is_publisher
+msgid "Is Publisher"
+msgstr "Es quien publica"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__write_uid
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_category__write_uid
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_receipt__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__write_date
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_category__write_date
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_receipt__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: fraternity_library
+#: model:ir.ui.menu,name:fraternity_library.menu_library
+msgid "Library"
+msgstr "Biblioteca"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_receipt__member_name
+msgid "Member"
+msgstr "Miembro"
+
+#. module: fraternity_library
+#. odoo-python
+#: code:addons/fraternity_library/models/fraternity_document.py:0
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__reached_count
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_summary__reached_count
+#: model_terms:ir.ui.view,arch_db:fraternity_library.summary_view_list
+msgid "Members"
+msgstr "Miembros"
+
+#. module: fraternity_library
+#: model:ir.model,name:fraternity_library.model_fraternity_membership
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_receipt__membership_id
+msgid "Membership"
+msgstr "Afiliación"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__degree_id
+msgid "Minimum Degree"
+msgstr "Grado mínimo"
+
+#. module: fraternity_library
+#: model:fraternity.document.category,name:fraternity_library.category_minutes
+msgid "Minutes"
+msgstr "Acta"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_category__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: fraternity_library
+#: model_terms:ir.ui.view,arch_db:fraternity_library.portal_documents
+msgid "New"
+msgstr "Nuevo"
+
+#. module: fraternity_library
+#: model_terms:ir.ui.view,arch_db:fraternity_library.document_view_form
+msgid "New Version"
+msgstr "Nueva versión"
+
+#. module: fraternity_library
+#: model:ir.model.fields,help:fraternity_library.field_fraternity_document__degree_id
+msgid "Nobody below it learns that the document exists."
+msgstr "Quien no lo tiene no llega a saber que el documento existe."
+
+#. module: fraternity_library
+#: model_terms:ir.ui.view,arch_db:fraternity_library.document_view_form
+msgid "Nobody else will see it, in any body. Withdraw it?"
+msgstr "Nadie más lo verá, en ningún cuerpo. ¿Retirarlo?"
+
+#. module: fraternity_library
+#: model_terms:ir.ui.view,arch_db:fraternity_library.receipt_view_search
+#: model_terms:ir.ui.view,arch_db:fraternity_library.summary_view_search
+msgid "Not Acknowledged"
+msgstr "Sin acuse"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__pending_count
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_summary__pending_count
+#: model_terms:ir.ui.view,arch_db:fraternity_library.receipt_view_search
+msgid "Not Delivered"
+msgstr "Sin entregar"
+
+#. module: fraternity_library
+#: model_terms:ir.ui.view,arch_db:fraternity_library.receipt_view_search
+msgid "Not Read"
+msgstr "Sin leer"
+
+#. module: fraternity_library
+#: model:ir.model.fields.selection,name:fraternity_library.selection__fraternity_document_receipt__state__pending
+#: model_terms:ir.ui.view,arch_db:fraternity_library.summary_view_list
+msgid "Not delivered"
+msgstr "Sin entregar"
+
+#. module: fraternity_library
+#: model:ir.model.fields.selection,name:fraternity_library.selection__fraternity_document_receipt__state__notified
+msgid "Notified"
+msgstr "Avisado"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_receipt__notified_date
+msgid "Notified On"
+msgstr "Avisado el"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__officers_only
+msgid "Officers Only"
+msgstr "Solo oficiales"
+
+#. module: fraternity_library
+#: model:ir.model.fields.selection,name:fraternity_library.selection__fraternity_document__audience__branch
+msgid "One body and all those below it"
+msgstr "Un cuerpo y todos los que dependen de él"
+
+#. module: fraternity_library
+#. odoo-python
+#: code:addons/fraternity_library/models/fraternity_document.py:0
+msgid "Only a draft can be published."
+msgstr "Solo se publica un borrador."
+
+#. module: fraternity_library
+#. odoo-python
+#: code:addons/fraternity_library/models/fraternity_document.py:0
+msgid "Only a published document can be withdrawn."
+msgstr "Solo se retira un documento publicado."
+
+#. module: fraternity_library
+#. odoo-python
+#: code:addons/fraternity_library/models/fraternity_document.py:0
+msgid "Only the presiding officer or the secretary publishes a document."
+msgstr "Solo quien preside o el secretario publica un documento."
+
+#. module: fraternity_library
+#. odoo-python
+#: code:addons/fraternity_library/models/fraternity_document.py:0
+msgid "Only the secretary of the body prepares a new version."
+msgstr "Solo el secretario del cuerpo prepara una versión nueva."
+
+#. module: fraternity_library
+#. odoo-python
+#: code:addons/fraternity_library/models/fraternity_document_receipt.py:0
+msgid "Only the secretary records a delivery."
+msgstr "Solo el secretario anota una entrega."
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__order_id
+msgid "Order"
+msgstr "Orden"
+
+#. module: fraternity_library
+#: model:fraternity.document.category,name:fraternity_library.category_other
+msgid "Other"
+msgstr "Otro"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__version_ids
+#: model_terms:ir.ui.view,arch_db:fraternity_library.document_view_form
+msgid "Other Versions"
+msgstr "Otras versiones"
+
+#. module: fraternity_library
+#: model_terms:ir.ui.view,arch_db:fraternity_library.document_view_form
+msgid "Publish"
+msgstr "Publicar"
+
+#. module: fraternity_library
+#: model_terms:ir.actions.act_window,help:fraternity_library.document_action
+msgid "Publish the first document"
+msgstr "Publique el primer documento"
+
+#. module: fraternity_library
+#: model:ir.model.fields.selection,name:fraternity_library.selection__fraternity_document__state__published
+msgid "Published"
+msgstr "Publicado"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__body_id
+#: model_terms:ir.ui.view,arch_db:fraternity_library.document_view_search
+msgid "Published By"
+msgstr "Publicado por"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__published_date
+#: model_terms:ir.ui.view,arch_db:fraternity_library.document_view_search
+msgid "Published On"
+msgstr "Publicado el"
+
+#. module: fraternity_library
+#: model_terms:ir.ui.view,arch_db:fraternity_library.portal_documents
+msgid "Published by"
+msgstr "Publicado por"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__read_count
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_summary__read_count
+#: model:ir.model.fields.selection,name:fraternity_library.selection__fraternity_document_receipt__state__read
+#: model_terms:ir.ui.view,arch_db:fraternity_library.summary_view_list
+msgid "Read"
+msgstr "Leído"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_receipt__read_date
+msgid "Read On"
+msgstr "Leído el"
+
+#. module: fraternity_library
+#: model_terms:ir.ui.view,arch_db:fraternity_library.receipt_view_list
+msgid "Read in a Meeting"
+msgstr "Leído en reunión"
+
+#. module: fraternity_library
+#: model_terms:ir.ui.view,arch_db:fraternity_library.portal_my_home
+msgid "Read what has been published for you"
+msgstr "Lea lo que se ha publicado para usted"
+
+#. module: fraternity_library
+#: model:fraternity.document.category,name:fraternity_library.category_regulation
+msgid "Regulation or decree"
+msgstr "Reglamento o decreto"
+
+#. module: fraternity_library
+#: model:ir.model.fields.selection,name:fraternity_library.selection__fraternity_document__state__replaced
+msgid "Replaced"
+msgstr "Sustituido"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_category__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__series
+msgid "Series"
+msgstr "Serie"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__state
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_receipt__state
+msgid "State"
+msgstr "Estado"
+
+#. module: fraternity_library
+#: model_terms:ir.ui.view,arch_db:fraternity_library.receipt_view_search
+msgid "Status"
+msgstr "Estado"
+
+#. module: fraternity_library
+#: model:fraternity.document.category,name:fraternity_library.category_study
+msgid "Study paper"
+msgstr "Trabajo o plancha"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__summary
+msgid "Summary"
+msgstr "Resumen"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document_summary__body_acknowledged
+msgid "The Body Acknowledged"
+msgstr "Acuse del cuerpo"
+
+#. module: fraternity_library
+#. odoo-python
+#: code:addons/fraternity_library/models/fraternity_document.py:0
+msgid "The degree and the body must belong to the same order."
+msgstr "El grado y el cuerpo deben ser de la misma orden."
+
+#. module: fraternity_library
+#. odoo-python
+#: code:addons/fraternity_library/models/fraternity_document.py:0
+msgid "The document belongs to another body."
+msgstr "El documento es de otro cuerpo."
+
+#. module: fraternity_library
+#. odoo-python
+#: code:addons/fraternity_library/models/fraternity_document_receipt.py:0
+msgid "The document is no longer published."
+msgstr "El documento ya no está publicado."
+
+#. module: fraternity_library
+#. odoo-python
+#: code:addons/fraternity_library/models/fraternity_document_receipt.py:0
+msgid "The document is not for these members: %s."
+msgstr "El documento no es para estos miembros: %s."
+
+#. module: fraternity_library
+#. odoo-python
+#: code:addons/fraternity_library/models/ir_attachment.py:0
+msgid "The file of a document cannot be public nor have a link that opens it."
+msgstr "El archivo de un documento no puede ser público ni tener un enlace que lo abra."
+
+#. module: fraternity_library
+#. odoo-python
+#: code:addons/fraternity_library/models/fraternity_document_receipt.py:0
+msgid "The members belong to another body."
+msgstr "Los miembros son de otro cuerpo."
+
+#. module: fraternity_library
+#: model:ir.model.fields,help:fraternity_library.field_fraternity_document__officers_only
+msgid "The members without an office do not see it."
+msgstr "Los miembros sin cargo no lo ven."
+
+#. module: fraternity_library
+#: model_terms:ir.ui.view,arch_db:fraternity_library.portal_documents
+msgid "There are no documents for you."
+msgstr "No hay documentos para usted."
+
+#. module: fraternity_library
+#. odoo-python
+#: code:addons/fraternity_library/models/fraternity_document.py:0
+#: model:ir.model.constraint,message:fraternity_library.constraint_fraternity_document_series_version_uniq
+msgid "There is already a newer version of this document."
+msgstr "Ya hay una versión más nueva de este documento."
+
+#. module: fraternity_library
+#. odoo-python
+#: code:addons/fraternity_library/models/fraternity_document.py:0
+msgid "There is nothing to acknowledge in this document."
+msgstr "No hay ningún acuse pendiente en este documento."
+
+#. module: fraternity_library
+#: model:ir.model.constraint,message:fraternity_library.constraint_fraternity_document_receipt_once
+msgid "There is one receipt per document and member."
+msgstr "Hay un solo acuse por documento y miembro."
+
+#. module: fraternity_library
+#: model:ir.model.fields.selection,name:fraternity_library.selection__fraternity_document__audience__own
+msgid "This body"
+msgstr "Este cuerpo"
+
+#. module: fraternity_library
+#: model:ir.model.fields.selection,name:fraternity_library.selection__fraternity_document__audience__below
+msgid "This body and all those below it"
+msgstr "Este cuerpo y todos los que dependen de él"
+
+#. module: fraternity_library
+#. odoo-python
+#: code:addons/fraternity_library/models/fraternity_document.py:0
+msgid "This file belongs to another record: attach a copy."
+msgstr "Este archivo es de otro registro: adjunte una copia."
+
+#. module: fraternity_library
+#: model_terms:ir.ui.view,arch_db:fraternity_library.document_view_form
+msgid ""
+"Those it is addressed to will receive a notice, and it can no longer be "
+"changed. Publish it?"
+msgstr "Los destinatarios recibirán un aviso y ya no se podrá cambiar. ¿Publicarlo?"
+
+#. module: fraternity_library
+#: model:ir.model.fields,help:fraternity_library.field_fraternity_document__reader_company_ids
+msgid ""
+"Those of the bodies it is addressed to. A body added later to the tree "
+"enters by itself."
+msgstr "Las de los cuerpos destinatarios. Un cuerpo que llega después al árbol entra solo."
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__name
+#: model_terms:ir.ui.view,arch_db:fraternity_library.document_view_form
+msgid "Title"
+msgstr "Título"
+
+#. module: fraternity_library
+#: model:ir.actions.act_window,name:fraternity_library.receipt_action
+#: model:ir.ui.menu,name:fraternity_library.menu_receipts
+msgid "To Deliver"
+msgstr "Por entregar"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__uuid
+msgid "Unique Identifier"
+msgstr "Identificador único"
+
+#. module: fraternity_library
+#: model_terms:ir.actions.act_window,help:fraternity_library.document_action
+msgid ""
+"Upload it, choose who receives it and publish it. The members read it in the"
+" portal, and the notice they receive by email does not say what it is about."
+msgstr "Súbalo, elija quién lo recibe y publíquelo. Los miembros lo leen en el portal, y el aviso que les llega por correo no dice de qué se trata."
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__version
+msgid "Version"
+msgstr "Versión"
+
+#. module: fraternity_library
+#: model_terms:ir.ui.view,arch_db:fraternity_library.document_view_form
+msgid "Who Receives It"
+msgstr "Quién lo recibe"
+
+#. module: fraternity_library
+#: model_terms:ir.ui.view,arch_db:fraternity_library.document_view_form
+msgid "Withdraw"
+msgstr "Retirar"
+
+#. module: fraternity_library
+#: model:ir.model.fields.selection,name:fraternity_library.selection__fraternity_document__state__withdrawn
+msgid "Withdrawn"
+msgstr "Retirado"
+
+#. module: fraternity_library
+#: model:ir.model.fields,field_description:fraternity_library.field_fraternity_document__withdrawn_date
+msgid "Withdrawn On"
+msgstr "Retirado el"
+
+#. module: fraternity_library
+#: model_terms:ir.ui.view,arch_db:fraternity_library.document_view_search
+#: model_terms:ir.ui.view,arch_db:fraternity_library.portal_documents
+msgid "Year"
+msgstr "Año"
+
+#. module: fraternity_library
+#. odoo-python
+#: code:addons/fraternity_library/models/fraternity_document.py:0
+msgid "You cannot reserve a document for a degree that you do not hold."
+msgstr "No puede reservar un documento para un grado que no tiene."
+
+#. module: fraternity_library
+#: model_terms:ir.ui.view,arch_db:fraternity_library.portal_document
+msgid "· Version"
+msgstr "· Versión"

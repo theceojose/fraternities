@@ -1,0 +1,21 @@
+{
+    "name": "Fraternity Library",
+    "summary": "Documents published to bodies and members, with acknowledgement",
+    "version": "19.0.1.0.0",
+    "category": "Services/Fraternity",
+    "author": "José Luis Hernández",
+    "website": "https://github.com/theceojose/fraternities",
+    "license": "LGPL-3",
+    "depends": ["fraternity", "portal"],
+    "data": [
+        "security/ir.model.access.csv",
+        "security/library_rules.xml",
+        "data/document_category.xml",
+        "views/receipt_views.xml",
+        "views/summary_views.xml",
+        "views/document_views.xml",
+        "views/menus.xml",
+        "views/portal_templates.xml",
+    ],
+    "installable": True,
+}
