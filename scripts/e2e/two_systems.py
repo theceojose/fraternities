@@ -14,6 +14,8 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+from webclient import Client, Problem
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORK, PASSWORD = os.environ["WORK"], os.environ["E2E_PASSWORD"]
 PATH = "/fraternity/exchange/v1"
@@ -88,8 +90,21 @@ class System:
         return self.rpc("object", "execute_kw", self.database, self.users[user], PASSWORD, model, method, list(args), kwargs)
 
     def one(self, model, domain, *names, **options):
-        found = self.call(model, "search_read", domain, list(names), order="id desc", limit=1, **options)
+        found = self.call(model, "search_read", domain, list(names or ("id",)), order="id desc", limit=1, **options)
         return found[0] if found else None
+
+    def person(self, user="secretary"):
+        """Somebody in front of the screen, who only uses what is on it."""
+        client = Client(f"http://127.0.0.1:{self.port}")
+        client.sign_in(user, PASSWORD)
+        return client
+
+    def connections(self):
+        """The menu of the secretary, in whatever language."""
+        client = self.person()
+        action = client.open("fraternity_exchange.peer_action")
+        check(action.action["id"] in client.load_menus().values(), f"the secretary of the {self.side} has the menu of the connections")
+        return action
 
     def press(self, model, ids, button, user="secretary"):
         return self.call(model, button, [ids] if isinstance(ids, int) else ids, user=user)
@@ -413,6 +428,9 @@ def main():
     same(status, 200, "facts that were already declared, in another return")
     grand.press("fraternity.return", received()["id"], "action_accept")
     same(grand.sql("SELECT count(*), max(id) FROM fraternity_movement"), facts, "are not recorded again")
+    # The refusals of this minute would already make it wait, in a fast machine. It counts them in memory.
+    grand.stop()
+    grand.start()
     pool = ThreadPoolExecutor(10)
     for name, sent in (("one letter", [letters["parallel"][0]] * 10), ("one document in ten letters", letters["parallel"])):
         statuses = [status for status, _ in pool.map(lambda letter: Middle.deliver(json.dumps(letter).encode(), grand.port), sent)]
@@ -460,13 +478,38 @@ def main():
     same(grand.register(), before, "and nothing enters")
     check(grand.one("fraternity.exchange.message", [("type", "=", "refused"), ("create_date", ">=", moment)]), "the attempt is recorded")
     lodge.press("fraternity.peer", peer_lodge, "action_suspend")
-    pair()
-    for system, peer in ((lodge, peer_lodge), (grand, peer_grand)):
-        system.press("fraternity.peer", peer, "action_confirm_fingerprint")
+    # This time each secretary does it on the screen.
+    above, below = grand.connections().open(peer_grand), lodge.connections().open(peer_lodge)
+    code = above.press("action_new_code")["params"]["title"].split(": ")[1]
+    wizard = below.press(next(button.get("name") for button in below.arch.iter("button") if button.get("type") == "action"))
+    check(not wizard.shows("code"), "the code cannot be typed without reading what will leave")
+    wizard.set(has_read=True)
+    wizard.set(code=code)
+    wizard.press("action_connect")
+    for screen in (above, below):
+        screen.load(screen.id)
+    same(above.values["fingerprint"], below.values["fingerprint"], "both read the same numbers on their screens")
+    below.press("action_confirm_fingerprint")
+    above.press("action_confirm_fingerprint")
     exchange()
     same(exchange()["pending_count"], 0, "after a new pairing, what waited is delivered")
     same(grand.call("fraternity.request", "search_count", [("reason", "=", "Another hall")]), 1, "once")
     step("Suspension and new pairing")
+
+    # Screens --------------------------------------------------------------------------------------------------------
+    fresh = grand.connections().new().set(role="subordinate")
+    check(any(button.get("name") == "action_new_code" and fresh._is_shown(button, fresh.names()) for button in fresh.arch.iter("button")), "a new connection has its button from the start")
+    problems = []
+    for system in (grand, lodge):
+        for user in ("secretary", "master", "treasurer"):
+            client = system.person(user)
+            for path, action in client.load_menus().items():
+                try:
+                    client.check_menu(path, action)
+                except Problem as error:
+                    problems.append(f"{system.side}, {user}: {path}: {error}")
+    same(problems, [], "every menu of both opens")
+    step("Screens")
     print("Two systems: everything as expected")
 
 
