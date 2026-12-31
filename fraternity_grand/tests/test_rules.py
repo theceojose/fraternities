@@ -3,9 +3,48 @@
 from datetime import date
 
 from odoo.exceptions import AccessError
-from odoo.tests import tagged
+from odoo.tests import new_test_user, tagged
 
 from .common import FraternityGrandCommon
+
+BASE_GROUPS = ("secretary", "treasurer", "presiding", "manager", "supervisor")
+# fmt: off
+GROUPS = (
+    "secretary", "treasurer", "presiding", "manager",
+    "grand_master", "grand_secretary", "grand_treasurer", "provincial_secretary",
+    "supervisor", "reserved_supervisor", "accounts_supervisor",
+)
+# Of the models of other modules, only what this one gives to its supervision.
+RESERVED = (None,) * 8 + ("", "r", "")
+ACCOUNTS = (None,) * 10 + ("r",)
+RIGHTS = {
+    "fraternity.charter": ("", "", "", "rwcu", "r", "rwcu", "", "", "r", "r", ""),
+    "fraternity.dues.template": ("", "", "", "rwcu", "", "rwcu", "rwcu", "", "r", "r", "r"),
+    "fraternity.close.body.wizard": ("", "", "", "rwcu", "", "rwcu", "", "", "", "", ""),
+    "fraternity.grand.block.wizard": ("", "", "", "", "", "rwcu", "", "", "", "", ""),
+    "fraternity.access.grant": ("r", "", "r", "", "r", "r", "", "r", "", "rc", ""),
+    "fraternity.access.grant.log": ("r", "", "r", "", "r", "r", "", "r", "", "r", ""),
+    "fraternity.district": ("", "", "", "", "r", "rwcu", "", "rwcu", "r", "r", ""),
+    "fraternity.visit": ("", "", "r", "", "rwcu", "rwcu", "", "rwcu", "r", "r", ""),
+    "fraternity.recognized.body": ("r", "", "r", "", "rwcu", "rwcu", "", "r", "r", "r", ""),
+    "fraternity.diploma.template": ("", "", "", "rwcu", "r", "rwcu", "", "", "r", "r", ""),
+    "fraternity.diploma": ("r", "", "r", "", "r", "r", "", "r", "r", "r", ""),
+    "fraternity.capita.rate": ("", "rwcu", "r", "", "r", "r", "rwcu", "", "r", "r", "r"),
+    "fraternity.capita.run": ("", "rwcu", "", "", "r", "r", "rwcu", "", "r", "r", "r"),
+    "fraternity.capita.statement": ("r", "r", "r", "", "r", "r", "r", "r", "r", "r", "r"),
+    "fraternity.capita.line": ("r", "r", "r", "", "r", "r", "r", "r", "r", "r", "r"),
+    "fraternity.body.export": ("rc", "", "r", "", "r", "rc", "", "rc", "", "", ""),
+    "fraternity.candidate": RESERVED,
+    "fraternity.candidate.report": RESERVED,
+    "fraternity.minutes": RESERVED,
+    "fraternity.minutes.signature": RESERVED,
+    "fraternity.treasury": ACCOUNTS,
+    "fraternity.dues.plan": ACCOUNTS,
+    "fraternity.dues.charge": ACCOUNTS,
+    "fraternity.dues.run": ACCOUNTS,
+    "fraternity.charity.entry": ACCOUNTS,
+}
+# fmt: on
 
 
 @tagged("post_install", "-at_install")
@@ -154,34 +193,16 @@ class TestRules(FraternityGrandCommon):
         with self.assertRaises(AccessError):
             self._as(self.env["res.partner.bank"], self.user_treasurer_a).create({"acc_number": "TEST0002", "partner_id": partner.id})
 
-    def test_only_these_groups_write(self):
-        """The lines of access rights: whoever only reads does not write."""
-        readers = {
-            "fraternity.charter": (self.user_grand_master, self.user_grand_secretary_supervision),
-            "fraternity.dues.template": (self.user_grand_secretary_supervision, self.user_grand_treasurer_supervision),
-            "fraternity.district": (self.user_grand_master, self.user_grand_secretary_supervision),
-            "fraternity.diploma.template": (self.user_grand_master, self.user_grand_secretary_supervision),
-            "fraternity.recognized.body": (self.user_secretary_a, self.user_presiding_a, self.user_grand_secretary_supervision),
-            "fraternity.capita.rate": (self.user_grand_secretary, self.user_grand_treasurer_supervision, self.user_grand_secretary_supervision),
-            "fraternity.capita.run": (self.user_grand_secretary, self.user_grand_treasurer_supervision, self.user_grand_secretary_supervision),
-            "fraternity.capita.statement": (self.user_grand_treasurer, self.user_grand_secretary, self.user_grand_treasurer_supervision),
-            "fraternity.capita.line": (self.user_grand_treasurer, self.user_grand_secretary, self.user_grand_treasurer_supervision),
-            "fraternity.visit": (self.user_presiding_a, self.user_grand_secretary_supervision),
-            "fraternity.body.export": (self.user_presiding_a,),
-        }
-        for model, users in readers.items():
-            for user in users:
-                access = self.env[model].with_user(user)
-                self.assertTrue(access.has_access("read"), (model, user.login))
-                self.assertFalse(any(access.has_access(operation) for operation in ("write", "create", "unlink")), (model, user.login))
-        for user in (self.user_secretary_a, self.user_presiding_a, self.user_grand_secretary, self.user_grand_secretary_supervision):
-            for model in ("fraternity.diploma", "fraternity.access.grant.log"):
-                access = self.env[model].with_user(user)
-                self.assertFalse(any(access.has_access(operation) for operation in ("write", "create", "unlink")), (model, user.login))
-        for user in (self.user_treasurer_a, self.user_grand_treasurer_supervision):
-            for model in ("fraternity.access.grant", "fraternity.access.grant.log", "fraternity.visit", "fraternity.diploma", "fraternity.charter", "fraternity.body.export"):
-                self.assertFalse(self.env[model].with_user(user).has_access("read"), (model, user.login))
-        for model in ("fraternity.candidate", "fraternity.candidate.report", "fraternity.minutes", "fraternity.minutes.signature"):
-            access = self.env[model].with_user(self.user_grand_secretary_supervision)
-            self.assertFalse(any(access.has_access(operation) for operation in ("write", "create", "unlink")), model)
-            self.assertFalse(self.env[model].with_user(self.user_grand_treasurer_supervision).has_access("read"), model)
+    def test_rights_of_each_group(self):
+        """The lines of access rights, model by model."""
+        users = []
+        for group in GROUPS:
+            module = "fraternity" if group in BASE_GROUPS else "fraternity_grand"
+            company = self.lodge_a.company_id
+            users.append(new_test_user(self.env, login=f"rights.{group}", groups=f"{module}.group_{group}", company_id=company.id))
+        for model, expected in RIGHTS.items():
+            for group, user, rights in zip(GROUPS, users, expected, strict=True):
+                if rights is not None:
+                    access = self.env[model].with_user(user)
+                    found = "".join(op[0] for op in ("read", "write", "create", "unlink") if access.has_access(op))
+                    self.assertEqual(found, rights, f"{group} on {model}")
