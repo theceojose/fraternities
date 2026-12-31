@@ -49,3 +49,13 @@ Si creas a mano una compañía española en el entorno local, Odoo intenta insta
 ## Módulos de OCA
 
 `oca_dependencies.txt` lista cada repositorio, la rama o el commit y los módulos que usamos, incluidas sus dependencias dentro de OCA. Para fijar una versión basta con poner el commit completo en lugar de `19.0`. `setup_odoo.sh` se detiene si un módulo de la lista no existe.
+
+## ¿Vigila alguna prueba cada regla?
+
+`scripts/mutate_rules.py` copia una base instalada, quita o afloja una regla de acceso cada vez y ejecuta las pruebas. Una regla que se puede quitar sin que falle nada («SURVIVES») no la vigila nadie. Tarda unos veinte minutos con tres procesos, así que se usa al cambiar `security/`, no en el CI.
+
+```bash
+KEEP_DB=1 scripts/run_tests.sh fraternity
+scripts/mutate_rules.py BASE --jobs 3 --tags "/fraternity:TestWall,/fraternity:TestAccessMatrix /fraternity" -- \
+    .ci/venv/bin/python .ci/odoo/odoo-bin --addons-path=.ci/odoo/addons,.ci/oca-addons,.
+```

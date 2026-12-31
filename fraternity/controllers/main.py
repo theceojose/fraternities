@@ -1,0 +1,31 @@
+from odoo import _, http
+from odoo.addons.auth_signup.controllers.main import AuthSignupHome
+from odoo.http import request
+
+
+class FraternityAuth(AuthSignupHome):
+    @http.route()
+    def web_auth_reset_password(self, *args, **kw):
+        """Answer the same whether the account exists or not.
+
+        Odoo says "No account found", and that tells anybody who is a member.
+        """
+        if request.httprequest.method == "POST" and not kw.get("token") and not request.session.get("auth_signup_token"):
+            login = (kw.get("login") or "").strip()
+            if login:
+                request.env["fraternity.password.request"]._ask(login)
+            qcontext = self.get_auth_signup_qcontext()
+            qcontext.pop("error", None)
+            qcontext["message"] = _("If the address has an account, you will receive a message with the instructions.")
+            response = request.render("auth_signup.reset_password", qcontext)
+            response.headers["X-Frame-Options"] = "SAMEORIGIN"
+            response.headers["Content-Security-Policy"] = "frame-ancestors 'self'"
+            return response
+        return super().web_auth_reset_password(*args, **kw)
+
+    def get_auth_signup_qcontext(self):
+        """Odoo sends to the sign-in page, with the login written, whoever
+        opens /web/reset_password?signup_email= with the address of a user."""
+        qcontext = super().get_auth_signup_qcontext()
+        qcontext.pop("signup_email", None)
+        return qcontext

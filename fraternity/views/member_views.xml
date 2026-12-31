@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fraternity_member_view_list" model="ir.ui.view">
+        <field name="name">fraternity.member.list</field>
+        <field name="model">fraternity.member</field>
+        <field name="arch" type="xml">
+            <list create="0"><field name="name"/><field name="degree_id"/><field name="email"/><field name="phone"/><field name="city" optional="hide"/></list>
+        </field>
+    </record>
+    <record id="fraternity_member_view_form" model="ir.ui.view">
+        <field name="name">fraternity.member.form</field>
+        <field name="model">fraternity.member</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header><button name="action_block" type="object" string="Block Data" groups="fraternity.group_secretary" invisible="blocked"/></header>
+                <sheet>
+                    <field name="blocked" invisible="1"/>
+                    <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_128'}"/>
+                    <div class="oe_title"><h1><field name="name" placeholder="Full name"/></h1><field name="degree_history" readonly="1"/></div>
+                    <group>
+                        <group string="Contact"><field name="email" widget="email"/><field name="phone" widget="phone"/><field name="street"/><field name="street2"/><field name="zip"/><field name="city"/><field name="state_id"/><field name="country_id"/><field name="lang"/></group>
+                        <group string="Person"><field name="birth_date"/><field name="birth_place"/><field name="nationality_id"/><field name="occupation"/></group>
+                    </group>
+                    <notebook>
+                        <page string="Memberships" name="memberships"><field name="membership_ids" readonly="1"><list><field name="body_id"/><field name="kind"/><field name="number"/><field name="date_start"/><field name="state"/></list></field></page>
+                        <page string="Degrees" name="degrees"><field name="award_ids" readonly="1"><list><field name="degree_id"/><field name="date"/><field name="body_id"/><field name="state"/></list></field></page>
+                        <page string="Offices" name="offices"><field name="term_ids" readonly="1"><list><field name="office_id"/><field name="body_id"/><field name="date_start"/><field name="date_end"/><field name="state"/></list></field></page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="fraternity_member_action" model="ir.actions.act_window">
+        <field name="name">People</field><field name="res_model">fraternity.member</field><field name="view_mode">list,form</field>
+    </record>
+</odoo>

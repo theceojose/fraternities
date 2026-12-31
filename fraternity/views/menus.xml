@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Fraternity" sequence="5" groups="group_reader" web_icon="fraternity,static/description/icon.png"/>
+    <menuitem id="menu_members" name="Members" parent="menu_root" sequence="10" groups="group_officer,group_supervisor"/>
+    <menuitem id="menu_memberships" parent="menu_members" action="fraternity_membership_action" sequence="10"/>
+    <menuitem id="menu_people" parent="menu_members" action="fraternity_member_action" sequence="20"/>
+    <menuitem id="menu_affiliate" parent="menu_members" action="affiliate_action" sequence="30" groups="group_secretary"/>
+    <menuitem id="menu_transfers" parent="menu_members" action="fraternity_transfer_action" sequence="40"/>
+    <menuitem id="menu_candidates" parent="menu_root" action="fraternity_candidate_action" sequence="20" groups="group_secretary,group_presiding"/>
+    <menuitem id="menu_records" name="Register" parent="menu_root" sequence="30" groups="group_officer,group_supervisor"/>
+    <menuitem id="menu_movements" parent="menu_records" action="fraternity_movement_action" sequence="10"/>
+    <menuitem id="menu_awards" parent="menu_records" action="fraternity_degree_award_action" sequence="20"/>
+    <menuitem id="menu_terms" parent="menu_records" action="fraternity_office_term_action" sequence="30"/>
+    <menuitem id="menu_bodies" parent="menu_root" action="fraternity_body_action" sequence="80"/>
+    <menuitem id="menu_config" name="Configuration" parent="menu_root" sequence="90" groups="group_manager"/>
+    <menuitem id="menu_orders" parent="menu_config" action="fraternity_order_action" sequence="10"/>
+    <menuitem id="menu_body_types" parent="menu_config" action="fraternity_body_type_action" sequence="20"/>
+    <menuitem id="menu_degrees" parent="menu_config" action="fraternity_degree_action" sequence="30"/>
+    <menuitem id="menu_offices" parent="menu_config" action="fraternity_office_action" sequence="40"/>
+    <menuitem id="menu_movement_types" parent="menu_config" action="fraternity_movement_type_action" sequence="50"/>
+    <menuitem id="menu_meeting_types" parent="menu_config" action="fraternity_meeting_type_action" sequence="60"/>
+</odoo>
