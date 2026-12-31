@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The superior body reads what has been sent to it, and nothing before. -->
+    <record id="rule_request_read" model="ir.rule">
+        <field name="name">Requests: own ones, and those received</field>
+        <field name="model_id" ref="model_fraternity_request"/>
+        <field name="domain_force">[('blocked', '=', False), '|', ('company_id', 'in', company_ids), '&amp;', ('state', '!=', 'draft'), '|', ('superior_company_id', 'in', company_ids), ('intermediate_company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_request_write" model="ir.rule">
+        <field name="name">Requests: change the own ones</field>
+        <field name="model_id" ref="model_fraternity_request"/>
+        <field name="domain_force">[('company_id', 'in', company_ids), ('blocked', '=', False)]</field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <!-- A supervision access has the companies of the lodges. The draft of a
+    registration would show it a candidate that nobody has declared. -->
+    <record id="rule_request_supervisor" model="ir.rule">
+        <field name="name">Requests: supervision reads those sent</field>
+        <field name="model_id" ref="model_fraternity_request"/>
+        <field name="domain_force">[('state', '!=', 'draft')]</field>
+        <field name="groups" eval="[(4, ref('fraternity.group_supervisor'))]"/>
+    </record>
+    <record id="rule_request_officer" model="ir.rule">
+        <field name="name">Requests: officers</field>
+        <field name="model_id" ref="model_fraternity_request"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('fraternity.group_officer'))]"/>
+    </record>
+    <record id="rule_return_read" model="ir.rule">
+        <field name="name">Returns: own ones, and those received</field>
+        <field name="model_id" ref="model_fraternity_return"/>
+        <field name="domain_force">['|', ('company_id', 'in', company_ids), '&amp;', ('superior_company_id', 'in', company_ids), ('state', 'not in', ('draft', 'approved'))]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_return_write" model="ir.rule">
+        <field name="name">Returns: change the own ones</field>
+        <field name="model_id" ref="model_fraternity_return"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_return_line" model="ir.rule">
+        <field name="name">Lines of a return: as the return, not blocked</field>
+        <field name="model_id" ref="model_fraternity_return_line"/>
+        <field name="domain_force">[('blocked', '=', False), '|', ('company_id', 'in', company_ids), '&amp;', ('superior_company_id', 'in', company_ids), ('return_id.state', 'not in', ('draft', 'approved'))]</field>
+    </record>
+    <!-- The tasks of the superior body are on its own record, which the bodies
+    below it can open: they would learn that somebody else has asked. -->
+    <record id="rule_activity_of_a_body" model="ir.rule">
+        <field name="name">Activities of a body: those assigned to oneself</field>
+        <field name="model_id" ref="mail.model_mail_activity"/>
+        <field name="domain_force">['|', ('res_model', '!=', 'fraternity.body'), ('user_id', '=', user.id)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_request_answer_wizard_own" model="ir.rule">
+        <field name="name">Own answers to a request</field>
+        <field name="model_id" ref="model_fraternity_request_answer_wizard"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_return_answer_wizard_own" model="ir.rule">
+        <field name="name">Own answers to a return</field>
+        <field name="model_id" ref="model_fraternity_return_answer_wizard"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_return_answer_wizard_line_own" model="ir.rule">
+        <field name="name">Own lines of an answer to a return</field>
+        <field name="model_id" ref="model_fraternity_return_answer_wizard_line"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+</odoo>

@@ -1,0 +1,20 @@
+{
+    "name": "Fraternity Returns",
+    "summary": "What a body declares to its superior one, and what it asks for",
+    "version": "19.0.1.0.0",
+    "category": "Services/Fraternity",
+    "author": "José Luis Hernández",
+    "website": "https://github.com/theceojose/fraternities",
+    "license": "LGPL-3",
+    "depends": ["fraternity"],
+    "data": [
+        "security/ir.model.access.csv",
+        "security/return_rules.xml",
+        "wizards/answer_views.xml",
+        "views/request_views.xml",
+        "views/return_views.xml",
+        "views/origin_views.xml",
+        "views/menus.xml",
+    ],
+    "installable": True,
+}
