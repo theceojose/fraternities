@@ -124,11 +124,19 @@
         <field name="name">Sequences: own company or shared</field>
         <field name="model_id" ref="base.model_ir_sequence"/>
         <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
     </record>
     <record id="rule_default_company" model="ir.rule">
         <field name="name">Default values: general ones or of the own company</field>
         <field name="model_id" ref="base.model_ir_default"/>
         <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
     </record>
     <!-- What an officer shares "with everybody" is for his body. Without this,
          a saved search with the name of a member reached all the lodges. -->
@@ -155,18 +163,18 @@
         <field name="model_id" ref="mail.model_mail_template"/>
         <field name="domain_force">['|', ('create_uid', '=', 1), '|', ('create_uid', '=', user.id), ('create_uid.company_id', 'in', company_ids)]</field>
         <field name="perm_read" eval="True"/>
-        <field name="perm_write" eval="True"/>
+        <field name="perm_write" eval="False"/>
         <field name="perm_create" eval="False"/>
-        <field name="perm_unlink" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
     </record>
     <record id="rule_canned_response_company" model="ir.rule">
         <field name="name">Canned responses: of the system or of the own company</field>
         <field name="model_id" ref="mail.model_mail_canned_response"/>
         <field name="domain_force">['|', ('create_uid', '=', 1), '|', ('create_uid', '=', user.id), ('create_uid.company_id', 'in', company_ids)]</field>
         <field name="perm_read" eval="True"/>
-        <field name="perm_write" eval="True"/>
+        <field name="perm_write" eval="False"/>
         <field name="perm_create" eval="False"/>
-        <field name="perm_unlink" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
     </record>
     <record id="rule_degree_rule_visible" model="ir.rule">
         <field name="name">Degree rules: general ones and those of the bodies above</field>
