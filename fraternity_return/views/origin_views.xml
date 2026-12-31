@@ -6,10 +6,10 @@
         <field name="inherit_id" ref="fraternity.fraternity_candidate_view_form"/>
         <field name="arch" type="xml">
             <button name="action_open_number_wizard" position="before">
-                <button name="action_request_registration" type="object" string="Ask for Registration" class="btn-primary" invisible="state != 'accepted' or number or request_state" groups="fraternity.group_secretary"/>
+                <button name="action_request_registration" type="object" string="Ask for Registration" class="btn-primary" invisible="state != 'accepted' or number or not can_request" groups="fraternity.group_secretary"/>
                 <button name="action_open_request" type="object" string="Open Request" invisible="not request_state"/>
             </button>
-            <field name="registration_ref" position="after"><field name="request_state" invisible="not request_state"/></field>
+            <field name="registration_ref" position="after"><field name="can_request" invisible="1"/><field name="request_state" invisible="not request_state"/></field>
         </field>
     </record>
     <record id="movement_view_form" model="ir.ui.view">
@@ -36,10 +36,10 @@
         <field name="inherit_id" ref="fraternity.fraternity_degree_award_view_form"/>
         <field name="arch" type="xml">
             <button name="action_cancel" position="before">
-                <button name="action_request_dispensation" type="object" string="Ask for a Dispensation" invisible="state != 'draft' or not unmet_requirements or request_state" groups="fraternity.group_secretary"/>
+                <button name="action_request_dispensation" type="object" string="Ask for a Dispensation" invisible="state not in ('draft', 'approved') or not unmet_requirements or not can_request" groups="fraternity.group_secretary"/>
                 <button name="action_open_request" type="object" string="Open Request" invisible="not request_state" groups="fraternity.group_secretary,fraternity.group_presiding,fraternity.group_supervisor"/>
             </button>
-            <field name="dispensation" position="before"><field name="request_state" invisible="not request_state"/></field>
+            <field name="dispensation" position="before"><field name="can_request" invisible="1"/><field name="request_state" invisible="not request_state"/></field>
         </field>
     </record>
 </odoo>

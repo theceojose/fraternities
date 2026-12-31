@@ -35,7 +35,7 @@
                             <field name="candidate_id" invisible="kind != 'registration' or state != 'draft'" options="{'no_create': True}" domain="[('body_id', '=', body_id), ('state', '=', 'accepted')]" groups="fraternity.group_secretary"/>
                             <field name="movement_id" invisible="kind != 'movement' or state != 'draft'" options="{'no_create': True}" domain="[('body_id', '=', body_id), ('state', '=', 'waiting')]" groups="fraternity.group_secretary"/>
                             <field name="entry_request_id" invisible="kind != 'entry' or state != 'draft'" options="{'no_create': True}" domain="[('body_id', '=', body_id), ('state', '=', 'waiting')]" groups="fraternity.group_secretary"/>
-                            <field name="award_id" invisible="kind != 'dispensation' or state != 'draft'" options="{'no_create': True}" domain="[('body_id', '=', body_id), ('state', '=', 'draft')]" groups="fraternity.group_secretary"/>
+                            <field name="award_id" invisible="kind != 'dispensation' or state != 'draft'" options="{'no_create': True}" domain="[('body_id', '=', body_id), ('state', 'in', ('draft', 'approved'))]" groups="fraternity.group_secretary"/>
                             <field name="superior_body_id" options="{'no_open': True}"/>
                             <field name="deadline" readonly="state != 'draft'"/>
                             <field name="sent_date" invisible="not sent_date"/>

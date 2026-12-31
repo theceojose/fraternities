@@ -17,12 +17,15 @@ class FraternityRequestOrigin(models.AbstractModel):
     # Each model declares ``request_ids`` with its own inverse field.
     request_state = fields.Char(string="Request to the Superior Body", compute="_compute_request_state", compute_sudo=True)
 
+    can_request = fields.Boolean(compute="_compute_request_state", compute_sudo=True, help="Nothing asked for yet, or it was refused: it can be asked for again.")
+
     @api.depends("request_ids.state")
     def _compute_request_state(self):
         labels = dict(self.env["fraternity.request"]._fields["state"]._description_selection(self.env))
         for record in self:
             last = record.request_ids.sorted("id")[-1:]
             record.request_state = labels.get(last.state, False)
+            record.can_request = last.state in (False, "refused", "cancelled")
 
     def _open_requests(self, send=False, **values):
         """Open the request about each record. The caller has checked the access."""
@@ -184,7 +187,7 @@ class FraternityDegreeAward(models.Model):
     def action_request_dispensation(self):
         self.ensure_one()
         self.check_access("write")
-        if self.state != "draft" or not self.unmet_requirements:
+        if self.state not in ("draft", "approved") or not self.unmet_requirements:
             raise UserError(_("A dispensation is for a proposed degree that does not meet some requirement."))
         return self._get_request_action(self._open_requests(reason=self.dispensation_reason))
 

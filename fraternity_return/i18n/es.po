@@ -1417,12 +1417,6 @@ msgstr "La votación tiene que aceptar antes al candidato."
 #. module: fraternity_return
 #. odoo-python
 #: code:addons/fraternity_return/models/fraternity_request.py:0
-msgid "The dispensation is asked for before the degree is approved."
-msgstr "La dispensa se pide antes de aprobar el grado."
-
-#. module: fraternity_return
-#. odoo-python
-#: code:addons/fraternity_return/models/fraternity_request.py:0
 #: code:addons/fraternity_return/models/fraternity_return.py:0
 msgid "The identifier is already in use."
 msgstr "El identificador ya está en uso."
@@ -1748,3 +1742,27 @@ msgstr "«%s» no es un documento."
 #: code:addons/fraternity_return/models/exchange_document.py:0
 msgid "“%s” is not a valid list."
 msgstr "«%s» no es una lista válida."
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_candidate__can_request
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_degree_award__can_request
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_entry_request__can_request
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_movement__can_request
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request_origin__can_request
+msgid "Can Request"
+msgstr "Se puede pedir"
+
+#. module: fraternity_return
+#: model:ir.model.fields,help:fraternity_return.field_fraternity_candidate__can_request
+#: model:ir.model.fields,help:fraternity_return.field_fraternity_degree_award__can_request
+#: model:ir.model.fields,help:fraternity_return.field_fraternity_entry_request__can_request
+#: model:ir.model.fields,help:fraternity_return.field_fraternity_movement__can_request
+#: model:ir.model.fields,help:fraternity_return.field_fraternity_request_origin__can_request
+msgid "Nothing asked for yet, or it was refused: it can be asked for again."
+msgstr "Aún no se ha pedido nada, o se denegó: se puede volver a pedir."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "The dispensation is asked for before the degree is received."
+msgstr "La dispensa se pide antes de registrar el grado como recibido."
