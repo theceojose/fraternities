@@ -171,7 +171,8 @@ class FraternityMember(models.Model):
         members._get_candidates().write(values)
         members.membership_ids.write(values)
         members.write({**values, "active": False})
-        members.partner_id.write({"active": False})
+        # With active_test off Odoo counts the user just closed as an open one.
+        members.with_context(active_test=True).partner_id.write({"active": False})
         members.partner_id._compute_fraternity_company_ids()
 
     def _get_candidates(self):

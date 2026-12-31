@@ -162,7 +162,11 @@ class FraternityMovement(models.Model):
         self.ensure_one()
         joins = self.type_id.kind in ("admission", "affiliation", "transfer_in", "reinstatement")
         standing = self.membership_id.sudo().standing_id
-        if not joins or not standing or self.type_id._reinstates_in_order():
+        if not joins or not standing:
+            return True
+        if standing._fold(self.date_effective)["state"] == "deceased":
+            return False
+        if self.type_id._reinstates_in_order():
             return True
         others = standing._fold(self.date_effective, ignoring=self.membership_id)
         return others["state"] in ("active", "leave")

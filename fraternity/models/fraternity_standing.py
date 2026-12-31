@@ -125,10 +125,12 @@ class FraternityStanding(models.Model):
                 continue
             movement_type = movement.type_id
             if movement_type._reinstates_in_order():
-                in_force = {key: m for key, m in in_force.items() if m.type_id.standing_state == "deceased"}
+                in_force = {}
             in_force.pop(movement.membership_id.id, None)
             if movement_type.standing_state != "active":
                 in_force[movement.membership_id.id] = movement
+            if movement_type.standing_state == "deceased":
+                break  # only cancelling it brings him back
         in_force = sorted(in_force.values(), key=lambda m: SEVERITY.index(m.type_id.standing_state))
         worst = in_force[-1] if in_force else self.env["fraternity.movement"]
         return {

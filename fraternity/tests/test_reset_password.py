@@ -1,11 +1,20 @@
 import re
+from unittest.mock import patch
 
 from odoo import http
+from odoo.exceptions import AccessDenied
 from odoo.tests import HttpCase, new_test_user, tagged
 
 
 @tagged("post_install", "-at_install")
 class TestResetPassword(HttpCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.user = new_test_user(
+            cls.env, login="somebody@example.com", groups="base.group_portal", email="somebody@example.com"
+        )
+
     def _ask(self, login):
         self.authenticate(None, None)
         response = self.url_open(
@@ -16,11 +25,47 @@ class TestResetPassword(HttpCase):
         return response.status_code, text.replace(login, "LOGIN")
 
     def test_same_answer_with_and_without_account(self):
-        new_test_user(self.env, login="somebody@example.com", groups="base.group_portal", email="somebody@example.com")
         known = self._ask("somebody@example.com")
         unknown = self._ask("nobody@example.com")
         self.assertEqual(known, unknown)
         self.assertIn("If the address has an account", unknown[1])
+
+    def test_the_page_does_the_same_work_with_and_without_account(self):
+        """Sending the message there took longer, and the clock told who has an account."""
+        Users = self.registry["res.users"]
+        with patch.object(Users, "action_reset_password") as send:
+            self._ask("somebody@example.com")
+            self._ask("somebody@example.com")
+            self._ask("nobody@example.com")
+            self.assertFalse(send.called)
+            requests = self.env["fraternity.password.request"].search([])
+            self.assertEqual(sorted(requests.mapped("login")), ["nobody@example.com", "somebody@example.com"])
+            requests._cron_send()
+            self.assertEqual(send.call_count, 1)
+        self.assertFalse(requests.exists())
+
+    def test_an_address_in_the_link_does_not_tell(self):
+        """Odoo took to the sign-in page only the addresses that have an account."""
+        self.authenticate(None, None)
+        for path in ("/web/reset_password", "/web/signup"):
+            for extra in ("", "&token=x"):
+                answers = [
+                    self.url_open(f"{path}?signup_email={login}{extra}", allow_redirects=False)
+                    for login in ("somebody@example.com", "nobody@example.com")
+                ]
+                self.assertEqual(answers[0].status_code, answers[1].status_code, path + extra)
+                self.assertFalse(answers[0].is_redirect)
+
+    def test_signing_in_takes_the_same_time(self):
+        """The slow check of the password also runs when there is no account."""
+        Users = self.env["res.users"]
+        no_password = new_test_user(self.env, login="invited@example.com", groups="base.group_portal")
+        self.env.cr.execute("UPDATE res_users SET password = NULL WHERE id = %s", [no_password.id])
+        context = type(Users._crypt_context())
+        for login, hashes in (("somebody@example.com", 0), ("nobody@example.com", 1), ("invited@example.com", 1)):
+            with patch.object(context, "hash", return_value="x") as slow, self.assertRaises(AccessDenied):
+                Users._login({"type": "password", "login": login, "password": "wrong"}, {"interactive": True})
+            self.assertEqual(slow.call_count, hashes, login)
 
     def test_open_registration_is_closed(self):
         self.assertEqual(self.env["res.users"]._get_signup_invitation_scope(), "b2b")
