@@ -22,9 +22,23 @@ está lo que el código da por hecho.
 6. **Todo correo sale neutro.** Un modelo cuyo nombre no empieza por `fraternity.` pero lleva
    contenido reservado se añade a `RESERVED_MODEL_PREFIXES` (`models/mail_mail.py`).
 7. **Un estado protegido solo cambia con su método.** `write` comprueba `self.env.su`, y nunca una
-   clave del contexto, porque el contexto lo puede enviar cualquiera.
-8. **Cada módulo registra sus textos en la prueba de fugas** con `register_canary`
-   (`fraternity/tests/common.py`).
+   clave del contexto, porque el contexto lo puede enviar cualquiera. El valor por defecto de un
+   campo también lo elige el usuario, con el contexto o con «Establecer como predeterminado»:
+   `create` pasa siempre por `self._with_protected_defaults(vals_list, campos)`.
+8. **Quien escribe una referencia tiene que poder leerla.** Odoo enseña el nombre de un many2one
+   con permisos de superusuario, así que quien guarda el número de un registro ajeno lee su
+   nombre. `base_guard.py` lo impide en todos los modelos para los contactos, usuarios, compañías
+   y `fraternity.*`, y tampoco deja escribir un campo calculado. Un método que enlaza registros de
+   dos logias comprueba primero el acceso y después usa `sudo()`.
+9. **Lo compartido no dice quién lo tocó.** El miembro, su situación, su afiliación, su contacto y
+   su usuario ocultan `create_uid` y `write_uid`. Un aviso que cruza de una logia a otra se crea
+   con `with_user(SUPERUSER_ID)`, porque la actividad guarda quién la creó.
+10. **Los campos con las compañías de un registro compartido** llevan `groups="base.group_system"`:
+   su número basta para saber que el miembro está en otra logia.
+11. **Cada módulo registra sus textos en la prueba de fugas** con `register_canary`
+   (`fraternity/tests/common.py`), escritos con el usuario de la logia B y con `_rpc`, que llama
+   como el navegador. La prueba lee, busca, intenta poner el número de un registro ajeno en cada
+   campo y pulsa los botones `action_*` de los modelos `fraternity.*`.
 
 ## Modelos de la base
 
@@ -42,6 +56,19 @@ está lo que el código da por hecho.
 | `fraternity.candidate`, `.candidate.report` | Expediente de candidato | Sí |
 | `fraternity.transfer` | Traslado en dos pasos | Origen y destino |
 
+Un acceso queda «En pausa» mientras su titular no puede asistir, aunque lo haya suspendido otra
+logia, y se abre solo cuando se levanta. Si el titular causa baja en el cuerpo, su cargo termina.
+
+## Cómo se calcula la situación
+
+- **En el cuerpo**: el último movimiento registrado hasta la fecha. Uno con fecha pasada, o una
+  anulación, se rechaza si deja sin sentido lo que vino después.
+- **En la orden**: cada cuerpo solo termina lo que él registró, y manda lo más grave. Una
+  reincorporación autorizada termina lo de todos; una defunción, solo si se anula.
+- **Quien se fue a otra logia** no se sigue desde la anterior: esta conserva los grados que tenía
+  al irse y deja de leer su ficha. Si ya no está en ninguna, la conservan todas las suyas, para
+  poder bloquearla.
+
 ## Puntos de extensión
 
 | Método | Para qué |
@@ -56,6 +83,8 @@ está lo que el código da por hecho.
 | `membership._notify_officers(rol, texto)` | Dejar una tarea a un cargo |
 | `access._get_roles()` | Añadir un tipo de acceso |
 | `member._block()`, `member._purge()` | Bloquear y destruir los datos de cada módulo |
+| `member._get_reserved_records()` | Añadir los registros cuyos mensajes se ocultan al bloquear |
+| `standing._fold(fecha, ignoring=)` | Saber su situación en la orden en una fecha |
 
 ## Diferencias con el plan
 

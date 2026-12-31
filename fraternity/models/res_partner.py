@@ -1,5 +1,6 @@
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.fields import Domain
 
 
 class ResPartner(models.Model):
@@ -138,6 +139,9 @@ class ResPartner(models.Model):
                 user.write({"login": f"erased-{user.id}", "active": False})
         # Odoo writes the name and the address in each message, apart from the author.
         self.env["mail.message"].search([("author_id", "=", self.id)]).write({"email_from": False})
+        self.env["mail.mail"].search(
+            Domain("recipient_ids", "in", self.ids) | (Domain("email_to", "ilike", self.email) if self.email else Domain.FALSE)
+        ).unlink()
         try:
             with self.env.cr.savepoint():
                 self.with_context(active_test=False).child_ids.unlink()

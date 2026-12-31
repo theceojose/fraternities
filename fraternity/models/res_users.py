@@ -1,3 +1,5 @@
+import contextlib
+
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessDenied, ValidationError
 
@@ -82,25 +84,25 @@ class ResUsers(models.Model):
                         _("A supervision access only reads: use another access to work in the superior body (“%s”).", user.login)
                     )
 
-    def _login(self, credential, user_agent_env):
+    @contextlib.contextmanager
+    def _assert_can_auth(self, user=None):
         """Take the same time whether the address has an account or not.
 
         Checking a password takes some tenths of a second on purpose, and Odoo
         skips it when there is no user: the clock would tell who is a member.
         """
-        try:
-            return super()._login(credential, user_agent_env)
-        except AccessDenied:
-            password = credential.get("password")
-            if password and credential.get("type") == "password":
-                user = self.sudo().search(self._get_login_domain(credential["login"]), limit=1)
-                if not user or not user._fraternity_has_password():
-                    self._crypt_context().hash(password)
-            raise
+        with super()._assert_can_auth(user=user):
+            try:
+                yield
+            except AccessDenied:
+                # A text is the login that somebody typed; a number, a known user.
+                if isinstance(user, str) and not self._fraternity_has_password(user):
+                    self._crypt_context().hash("the time of checking a password")
+                raise
 
-    def _fraternity_has_password(self):
-        self.ensure_one()
-        self.env.cr.execute("SELECT 1 FROM res_users WHERE id = %s AND COALESCE(password, '') != ''", [self.id])
+    def _fraternity_has_password(self, login):
+        user = self.sudo().search(self._get_login_domain(login), limit=1)
+        self.env.cr.execute("SELECT 1 FROM res_users WHERE id = %s AND COALESCE(password, '') != ''", [user.id or 0])
         return bool(self.env.cr.fetchone())
 
     def _is_superuser_or_admin(self):

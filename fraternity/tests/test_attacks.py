@@ -421,6 +421,7 @@ class TestAttacks(FraternityCommon):
         partner = member.partner_id
         partner.write({"state_id": self.env.ref("base.state_es_m").id, "function": "Baker", "ref": "77", "website": "https://example.com"})
         message = self.lodge_a.message_post(body="x", author_id=partner.id, email_from='"Diego Norte" <diego@example.com>')
+        failed = self.env["mail.mail"].create({"subject": "x", "email_to": f'"Diego" <{partner.email}>', "state": "exception"})
         self._move(self.in_a, "fraternity.movement_type_resignation")
         member._block(self.today)
         self.env["res.partner.bank"].create({"acc_number": "TEST1", "partner_id": partner.id})
@@ -431,7 +432,7 @@ class TestAttacks(FraternityCommon):
         self.assertEqual(kept.pop("name"), "Erased")
         kept.pop("id")
         self.assertFalse(any(kept.values()), kept)
-        self.assertFalse(message.email_from)
+        self.assertFalse(message.email_from or failed.exists())
         self.assertFalse(portal.exists())
 
     def test_the_secretary_does_not_destroy_before_time(self):

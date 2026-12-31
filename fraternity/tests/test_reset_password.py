@@ -1,4 +1,5 @@
 import re
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from odoo import http
@@ -66,6 +67,13 @@ class TestResetPassword(HttpCase):
             with patch.object(context, "hash", return_value="x") as slow, self.assertRaises(AccessDenied):
                 Users._login({"type": "password", "login": login, "password": "wrong"}, {"interactive": True})
             self.assertEqual(slow.call_count, hashes, login)
+        # Blocked for too many attempts, nobody's password is checked.
+        denied = patch.object(self.registry["res.users"], "_on_login_cooldown", return_value=True)
+        request = SimpleNamespace(httprequest=SimpleNamespace(remote_addr="10.0.0.1", environ={"REMOTE_ADDR": "10.0.0.1"}))
+        with denied, patch("odoo.addons.base.models.res_users.request", request), patch.object(context, "hash") as slow:
+            with self.assertLogs("odoo.addons.base.models.res_users", "WARNING"), self.assertRaises(AccessDenied):
+                Users._login({"type": "password", "login": "nobody@example.com", "password": "wrong"}, {"interactive": True})
+        self.assertFalse(slow.called)
 
     def test_open_registration_is_closed(self):
         self.assertEqual(self.env["res.users"]._get_signup_invitation_scope(), "b2b")
