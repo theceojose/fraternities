@@ -17,9 +17,18 @@ lodge = env["fraternity.body"].create(
 )
 env["ir.config_parameter"].set_param("fraternity_exchange.allow_local_http", "True")
 own = grand if side == "grand" else lodge
+if "treasury_ids" in own._fields:  # with fraternity_account
+    own._setup_treasury("generic_coa")
+
+
+# With fraternity_grand, the officers of a Grand Lodge have their own accesses.
+GRAND_GROUPS = {"secretary": "grand_secretary", "presiding": "grand_master", "treasurer": "grand_treasurer"}
 
 
 def user(login, group):
+    own_group = ref(f"fraternity.group_{group}")
+    if side == "grand":
+        own_group = ref(f"fraternity_grand.group_{GRAND_GROUPS[group]}", raise_if_not_found=False) or own_group
     return env["res.users"].create(
         {
             "name": f"{login} of {own.name}",
@@ -27,7 +36,7 @@ def user(login, group):
             "password": password,
             "company_id": own.company_id.id,
             "company_ids": [(6, 0, own.company_id.ids)],
-            "group_ids": [(6, 0, ref(f"fraternity.group_{group}").ids)],
+            "group_ids": [(6, 0, own_group.ids)],
         }
     )
 

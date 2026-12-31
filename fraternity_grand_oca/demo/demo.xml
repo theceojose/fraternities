@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- The capitation that the demo of fraternity_grand left ready: each lodge receives its draft bill. -->
+    <function model="fraternity.capita.run" name="action_issue">
+        <value model="fraternity.capita.run" eval="obj().search([('state', '=', 'draft')]).ids"/>
+    </function>
+</odoo>

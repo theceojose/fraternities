@@ -18,7 +18,7 @@ Al entrar puede que le pida un código de seis cifras. Le llega por correo en es
   entrado en el sistema; a cualquier otro no le dice nada. Si lo pierde, pulse **Pedir un código nuevo**.
 - **Reuniones:** lea el orden del día y pulse **Asistiré** o **No puedo asistir**. Ese día enseñe en la puerta su
   código de entrada. Después encontrará aquí las actas aprobadas.
-- **Documentos:** circulares, normas y lo que se publique para usted. Si aparece **Lo he leído**, púlselo cuando
+- **Documentos:** circulares, normas y lo que su logia o su Gran Logia publiquen para usted. Si aparece **Lo he leído**, púlselo cuando
   lo haya leído.
 - **Facturas:** sus cuotas y lo que tiene pendiente, con la cuenta y la referencia para la transferencia.
   Copie esa referencia tal cual en el concepto.

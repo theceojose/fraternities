@@ -114,7 +114,7 @@ class FraternityDiploma(models.Model):
         values = {
             "member": award.member_id.name,
             "degree": award.with_context(lang=template.env.lang).degree_id.name,
-            "date": format_date(self.env, award.date, lang_code=template.env.lang),
+            "date": format_date(self.env, award.date, lang_code=template.env.lang, date_format="long"),
             "body": award.body_id.display_name,
             "issuer": template.body_id.name,
             "number": number,

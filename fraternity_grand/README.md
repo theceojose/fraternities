@@ -26,7 +26,9 @@ crea el cuerpo, su compañía independiente, su plan contable y sus diarios, los
 la plantilla y los accesos de sus oficiales. Tarda unos diez segundos. Para varias, *Poner en la
 cola*: se crean solas, una detrás de otra.
 
-- Los accesos se abren y envían su invitación cuando se instala a su primer oficial.
+- **Añadir un primer cargo**, en la misma carta, pone a quien preside, al secretario y al tesorero, una sola vez cada
+  uno. Su acceso se abre y sale su invitación. A partir de ahí la logia registra a los suyos.
+- Una provincia lleva además un segundo buzón para su secretario, el que lee sus logias.
 - Quien pulsa el botón no se queda con acceso a la logia nueva.
 - Si falta el módulo contable del país, se avisa y no se crea nada: hay que instalarlo antes.
 
@@ -71,3 +73,16 @@ capitación en *Tesorería > Capitación de cada logia*.
 - **Llevarse todo lo de mi logia**: lo pide el secretario y lo aprueba quien preside. Es un archivo
   con hojas CSV y los documentos, solo de esa logia, que se borra a los siete días.
 - **Bloquear a un antiguo miembro** que pasó por varias logias: lo hace el Gran Secretario.
+
+## Datos de demostración
+
+En una base creada con `--with-demo` y con `fraternity_order_mason` instalado, la Gran Logia de Farolandia tiene a sus
+tres cargos, dos solicitudes por contestar, una carta patente sin crear, la capitación del mes, una circular y una
+reunión convocada en la logia n.º 1. Todo es inventado.
+
+| Usuario | Acceso |
+|---|---|
+| `gransecretario@example.com`, `granmaestro@example.com`, `grantesorero@example.com` | Trabajan en la Gran Logia |
+| `supervision.gransecretario@example.com`, `supervision.granmaestro@example.com`, `supervision.grantesorero@example.com` | Leen las logias |
+
+La contraseña de todos es `demo`. No cargue estos datos en un servidor accesible desde internet.

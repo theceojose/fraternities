@@ -126,6 +126,24 @@ class TestRequest(ReturnCommon):
         self.assertEqual((request.state, movement.state, movement.authorization_ref), ("granted", "waiting", "GL-10"))
         self.assertIn("could not be recorded", " ".join(self.lodge_a.activity_ids.mapped("summary")))
 
+    def test_dispensation_of_a_degree_already_approved(self):
+        """Whoever presides may approve it before anybody asks, and a refusal is not the end."""
+        membership = self._membership(self.novice_a, self.lodge_a)
+        award = self.env["fraternity.degree.award"].create({"membership_id": membership.id, "degree_id": self.degree_3.id, "date": self.today})
+        self._as(award, self.user_presiding_a).action_approve()
+        award = self._as(award, self.user_secretary_a)
+        self.assertTrue(award.can_request)
+        request = self._as(self.env["fraternity.request"].browse(award.action_request_dispensation()["res_id"]), self.user_secretary_a)
+        request.action_send()
+        self.assertFalse(award.can_request)
+        self._answer(request, self.user_grand, "refuse", note="Not yet")
+        self.assertTrue(award.can_request)
+        again = self._as(self.env["fraternity.request"].browse(award.action_request_dispensation()["res_id"]), self.user_secretary_a)
+        self.assertNotEqual(again, request)
+        again.action_send()
+        self._answer(again, self.user_grand, reference="D-2")
+        self.assertEqual((award.state, award.dispensation_ref, award.can_request), ("approved", "D-2", False))
+
     def test_dispensation(self):
         membership = self._membership(self.novice_a, self.lodge_a)
         self.novice_a.award_ids.date = self.today - relativedelta(months=1)

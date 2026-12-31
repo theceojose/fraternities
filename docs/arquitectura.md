@@ -111,6 +111,8 @@ logia, y se abre solo cuando se levanta. Si el titular causa baja en el cuerpo, 
 | `body._get_review_notes()` | Añadir un aviso a la lista de logias de la supervisión |
 | `body._is_stopped_by_debt()` | Si la deuda de capitación para sus solicitudes, y el texto que lo explica |
 | `fraternity.supervised.mixin` | Modelo reservado que la supervisión solo lee con un motivo. Declara `_supervised_subject`, y necesita su permiso de lectura y su regla con `('date_end', '>', 'now')` |
+| `charter.action_add_officer()` | Quien crea un cuerpo pone a sus primeros cargos, uno por cargo con acceso, sin tener su compañía. Lo comprueba `member.add.wizard._check_first_officer()` |
+| `treasury.report._get_reader_groups()` | Quién más lee el informe del tesorero |
 | `charter._create_body()` | Crear un cuerpo listo para usar. Un módulo que añada ajustes a cada cuerpo nuevo lo hereda |
 
 La palabra `now` de una regla la evalúa Odoo en cada consulta, después de su caché: por eso una

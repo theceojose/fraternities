@@ -8,12 +8,17 @@
             <xpath expr="//field[@name='access_ids']/list/field[@name='role']" position="after">
                 <field name="kind"/><field name="open_when_installed" optional="hide"/>
             </xpath>
+            <!-- The Grand Secretary writes the rules of the superior body; the rest is of whoever configures the system. -->
+            <xpath expr="//page[@name='jurisdiction']" position="attributes"><attribute name="groups" add="fraternity_grand.group_grand_secretary" separator=","/></xpath>
+            <field name="member_number_mode" position="attributes"><attribute name="readonly">not can_configure</attribute></field>
+            <field name="retention_months" position="attributes"><attribute name="readonly">not can_configure</attribute></field>
+            <field name="rejected_months" position="attributes"><attribute name="readonly">not can_configure</attribute></field>
             <xpath expr="//page[@name='jurisdiction']/group" position="inside">
                 <field name="answers_requests"/><field name="grant_days"/>
                 <field name="debt_policy"/><field name="debt_months" invisible="debt_policy == 'none'"/>
             </xpath>
             <xpath expr="//notebook" position="inside">
-                <page string="Capitation" name="capita" invisible="level == 'local'" groups="fraternity.group_manager,fraternity.group_treasurer">
+                <page string="Capitation" name="capita" invisible="level == 'local'" groups="fraternity.group_manager,fraternity.group_treasurer,fraternity_grand.group_grand_secretary">
                     <group><field name="capita_auto"/><field name="capita_product_id" options="{'no_create': True}"/></group>
                 </page>
                 <page string="Supervision" name="supervision" groups="fraternity.group_officer,fraternity.group_supervisor,fraternity_grand.group_accounts_supervisor">

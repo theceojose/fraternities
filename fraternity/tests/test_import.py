@@ -352,6 +352,16 @@ class TestImport(ImportCommon):
         self.assertFalse(self._membership(self.master_b, self.lodge_a))
         request.unlink()
 
+    def test_a_second_principal_enters_as_secondary(self):
+        """The list of a lodge does not know that the person is principal in another one."""
+        action = self._form(number="2001", name="Falso Sur", date_joined="2015-01-15").save().action_add()
+        request = self._as(self.env["fraternity.entry.request"], self.user_secretary_a).browse(action["res_id"])
+        self.assertEqual(request.kind, "principal")
+        request.write({"authorization_ref": "GL 8/2026", "authorization_date": self.today})
+        request.action_confirm()
+        self.assertEqual((request.kind, self._membership(self.master_b, self.lodge_a).kind), ("secondary", "secondary"))
+        self.assertEqual(self._membership(self.master_b, self.lodge_b).kind, "principal")
+
     def test_arrival_from_another_jurisdiction(self):
         arrival = self.env["fraternity.movement.type"].create(
             {"name": "Arrival from afar", "code": "afar", "order_id": self.order.id, "kind": "affiliation", "membership_state": "active",

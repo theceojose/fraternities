@@ -3566,20 +3566,6 @@ msgstr "Destino"
 
 #. module: fraternity
 #. odoo-python
-#: code:addons/fraternity/models/fraternity_degree_award.py:0
-msgid ""
-"To go on, record the dispensation of %s, with its reason and its reference."
-msgstr ""
-"Para continuar, registre la dispensa de %s, con su motivo y su referencia."
-
-#. module: fraternity
-#. odoo-python
-#: code:addons/fraternity/models/fraternity_degree_award.py:0
-msgid "To go on, record the dispensation, with its reason and its reference."
-msgstr "Para continuar, registre la dispensa, con su motivo y su referencia."
-
-#. module: fraternity
-#. odoo-python
 #: code:addons/fraternity/wizards/affiliate.py:0
 msgid "Too many attempts that did not match: try again in an hour."
 msgstr "Demasiados intentos sin coincidencia: pruebe dentro de una hora."
@@ -4784,3 +4770,17 @@ msgstr "«%s» parece una fórmula: escriba el texto o el número."
 #: code:addons/fraternity/wizards/import_members_reader.py:0
 msgid "“%s…” is too long."
 msgstr "«%s…» es demasiado largo."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_degree_award.py:0
+msgid "To go on, a dispensation is needed, with its reason and its reference."
+msgstr "Para continuar hace falta una dispensa, con su motivo y su referencia."
+
+#. module: fraternity
+#. odoo-python
+#: code:addons/fraternity/models/fraternity_degree_award.py:0
+msgid ""
+"To go on, the dispensation of %s is needed: ask for it, and write its reason"
+" and its reference if it does not arrive by itself."
+msgstr "Para continuar hace falta la dispensa de %s: pídala, y escriba su motivo y su referencia si no llega sola."

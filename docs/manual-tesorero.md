@@ -42,6 +42,18 @@ usted.
 - **Informe del tesorero:** elija las fechas y pulse **Imprimir**. No lleva nombres.
 - **Banco y libros > Fechas de cierre:** cierre el año cuando se apruebe, y nadie cambiará sus asientos.
 
+## Si la Gran Logia usa este programa
+
+- **Facturas de la capitación:** cada mes llega una en borrador. Compruebe la cifra y pulse **Confirmar**. Lleva cuántos
+  miembros hay de cada clase, sin nombres. Si algo no cuadra, hable con el secretario: suele ser una baja apuntada tarde,
+  que se corrige sola en la siguiente.
+- **Capitación de cada logia:** lo que le cobran a la suya, al lado de lo que ha cobrado usted a los miembros para la Gran
+  Logia.
+- **Presupuestos:** antes cree las **Partidas presupuestarias**, que dicen qué cuentas suma cada una.
+- Si la capitación se retrasa varios meses, la Gran Logia deja de recibir solicitudes de la suya.
+
+El Gran Tesorero puede leer sus cuentas, y no puede cambiarlas.
+
 ## Lo que conviene confirmar
 
 La cuota sale sin IVA, y lo que se cobra para otro cuerpo necesita su propia cuenta. Pregunte a su asesor. Pruebe

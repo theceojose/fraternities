@@ -46,6 +46,25 @@ Con deuda no se puede registrar una baja voluntaria. Primero se salda, o se usa 
 **Biblioteca > Documentos > Nuevo.** Suba el archivo, elija a quién va y pulse **Publicar**. Después no se
 cambia: se hace una versión nueva. En **Biblioteca > Por entregar** está quien no usa el portal.
 
+## Si la Gran Logia usa este programa
+
+Las cartas dejan de ir por fuera. Todo está en **Fraternidad > Cuerpo superior**:
+
+| Quiero… | Dónde |
+|---|---|
+| La matrícula de un candidato aceptado | En su ficha, **Pedir registro** y **Enviar**. Llega sola con la respuesta, y entonces puede admitirlo |
+| Una dispensa | En **Registro > Grados recibidos**, abra el grado, **Pedir dispensa** y **Enviar** |
+| Recibir a quien llega de otra obediencia | **Miembros > Añadir un miembro que ya lo era**, con **Llega de otra jurisdicción**. La solicitud sale sola |
+| Pedir otra cosa: cambio de fecha o de lugar, un duplicado | **Solicitudes > Nuevo** |
+| Declarar los movimientos, los oficiales o el año | **Retornos > Nuevo > Rellenar**. Lo aprueba quien preside y usted pulsa **Enviar** |
+
+Si le deniegan algo, lea el motivo en la solicitud y vuelva a pedirlo con el mismo botón. Si le devuelven un retorno,
+corrija el dato en la ficha del miembro, no en el retorno, y pulse **Corregir**.
+
+En **Registro** verá además los **Diplomas**, las **Aperturas del cuerpo superior** (quién ha entrado a leer un acta o
+un candidato, y por qué) y **Llevarme todo lo de mi logia**, que saca un archivo con lo suyo cuando lo aprueba quien
+preside.
+
 ## Cuando deje el cargo
 
 Al **Instalar** a su sucesor, su contraseña deja de valer en ese momento y se le cierra la sesión. El nuevo

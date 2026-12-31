@@ -166,12 +166,6 @@ msgid "Result"
 msgstr "Resultado"
 
 #. module: fraternity_grand_oca
-#. odoo-python
-#: code:addons/fraternity_grand_oca/models/account_move.py:0
-msgid "The capitation waits in a draft bill: check it and post it."
-msgstr "La capitación espera en una factura en borrador: revísela y publíquela."
-
-#. module: fraternity_grand_oca
 #: model:ir.model.fields,field_description:fraternity_grand_oca.field_fraternity_compare_wizard__date_to
 msgid "To"
 msgstr "Hasta"
@@ -181,3 +175,27 @@ msgstr "Hasta"
 #: code:addons/fraternity_grand_oca/models/auditlog.py:0
 msgid "no. %s"
 msgstr "n.º %s"
+
+#. module: fraternity_grand_oca
+#: model:ir.actions.act_window,name:fraternity_grand_oca.capita_bill_action
+#: model:ir.ui.menu,name:fraternity_grand_oca.menu_capita_bill
+msgid "Capitation Bills"
+msgstr "Facturas de la capitación"
+
+#. module: fraternity_grand_oca
+#: model_terms:ir.actions.act_window,help:fraternity_grand_oca.capita_bill_action
+msgid "Each month arrives as a draft: check it and post it."
+msgstr "Cada mes llega en borrador: revíselo y confírmelo."
+
+#. module: fraternity_grand_oca
+#. odoo-python
+#: code:addons/fraternity_grand_oca/models/account_move.py:0
+msgid ""
+"The capitation waits in a draft bill: check it and post it in Treasury › "
+"Capitation Bills."
+msgstr "La capitación espera en una factura en borrador: revísela y confírmela en Tesorería › Facturas de la capitación."
+
+#. module: fraternity_grand_oca
+#: model_terms:ir.actions.act_window,help:fraternity_grand_oca.capita_bill_action
+msgid "The superior body has not charged any capitation yet"
+msgstr "El cuerpo superior aún no ha emitido ninguna capitación"

@@ -311,8 +311,8 @@ class FraternityRequest(models.Model):
             problems.append(_("Choose what the request is about."))
         if self.candidate_id and self.candidate_id.state != "accepted":
             problems.append(_("The candidate must be accepted by the ballot first."))
-        if self.award_id and self.award_id.state != "draft":
-            problems.append(_("The dispensation is asked for before the degree is approved."))
+        if self.award_id and self.award_id.state not in ("draft", "approved"):
+            problems.append(_("The dispensation is asked for before the degree is received."))
         if not self._get_origin() and not self.reason:
             problems.append(_("Write what you ask for."))
         if self.deadline < fields.Date.context_today(self):

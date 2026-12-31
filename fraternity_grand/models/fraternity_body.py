@@ -79,6 +79,13 @@ class FraternityBody(models.Model):
                         "mail.mail_activity_data_todo", summary=summary, note=note, user_id=user.id
                     )
 
+    @api.model
+    def _load_grand_demo(self):
+        """Called by the demo data. Here because Odoo runs no Python file from them."""
+        from ..demo import jurisdiction  # noqa: PLC0415 - only where there are demo data
+
+        jurisdiction.load(self.env)
+
     # What a supervisor looks at first ---------------------------------------
 
     vacant_office_count = fields.Integer(string="Vacant Offices", compute="_compute_overview")

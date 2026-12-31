@@ -5,7 +5,8 @@ Conecta `fraternity_grand` con cuatro módulos de OCA. Se instala solo cuando es
 ## La capitación llega como gasto
 
 Al emitir la capitación, cada logia con su contabilidad aquí recibe una **factura de proveedor en
-borrador**, y su tesorero una tarea para revisarla y publicarla. El importe no se puede cambiar.
+borrador**, y su tesorero una tarea para revisarla y confirmarla en *Tesorería > Facturas de la capitación*. El importe no se puede
+cambiar.
 
 `account_invoice_inter_company` copia cualquier factura entre dos compañías, en los dos sentidos, y
 contabiliza la copia. Entre cuerpos se limita a la capitación, solo hacia abajo y en borrador. Entre

@@ -376,12 +376,9 @@ class Client:
         if "form" in screen.kinds:
             if screen.records:
                 screen.open(screen.records[0]["id"])
-            elif is_true(screen.archs[screen.kinds[0]].get("create", "1"), {}):
-                try:
-                    Form(self, screen.action, None)
-                except ServerError as error:
-                    if not error.name.endswith("AccessError"):
-                        raise
+            arch = screen.archs[screen.kinds[0]]
+            if screen.context.get("create", True) and is_true(arch.get("create", "1"), {}):
+                screen.open(None)
         return screen.kinds[0]
 
 
@@ -522,6 +519,16 @@ class List(Screen):
         if not is_true(self.archs[self.kinds[0]].get("create", "1"), {}):
             raise Problem(f"{self.model}: the list has no “New” button")
         return self.open(None)
+
+    def add_row(self, **values):
+        """“New” in a list that is written in its place."""
+        arch = self.archs[self.kinds[0]]
+        if not arch.get("editable") or not is_true(arch.get("create", "1"), {}):
+            raise Problem(f"{self.model}: the list is not written in its place")
+        row = Form.__new__(Form)
+        row.client, row.action, row.model, row.context, row.models = self.client, self.action, self.model, self.context, self.models
+        row.arch, row.spec = arch, specification(arch, self.model, self.models)
+        return row.load(None).set(**values).save()
 
     def press(self, method, ids):
         """Mark some rows and press a button of the header."""

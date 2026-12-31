@@ -3,8 +3,11 @@
 #
 #   ./install.sh [extra module...]
 #
-# Without arguments it installs what one lodge needs. It asks for the password
-# of the technical administrator, so that "admin" never stays open.
+# Without arguments it installs what one lodge needs. For the rest:
+#   ./install.sh fraternity_grand_oca      a Grand Lodge with its lodges inside
+#   ./install.sh fraternity_exchange       a lodge connected to the Odoo of its Grand Lodge
+# It asks for the password of the technical administrator, so that "admin"
+# never stays open.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 

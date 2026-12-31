@@ -47,7 +47,7 @@ trap cleanup EXIT
 
 prepare() { # database, side
     psql -q -d postgres -c "CREATE DATABASE \"$1\" ${TEMPLATE_DB:+TEMPLATE \"$TEMPLATE_DB\"}"
-    "$ODOO_PYTHON" "$ODOO_DIR/odoo-bin" -d "$1" --addons-path="$ADDONS" --data-dir="$WORK/data" -i "$modules" \
+    "$ODOO_PYTHON" "$ODOO_DIR/odoo-bin" -d "$1" --addons-path="$ADDONS" --data-dir="$WORK/data" -i "$modules" -u "$modules" \
         --without-demo=True --max-cron-threads=0 --http-interface=127.0.0.1 --stop-after-init --logfile="$WORK/install_$2.log"
     SIDE=$2 "$ODOO_PYTHON" "$ODOO_DIR/odoo-bin" shell -d "$1" --addons-path="$ADDONS" --data-dir="$WORK/data" --no-http \
         --logfile="$WORK/seed_$2.log" <"$here/seed.py"

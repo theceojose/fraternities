@@ -34,7 +34,7 @@ class AccountMove(models.Model):
         source = self.with_context(mail_create_nosubscribe=True)
         result = super(AccountMove, source)._inter_company_create_invoice(dest_company)
         for body in statements.body_id:
-            body._notify_role("treasurer", _("The capitation waits in a draft bill: check it and post it."))
+            body._notify_role("treasurer", _("The capitation waits in a draft bill: check it and post it in Treasury › Capitation Bills."))
         return result
 
     def button_draft(self):

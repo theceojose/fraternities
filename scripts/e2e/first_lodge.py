@@ -28,7 +28,7 @@ from pathlib import Path
 
 from dateutil.relativedelta import relativedelta
 from openpyxl import Workbook, load_workbook
-from servers import DockerServer, SourceServer
+from servers import MODULES, DockerServer, SourceServer
 from webclient import Client, Form, Mailbox, Problem
 
 TODAY = date.today()
@@ -64,6 +64,10 @@ def check(condition, message):
 
 
 class Trial:
+    reserved = RESERVED
+    roles = ("admin", "secretary", "treasurer", "presiding")
+    modules = MODULES
+
     def __init__(self, server, out):
         self.server = server
         self.out = out
@@ -597,7 +601,7 @@ class Trial:
             return f"{role} {len(menus)}"
 
         with ThreadPoolExecutor() as pool:
-            counts = list(pool.map(walk, ("admin", "secretary", "treasurer", "presiding")))
+            counts = list(pool.map(walk, self.roles))
         if problems:
             raise Problem("\n    " + "\n    ".join(problems))
         return ", ".join(counts)
@@ -662,7 +666,7 @@ class Trial:
 
     def step_mails(self):
         """Ningún correo nombra la logia, la orden ni un grado"""
-        pattern = re.compile("|".join(rf"(?<!\w){re.escape(word)}s?(?!\w)" for word in RESERVED), re.IGNORECASE)
+        pattern = re.compile("|".join(rf"(?<!\w){re.escape(word)}s?(?!\w)" for word in self.reserved), re.IGNORECASE)
         bad = []
         # The test of the connection sends one without anything.
         mails = [mail for mail in self.mailbox.mails if mail.raw.strip()]
@@ -765,8 +769,8 @@ class Trial:
         return True
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+def main(kind=Trial, description=__doc__):
+    parser = argparse.ArgumentParser(description=description, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--template", help="database with the modules already installed")
     parser.add_argument("--template-data", help="filestore/ folder of that database")
     parser.add_argument("--docker", help="docker/ folder of an installation for tests")
@@ -777,11 +781,11 @@ def main():
     if options.out:
         options.out.mkdir(parents=True, exist_ok=True)
     server = DockerServer(options.docker, options.restore_into) if options.docker else SourceServer(keep=options.keep)
-    trial = Trial(server, options.out)
+    trial = kind(server, options.out)
     good = False
     try:
         began = time.monotonic()
-        login, password = server.install(template=options.template, template_data=options.template_data)
+        login, password = server.install(kind.modules, template=options.template, template_data=options.template_data)
         server.start()
         print(f"Instalación lista en {time.monotonic() - began:.0f} s: {server.url}", flush=True)
         trial.admin_login = login

@@ -79,12 +79,17 @@
         <field name="inherit_id" ref="fraternity.member_add_view_form"/>
         <field name="arch" type="xml">
             <field name="type_id" position="after">
-                <field name="is_answered_here" invisible="1"/>
+                <field name="is_answered_here" invisible="1"/><field name="is_first_officer" invisible="1"/>
                 <field name="recognized_body_id" invisible="not from_outside" options="{'no_create': True, 'no_open': True}"/>
                 <field name="origin_name" invisible="not from_outside or recognized_body_id"/>
             </field>
             <field name="authorization_ref" position="attributes"><attribute name="invisible">is_answered_here</attribute></field>
             <field name="authorization_date" position="attributes"><attribute name="invisible">is_answered_here</attribute></field>
+            <!-- Whoever creates a body only puts its first officers in it. -->
+            <field name="from_outside" position="attributes"><attribute name="invisible">is_first_officer</attribute></field>
+            <field name="state" position="attributes"><attribute name="invisible">is_first_officer</attribute></field>
+            <field name="debt" position="attributes"><attribute name="invisible">is_first_officer</attribute></field>
+            <field name="office_id" position="attributes"><attribute name="required">is_first_officer</attribute></field>
         </field>
     </record>
     <record id="movement_type_view_form" model="ir.ui.view">

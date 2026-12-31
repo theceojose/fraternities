@@ -96,11 +96,11 @@ class SourceServer:
             f"--data-dir={self.data}",
         ]
 
-    def install(self, template=None, template_data=None):
+    def install(self, modules=MODULES, template=None, template_data=None):
         """New database with the modules and the settings of the guide.
 
         :param template: database with the modules already installed, to save
-            the minute that they take
+            the minute that they take. They are updated if the code is newer.
         """
         if template:
             run(["createdb", "-T", template, self.database], env=self.env)
@@ -108,8 +108,9 @@ class SourceServer:
             store.mkdir()
             if template_data:
                 shutil.copytree(Path(template_data) / template, store / self.database)
+            self.update(",".join(name for name in modules.split(",") if name.startswith("fraternity")))
         else:
-            options = [f"--database={self.database}", f"--init={MODULES}", "--load-language=es_ES", "--stop-after-init", "--no-http"]
+            options = [f"--database={self.database}", f"--init={modules}", "--load-language=es_ES", "--stop-after-init", "--no-http"]
             run(self.command(*options), env=self.env)
         run(
             [str(self.python), f"{self.odoo}/odoo-bin", f"--addons-path={self.odoo}/addons,{self.oca},{REPO}", "module",
@@ -124,6 +125,9 @@ class SourceServer:
                 stdin=settings,
             )
         return SETTINGS["ADMIN_EMAIL"], password
+
+    def update(self, modules):
+        run(self.command(f"--database={self.database}", f"--update={modules}", "--stop-after-init", "--no-http"), env=self.env)
 
     def start(self):
         options = [
@@ -193,7 +197,7 @@ class DockerServer:
         network = run(["docker", "network", "inspect", f"{self.project}_default", "-f", "{{(index .IPAM.Config 0).Gateway}}"])
         return network.strip()
 
-    def install(self, **_options):
+    def install(self, _modules=MODULES, **_options):
         return self.admin, os.environ["ADMIN_PASSWORD"]
 
     def start(self):
