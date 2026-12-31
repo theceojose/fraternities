@@ -63,6 +63,27 @@ class IrMailServer(models.Model):
         return tuple(words)
 
     @api.model
+    @tools.ormcache()
+    def _fraternity_reserved_contacts(self):
+        """Email, web and phone of each body: the footer of Odoo prints them."""
+        companies = self.env(su=True, context={"active_test": False})["fraternity.body"].search([]).company_id
+        host = re.sub(r"^https?://|/.*$", "", self.get_base_url())
+        contacts = set()
+        for company in companies:
+            website = re.sub(r"^https?://|/+$", "", company.website or "")
+            # The links to this same system must go on working.
+            if website and website.split("/")[0] != host:
+                contacts |= {f"https://{website}", f"http://{website}", website}
+            contacts |= {company.email, company.phone}
+        return tuple(sorted((text for text in contacts if text), key=len, reverse=True))
+
+    @api.model
+    def _fraternity_remove_contacts(self, text):
+        for contact in self._fraternity_reserved_contacts():
+            text = re.sub(rf"(?<!\w){re.escape(contact)}(?!\w)", "", text or "", flags=re.IGNORECASE)
+        return text
+
+    @api.model
     def _fraternity_neutralise(self, text):
         """Replace the reserved names in a text or HTML string."""
         if not text:
@@ -86,6 +107,8 @@ class IrMailServer(models.Model):
         for name in ("body_alternative", "reply_to"):
             if kwargs.get(name):
                 kwargs[name] = clean(kwargs[name])
+        if kwargs.get("body_alternative"):
+            kwargs["body_alternative"] = self._fraternity_remove_contacts(kwargs["body_alternative"])
         for name in ("message_id", "references"):
             if kwargs.get(name):
                 kwargs[name] = re.sub(r"fraternity[\w.]*", "record", kwargs[name])
@@ -96,4 +119,5 @@ class IrMailServer(models.Model):
             for key, value in (kwargs.get("headers") or {}).items()
             if key not in ("X-Odoo-Objects", "X-Odoo-Message-Id")
         }
-        return super()._build_email__(clean(email_from), email_to, clean(subject), clean(body), **kwargs)
+        body = self._fraternity_remove_contacts(clean(body))
+        return super()._build_email__(clean(email_from), email_to, clean(subject), body, **kwargs)
