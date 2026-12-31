@@ -316,3 +316,14 @@ class TestDocument(LibraryCommon, MailCase):
         self.assertEqual(self._as(document, self.user_secretary_a).reached_count, 3)
         self.novice_a._purge()
         self.assertFalse(receipt.exists())
+
+
+@tagged("post_install", "-at_install")
+class TestSpanish(LibraryCommon):
+    def test_the_labels_are_translated(self):
+        self.env["res.lang"]._activate_lang("es_ES")
+        self.env["ir.module.module"].search([("name", "=", "fraternity_library")])._update_translations(["es_ES"])
+        Document = self.env["fraternity.document"].with_context(lang="es_ES")
+        self.assertEqual(Document.fields_get(["degree_id"])["degree_id"]["string"], "Grado mínimo")
+        self.assertEqual(self.category.with_context(lang="es_ES").name, "Circular")
+        self.assertIn("Quién lo recibe", Document.get_view(view_type="form")["arch"])

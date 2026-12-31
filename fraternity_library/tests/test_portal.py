@@ -35,7 +35,7 @@ class TestLibraryPortal(HttpCase, LibraryCommon):
         self.assertEqual(counters["fraternity_document_count"], 3)
 
         page = self.url_open(f"{URL}/{self.circular.id}").text
-        self.assertIn("I have read it", page)
+        self.assertIn(f"{URL}/{self.circular.id}/acknowledge", page)
         receipts = self._receipt(self.circular, self.purser_a)
         self.assertEqual(receipts.mapped("state"), ["read", "read"])
         response = self.url_open(self._file_url(self.circular))
@@ -49,7 +49,7 @@ class TestLibraryPortal(HttpCase, LibraryCommon):
 
         response = self.url_open(f"{URL}/{self.circular.id}/acknowledge", data={"csrf_token": self.csrf_token()})
         self.assertEqual(response.status_code, 200)
-        self.assertIn("Acknowledged", response.text)
+        self.assertNotIn(f"{URL}/{self.circular.id}/acknowledge", response.text)
         self.env.invalidate_all()
         self.assertEqual(receipts.mapped("state"), ["acknowledged"] * 2)
         self.assertEqual(self.url_open(f"{URL}/{self.reserved.id}/acknowledge", data={"csrf_token": self.csrf_token()}).status_code, 404)
