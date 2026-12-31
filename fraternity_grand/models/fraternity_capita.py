@@ -5,6 +5,7 @@ from dateutil.relativedelta import relativedelta
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.fields import Domain
+from odoo.orm.models import NO_ACCESS
 from odoo.tools.misc import format_date
 
 # A movement recorded late corrects the months of the last year.
@@ -76,7 +77,7 @@ class FraternityCapitaRate(models.Model):
     def _fits(self, membership, day):
         """Whether this category is the one of a member on the first of a month."""
         self.ensure_one()
-        if not self[f"for_{membership.kind}"]:
+        if not self[f"for_{membership._kind_on(day)}"]:
             return False
         if self.min_years:
             since = membership._get_order_start(day)
@@ -91,6 +92,26 @@ class FraternityCapitaRate(models.Model):
 
 class FraternityMembership(models.Model):
     _inherit = "fraternity.membership"
+
+    kind_history = fields.Json(
+        groups=NO_ACCESS, copy=False, help="Kinds that it has had, each with the day on which it stopped being so: the months already charged do not change."
+    )
+
+    def write(self, vals):
+        if vals.get("kind"):
+            today = fields.Date.context_today(self)
+            # sudo: nobody has access to the history, and it only follows the kind.
+            for membership in self.sudo().filtered(lambda m: m.kind != vals["kind"] and m.create_date.date() < today):
+                history = membership.kind_history or []
+                if not history or history[-1][0] < fields.Date.to_string(today):
+                    membership.kind_history = [*history, [fields.Date.to_string(today), membership.kind]]
+        return super().write(vals)
+
+    def _kind_on(self, day):
+        """The kind that it had on a day. The one of its first day may be a mistake: it does not count."""
+        self.ensure_one()
+        day = fields.Date.to_string(day)
+        return next((kind for until, kind in self.sudo().kind_history or [] if day < until), self.kind)
 
     def _get_order_start(self, day):
         """First day in the order that the register knows, in any body."""
@@ -166,7 +187,7 @@ class FraternityCapitaRun(models.Model):
         for vals in vals_list:
             if vals.get("month"):
                 vals["month"] = fields.Date.to_date(vals["month"]).replace(day=1)
-        return super().create(self._with_protected_defaults(vals_list, {"state"}))
+        return super().create(self._with_protected_defaults(vals_list, self._protected_fields - {"statement_ids"}))
 
     def write(self, vals):
         if not self.env.su:
@@ -245,6 +266,8 @@ class FraternityCapitaRun(models.Model):
     def _get_changed_bodies(self, bodies):
         """Those where something was written since the last time it was charged.
 
+        A rate written since then may change them all, for example one that is
+        ended after its last month.
         Only a movement, a degree or a date recorded later changes a month that
         was already counted. Counting a year of every member again, for all the
         lodges, would take minutes.
@@ -257,6 +280,9 @@ class FraternityCapitaRun(models.Model):
             return bodies
         # One day more, for what was being written while it was issued.
         since = last.issued_on - relativedelta(days=1)
+        rates = self.env["fraternity.capita.rate"].sudo().with_context(active_test=False)
+        if rates.search_count([("body_id", "=", self.body_id.id), ("write_date", ">=", since), ("date_from", "<", self.month)], limit=1):
+            return bodies
         members = self.env["fraternity.member"].sudo().with_context(active_test=False).search(
             [
                 ("membership_ids.body_id", "in", bodies.ids),

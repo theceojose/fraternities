@@ -885,6 +885,12 @@ msgid "It contradicts something that is already in the register."
 msgstr "Contradice algo que ya está en el registro."
 
 #. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid "It could not be read: tell whoever administers the system."
+msgstr "No se ha podido leer: avisa a quien administra el sistema."
+
+#. module: fraternity_exchange
 #: model_terms:ir.ui.view,arch_db:fraternity_exchange.return_view_form
 msgid ""
 "It has just arrived: in a moment it will be compared with the register, or "
@@ -1251,6 +1257,12 @@ msgstr "Solo se puede comprobar un retorno recibido que no tiene respuesta."
 #: code:addons/fraternity_exchange/models/exchange_library.py:0
 msgid "Only for officers"
 msgstr "Solo para oficiales"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_request.py:0
+msgid "Only the connection with the other system writes this."
+msgstr "Esto solo lo escribe la conexión con el otro sistema."
 
 #. module: fraternity_exchange
 #. odoo-python
@@ -1670,9 +1682,29 @@ msgstr ""
 
 #. module: fraternity_exchange
 #. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid "The body “%s” already works in this system: it needs no connection."
+msgstr "El cuerpo «%s» ya trabaja en este sistema: no necesita conexión."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid ""
+"The body “%s” works in this system: its officers declare it themselves."
+msgstr ""
+"El cuerpo «%s» trabaja en este sistema: lo declaran sus propios cargos."
+
+#. module: fraternity_exchange
+#. odoo-python
 #: code:addons/fraternity_exchange/models/fraternity_peer_invoice.py:0
 msgid "The capitation of the superior body has arrived."
 msgstr "Ha llegado la capitación del cuerpo superior."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid "The connection has been closed."
+msgstr "La conexión se ha cerrado."
 
 #. module: fraternity_exchange
 #. odoo-python
@@ -1709,6 +1741,12 @@ msgstr "Los datos de esta persona están bloqueados."
 #: code:addons/fraternity_exchange/models/exchange_library.py:0
 msgid "The degree of the document does not exist here."
 msgstr "El grado del documento no existe aquí."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid "The degree was received in another body: only that one cancels it."
+msgstr "El grado se recibió en otro cuerpo: solo ese puede anularlo."
 
 #. module: fraternity_exchange
 #. odoo-python
@@ -1772,10 +1810,26 @@ msgstr "Todavía no se ha comparado la huella."
 
 #. module: fraternity_exchange
 #. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid "The identifier belongs to another person of the register."
+msgstr "El identificador es de otra persona del registro."
+
+#. module: fraternity_exchange
+#. odoo-python
 #: code:addons/fraternity_exchange/models/exchange_library.py:0
 #: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
 msgid "The identifier is already in use."
 msgstr "El identificador ya está en uso."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid ""
+"The initial load is for what happened before the first return: declare the "
+"movement that it was."
+msgstr ""
+"La carga inicial es para lo anterior al primer retorno: declara el "
+"movimiento que fue."
 
 #. module: fraternity_exchange
 #. odoo-python
@@ -1841,6 +1895,12 @@ msgstr "El otro sistema ha dado acuse de otro contenido."
 #: code:addons/fraternity_exchange/models/fraternity_peer.py:0
 msgid "The other system cannot be reached now. It will be tried again."
 msgstr "Ahora no se puede llegar al otro sistema. Se volverá a intentar."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_exchange_message.py:0
+msgid "The other system could not read it: tell whoever administers it."
+msgstr "El otro sistema no lo ha podido leer: avisa a quien lo administra."
 
 #. module: fraternity_exchange
 #. odoo-python
