@@ -29,20 +29,28 @@
                         html, body, main, .container, .container-fluid { margin: 0 !important; padding: 0 !important; width: 100% !important; max-width: none !important; }
                         .o_diploma { position: relative; width: 100%; text-align: center; }
                         .o_diploma img { position: absolute; top: 0; left: 0; width: 100%; }
-                        .o_diploma .o_text { position: relative; padding: 13% 13% 0 13%; }
-                        .o_diploma .o_signers { width: 100%; margin-top: 17%; }
+                        .o_diploma .o_frame { position: absolute; top: 0; left: 0; width: 100%; }
+                        .o_diploma .o_frame div { margin: 2.5%; padding-top: 64.5%; border: 6px double #777; }
+                        .o_diploma .o_text { position: relative; padding: 14% 13% 0 13%; }
+                        /* The space of the text is at least a third of the page, and grows with it. */
+                        .o_diploma .o_words:after { content: ""; display: table; clear: both; }
+                        .o_diploma .o_least { float: left; width: 0; padding-top: 48%; }
+                        .o_diploma .o_signers { width: 100%; table-layout: fixed; }
                         .o_diploma .o_signers div { margin: 0 30px; border-top: 1px solid #333; padding-top: 8px; font-size: 20px; }
-                        .o_diploma .o_number { margin-top: 5%; text-align: left; font-size: 16px; }
+                        .o_diploma .o_number { margin-top: 6%; text-align: left; font-size: 16px; }
                     </style>
                     <img t-if="doc.template_id.background" t-att-src="image_data_uri(doc.template_id.background)" alt=""/>
+                    <div t-else="" class="o_frame"><div/></div>
                     <div class="o_text">
+                        <div class="o_words"><div class="o_least"/>
                         <h1 style="font-size: 56px; margin-bottom: 6%;" t-out="doc.template_id.name"/>
                         <p style="font-size: 30px; line-height: 1.7; white-space: pre-line;" t-out="doc.text"/>
                         <p t-if="doc.duplicate_of_id" style="font-size: 20px;">Duplicate of <span t-out="doc.duplicate_of_id.number"/></p>
+                        </div>
                         <table t-if="doc.template_id.signers" class="o_signers">
                             <tr><td t-foreach="[s.strip() for s in doc.template_id.signers.split(',') if s.strip()]" t-as="signer"><div t-out="signer"/></td></tr>
                         </table>
-                        <div class="o_number"><span t-out="doc.number"/> · <span t-field="doc.date_issued"/></div>
+                        <div class="o_number"><span t-out="doc.number"/> · <span t-out="doc.date_issued" t-options="{'widget': 'date', 'format': 'long'}"/></div>
                     </div>
                 </div>
             </t>
