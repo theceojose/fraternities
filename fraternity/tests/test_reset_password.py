@@ -29,7 +29,8 @@ class TestResetPassword(HttpCase):
         known = self._ask("somebody@example.com")
         unknown = self._ask("nobody@example.com")
         self.assertEqual(known, unknown)
-        self.assertIn("If the address has an account", unknown[1])
+        messages = ("If the address has an account", "Si la dirección tiene una cuenta")
+        self.assertTrue([text for text in messages if text in unknown[1]])
 
     def test_the_page_does_the_same_work_with_and_without_account(self):
         """Sending the message there took longer, and the clock told who has an account."""

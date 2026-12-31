@@ -29,7 +29,10 @@ class FraternityCommon(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True, no_reset_password=True, mail_create_nolog=True))
+        # In English, whatever language the database has.
+        cls.env = cls.env(
+            context=dict(cls.env.context, lang="en_US", tracking_disable=True, no_reset_password=True, mail_create_nolog=True)
+        )
         cls.today = fields.Date.today()
         cls._create_catalogue()
         cls._create_bodies()
@@ -216,7 +219,7 @@ class FraternityCommon(TransactionCase):
     def _rpc(cls, user, model, method, *args, context=None, **kwargs):
         """Call a method as the browser of ``user`` does, without the context
         of the tests: tracking on, no superuser, only public methods."""
-        context = {"allowed_company_ids": user.company_ids.ids, **(context or {})}
+        context = {"lang": "en_US", "allowed_company_ids": user.company_ids.ids, **(context or {})}
         env = cls.env(user=user, context=context, su=False)
         result = call_kw(env[model], method, list(args), {**kwargs, "context": context})
         cls.env.flush_all()
