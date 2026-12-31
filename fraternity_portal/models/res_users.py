@@ -11,7 +11,7 @@ class ResUsers(models.Model):
     _inherit = "res.users"
 
     fraternity_needs_password = fields.Boolean(
-        copy=False, groups="base.group_system", help="The member has not chosen a password since the access was opened."
+        string="Password Not Chosen Yet", copy=False, groups="base.group_system", help="The member has not chosen a password since the access was opened."
     )
 
     def write(self, vals):

@@ -15,7 +15,7 @@ y sus datos de contacto. Lo activa cada logia para los suyos.
   si ya entraba por otra.
 - **Correo:** «Cambiar correo» lo propone y el miembro lo acepta en el portal. Si todavía no usa el
   portal, se cambia al momento.
-- **Carnet:** «Nuevo código» anula el anterior; «Anular carnet» lo deja sin código.
+- **Carnet:** «Nuevo código del carnet» anula el anterior; «Anular carnet» lo deja sin código.
 
 ## Para el cuerpo superior
 

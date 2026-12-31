@@ -25,6 +25,11 @@ class TestPortalAccess(FraternityCommon, MailCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # The messages are compared with their English texts.
+        cls.env["res.lang"]._activate_lang("en_US")
+        officers = cls.user_secretary_a | cls.user_secretary_b | cls.user_treasurer_a | cls.user_presiding_a
+        (officers | cls.user_supervisor | cls.env.user).lang = "en_US"
+        cls.env = cls.env(context=dict(cls.env.context, lang="en_US"))
         cls.in_a = cls._membership(cls.purser_a, cls.lodge_a)
         cls.in_b = cls._membership(cls.purser_a, cls.lodge_b)
 
