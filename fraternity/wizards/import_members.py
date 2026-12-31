@@ -244,7 +244,8 @@ class FraternityMemberAddWizard(models.TransientModel):
             errors = [_("The member number %s already belongs to somebody with another name: check it.", row["number"])]
         if errors:
             raise ValidationError("\n".join(errors))
-        balance_date = self.balance_date or fields.Date.context_today(self)
+        # The form only shows the date with a debt: without it nobody has said until when nothing is owed.
+        balance_date = (self.balance_date or fields.Date.context_today(self)) if self.debt else False
         silent = loader._silent()
         if self.from_outside:
             if self.type_id.sudo() not in self.type_id.sudo()._available_for(body.order_id).filtered("from_outside"):
