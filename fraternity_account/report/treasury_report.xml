@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="treasury_report_content">
+        <div>
+            <t t-set="money" t-value="{'widget': 'monetary', 'display_currency': data['currency']}"/>
+            <h2>Treasurer's Report</h2>
+            <p><strong t-out="data['body'].display_name"/>, from <span t-out="data['date_from']" t-options="{'widget': 'date'}"/> to <span t-out="data['date_to']" t-options="{'widget': 'date'}"/></p>
+
+            <h4>Dues of the period</h4>
+            <table class="table table-sm">
+                <thead><tr><th>Concept</th><th>Goes To</th><th class="text-end">Members</th><th class="text-end">Months</th><th class="text-end">Issued</th><th class="text-end">Given Back</th></tr></thead>
+                <tbody>
+                    <tr t-foreach="data['dues']" t-as="row">
+                        <td t-out="row['name']"/><td t-out="row['payee']"/><td class="text-end" t-out="row['members']"/><td class="text-end" t-out="row['months']"/>
+                        <td class="text-end"><span t-out="row['issued']" t-options="money"/></td><td class="text-end"><span t-out="row['credited']" t-options="money"/></td>
+                    </tr>
+                    <tr t-if="not data['dues']"><td colspan="6">No dues were issued in these dates.</td></tr>
+                </tbody>
+            </table>
+
+            <h4>Account of the members</h4>
+            <table class="table table-sm">
+                <tbody>
+                    <tr><td>Pending at the start</td><td class="text-end"><span t-out="data['members']['opening']" t-options="money"/></td></tr>
+                    <tr><td>Invoiced in the period</td><td class="text-end"><span t-out="data['members']['issued']" t-options="money"/></td></tr>
+                    <tr><td>Given back with credit notes</td><td class="text-end"><span t-out="-data['members']['credited']" t-options="money"/></td></tr>
+                    <tr><td>Collected</td><td class="text-end"><span t-out="-data['members']['collected']" t-options="money"/></td></tr>
+                    <tr class="fw-bold"><td>Pending at the end</td><td class="text-end"><span t-out="data['members']['pending']" t-options="money"/></td></tr>
+                </tbody>
+            </table>
+            <p>Today: members in debt, <strong t-out="data['members']['in_debt']"/>; payments to review, <strong><span t-out="data['members']['review']" t-options="money"/></strong>.</p>
+
+            <h4>Bank and cash</h4>
+            <table class="table table-sm">
+                <thead><tr><th/><th class="text-end">Start</th><th class="text-end">In</th><th class="text-end">Out</th><th class="text-end">End</th></tr></thead>
+                <tbody>
+                    <tr t-foreach="data['accounts']" t-as="row">
+                        <td t-out="row['name']"/>
+                        <td class="text-end"><span t-out="row['opening']" t-options="money"/></td><td class="text-end"><span t-out="row['in']" t-options="money"/></td>
+                        <td class="text-end"><span t-out="row['out']" t-options="money"/></td><td class="text-end fw-bold"><span t-out="row['closing']" t-options="money"/></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <t t-if="data['charity']">
+                <h4>Charity fund</h4>
+                <table class="table table-sm">
+                    <thead><tr><th class="text-end">Start</th><th class="text-end">Collected</th><th class="text-end">Given</th><th class="text-end">End</th></tr></thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-end"><span t-out="data['charity']['opening']" t-options="money"/></td><td class="text-end"><span t-out="data['charity']['in']" t-options="money"/></td>
+                            <td class="text-end"><span t-out="data['charity']['out']" t-options="money"/></td><td class="text-end fw-bold"><span t-out="data['charity']['closing']" t-options="money"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </t>
+        </div>
+    </template>
+
+    <template id="report_treasury">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="company" t-value="doc.body_id.sudo().company_id"/>
+                    <div class="page">
+                        <t t-call="fraternity_account.treasury_report_content"><t t-set="data" t-value="doc._get_data()"/></t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_treasury" model="ir.actions.report">
+        <field name="name">Treasurer's Report</field>
+        <field name="model">fraternity.treasury.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fraternity_account.report_treasury</field>
+        <field name="print_report_name">'%s %s' % (object.display_name, object.date_to)</field>
+    </record>
+</odoo>

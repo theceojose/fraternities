@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_treasury_company" model="ir.rule">
+        <field name="name">Treasuries: own company</field>
+        <field name="model_id" ref="model_fraternity_treasury"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_dues_plan_company" model="ir.rule">
+        <field name="name">Dues: own company</field>
+        <field name="model_id" ref="model_fraternity_dues_plan"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_dues_exemption_company" model="ir.rule">
+        <field name="name">Exemptions: own company, not blocked</field>
+        <field name="model_id" ref="model_fraternity_dues_exemption"/>
+        <field name="domain_force">[('company_id', 'in', company_ids), ('blocked', '=', False)]</field>
+    </record>
+    <record id="rule_dues_charge_company" model="ir.rule">
+        <field name="name">Charges: own company, not blocked</field>
+        <field name="model_id" ref="model_fraternity_dues_charge"/>
+        <field name="domain_force">[('company_id', 'in', company_ids), ('blocked', '=', False)]</field>
+    </record>
+    <record id="rule_dues_run_company" model="ir.rule">
+        <field name="name">Issues of dues: own company</field>
+        <field name="model_id" ref="model_fraternity_dues_run"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_charity_company" model="ir.rule">
+        <field name="name">Charity fund: own company</field>
+        <field name="model_id" ref="model_fraternity_charity_entry"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <!-- The bank accounts of the contacts follow the contact, as Odoo shows
+         every internal user those without a company. -->
+    <record id="rule_partner_bank_visible" model="ir.rule">
+        <field name="name">Bank accounts: of visible contacts</field>
+        <field name="model_id" ref="base.model_res_partner_bank"/>
+        <field name="domain_force">['|', ('partner_id', '=', user.partner_id.id), ('partner_id.fraternity_company_ids', 'in', company_ids)]</field>
+    </record>
+
+    <!-- The treasurer writes suppliers. The data of the members is for the
+         secretary, and is shared by all the bodies of the member. -->
+    <record id="rule_partner_treasurer_write" model="ir.rule">
+        <field name="name">Contacts: the treasurer does not edit members</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="groups" eval="[(4, ref('fraternity.group_treasurer'))]"/>
+        <field name="domain_force">[('fraternity_member_ids', '=', False)]</field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>

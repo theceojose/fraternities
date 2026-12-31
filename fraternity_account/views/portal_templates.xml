@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_overdue_by_body" name="Overdue invoices by body">
+        <t t-call="portal.portal_layout">
+            <h3>Overdue invoices</h3>
+            <p>Each body has its own bank account, so its invoices are paid separately.</p>
+            <div t-foreach="groups" t-as="group" class="card mb-3">
+                <div class="card-body d-flex align-items-center justify-content-between">
+                    <div>
+                        <strong t-out="group['name']"/>
+                        <div class="text-muted"><t t-out="', '.join(group['invoices'].mapped('name'))"/></div>
+                    </div>
+                    <div class="text-end">
+                        <span class="me-3" t-out="group['amount']" t-options="{'widget': 'monetary', 'display_currency': group['currency']}"/>
+                        <a class="btn btn-primary" t-att-href="group['url']">Pay Now</a>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+    <template id="portal_my_invoices" name="Invoices: whose they are" inherit_id="account.portal_my_invoices">
+        <xpath expr="//th[@name='invoice_number']" position="after">
+            <th t-if="invoices and len({data['invoice'].company_id.id for data in invoices}) > 1" name="invoice_body">From</th>
+        </xpath>
+        <xpath expr="//t[@t-foreach='invoices']/tr/td[1]" position="after">
+            <td t-if="len({data['invoice'].company_id.id for data in invoices}) > 1" t-out="invoice.company_id.sudo().name"/>
+        </xpath>
+    </template>
+</odoo>
