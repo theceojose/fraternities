@@ -1,7 +1,7 @@
 from dateutil.relativedelta import relativedelta
 
 from odoo.exceptions import AccessError, UserError, ValidationError
-from odoo.tests import tagged
+from odoo.tests import Form, tagged
 
 from .common import FraternityCommon
 
@@ -26,6 +26,10 @@ class TestCandidate(FraternityCommon):
         candidate.action_investigate()
         candidate.action_ballot()
         candidate.action_accept()
+
+    def test_the_body_is_already_written(self):
+        form = Form(self._as(self.env["fraternity.candidate"], self.user_secretary_a))
+        self.assertEqual(form.body_id, self.lodge_a)
 
     def test_from_petition_to_member(self):
         candidate = self._candidate()
