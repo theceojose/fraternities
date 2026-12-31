@@ -45,6 +45,13 @@ class AccountMove(models.Model):
             return self.env.ref("fraternity_account.mail_template_document")
         return super()._get_mail_template()
 
+    def _get_invoice_proforma_pdf_report_filename(self):
+        """See ``ir.actions.report``: for the dues it is the invoice."""
+        self.ensure_one()
+        if self.sudo().fraternity_membership_id:
+            return self._get_invoice_report_filename()
+        return super()._get_invoice_proforma_pdf_report_filename()
+
     def _get_invoice_computed_reference(self):
         """This text reaches the bank: it cannot name the body or the order."""
         reference = super()._get_invoice_computed_reference()

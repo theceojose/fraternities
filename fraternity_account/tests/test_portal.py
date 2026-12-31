@@ -38,6 +38,19 @@ class TestPortal(HttpCase, FraternityAccountCommon):
             partners = self.env[name].with_user(self.user_one).search([]).partner_id
             self.assertEqual(partners, self.novice_a.partner_id)
 
+    def test_the_invoice_is_not_a_proforma(self):
+        """Nobody has printed nor sent it, and it is the invoice all the same."""
+        self.assertFalse(self.move_novice.invoice_pdf_report_id)
+        self._login(self.user_one)
+        page = self.url_open(f"/my/invoices/{self.move_novice.id}?report_type=html").text
+        self.assertIn(self.move_novice.name, page)
+        self.assertNotIn("proforma", page.lower())
+        self.assertNotIn("proforma", self.move_novice._get_invoice_proforma_pdf_report_filename())
+        other = self.move_novice.copy()
+        other.partner_id = self.env["res.partner"].create({"name": "Supplier of paper"})
+        self.assertFalse(other.fraternity_membership_id)
+        self.assertIn("proforma", other._get_invoice_proforma_pdf_report_filename())
+
     def test_overdue_of_two_bodies(self):
         self._login(self.user_two)
         page = self.url_open("/my/invoices/overdue")
