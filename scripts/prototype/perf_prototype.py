@@ -67,6 +67,12 @@ def commit_with_retry(func):
     raise RuntimeError("Too many collisions")
 
 
+def load_chart(company):
+    env["account.chart.template"].try_loading(CHART, company, install_demo=False)
+    # The template brings a bank journal but no cash journal.
+    env["account.journal"].create({"name": "Cash", "code": "CSH1", "type": "cash", "company_id": company.id})
+
+
 def create_lodge(name):
     """Create a company with its chart of accounts.
 
@@ -80,9 +86,7 @@ def create_lodge(name):
             "currency_id": env.ref("base.EUR").id,
         }
     )
-    env["account.chart.template"].try_loading(CHART, company, install_demo=False)
-    # The template brings a bank journal but no cash journal.
-    env["account.journal"].create({"name": "Cash", "code": "CSH1", "type": "cash", "company_id": company.id})
+    load_chart(company)
     return company
 
 
@@ -102,27 +106,42 @@ def step_first():
     say(seconds=round(seconds, 1), chart=company.chart_template, new_modules=sorted(now - installed))
     company.currency_id = env.ref("base.EUR")
     start = time.monotonic()
-    env["account.chart.template"].try_loading(CHART, company, install_demo=False)
-    env["account.journal"].create({"name": "Cash", "code": "CSH1", "type": "cash", "company_id": company.id})
+    load_chart(company)
     env.cr.commit()
     say(chart=company.chart_template, change_seconds=round(time.monotonic() - start, 1))
 
 
 def step_companies():
+    """Create the other companies at once, without their chart.
+
+    Creating a company writes on the user who creates it, so parallel processes
+    would collide. ``install_mode`` keeps Odoo from loading the default chart.
+    """
     existing = set(lodges().mapped("name"))
-    todo = [name for n in range(1, COMPANIES + 1) if (name := f"Lodge {n:03d}") not in existing]
+    start = time.monotonic()
+    env["res.company"].with_context(install_mode=True).create(
+        [
+            {"name": name, "country_id": env.ref("base.es").id, "currency_id": env.ref("base.EUR").id}
+            for n in range(1, COMPANIES + 1)
+            if (name := f"Lodge {n:03d}") not in existing
+        ]
+    )
+    env.cr.commit()
+    say(companies=len(lodges()), seconds=round(time.monotonic() - start, 1))
+
+
+def step_charts():
     times = []
-    for name in mine(todo):
+    for company in mine(lodges()):
+        if company.chart_template:
+            continue
         start = time.monotonic()
-        commit_with_retry(lambda name=name: create_lodge(name))
+        commit_with_retry(lambda company=company: load_chart(company))
         times.append(time.monotonic() - start)
         env.invalidate_all()
-    say(
-        companies=len(times),
-        total=round(sum(times), 1),
-        first_5=round(statistics.mean(times[:5]), 2),
-        last_5=round(statistics.mean(times[-5:]), 2),
-    )
+        if len(times) % 10 == 0:
+            say(charts=len(times), last_10=round(statistics.mean(times[-10:]), 2))
+    say(charts=len(times), total=round(sum(times), 1))
 
 
 def step_people():
@@ -347,6 +366,7 @@ def step_measure():
 {
     "first": step_first,
     "companies": step_companies,
+    "charts": step_charts,
     "people": step_people,
     "invoices": step_invoices,
     "measure": step_measure,

@@ -10,7 +10,8 @@ El script se ejecuta por pasos con `odoo-bin shell` sobre una base **desechable*
 run() { odoo-bin shell -d prototipo --no-http --addons-path=... < scripts/prototype/perf_prototype.py; }
 
 PROTO_STEP=first run                                                        # primera logia
-for i in 0 1 2; do PROTO_STEP=companies PROTO_WORKER=$i/3 run & done; wait  # las demás
+PROTO_STEP=companies run                                                    # las demás, sin plan
+PROTO_STEP=charts run                                                       # sus planes, de uno en uno
 PROTO_STEP=people run
 for i in 0 1 2; do PROTO_STEP=invoices PROTO_WORKER=$i/3 run & done; wait   # un mes de cuotas
 PROTO_STEP=measure run

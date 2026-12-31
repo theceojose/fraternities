@@ -44,6 +44,8 @@ Los valores por defecto se cambian con variables de entorno:
 
 Desde Odoo 19 las bases se crean **sin** datos de demostración; se piden con `--with-demo`.
 
+Si creas a mano una compañía española en el entorno local, Odoo intenta instalar `account_peppol` y falla porque necesita el paquete `phonenumbers`, que no está en `requirements.txt`. En las pruebas no ocurre: Odoo desactiva esa instalación automática. Para trabajar a mano con compañías españolas usa la imagen de `docker/`, que sí lo trae.
+
 ## Módulos de OCA
 
 `oca_dependencies.txt` lista cada repositorio, la rama o el commit y los módulos que usamos, incluidas sus dependencias dentro de OCA. Para fijar una versión basta con poner el commit completo en lugar de `19.0`. `setup_odoo.sh` se detiene si un módulo de la lista no existe.
