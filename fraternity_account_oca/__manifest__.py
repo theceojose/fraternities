@@ -1,0 +1,28 @@
+{
+    "name": "Fraternity: Treasury with OCA",
+    "summary": "Bank statements, reconciliation, ledgers and closing dates for the treasurer of a body",
+    "version": "19.0.1.0.0",
+    "category": "Services/Fraternity",
+    "author": "José Luis Hernández",
+    "website": "https://github.com/theceojose/fraternities",
+    "license": "AGPL-3",
+    "depends": [
+        "fraternity_account",
+        "account_reconcile_oca",
+        "account_financial_report",
+        "account_statement_import_ofx",
+        "account_statement_import_sheet_file",
+        "account_statement_import_sheet_file_xlsx",
+        "account_lock_date_update",
+    ],
+    "data": [
+        "security/fraternity_account_oca_groups.xml",
+        "security/ir.model.access.csv",
+        "security/fraternity_account_oca_rules.xml",
+        "data/sheet_mapping.xml",
+        "views/lock_date_views.xml",
+        "views/menus.xml",
+    ],
+    "post_init_hook": "post_init_hook",
+    "installable": True,
+}

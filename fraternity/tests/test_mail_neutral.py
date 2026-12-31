@@ -62,3 +62,18 @@ class TestNeutralMail(FraternityCommon, MailCase):
                 }
             ).send()
         self._assert_neutral()
+
+    def test_contact_details_of_the_body(self):
+        """Odoo writes them in the footer of its emails and in the invitation."""
+        details = {"email": "desk@northlamp.example.com", "website": "https://northlamp.example.com", "phone": "+34 600 000 012"}
+        self.lodge_a.company_id.write(details)
+        with self.mock_mail_gateway():
+            self.user_secretary_a.with_context(create_user=True, no_reset_password=False).action_reset_password()
+            self.novice_a.partner_id.sudo().message_post(
+                body="Hello", partner_ids=self.novice_a.partner_id.ids, message_type="comment", subtype_xmlid="mail.mt_comment"
+            )
+            self.env.flush_all()
+        self._assert_neutral()
+        for mail in self._mails:
+            for word in ("northlamp", "600 000 012"):
+                self.assertNotIn(word, f"{mail['body']} {mail.get('body_alternative')}")

@@ -1,0 +1,21 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_treasury_treasurer,fraternity.treasury treasurer,model_fraternity_treasury,fraternity.group_treasurer,1,1,0,0
+access_treasury_supervisor,fraternity.treasury supervisor,model_fraternity_treasury,fraternity.group_supervisor,1,0,0,0
+access_treasury_manager,fraternity.treasury manager,model_fraternity_treasury,fraternity.group_manager,1,1,0,0
+access_dues_plan_treasurer,fraternity.dues.plan treasurer,model_fraternity_dues_plan,fraternity.group_treasurer,1,1,1,1
+access_dues_plan_supervisor,fraternity.dues.plan supervisor,model_fraternity_dues_plan,fraternity.group_supervisor,1,0,0,0
+access_dues_exemption_treasurer,fraternity.dues.exemption treasurer,model_fraternity_dues_exemption,fraternity.group_treasurer,1,1,1,1
+access_dues_exemption_supervisor,fraternity.dues.exemption supervisor,model_fraternity_dues_exemption,fraternity.group_supervisor,1,0,0,0
+access_dues_charge_treasurer,fraternity.dues.charge treasurer,model_fraternity_dues_charge,fraternity.group_treasurer,1,0,0,1
+access_dues_charge_supervisor,fraternity.dues.charge supervisor,model_fraternity_dues_charge,fraternity.group_supervisor,1,0,0,0
+access_dues_run_treasurer,fraternity.dues.run treasurer,model_fraternity_dues_run,fraternity.group_treasurer,1,1,1,1
+access_dues_run_supervisor,fraternity.dues.run supervisor,model_fraternity_dues_run,fraternity.group_supervisor,1,0,0,0
+access_charity_treasurer,fraternity.charity.entry treasurer,model_fraternity_charity_entry,fraternity.group_treasurer,1,1,1,1
+access_charity_presiding,fraternity.charity.entry presiding,model_fraternity_charity_entry,fraternity.group_presiding,1,0,0,0
+access_charity_supervisor,fraternity.charity.entry supervisor,model_fraternity_charity_entry,fraternity.group_supervisor,1,0,0,0
+access_treasury_setup_manager,fraternity.treasury.setup manager,model_fraternity_treasury_setup,fraternity.group_manager,1,1,1,1
+access_treasury_report_treasurer,fraternity.treasury.report treasurer,model_fraternity_treasury_report,fraternity.group_treasurer,1,1,1,1
+access_treasury_report_presiding,fraternity.treasury.report presiding,model_fraternity_treasury_report,fraternity.group_presiding,1,1,1,1
+access_treasury_report_supervisor,fraternity.treasury.report supervisor,model_fraternity_treasury_report,fraternity.group_supervisor,1,1,1,1
+access_res_partner_treasurer,res.partner treasurer,base.model_res_partner,fraternity.group_treasurer,1,1,1,0
+access_res_partner_bank_treasurer,res.partner.bank treasurer,base.model_res_partner_bank,fraternity.group_treasurer,1,1,1,0

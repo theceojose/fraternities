@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dues_plan_view_list" model="ir.ui.view">
+        <field name="name">fraternity.dues.plan.list</field>
+        <field name="model">fraternity.dues.plan</field>
+        <field name="arch" type="xml">
+            <list><field name="sequence" widget="handle"/><field name="name"/><field name="amount"/><field name="period"/><field name="payee"/><field name="date_start"/><field name="body_id" optional="hide"/><field name="currency_id" column_invisible="1"/></list>
+        </field>
+    </record>
+    <record id="dues_plan_view_form" model="ir.ui.view">
+        <field name="name">fraternity.dues.plan.form</field>
+        <field name="model">fraternity.dues.plan</field>
+        <field name="arch" type="xml">
+            <form>
+                <div class="alert alert-info" role="alert" invisible="amount">Write the amount: a concept without one is not charged.</div>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title"><h1><field name="name" placeholder="Dues"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="active" invisible="1"/><field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/>
+                            <label for="amount"/><div class="d-flex"><field name="amount" class="oe_inline me-2"/><field name="period" class="oe_inline"/></div>
+                            <field name="payee"/><field name="date_start"/>
+                            <field name="body_id" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                        <group string="Who Pays">
+                            <field name="for_principal"/><field name="for_secondary"/><field name="for_honorary"/><field name="for_direct"/><field name="exempt_years"/><field name="exempt_age"/>
+                        </group>
+                        <group string="Accounting"><field name="product_id" options="{'no_create': True}"/><field name="account_id" options="{'no_create': True}"/></group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="dues_plan_view_search" model="ir.ui.view">
+        <field name="name">fraternity.dues.plan.search</field>
+        <field name="model">fraternity.dues.plan</field>
+        <field name="arch" type="xml">
+            <search><field name="name"/><field name="body_id"/><filter name="archived" string="Archived" domain="[('active', '=', False)]"/></search>
+        </field>
+    </record>
+    <record id="dues_plan_action" model="ir.actions.act_window">
+        <field name="name">Concepts of Dues</field><field name="res_model">fraternity.dues.plan</field><field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Write what the body charges</p><p>One concept for its own dues, and one for each capitation collected for another body.</p></field>
+    </record>
+</odoo>

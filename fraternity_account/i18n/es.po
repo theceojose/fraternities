@@ -1,0 +1,1661 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * fraternity_account
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: fraternity_account
+#: model:ir.actions.report,print_report_name:fraternity_account.action_report_treasury
+msgid "'%s %s' % (object.display_name, object.date_to)"
+msgstr "'%s %s' % (object.display_name, object.date_to)"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
+msgid ", from"
+msgstr ", del"
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_dues_plan__exempt_age
+msgid "0: never."
+msgstr "0: nunca."
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
+msgid "; payments to review,"
+msgstr "; pagos por revisar,"
+
+#. module: fraternity_account
+#: model:mail.template,body_html:fraternity_account.mail_template_receipt
+msgid ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"    <p>We have received your payment of <strong t-out=\"format_amount(object.amount, object.currency_id) or ''\">25.00 €</strong>. Thank you.</p>\n"
+"    <p>Sign in to see the detail.</p>\n"
+"</div>\n"
+"            "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"    <p>Hemos recibido su pago de <strong t-out=\"format_amount(object.amount, object.currency_id) or ''\">25.00 €</strong>. Gracias.</p>\n"
+"    <p>Entre para ver el detalle.</p>\n"
+"</div>\n"
+"            "
+
+#. module: fraternity_account
+#: model:mail.template,body_html:fraternity_account.mail_template_document
+msgid ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"    <p>You have a new document, <strong t-out=\"object.name or ''\">INV/2026/00001</strong>, of <strong t-out=\"format_amount(object.amount_total, object.currency_id) or ''\">25.00 €</strong>.</p>\n"
+"    <p t-if=\"object.payment_reference and object.payment_state in ('not_paid', 'partial')\">If you pay by bank transfer, use this reference: <strong t-out=\"object.payment_reference or ''\">INV/2026/00001</strong>.</p>\n"
+"    <p>Sign in to see the detail.</p>\n"
+"</div>\n"
+"            "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"    <p>Tiene un documento nuevo, <strong t-out=\"object.name or ''\">INV/2026/00001</strong>, de <strong t-out=\"format_amount(object.amount_total, object.currency_id) or ''\">25.00 €</strong>.</p>\n"
+"    <p t-if=\"object.payment_reference and object.payment_state in ('not_paid', 'partial')\">Si paga por transferencia, use esta referencia: <strong t-out=\"object.payment_reference or ''\">INV/2026/00001</strong>.</p>\n"
+"    <p>Entre para ver el detalle.</p>\n"
+"</div>\n"
+"            "
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.membership_view_form
+msgid "A credit note will be posted for the months charged that the member does not owe. Go on?"
+msgstr ""
+"Se contabilizará una factura rectificativa por los meses cobrados que el miembro no debe. ¿Seguir?"
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_treasury__reminder_days
+msgid "A member gets one reminder at most in this time."
+msgstr "Cada miembro recibe como mucho un recordatorio en ese plazo."
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_dues_charge__amount_residual
+msgid "A payment covers the oldest months first."
+msgstr "Un pago cubre primero los meses más antiguos."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_charity.py:0
+msgid "A recorded entry is not deleted: cancel it."
+msgstr "Un apunte registrado no se borra: cancélelo."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_charity.py:0
+msgid "A recorded entry is not edited: cancel it and write the right one."
+msgstr "Un apunte registrado no se edita: cancélelo y escriba el correcto."
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_plan__account_id
+msgid "Account"
+msgstr "Cuenta"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
+msgid "Account of the members"
+msgstr "Cuenta de los miembros"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.dues_plan_view_form
+msgid "Accounting"
+msgstr "Contabilidad"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_plan__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_charity_entry__amount
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_charge__amount
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_plan__amount
+msgid "Amount"
+msgstr "Importe"
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/account_move.py:0
+msgid "An invoice of dues is not deleted: cancel it."
+msgstr "Una factura de cuotas no se borra: cancélela."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_dues_charge.py:0
+msgid "An issued charge is not deleted: cancel its invoice."
+msgstr "Un cargo emitido no se borra: cancele su factura."
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.dues_plan_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity_account.dues_plan_view_search
+msgid "Archived"
+msgstr "Archivado"
+
+#. module: fraternity_account
+#: model:ir.actions.act_window,name:fraternity_account.membership_debt_action
+#: model:ir.ui.menu,name:fraternity_account.menu_membership_debt
+msgid "Balances of the Members"
+msgstr "Saldos de los miembros"
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_body.py:0
+msgid "Bank"
+msgstr "Banco"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury_setup__acc_number
+msgid "Bank Account (IBAN)"
+msgstr "Cuenta bancaria (IBAN)"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
+msgid "Bank and cash"
+msgstr "Banco y caja"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_charge__run_id
+msgid "Batch"
+msgstr "Emisión"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_charge__blocked
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_exemption__blocked
+msgid "Blocked"
+msgstr "Bloqueado"
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/res_partner.py:0
+msgid "Blocked contact"
+msgstr "Contacto bloqueado"
+
+#. module: fraternity_account
+#: model:ir.model,name:fraternity_account.model_fraternity_body
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_charity_entry__body_id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_charge__body_id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_exemption__body_id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_plan__body_id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_run__body_id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury__body_id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury_report__body_id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury_setup__body_id
+#: model_terms:ir.ui.view,arch_db:fraternity_account.dues_charge_view_search
+msgid "Body"
+msgstr "Cuerpo"
+
+#. module: fraternity_account
+#: model:ir.model.fields.selection,name:fraternity_account.selection__fraternity_treasury__issue_auto__no
+msgid "By hand"
+msgstr "A mano"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_setup_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.charity_entry_view_form
+msgid "Cancel Entry"
+msgstr "Cancelar apunte"
+
+#. module: fraternity_account
+#: model:ir.model.fields.selection,name:fraternity_account.selection__fraternity_charity_entry__state__cancelled
+#: model:ir.model.fields.selection,name:fraternity_account.selection__fraternity_dues_charge__state__cancelled
+#: model:ir.model.fields.selection,name:fraternity_account.selection__fraternity_dues_run__state__cancelled
+msgid "Cancelled"
+msgstr "Cancelado"
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_body.py:0
+msgid "Cash"
+msgstr "Caja"
+
+#. module: fraternity_account
+#: model:ir.model,name:fraternity_account.model_fraternity_dues_charge
+msgid "Charge of Dues"
+msgstr "Cargo de cuota"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_plan__date_start
+msgid "Charged From"
+msgstr "Se cobra desde"
+
+#. module: fraternity_account
+#: model:ir.actions.act_window,name:fraternity_account.dues_charge_action
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_run__charge_ids
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_membership__dues_charge_ids
+#: model:ir.ui.menu,name:fraternity_account.menu_dues_charge
+msgid "Charges"
+msgstr "Cargos"
+
+#. module: fraternity_account
+#: model:ir.actions.act_window,name:fraternity_account.charity_entry_action
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury__charity_balance
+#: model:ir.ui.menu,name:fraternity_account.menu_charity
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_view_form
+msgid "Charity Fund"
+msgstr "Fondo de beneficencia"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury__charity_account_id
+msgid "Charity Fund Account"
+msgstr "Cuenta del fondo de beneficencia"
+
+#. module: fraternity_account
+#: model:ir.model,name:fraternity_account.model_fraternity_charity_entry
+msgid "Charity Fund Entry"
+msgstr "Apunte del fondo de beneficencia"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury__charity_journal_id
+msgid "Charity Fund Journal"
+msgstr "Diario del fondo de beneficencia"
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_body.py:0
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
+msgid "Charity fund"
+msgstr "Fondo de beneficencia"
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_charity.py:0
+msgid "Charity fund: %s"
+msgstr "Fondo de beneficencia: %s"
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_charity.py:0
+msgid "Charity fund: collected"
+msgstr "Fondo de beneficencia: recaudado"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury_setup__chart_template
+msgid "Chart of Accounts"
+msgstr "Plan contable"
+
+#. module: fraternity_account
+#: model:ir.model.fields.selection,name:fraternity_account.selection__fraternity_charity_entry__kind__in
+#: model_terms:ir.ui.view,arch_db:fraternity_account.charity_entry_view_search
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
+msgid "Collected"
+msgstr "Recaudado"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_charity_entry__company_id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_charge__company_id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_exemption__company_id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_plan__company_id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_run__company_id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury__company_id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury_setup__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_charity_entry__concept
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_charge__plan_id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_exemption__plan_id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_plan__name
+#: model_terms:ir.ui.view,arch_db:fraternity_account.dues_charge_view_search
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
+msgid "Concept"
+msgstr "Concepto"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_run__plan_ids
+msgid "Concepts"
+msgstr "Conceptos"
+
+#. module: fraternity_account
+#: model:ir.actions.act_window,name:fraternity_account.dues_plan_action
+#: model:ir.ui.menu,name:fraternity_account.menu_dues_plan
+msgid "Concepts of Dues"
+msgstr "Conceptos de cuota"
+
+#. module: fraternity_account
+#: model:ir.model,name:fraternity_account.model_res_partner
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury_report__content
+msgid "Content"
+msgstr "Contenido"
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_treasury__opening_account_id
+msgid "Counterpart of the debt that the members bring from before."
+msgstr "Contrapartida de la deuda que los miembros traen de antes."
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_charity_entry__create_uid
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_charge__create_uid
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_exemption__create_uid
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_plan__create_uid
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_run__create_uid
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury__create_uid
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury_report__create_uid
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury_setup__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_charity_entry__create_date
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_charge__create_date
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_exemption__create_date
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_plan__create_date
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_run__create_date
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury__create_date
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury_report__create_date
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury_setup__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_charge__credit_move_id
+msgid "Credit Note"
+msgstr "Factura rectificativa"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_charity_entry__currency_id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_charge__currency_id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_plan__currency_id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_run__currency_id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_membership__currency_id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_charity_entry__date
+#: model_terms:ir.ui.view,arch_db:fraternity_account.charity_entry_view_search
+msgid "Date"
+msgstr "Fecha"
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_dues_exemption__decision
+msgid "Date or reference of the agreement. Do not write private reasons."
+msgstr "Fecha o referencia del acuerdo. No escriba motivos privados."
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_charity_entry__date
+msgid "Day of the meeting, if it was collected in one."
+msgstr "Día de la reunión, si se recaudó en una."
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_membership__dues_removal_on
+msgid "Day on which the removal was proposed."
+msgstr "Día en que se propuso la baja."
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury__reminder_days
+msgid "Days Between Reminders"
+msgstr "Días entre recordatorios"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury__due_days
+msgid "Days to Pay"
+msgstr "Días para pagar"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_exemption__decision
+msgid "Decided On"
+msgstr "Acuerdo"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_plan__for_direct
+msgid "Direct Members"
+msgstr "Miembros directos"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_account_move__display_name
+#: model:ir.model.fields,field_description:fraternity_account.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_body__display_name
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_charity_entry__display_name
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_charge__display_name
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_exemption__display_name
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_plan__display_name
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_run__display_name
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_member__display_name
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_membership__display_name
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_movement__display_name
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_transfer__display_name
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury__display_name
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury_report__display_name
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury_setup__display_name
+#: model:ir.model.fields,field_description:fraternity_account.field_res_partner__display_name
+#: model:ir.model.fields,field_description:fraternity_account.field_res_users__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: fraternity_account
+#: model:mail.template,subject:fraternity_account.mail_template_document
+msgid "Document {{ object.name or '' }}"
+msgstr "Documento {{ object.name or '' }}"
+
+#. module: fraternity_account
+#: model:ir.model.fields.selection,name:fraternity_account.selection__fraternity_charity_entry__state__draft
+#: model:ir.model.fields.selection,name:fraternity_account.selection__fraternity_dues_run__state__draft
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_run__date_due
+msgid "Due On"
+msgstr "Vence el"
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_body.py:0
+#: model:ir.model,name:fraternity_account.model_fraternity_dues_plan
+#: model:ir.model.fields,field_description:fraternity_account.field_account_bank_statement_line__fraternity_charge_ids
+#: model:ir.model.fields,field_description:fraternity_account.field_account_move__fraternity_charge_ids
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_membership__dues_status
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury__plan_ids
+#: model_terms:ir.ui.view,arch_db:fraternity_account.dues_plan_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity_account.membership_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_view_form
+msgid "Dues"
+msgstr "Cuotas"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury__dues_journal_id
+msgid "Dues Journal"
+msgstr "Diario de cuotas"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_membership__dues_opening_date
+msgid "Dues Opening Date"
+msgstr "Fecha del saldo de apertura"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_membership__dues_opening_move_id
+msgid "Dues Opening Move"
+msgstr "Asiento del saldo de apertura"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury__product_id
+msgid "Dues Product"
+msgstr "Producto de las cuotas"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_membership__dues_removal_on
+msgid "Dues Removal On"
+msgstr "Baja propuesta el"
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_dues_run.py:0
+msgid "Dues already issued are not deleted: undo them."
+msgstr "Las cuotas emitidas no se borran: deshaga la emisión."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_dues_run.py:0
+msgid "Dues already issued are not edited."
+msgstr "Las cuotas emitidas no se editan."
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
+msgid "Dues of the period"
+msgstr "Cuotas del periodo"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.portal_overdue_by_body
+msgid "Each body has its own bank account, so its invoices are paid separately."
+msgstr "Cada cuerpo tiene su propia cuenta bancaria, así que sus facturas se pagan por separado."
+
+#. module: fraternity_account
+#: model_terms:ir.actions.act_window,help:fraternity_account.dues_charge_action
+msgid "Each charge is one month of one concept. They come from “Issue Dues”."
+msgstr "Cada cargo es un mes de un concepto. Salen de «Emitir cuotas»."
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_dues_run__plan_ids
+msgid "Empty: every concept of the body."
+msgstr "Vacío: todos los conceptos del cuerpo."
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_dues_exemption__plan_id
+msgid "Empty: every concept."
+msgstr "Vacío: todos los conceptos."
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_treasury_setup__chart_template
+msgid "Empty: that of non-profit entities if the country has one."
+msgstr "Vacío: el de entidades sin fines lucrativos, si el país lo tiene."
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_dues_plan__account_id
+msgid "Empty: that of the product or of the journal."
+msgstr "Vacía: la del producto o la del diario."
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_dues_exemption__date_end
+msgid "Empty: without an end."
+msgstr "Vacío: sin final."
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
+msgid "End"
+msgstr "Final"
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/res_partner.py:0
+msgid "Erased"
+msgstr "Borrado"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.dues_exemption_view_list
+#: model_terms:ir.ui.view,arch_db:fraternity_account.dues_run_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity_account.membership_view_form
+msgid "Every concept"
+msgstr "Todos los conceptos"
+
+#. module: fraternity_account
+#: model:ir.model.fields.selection,name:fraternity_account.selection__fraternity_treasury__issue_auto__monthly
+msgid "Every month"
+msgstr "Cada mes"
+
+#. module: fraternity_account
+#: model:ir.model.fields.selection,name:fraternity_account.selection__fraternity_treasury__issue_auto__quarterly
+msgid "Every quarter"
+msgstr "Cada trimestre"
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_treasury__issue_auto
+msgid "Every quarter or every year: one invoice with all its months."
+msgstr "Cada trimestre o cada año: una factura con todos sus meses."
+
+#. module: fraternity_account
+#: model:ir.model.fields.selection,name:fraternity_account.selection__fraternity_treasury__issue_auto__yearly
+msgid "Every year"
+msgstr "Cada año"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_plan__exempt_years
+msgid "Exempt After (years as a member)"
+msgstr "Exento tras (años de miembro)"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_plan__exempt_age
+msgid "Exempt From (age)"
+msgstr "Exento desde (edad)"
+
+#. module: fraternity_account
+#: model:ir.model,name:fraternity_account.model_fraternity_dues_exemption
+msgid "Exemption from Dues"
+msgstr "Exención de cuota"
+
+#. module: fraternity_account
+#: model:ir.actions.act_window,name:fraternity_account.dues_exemption_action
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_membership__dues_exemption_ids
+#: model:ir.ui.menu,name:fraternity_account.menu_dues_exemption
+msgid "Exemptions"
+msgstr "Exenciones"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_run__date_from
+msgid "First Month"
+msgstr "Primer mes"
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_dues_charge__month
+msgid "First day of the month."
+msgstr "Primer día del mes."
+
+#. module: fraternity_account
+#: model:mail.template,name:fraternity_account.mail_template_document
+msgid "Fraternity: document without the name of the body"
+msgstr "Fraternidad: documento sin el nombre del cuerpo"
+
+#. module: fraternity_account
+#: model:ir.actions.server,name:fraternity_account.cron_issue_dues_ir_actions_server
+msgid "Fraternity: issue the dues of each body"
+msgstr "Fraternidad: emitir las cuotas de cada cuerpo"
+
+#. module: fraternity_account
+#: model:mail.template,name:fraternity_account.mail_template_receipt
+msgid "Fraternity: payment received, without the name of the body"
+msgstr "Fraternidad: pago recibido, sin el nombre del cuerpo"
+
+#. module: fraternity_account
+#: model:ir.actions.server,name:fraternity_account.cron_follow_up_ir_actions_server
+msgid "Fraternity: reminders of dues and proposals of removal"
+msgstr "Fraternidad: recordatorios de cuotas y propuestas de baja"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_exemption__date_start
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury_report__date_from
+msgid "From"
+msgstr "Desde"
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_treasury__due_days
+msgid "From the date of the invoice, when it has no payment terms."
+msgstr "Desde la fecha de la factura, si no tiene plazos de pago."
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.membership_view_form
+msgid "Give Back Months Not Owed"
+msgstr "Devolver los meses que no debe"
+
+#. module: fraternity_account
+#: model:ir.model.fields.selection,name:fraternity_account.selection__fraternity_charity_entry__kind__out
+#: model_terms:ir.ui.view,arch_db:fraternity_account.charity_entry_view_search
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
+msgid "Given"
+msgstr "Entregado"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
+msgid "Given Back"
+msgstr "Devuelto"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
+msgid "Given back with credit notes"
+msgstr "Devuelto con facturas rectificativas"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_charge__payee
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_plan__payee
+#: model_terms:ir.ui.view,arch_db:fraternity_account.dues_charge_view_search
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
+msgid "Goes To"
+msgstr "Va a"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury_setup__has_chart
+msgid "Has Chart"
+msgstr "Tiene plan contable"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_plan__for_honorary
+msgid "Honorary Members"
+msgstr "Miembros honorarios"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_account_move__id
+#: model:ir.model.fields,field_description:fraternity_account.field_account_move_line__id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_body__id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_charity_entry__id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_charge__id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_exemption__id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_plan__id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_run__id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_member__id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_membership__id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_movement__id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_transfer__id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury__id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury_report__id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury_setup__id
+#: model:ir.model.fields,field_description:fraternity_account.field_res_partner__id
+#: model:ir.model.fields,field_description:fraternity_account.field_res_users__id
+msgid "ID"
+msgstr "ID"
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_dues_run__payment_term_id
+msgid "If set, it decides the due dates."
+msgstr "Si se indica, decide los vencimientos."
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
+msgid "In"
+msgstr "Entradas"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.membership_view_search
+msgid "In Debt"
+msgstr "Con deuda"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.dues_exemption_view_search
+msgid "In Force"
+msgstr "En vigor"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_membership__in_good_standing
+msgid "In Good Standing"
+msgstr "A plomo"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_run__payment_term_id
+msgid "In Instalments"
+msgstr "A plazos"
+
+#. module: fraternity_account
+#: model:ir.model.fields.selection,name:fraternity_account.selection__fraternity_membership__dues_status__debt
+msgid "In debt"
+msgstr "Con deuda"
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_dues_plan__exempt_years
+msgid "In this body. 0: never."
+msgstr "En este cuerpo. 0: nunca."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_body.py:0
+msgid "Install first the accounting module of the chart “%s”."
+msgstr "Instale antes el módulo contable del plan «%s»."
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_charge__move_id
+#: model_terms:ir.ui.view,arch_db:fraternity_account.dues_charge_view_list
+msgid "Invoice"
+msgstr "Factura"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_run__invoice_date
+msgid "Invoice Date"
+msgstr "Fecha de la factura"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_charge__invoice_line_id
+msgid "Invoice Line"
+msgstr "Línea de factura"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
+msgid "Invoiced in the period"
+msgstr "Facturado en el periodo"
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_body.py:0
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_run__invoice_count
+msgid "Invoices"
+msgstr "Facturas"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.dues_run_view_form
+msgid "Issue"
+msgstr "Emitir"
+
+#. module: fraternity_account
+#: model:ir.actions.act_window,name:fraternity_account.dues_run_action
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury__issue_auto
+#: model:ir.ui.menu,name:fraternity_account.menu_dues_run
+msgid "Issue Dues"
+msgstr "Emitir cuotas"
+
+#. module: fraternity_account
+#: model:ir.model,name:fraternity_account.model_fraternity_dues_run
+msgid "Issue of Dues"
+msgstr "Emisión de cuotas"
+
+#. module: fraternity_account
+#: model_terms:ir.actions.act_window,help:fraternity_account.dues_run_action
+msgid "Issue the dues of a month or of a whole year"
+msgstr "Emita las cuotas de un mes o de todo un año"
+
+#. module: fraternity_account
+#: model:ir.model.fields.selection,name:fraternity_account.selection__fraternity_dues_charge__state__issued
+#: model:ir.model.fields.selection,name:fraternity_account.selection__fraternity_dues_run__state__done
+#: model_terms:ir.ui.view,arch_db:fraternity_account.dues_charge_view_search
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
+msgid "Issued"
+msgstr "Emitido"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.portal_my_invoices
+msgid "Issuer"
+msgstr "Emisor"
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_dues_plan__name
+msgid "It appears in the invoice. Do not write the name of the body or of the order."
+msgstr "Aparece en la factura. No escriba el nombre del cuerpo ni el de la orden."
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_treasury_setup__acc_number
+msgid "It appears in the invoices. It is also needed to import OFX files."
+msgstr "Aparece en las facturas. También hace falta para importar ficheros OFX."
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_setup_view_form
+msgid ""
+"It creates the bank, cash and charity journals and the first concept of dues. It takes some "
+"seconds."
+msgstr ""
+"Crea los diarios de banco, caja y beneficencia, y el primer concepto de cuota. Tarda unos "
+"segundos."
+
+#. module: fraternity_account
+#: model:ir.model,name:fraternity_account.model_account_move
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_charity_entry__move_id
+msgid "Journal Entry"
+msgstr "Asiento contable"
+
+#. module: fraternity_account
+#: model:ir.model,name:fraternity_account.model_account_move_line
+msgid "Journal Item"
+msgstr "Apunte contable"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_charity_entry__kind
+msgid "Kind"
+msgstr "Tipo"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_run__date_to
+msgid "Last Month"
+msgstr "Último mes"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_membership__dues_reminded_on
+msgid "Last Reminder"
+msgstr "Último recordatorio"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_charity_entry__write_uid
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_charge__write_uid
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_exemption__write_uid
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_plan__write_uid
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_run__write_uid
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury__write_uid
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury_report__write_uid
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury_setup__write_uid
+msgid "Last Updated by"
+msgstr "Última modificación por"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_charity_entry__write_date
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_charge__write_date
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_exemption__write_date
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_plan__write_date
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_run__write_date
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury__write_date
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury_report__write_date
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury_setup__write_date
+msgid "Last Updated on"
+msgstr "Última modificación el"
+
+#. module: fraternity_account
+#: model:ir.model,name:fraternity_account.model_fraternity_member
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_charge__membership_id
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_exemption__membership_id
+#: model_terms:ir.ui.view,arch_db:fraternity_account.dues_charge_view_search
+msgid "Member"
+msgstr "Miembro"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_run__member_count
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
+msgid "Members"
+msgstr "Miembros"
+
+#. module: fraternity_account
+#: model:ir.model,name:fraternity_account.model_fraternity_membership
+#: model:ir.model.fields,field_description:fraternity_account.field_account_bank_statement_line__fraternity_membership_id
+#: model:ir.model.fields,field_description:fraternity_account.field_account_move__fraternity_membership_id
+msgid "Membership"
+msgstr "Afiliación"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_charge__month
+#: model_terms:ir.ui.view,arch_db:fraternity_account.dues_charge_view_search
+msgid "Month"
+msgstr "Mes"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.dues_run_view_list
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
+msgid "Months"
+msgstr "Meses"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_account_move_line__fraternity_charge_ids
+msgid "Months of Dues"
+msgstr "Meses de cuota"
+
+#. module: fraternity_account
+#: model:ir.model,name:fraternity_account.model_fraternity_movement
+msgid "Movement"
+msgstr "Movimiento"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
+msgid "No dues were issued in these dates."
+msgstr "No se emitieron cuotas en estas fechas."
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_dues_plan__date_start
+msgid "No month before this one is charged."
+msgstr "No se cobra ningún mes anterior."
+
+#. module: fraternity_account
+#: model_terms:ir.actions.act_window,help:fraternity_account.membership_debt_action
+msgid "Nobody is in debt"
+msgstr "Nadie tiene deuda"
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_membership__dues_review
+msgid "Not matched with any invoice yet."
+msgstr "Aún sin casar con ninguna factura."
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_membership__in_good_standing
+msgid "Nothing is overdue in this body. It is computed, not a state."
+msgstr "No tiene nada vencido en este cuerpo. Se calcula; no es un estado."
+
+#. module: fraternity_account
+#: model_terms:ir.actions.act_window,help:fraternity_account.dues_plan_action
+msgid "One concept for its own dues, and one for each capitation collected for another body."
+msgstr "Un concepto para la cuota propia y otro por cada capitación que se cobra para otro cuerpo."
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.dues_run_view_form
+msgid "One invoice per member will be posted. Go on?"
+msgstr "Se contabilizará una factura por miembro. ¿Seguir?"
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_charity.py:0
+msgid "Only a recorded entry can be cancelled."
+msgstr "Solo se puede cancelar un apunte registrado."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_dues_run.py:0
+msgid "Only issued dues can be undone."
+msgstr "Solo se pueden deshacer cuotas ya emitidas."
+
+#. module: fraternity_account
+#: model_terms:ir.actions.act_window,help:fraternity_account.charity_entry_action
+msgid "Only the date and the amount, without names."
+msgstr "Solo la fecha y el importe, sin nombres."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_membership.py:0
+msgid "Only the treasurer of the body can do this."
+msgstr "Esto solo puede hacerlo el tesorero del cuerpo."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/wizards/treasury_setup.py:0
+msgid "Only whoever configures the system can set up a treasury."
+msgstr "Solo quien configura el sistema puede preparar una tesorería."
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_view_form
+msgid "Opening Balances"
+msgstr "Saldos de apertura"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury__opening_account_id
+msgid "Opening Balances Account"
+msgstr "Cuenta de los saldos de apertura"
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_membership.py:0
+msgid "Opening balance"
+msgstr "Saldo de apertura"
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_treasury.py:0
+msgid "Opening balances of the members"
+msgstr "Saldos de apertura de los miembros"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
+msgid "Out"
+msgstr "Salidas"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_membership__dues_overdue
+msgid "Overdue"
+msgstr "Vencido"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.portal_overdue_by_body
+msgid "Overdue invoices"
+msgstr "Facturas vencidas"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.portal_overdue_by_body
+msgid "Pay Now"
+msgstr "Pagar ahora"
+
+#. module: fraternity_account
+#: model:mail.template,subject:fraternity_account.mail_template_receipt
+msgid "Payment received {{ object.name or '' }}"
+msgstr "Pago recibido {{ object.name or '' }}"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.membership_view_search
+msgid "Payment to Review"
+msgstr "Pago por revisar"
+
+#. module: fraternity_account
+#: model:ir.model.fields.selection,name:fraternity_account.selection__fraternity_membership__dues_status__review
+msgid "Payment to review"
+msgstr "Pago por revisar"
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_membership__dues_status
+msgid ""
+"Payment to review: there is money of the member not matched yet with an invoice, and it covers the"
+" debt."
+msgstr ""
+"Pago por revisar: hay dinero del miembro sin casar todavía con una factura, y cubre la deuda."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/wizards/treasury_report.py:0
+msgid "Payments not yet in the bank statement"
+msgstr "Pagos que aún no están en el extracto"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
+msgid "Payments received"
+msgstr "Cobrado"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_membership__dues_review
+msgid "Payments to Review"
+msgstr "Pagos por revisar"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_charge__amount_residual
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_membership__dues_balance
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
+msgid "Pending at the end"
+msgstr "Pendiente al final"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
+msgid "Pending at the start"
+msgstr "Pendiente al inicio"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_plan__period
+msgid "Period"
+msgstr "Periodo"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_plan__for_principal
+msgid "Principal Members"
+msgstr "Miembros principales"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_view_form
+msgid "Print"
+msgstr "Imprimir"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_plan__product_id
+msgid "Product"
+msgstr "Producto"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.dues_run_view_form
+msgid "Propose"
+msgstr "Proponer"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.dues_run_view_form
+msgid "Propose Again"
+msgstr "Proponer de nuevo"
+
+#. module: fraternity_account
+#: model:ir.model.fields.selection,name:fraternity_account.selection__fraternity_dues_charge__state__draft
+msgid "Proposed"
+msgstr "Propuesto"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.charity_entry_view_form
+msgid "Record"
+msgstr "Registrar"
+
+#. module: fraternity_account
+#: model:ir.model.fields.selection,name:fraternity_account.selection__fraternity_charity_entry__state__posted
+msgid "Recorded"
+msgstr "Registrado"
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_membership.py:0
+msgid ""
+"Reminders sent: %(sent)s. Without one: %(skipped)s (nothing pending, no email, or already "
+"reminded)."
+msgstr ""
+"Recordatorios enviados: %(sent)s. Sin enviar: %(skipped)s (nada pendiente, sin correo o ya "
+"avisado)."
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_plan__for_secondary
+msgid "Secondary Members"
+msgstr "Miembros secundarios"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.membership_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity_account.membership_view_list
+msgid "Send Reminder"
+msgstr "Enviar recordatorio"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury__reminder_auto
+msgid "Send Reminders Automatically"
+msgstr "Enviar recordatorios automáticamente"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_plan__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_setup_view_form
+msgid "Set Up"
+msgstr "Preparar"
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_body.py:0
+#: model:ir.model,name:fraternity_account.model_fraternity_treasury_setup
+#: model_terms:ir.ui.view,arch_db:fraternity_account.body_view_form
+msgid "Set Up Treasury"
+msgstr "Preparar tesorería"
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_charity.py:0
+#: code:addons/fraternity_account/models/fraternity_dues_plan.py:0
+#: code:addons/fraternity_account/models/fraternity_dues_run.py:0
+#: code:addons/fraternity_account/models/fraternity_membership.py:0
+msgid "Set up first the treasury of the body."
+msgstr "Prepare antes la tesorería del cuerpo."
+
+#. module: fraternity_account
+#: model:ir.actions.act_window,name:fraternity_account.treasury_action
+#: model:ir.ui.menu,name:fraternity_account.menu_treasury_settings
+msgid "Settings of the Treasury"
+msgstr "Ajustes de la tesorería"
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_dues_run__date_to
+msgid "Several months give one invoice with all of them."
+msgstr "Varios meses dan una sola factura con todos."
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.dues_reminder
+msgid "Sign in to see the detail:"
+msgstr "Entre para ver el detalle:"
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_membership.py:0
+msgid "Some months were charged and are not owed: review the dues."
+msgstr "Hay meses cobrados que no se deben: revise las cuotas."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_dues_run.py:0
+msgid "Some of these invoices already have a payment or a credit note: correct them one by one."
+msgstr "Algunas de estas facturas ya tienen un pago o una rectificativa: corríjalas una a una."
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
+msgid "Start"
+msgstr "Inicio"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_charity_entry__state
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_charge__state
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_run__state
+msgid "State"
+msgstr "Estado"
+
+#. module: fraternity_account
+#: model:ir.model.constraint,message:fraternity_account.constraint_fraternity_dues_plan_amount_check
+msgid "The amount cannot be negative."
+msgstr "El importe no puede ser negativo."
+
+#. module: fraternity_account
+#: model:ir.model.constraint,message:fraternity_account.constraint_fraternity_charity_entry_amount_check
+msgid "The amount must be positive."
+msgstr "El importe debe ser positivo."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/account_move.py:0
+msgid "The amount of issued dues is not edited: cancel the invoice and issue them again."
+msgstr "El importe de una cuota emitida no se edita: cancele la factura y emítala de nuevo."
+
+#. module: fraternity_account
+#: model:ir.model.constraint,message:fraternity_account.constraint_fraternity_dues_plan_name_uniq
+msgid "The body already has dues with this name."
+msgstr "El cuerpo ya tiene una cuota con ese nombre."
+
+#. module: fraternity_account
+#: model:ir.model.constraint,message:fraternity_account.constraint_fraternity_treasury_body_uniq
+msgid "The body already has its treasury."
+msgstr "El cuerpo ya tiene su tesorería."
+
+#. module: fraternity_account
+#: model:ir.model.fields.selection,name:fraternity_account.selection__fraternity_dues_plan__payee__body
+msgid "The body itself"
+msgstr "El propio cuerpo"
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_movement.py:0
+msgid "The body of origin has a pending step: ask its secretary."
+msgstr "El cuerpo de origen tiene un trámite pendiente: pregunte a su secretario."
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_dues_charge__payee
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_dues_plan__payee
+msgid ""
+"The capitation is collected here on behalf of another body: use an account that shows it is owed."
+msgstr ""
+"La capitación se cobra aquí por cuenta de otro cuerpo: use una cuenta que refleje que se le debe."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_charity.py:0
+msgid "The charity fund does not have that much."
+msgstr "El fondo de beneficencia no tiene tanto."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_body.py:0
+msgid "The company already has entries: its chart of accounts cannot change."
+msgstr "La compañía ya tiene asientos: no se puede cambiar su plan contable."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_dues_exemption.py:0
+msgid "The concept belongs to another body."
+msgstr "El concepto es de otro cuerpo."
+
+#. module: fraternity_account
+#: model:ir.model.constraint,message:fraternity_account.constraint_fraternity_treasury_numbers_check
+msgid "The days and months must be positive."
+msgstr "Los días y los meses deben ser positivos."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_dues_run.py:0
+msgid "The dues are issued with their button."
+msgstr "Las cuotas se emiten con su botón."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_treasury.py:0
+msgid "The dues could not be issued automatically"
+msgstr "No se pudieron emitir las cuotas automáticamente"
+
+#. module: fraternity_account
+#: model:ir.model.constraint,message:fraternity_account.constraint_fraternity_dues_exemption_dates_check
+#: model:ir.model.constraint,message:fraternity_account.constraint_fraternity_treasury_report_dates_check
+msgid "The end is before the start."
+msgstr "El final es anterior al inicio."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_charity.py:0
+msgid "The entry is already recorded."
+msgstr "El apunte ya está registrado."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_charity.py:0
+msgid "The entry is recorded with its button."
+msgstr "El apunte se registra con su botón."
+
+#. module: fraternity_account
+#: model:ir.model.fields.selection,name:fraternity_account.selection__fraternity_dues_plan__payee__intermediate
+msgid "The intermediate body"
+msgstr "El cuerpo intermedio"
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_account_bank_statement_line__fraternity_membership_id
+#: model:ir.model.fields,help:fraternity_account.field_account_move__fraternity_membership_id
+msgid "The invoice counts in the balance of this membership."
+msgstr "La factura cuenta en el saldo de esta afiliación."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/controllers/portal.py:0
+msgid "The invoices of each body are paid separately."
+msgstr "Las facturas de cada cuerpo se pagan por separado."
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.dues_run_view_form
+msgid "The invoices of this issue will be cancelled. Go on?"
+msgstr "Se cancelarán las facturas de esta emisión. ¿Seguir?"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.charity_entry_view_form
+msgid "The journal entry will be cancelled. Go on?"
+msgstr "Se cancelará el asiento contable. ¿Seguir?"
+
+#. module: fraternity_account
+#: model:ir.model.constraint,message:fraternity_account.constraint_fraternity_dues_run_dates_check
+msgid "The last month is before the first one."
+msgstr "El último mes es anterior al primero."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_membership.py:0
+msgid "The member already has another opening balance: cancel its invoice before loading a new one."
+msgstr "El miembro ya tiene otro saldo de apertura: cancele su factura antes de cargar uno nuevo."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_movement.py:0
+#: code:addons/fraternity_account/models/fraternity_transfer.py:0
+msgid "The member owes dues to the body: they must be settled first."
+msgstr "El miembro debe cuotas al cuerpo: hay que saldarlas antes."
+
+#. module: fraternity_account
+#: model:ir.model.constraint,message:fraternity_account.constraint_fraternity_dues_charge_membership_plan_month_uniq
+msgid "The month is already charged to this member for the same concept."
+msgstr "Ese mes ya está cobrado a este miembro por el mismo concepto."
+
+#. module: fraternity_account
+#: model_terms:ir.actions.act_window,help:fraternity_account.dues_run_action
+msgid "The months already charged are never charged again."
+msgstr "Los meses ya cobrados nunca se vuelven a cobrar."
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_membership__dues_opening_date
+msgid "The months up to this day are in the opening balance."
+msgstr "Los meses hasta ese día están en el saldo de apertura."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/account_move.py:0
+msgid "The payment reference reaches the bank: take out the name of the body or of the order."
+msgstr "La referencia de pago llega al banco: quite el nombre del cuerpo o de la orden."
+
+#. module: fraternity_account
+#: model:ir.model.fields.selection,name:fraternity_account.selection__fraternity_dues_plan__payee__superior
+msgid "The superior body"
+msgstr "El cuerpo superior"
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_treasury.py:0
+#: code:addons/fraternity_account/wizards/treasury_report.py:0
+msgid "The treasury belongs to another body."
+msgstr "La tesorería es de otro cuerpo."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_membership.py:0
+msgid "The treasury fills in this data."
+msgstr "Estos datos los rellena la tesorería."
+
+#. module: fraternity_account
+#: model_terms:ir.actions.act_window,help:fraternity_account.treasury_action
+msgid "The treasury is not set up yet"
+msgstr "La tesorería aún no está preparada"
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_treasury.py:0
+msgid "The treasury needs a review"
+msgstr "La tesorería necesita una revisión"
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_treasury.py:0
+msgid "The unpaid dues could not be reviewed"
+msgstr "No se pudieron revisar las cuotas impagadas"
+
+#. module: fraternity_account
+#: model:ir.model.constraint,message:fraternity_account.constraint_fraternity_dues_plan_exempt_check
+msgid "The years cannot be negative."
+msgstr "Los años no pueden ser negativos."
+
+#. module: fraternity_account
+#: model_terms:ir.actions.act_window,help:fraternity_account.dues_charge_action
+msgid "There are no charges yet"
+msgstr "Aún no hay cargos"
+
+#. module: fraternity_account
+#: model_terms:ir.actions.act_window,help:fraternity_account.dues_exemption_action
+msgid "There are no exemptions"
+msgstr "No hay exenciones"
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/controllers/portal.py:0
+msgid "There are no overdue invoices."
+msgstr "No hay facturas vencidas."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_membership.py:0
+msgid "There is no month to give back."
+msgstr "No hay ningún mes que devolver."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_dues_run.py:0
+msgid "There is nothing to issue: those months are already charged, or nobody has to pay them."
+msgstr "No hay nada que emitir: esos meses ya están cobrados o nadie tiene que pagarlos."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_dues_run.py:0
+msgid "These dues are already issued."
+msgstr "Estas cuotas ya están emitidas."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/wizards/treasury_report.py:0
+msgid "This report is for the treasurer and for who presides."
+msgstr "Este informe es para el tesorero y para quien preside."
+
+#. module: fraternity_account
+#: model_terms:ir.actions.act_window,help:fraternity_account.dues_exemption_action
+msgid ""
+"Those by kind of member, by age or by years go in the concept. Here, those granted to one member."
+msgstr ""
+"Las que van por tipo de miembro, por edad o por años se ponen en el concepto. Aquí, las concedidas"
+" a un miembro."
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury_report__date_to
+msgid "To"
+msgstr "Hasta"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
+msgid "Today: members in debt,"
+msgstr "Hoy: miembros con deuda,"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_run__amount_total
+#: model_terms:ir.ui.view,arch_db:fraternity_account.dues_charge_view_list
+#: model_terms:ir.ui.view,arch_db:fraternity_account.dues_run_view_form
+msgid "Total"
+msgstr "Total"
+
+#. module: fraternity_account
+#: model:ir.model,name:fraternity_account.model_fraternity_transfer
+msgid "Transfer"
+msgstr "Traslado"
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/wizards/treasury_report.py:0
+#: model:ir.actions.act_window,name:fraternity_account.treasury_report_action
+#: model:ir.actions.report,name:fraternity_account.action_report_treasury
+#: model:ir.model,name:fraternity_account.model_fraternity_treasury_report
+#: model:ir.ui.menu,name:fraternity_account.menu_treasury_report
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
+msgid "Treasurer's Report"
+msgstr "Informe del tesorero"
+
+#. module: fraternity_account
+#: model:ir.model,name:fraternity_account.model_fraternity_treasury
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_body__treasury_ids
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_plan__treasury_id
+#: model:ir.ui.menu,name:fraternity_account.menu_treasury
+msgid "Treasury"
+msgstr "Tesorería"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.dues_run_view_form
+msgid "Undo"
+msgstr "Deshacer"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.dues_charge_view_search
+msgid "Unpaid"
+msgstr "Impagado"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_view_form
+msgid "Unpaid Dues"
+msgstr "Cuotas impagadas"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_membership__dues_unpaid_months
+msgid "Unpaid Months"
+msgstr "Meses impagados"
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury__removal_months
+msgid "Unpaid Months Before a Removal"
+msgstr "Meses impagados para proponer la baja"
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_membership.py:0
+msgid "Unpaid dues: consider the removal of the member."
+msgstr "Cuotas impagadas: valore la baja del miembro."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_membership.py:0
+msgid "Unpaid months: %s. Nothing changes until you record a movement."
+msgstr "Meses impagados: %s. Nada cambia hasta que registre un movimiento."
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_exemption__date_end
+msgid "Until"
+msgstr "Hasta"
+
+#. module: fraternity_account
+#: model:ir.model.fields.selection,name:fraternity_account.selection__fraternity_membership__dues_status__ok
+msgid "Up to date"
+msgstr "Al corriente"
+
+#. module: fraternity_account
+#: model:ir.model,name:fraternity_account.model_res_users
+msgid "User"
+msgstr "Usuario"
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_dues_plan__period
+msgid "What the amount covers. It is shared out among its months."
+msgstr "Lo que cubre el importe. Se reparte entre sus meses."
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.dues_plan_view_form
+msgid "Who Pays"
+msgstr "Quién paga"
+
+#. module: fraternity_account
+#: model_terms:ir.actions.act_window,help:fraternity_account.treasury_action
+msgid "Whoever configures the system does it from the form of the body."
+msgstr "La prepara quien configura el sistema, desde la ficha del cuerpo."
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_treasury__removal_months
+msgid ""
+"With this many, the secretary gets a task to consider the removal. Nobody is removed "
+"automatically. 0: never."
+msgstr ""
+"Al llegar a esta cifra, el secretario recibe la tarea de valorar la baja. Nadie causa baja "
+"automáticamente. 0: nunca."
+
+#. module: fraternity_account
+#: model:ir.model.fields,help:fraternity_account.field_fraternity_charity_entry__concept
+msgid "Without the name of who gave or who receives."
+msgstr "Sin el nombre de quien dio ni de quien recibe."
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.charity_entry_view_form
+msgid "Write no names here, neither of who gives nor of who receives."
+msgstr "No escriba nombres aquí, ni de quien da ni de quien recibe."
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.dues_plan_view_form
+msgid "Write the amount: a concept without one is not charged."
+msgstr "Escriba el importe: un concepto sin importe no se cobra."
+
+#. module: fraternity_account
+#: model_terms:ir.actions.act_window,help:fraternity_account.charity_entry_action
+msgid "Write what is collected in each meeting"
+msgstr "Apunte lo recaudado en cada reunión"
+
+#. module: fraternity_account
+#: model_terms:ir.actions.act_window,help:fraternity_account.dues_plan_action
+msgid "Write what the body charges"
+msgstr "Escriba lo que cobra el cuerpo"
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_charity.py:0
+msgid "Write what the money was given for."
+msgstr "Escriba para qué se entregó el dinero."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_membership.py:0
+msgid "You have a pending payment"
+msgstr "Tiene un pago pendiente"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.dues_reminder
+msgid "You have a pending payment. If you have already made it, please ignore this message."
+msgstr "Tiene un pago pendiente. Si ya lo ha hecho, no tenga en cuenta este mensaje."
+
+#. module: fraternity_account
+#: model:ir.model.fields.selection,name:fraternity_account.selection__fraternity_dues_plan__period__monthly
+msgid "per month"
+msgstr "al mes"
+
+#. module: fraternity_account
+#: model:ir.model.fields.selection,name:fraternity_account.selection__fraternity_dues_plan__period__quarterly
+msgid "per quarter"
+msgstr "al trimestre"
+
+#. module: fraternity_account
+#: model:ir.model.fields.selection,name:fraternity_account.selection__fraternity_dues_plan__period__yearly
+msgid "per year"
+msgstr "al año"
+
+#. module: fraternity_account
+#: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
+msgid "to"
+msgstr "al"

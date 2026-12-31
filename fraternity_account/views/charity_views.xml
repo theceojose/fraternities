@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="charity_entry_view_list" model="ir.ui.view">
+        <field name="name">fraternity.charity.entry.list</field>
+        <field name="model">fraternity.charity.entry</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancelled'"><field name="date"/><field name="kind"/><field name="concept"/><field name="amount"/><field name="currency_id" column_invisible="1"/><field name="body_id" optional="hide"/><field name="state" widget="badge" decoration-success="state == 'posted'" decoration-info="state == 'draft'"/></list>
+        </field>
+    </record>
+    <record id="charity_entry_view_form" model="ir.ui.view">
+        <field name="name">fraternity.charity.entry.form</field>
+        <field name="model">fraternity.charity.entry</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_post" type="object" string="Record" class="btn-primary" invisible="state != 'draft'" groups="fraternity.group_treasurer"/>
+                    <button name="action_cancel" type="object" string="Cancel Entry" invisible="state != 'posted'" confirm="The journal entry will be cancelled. Go on?" groups="fraternity.group_treasurer"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,posted"/>
+                </header>
+                <div class="alert alert-info" role="alert">Write no names here, neither of who gives nor of who receives.</div>
+                <sheet>
+                    <group>
+                        <group><field name="kind" widget="radio" readonly="state != 'draft'"/><field name="date" readonly="state != 'draft'"/><field name="amount" readonly="state != 'draft'"/></group>
+                        <group><field name="concept" required="kind == 'out'" readonly="state != 'draft'"/><field name="body_id" options="{'no_create': True, 'no_open': True}" readonly="state != 'draft'"/><field name="move_id" invisible="not move_id" groups="account.group_account_readonly"/><field name="currency_id" invisible="1"/></group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="charity_entry_view_search" model="ir.ui.view">
+        <field name="name">fraternity.charity.entry.search</field>
+        <field name="model">fraternity.charity.entry</field>
+        <field name="arch" type="xml">
+            <search><field name="concept"/><field name="body_id"/><filter name="in" string="Collected" domain="[('kind', '=', 'in')]"/><filter name="out" string="Given" domain="[('kind', '=', 'out')]"/><separator/><filter name="date" string="Date" date="date"/></search>
+        </field>
+    </record>
+    <record id="charity_entry_action" model="ir.actions.act_window">
+        <field name="name">Charity Fund</field><field name="res_model">fraternity.charity.entry</field><field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Write what is collected in each meeting</p><p>Only the date and the amount, without names.</p></field>
+    </record>
+</odoo>

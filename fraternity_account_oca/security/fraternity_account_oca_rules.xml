@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Rows without a company are the same for every body. -->
+    <record id="rule_account_tag_treasurer" model="ir.rule">
+        <field name="name">Account tags: the treasurer only reads them</field>
+        <field name="model_id" ref="account.model_account_account_tag"/>
+        <field name="groups" eval="[(4, ref('fraternity.group_treasurer'))]"/>
+        <field name="domain_force">[(0, '=', 1)]</field>
+        <field name="perm_read" eval="False"/>
+    </record>
+    <record id="rule_analytic_plan_treasurer" model="ir.rule">
+        <field name="name">Analytic plans: the treasurer only reads them</field>
+        <field name="model_id" ref="analytic.model_account_analytic_plan"/>
+        <field name="groups" eval="[(4, ref('fraternity.group_treasurer'))]"/>
+        <field name="domain_force">[(0, '=', 1)]</field>
+        <field name="perm_read" eval="False"/>
+    </record>
+</odoo>

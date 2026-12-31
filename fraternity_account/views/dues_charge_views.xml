@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dues_charge_view_list" model="ir.ui.view">
+        <field name="name">fraternity.dues.charge.list</field>
+        <field name="model">fraternity.dues.charge</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" decoration-muted="state == 'cancelled'" decoration-danger="state == 'issued' and amount_residual">
+                <field name="month"/><field name="membership_id"/><field name="plan_id"/><field name="payee" optional="hide"/><field name="amount" sum="Total"/><field name="amount_residual" sum="Total"/><field name="currency_id" column_invisible="1"/>
+                <field name="move_id" optional="show"/><field name="credit_move_id" optional="hide"/><field name="body_id" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'issued'" decoration-info="state == 'draft'"/>
+                <button name="action_open_invoice" type="object" string="Invoice" invisible="not move_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="dues_charge_view_search" model="ir.ui.view">
+        <field name="name">fraternity.dues.charge.search</field>
+        <field name="model">fraternity.dues.charge</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="membership_id"/><field name="plan_id"/><field name="body_id"/>
+                <filter name="issued" string="Issued" domain="[('state', '=', 'issued')]"/>
+                <filter name="unpaid" string="Unpaid" domain="[('state', '=', 'issued'), ('move_id.payment_state', 'in', ('not_paid', 'partial'))]"/>
+                <separator/><filter name="month" string="Month" date="month"/>
+                <group><filter name="group_member" string="Member" context="{'group_by': 'membership_id'}"/><filter name="group_plan" string="Concept" context="{'group_by': 'plan_id'}"/><filter name="group_payee" string="Goes To" context="{'group_by': 'payee'}"/><filter name="group_month" string="Month" context="{'group_by': 'month:month'}"/><filter name="group_body" string="Body" context="{'group_by': 'body_id'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="dues_charge_action" model="ir.actions.act_window">
+        <field name="name">Charges</field><field name="res_model">fraternity.dues.charge</field><field name="view_mode">list</field>
+        <field name="context">{'search_default_issued': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">There are no charges yet</p><p>Each charge is one month of one concept. They come from “Issue Dues”.</p></field>
+    </record>
+</odoo>

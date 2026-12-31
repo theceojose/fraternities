@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="body_view_form" model="ir.ui.view">
+        <field name="name">fraternity.body.form.account</field>
+        <field name="model">fraternity.body</field>
+        <field name="inherit_id" ref="fraternity.fraternity_body_view_form"/>
+        <field name="arch" type="xml">
+            <sheet position="before">
+                <header groups="fraternity.group_manager"><field name="treasury_ids" invisible="1"/><button name="action_setup_treasury" type="object" string="Set Up Treasury" invisible="not id or treasury_ids"/></header>
+            </sheet>
+        </field>
+    </record>
+</odoo>
