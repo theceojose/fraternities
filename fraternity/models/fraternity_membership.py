@@ -66,6 +66,7 @@ class FraternityMembership(models.Model):
     email = fields.Char(related="member_id.email")
     phone = fields.Char(related="member_id.phone")
     image_128 = fields.Image(related="member_id.image_128")
+    import_ref = fields.Char(string="Identifier in the List", copy=False, readonly=True, index=True)
     note = fields.Html(string="Notes of the Body", groups="fraternity.group_officer,fraternity.group_supervisor")
     properties = fields.Properties(definition="order_id.membership_properties_definition", copy=False)
 

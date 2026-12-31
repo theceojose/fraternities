@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="import_members_view_form" model="ir.ui.view">
+        <field name="name">fraternity.import.wizard.form</field>
+        <field name="model">fraternity.import.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <header><field name="state" widget="statusbar" statusbar_visible="draft,checked,done"/></header>
+                <div invisible="state != 'draft'">
+                    <p>1. Download the template and fill it in, one member in each row. The second sheet explains each column.</p>
+                    <p><button name="action_download_template" type="object" string="Download Template" class="btn-secondary" icon="fa-download"/></p>
+                    <p>2. Choose the filled file. First there is a rehearsal, which loads nothing.</p>
+                </div>
+                <div class="alert alert-danger" role="alert" invisible="state != 'checked' or not error_count">There are <field name="error_count" class="oe_inline"/> mistakes. Correct them in your file and choose it again: until then nothing can be loaded.</div>
+                <div class="alert alert-success" role="alert" invisible="state != 'checked' or error_count or not load_count">The list can be loaded: <field name="load_count" class="oe_inline"/> to load, and <field name="known_count" class="oe_inline"/> that are already in the body and will not change. Whoever belongs to another body will wait for the confirmation of the superior body.</div>
+                <div class="alert alert-info" role="alert" invisible="state != 'checked' or error_count or load_count">There is nothing to load: everybody in the list is already in the body.</div>
+                <div class="alert alert-success" role="alert" invisible="state != 'done'">Loaded: <field name="load_count" class="oe_inline"/>. Already in the body, unchanged: <field name="known_count" class="oe_inline"/>. Waiting for the superior body: <field name="request_count" class="oe_inline"/>.<br/>Delete the file from your computer when you no longer need it: it is full of personal data.</div>
+                <group invisible="state != 'draft'">
+                    <group><field name="body_id" options="{'no_create': True, 'no_open': True}"/><field name="file" filename="filename" options="{'accepted_file_extensions': '.xlsx,.csv'}"/><field name="filename" invisible="1"/></group>
+                    <group><field name="balance_date"/></group>
+                </group>
+                <field name="line_ids" nolabel="1" readonly="1" invisible="state == 'draft' or (not error_count and not warning_count and state == 'checked')">
+                    <list decoration-danger="level == 'error'" limit="200"><field name="row"/><field name="level" widget="badge" decoration-danger="level == 'error'" decoration-warning="level == 'warning'"/><field name="name"/><field name="message"/></list>
+                </field>
+                <footer>
+                    <button name="action_check" type="object" string="Rehearse" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_import" type="object" string="Load" class="btn-primary" invisible="state != 'checked' or error_count or not load_count" confirm="The members of the list will be recorded with their history. Continue?"/>
+                    <button name="action_back" type="object" string="Choose Another File" class="btn-secondary" invisible="state != 'checked'"/>
+                    <button name="action_open_members" type="object" string="See the Members" class="btn-primary" invisible="state != 'done'"/>
+                    <button special="cancel" string="Close" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="import_members_action" model="ir.actions.act_window">
+        <field name="name">Import a List</field><field name="res_model">fraternity.import.wizard</field><field name="view_mode">form</field><field name="target">new</field>
+    </record>
+
+    <record id="member_add_view_form" model="ir.ui.view">
+        <field name="name">fraternity.member.add.wizard.form</field>
+        <field name="model">fraternity.member.add.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <p>For somebody who was already a member before this register, or who arrives from another jurisdiction. Whoever asks to join for the first time is a candidate.</p>
+                <group>
+                    <group>
+                        <field name="order_id" invisible="1"/><field name="body_type_id" invisible="1"/><field name="available_reason_ids" invisible="1"/>
+                        <field name="body_id" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="from_outside"/>
+                        <field name="type_id" options="{'no_create': True, 'no_open': True}" invisible="not from_outside" required="from_outside"/>
+                    </group>
+                    <group invisible="not from_outside or authorization != 'authorization'">
+                        <field name="authorization" invisible="1"/>
+                        <field name="authority"/><field name="authorization_ref"/><field name="authorization_date"/>
+                        <div colspan="2" class="text-muted" invisible="authorization_ref and authorization_date">Without the authorization the request waits, and the person is not yet a member.</div>
+                    </group>
+                    <group string="Person"><field name="name"/><field name="email"/><field name="phone"/><field name="street"/><field name="zip"/><field name="city"/><field name="birth_date"/></group>
+                    <group string="Membership">
+                        <field name="number"/><field name="kind"/><field name="date_joined"/><field name="state"/>
+                        <field name="state_date" invisible="state == 'active'" required="state != 'active'"/><field name="state_until" invisible="state != 'leave'"/>
+                        <field name="reason_type_id" options="{'no_create': True, 'no_open': True}" invisible="state != 'ended'"/>
+                    </group>
+                    <group string="Degrees">
+                        <field name="degree_line_ids" nolabel="1" colspan="2"><list editable="bottom" create="0" delete="0"><field name="degree_id" readonly="1" force_save="1" options="{'no_open': True}"/><field name="date"/></list></field>
+                    </group>
+                    <group string="Office and Debt">
+                        <field name="office_id" options="{'no_create': True, 'no_open': True}" invisible="state != 'active'"/><field name="office_date" invisible="state != 'active' or not office_id"/>
+                        <field name="debt"/><field name="balance_date" invisible="not debt"/>
+                    </group>
+                </group>
+                <footer><button name="action_add" type="object" string="Add" class="btn-primary"/><button special="cancel" string="Discard"/></footer>
+            </form>
+        </field>
+    </record>
+    <record id="member_add_action" model="ir.actions.act_window">
+        <field name="name">Add an Existing Member</field><field name="res_model">fraternity.member.add.wizard</field><field name="view_mode">form</field><field name="target">new</field>
+    </record>
+
+    <record id="entry_request_view_list" model="ir.ui.view">
+        <field name="name">fraternity.entry.request.list</field>
+        <field name="model">fraternity.entry.request</field>
+        <field name="arch" type="xml">
+            <list create="0"><field name="name"/><field name="number"/><field name="body_id" optional="show"/><field name="type_id"/><field name="date_joined"/><field name="state" widget="badge" decoration-success="state == 'done'" decoration-warning="state == 'waiting'"/></list>
+        </field>
+    </record>
+    <record id="entry_request_view_form" model="ir.ui.view">
+        <field name="name">fraternity.entry.request.form</field>
+        <field name="model">fraternity.entry.request</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button name="action_confirm" type="object" string="Record" class="btn-primary" invisible="state != 'waiting'" groups="fraternity.group_secretary"/>
+                    <button name="action_refuse" type="object" string="It Was Refused" invisible="state != 'waiting'" confirm="What you wrote about this person will be erased. Continue?" groups="fraternity.group_secretary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="waiting,done"/>
+                </header>
+                <div class="alert alert-info" role="alert" invisible="state != 'waiting'">The person is not a member of the body until the superior body answers. Write below the reference and the date of its letter, and record the request: the degrees, the office and the debt that you wrote are then loaded.</div>
+                <sheet>
+                    <field name="is_known" invisible="1"/>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group><field name="type_id" options="{'no_open': True}"/><field name="authority" invisible="not authority"/><field name="body_id" options="{'no_open': True}"/><field name="kind"/><field name="number" readonly="state != 'waiting' or is_known"/><field name="date_joined"/><field name="membership_id" invisible="not membership_id"/></group>
+                        <group string="Authorization"><field name="authorization_ref" readonly="state != 'waiting'"/><field name="authorization_date" readonly="state != 'waiting'"/><field name="authorization_filename" invisible="1"/><field name="authorization_file" filename="authorization_filename" readonly="state != 'waiting'"/></group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="entry_request_view_search" model="ir.ui.view">
+        <field name="name">fraternity.entry.request.search</field>
+        <field name="model">fraternity.entry.request</field>
+        <field name="arch" type="xml">
+            <search><field name="name" filter_domain="['|', ('name', 'ilike', self), ('number', 'ilike', self)]"/><field name="body_id"/><filter name="waiting" string="Waiting" domain="[('state', '=', 'waiting')]"/></search>
+        </field>
+    </record>
+    <record id="entry_request_action" model="ir.actions.act_window">
+        <field name="name">Entry Requests</field><field name="res_model">fraternity.entry.request</field><field name="view_mode">list,form</field>
+        <field name="context">{'search_default_waiting': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No request is waiting</p><p>Here are those who already belong to another body, or arrive from another jurisdiction, until the superior body answers.</p></field>
+    </record>
+</odoo>

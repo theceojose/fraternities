@@ -19,6 +19,7 @@
         "wizards/affiliate_views.xml",
         "wizards/award_views.xml",
         "wizards/block_views.xml",
+        "wizards/import_members_views.xml",
         "views/catalog_views.xml",
         "views/member_views.xml",
         "views/membership_views.xml",
