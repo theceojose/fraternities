@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_category_reader,fraternity.document.category reader,model_fraternity_document_category,fraternity.group_reader,1,0,0,0
+access_category_manager,fraternity.document.category manager,model_fraternity_document_category,fraternity.group_manager,1,1,1,1
+access_document_officer,fraternity.document officer,model_fraternity_document,fraternity.group_officer,1,0,0,0
+access_document_supervisor,fraternity.document supervisor,model_fraternity_document,fraternity.group_supervisor,1,0,0,0
+access_document_secretary,fraternity.document secretary,model_fraternity_document,fraternity.group_secretary,1,1,1,1
+access_receipt_secretary,fraternity.document.receipt secretary,model_fraternity_document_receipt,fraternity.group_secretary,1,0,0,0
+access_receipt_presiding,fraternity.document.receipt presiding,model_fraternity_document_receipt,fraternity.group_presiding,1,0,0,0
+access_receipt_supervisor,fraternity.document.receipt supervisor,model_fraternity_document_receipt,fraternity.group_supervisor,1,0,0,0
+access_summary_secretary,fraternity.document.summary secretary,model_fraternity_document_summary,fraternity.group_secretary,1,0,0,0
+access_summary_presiding,fraternity.document.summary presiding,model_fraternity_document_summary,fraternity.group_presiding,1,0,0,0
+access_summary_supervisor,fraternity.document.summary supervisor,model_fraternity_document_summary,fraternity.group_supervisor,1,0,0,0

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="document_view_list" model="ir.ui.view">
+        <field name="name">fraternity.document.list</field>
+        <field name="model">fraternity.document</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state in ('replaced', 'withdrawn')" decoration-info="state == 'draft'">
+                <field name="published_date"/>
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="body_id"/>
+                <field name="degree_id" optional="show"/>
+                <field name="needs_ack" optional="hide"/>
+                <field name="reached_count" optional="show"/>
+                <field name="read_count" optional="show"/>
+                <field name="ack_count" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'published'"/>
+            </list>
+        </field>
+    </record>
+    <record id="document_view_form" model="ir.ui.view">
+        <field name="name">fraternity.document.form</field>
+        <field name="model">fraternity.document</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_publish" type="object" string="Publish" class="btn-primary" invisible="state != 'draft' or not is_publisher" confirm="Those it is addressed to will receive a notice, and it can no longer be changed. Publish it?" groups="fraternity.group_secretary,fraternity.group_presiding"/>
+                    <button name="action_acknowledge" type="object" string="Acknowledge for My Body" class="btn-primary" invisible="not can_acknowledge" groups="fraternity.group_secretary,fraternity.group_presiding"/>
+                    <button name="action_new_version" type="object" string="New Version" invisible="state not in ('published', 'withdrawn') or not is_publisher" groups="fraternity.group_secretary"/>
+                    <button name="action_withdraw" type="object" string="Withdraw" invisible="state != 'published' or not is_publisher" confirm="Nobody else will see it, in any body. Withdraw it?" groups="fraternity.group_secretary,fraternity.group_presiding"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,published"/>
+                </header>
+                <sheet>
+                    <field name="is_publisher" invisible="1"/><field name="can_acknowledge" invisible="1"/><field name="order_id" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_summary" type="object" class="oe_stat_button" icon="fa-sitemap" invisible="state == 'draft' or not is_publisher or audience == 'own'" groups="fraternity.group_secretary,fraternity.group_presiding,fraternity.group_supervisor">
+                            <div class="o_stat_info"><span class="o_stat_value"><field name="read_count"/> / <field name="reached_count"/></span><span class="o_stat_text">Read, by Body</span></div>
+                        </button>
+                        <button name="action_open_receipts" type="object" class="oe_stat_button" icon="fa-users" invisible="state == 'draft'" groups="fraternity.group_secretary,fraternity.group_presiding,fraternity.group_supervisor">
+                            <div class="o_stat_info"><span class="o_stat_text">Members of My Body</span></div>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name" placeholder="Title" readonly="state != 'draft'"/></h1></div>
+                    <group>
+                        <group string="Document">
+                            <field name="category_id" options="{'no_create': True}" readonly="state != 'draft'"/>
+                            <field name="body_id" options="{'no_create': True}" domain="[('company_id', 'in', allowed_company_ids)]" readonly="id"/>
+                            <field name="published_date" invisible="not published_date"/>
+                            <field name="published_by_id" invisible="not published_by_id"/>
+                            <field name="withdrawn_date" invisible="not withdrawn_date"/>
+                            <field name="version" invisible="version == 1"/>
+                        </group>
+                        <group string="Who Receives It">
+                            <field name="audience" readonly="state != 'draft'"/>
+                            <field name="branch_id" invisible="audience != 'branch'" required="audience == 'branch'" options="{'no_create': True}" domain="[('id', 'child_of', body_id)]" readonly="state != 'draft'"/>
+                            <field name="target_body_ids" widget="many2many_tags" invisible="audience != 'chosen'" required="audience == 'chosen'" options="{'no_create': True}" domain="[('id', 'child_of', body_id)]" readonly="state != 'draft'"/>
+                            <field name="officers_only" readonly="state != 'draft'"/>
+                            <field name="degree_id" options="{'no_create': True}" domain="[('order_id', '=', order_id)]" readonly="state != 'draft'"/>
+                            <field name="needs_ack" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <group><field name="summary" readonly="state != 'draft'"/><field name="attachment_ids" widget="many2many_binary" readonly="state != 'draft'"/></group>
+                    <notebook invisible="not version_ids">
+                        <page string="Other Versions" name="versions">
+                            <field name="version_ids"><list><field name="version"/><field name="name"/><field name="published_date"/><field name="withdrawn_date" optional="hide"/><field name="state" widget="badge"/></list></field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="document_view_search" model="ir.ui.view">
+        <field name="name">fraternity.document.search</field>
+        <field name="model">fraternity.document</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('summary', 'ilike', self)]"/>
+                <field name="category_id"/><field name="body_id"/>
+                <filter name="current" string="Current" domain="[('state', 'in', ('draft', 'published'))]"/>
+                <filter name="draft" string="Drafts" domain="[('state', '=', 'draft')]"/>
+                <filter name="ack" string="Ask for Acknowledgement" domain="[('needs_ack', '=', True)]"/>
+                <separator/>
+                <filter name="published" string="Published On" date="published_date"/>
+                <group>
+                    <filter name="group_body" string="Published By" context="{'group_by': 'body_id'}"/>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category_id'}"/>
+                    <filter name="group_year" string="Year" context="{'group_by': 'published_date:year'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="document_action" model="ir.actions.act_window">
+        <field name="name">Documents</field>
+        <field name="res_model">fraternity.document</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_current': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Publish the first document</p><p>Upload it, choose who receives it and publish it. The members read it in the portal, and the notice they receive by email does not say what it is about.</p></field>
+    </record>
+
+    <record id="category_view_list" model="ir.ui.view">
+        <field name="name">fraternity.document.category.list</field>
+        <field name="model">fraternity.document.category</field>
+        <field name="arch" type="xml"><list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/></list></field>
+    </record>
+    <record id="category_action" model="ir.actions.act_window">
+        <field name="name">Document Categories</field><field name="res_model">fraternity.document.category</field><field name="view_mode">list</field>
+    </record>
+</odoo>
