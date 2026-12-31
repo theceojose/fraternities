@@ -71,7 +71,7 @@ def run(database, index, name, sql, stages, odoo):
             command = [*odoo, "-d", copy, "--test-tags", tags, "--stop-after-init", "--http-interface=127.0.0.1", "--http-port", str(22000 + (os.getpid() * 7 + index) % 30000)]
             result = subprocess.run(command, capture_output=True, text=True, check=False)
             if result.returncode:
-                failed = re.findall(r"(?:FAIL|ERROR): (\w+\.\w+)", result.stdout + result.stderr)
+                failed = re.findall(r"(?:FAIL|ERROR): (?:Subtest )?(\w+\.\w+)", result.stdout + result.stderr)
                 if not failed:
                     raise RuntimeError(f"{name}: Odoo did not start\n{result.stderr[-2000:]}")
                 return name, failed
