@@ -31,6 +31,7 @@ MATRIX = {
     "fraternity.candidate.report": ("", "rwcu", "", "r", "", "", "", ""),
     "fraternity.transfer": ("", "rwcu", "", "r", "r", "", "", ""),
     "fraternity.password.request": ("",) * 8,
+    "res.partner": ("r", "rwc", "r", "r", "r", "r", "r", "r"),
     "fraternity.affiliate.wizard": SECRETARY,
     "fraternity.award.wizard": SECRETARY,
     "fraternity.block.wizard": SECRETARY,
@@ -45,13 +46,17 @@ class TestAccessMatrix(FraternityCommon):
         company = self.lodge_a.company_id
         return new_test_user(self.env, login=f"matrix.{role}", groups=group, company_id=company.id, company_ids=[(6, 0, company.ids)])
 
+    def _rights(self, name, user):
+        model = self.env[name].with_user(user)
+        return "".join(op[0] for op in ("read", "write", "create", "unlink") if model.has_access(op))
+
     def test_rights_of_each_role(self):
         for index, role in enumerate(ROLES):
             user = self._user(role)
             for name, rights in MATRIX.items():
-                model = self.env[name].with_user(user)
-                found = "".join(op[0] for op in ("read", "write", "create", "unlink") if model.has_access(op))
-                self.assertEqual(found, rights[index], f"{role} on {name}")
+                self.assertEqual(self._rights(name, user), rights[index], f"{role} on {name}")
+        admin = new_test_user(self.env, login="matrix.admin", groups="base.group_system")
+        self.assertEqual(self._rights("fraternity.password.request", admin), "ru")
 
     def test_the_screens_open(self):
         """A field that the user may not read breaks the whole list."""

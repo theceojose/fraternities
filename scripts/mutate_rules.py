@@ -14,6 +14,7 @@ stages with a space), --jobs, --only TEXT. It uses the PG* variables of psql.
 
 import argparse
 import concurrent.futures
+import os
 import re
 import subprocess
 import sys
@@ -67,11 +68,13 @@ def run(database, index, name, sql, stages, odoo):
     try:
         psql(copy, sql)
         for tags in stages:
-            command = [*odoo, "-d", copy, "--test-tags", tags, "--stop-after-init", "--http-interface=127.0.0.1", "--http-port", str(22000 + index)]
+            command = [*odoo, "-d", copy, "--test-tags", tags, "--stop-after-init", "--http-interface=127.0.0.1", "--http-port", str(22000 + (os.getpid() * 7 + index) % 30000)]
             result = subprocess.run(command, capture_output=True, text=True, check=False)
             if result.returncode:
                 failed = re.findall(r"(?:FAIL|ERROR): (\w+\.\w+)", result.stdout + result.stderr)
-                return name, failed or ["it does not start"]
+                if not failed:
+                    raise RuntimeError(f"{name}: Odoo did not start\n{result.stderr[-2000:]}")
+                return name, failed
         return name, []
     finally:
         psql("postgres", f'DROP DATABASE IF EXISTS "{copy}" WITH (FORCE)')

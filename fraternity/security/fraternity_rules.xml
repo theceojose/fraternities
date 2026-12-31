@@ -112,7 +112,7 @@
     <record id="rule_users_visible" model="ir.rule">
         <field name="name">Users: portal ones are not listed</field>
         <field name="model_id" ref="base.model_res_users"/>
-        <field name="domain_force">['|', ('id', '=', user.id)] + (['!', ('partner_id', 'any', [('fraternity_member_ids', 'any', [('active', 'in', (True, False)), ('blocked', '=', True)])])] if user.has_group('base.group_erp_manager') else [('share', '=', False)])</field>
+        <field name="domain_force">['|', ('id', '=', user.id)] + (['!', ('partner_id', 'any', [('fraternity_member_ids', 'any', [('blocked', '=', True)])])] if user.has_group('base.group_erp_manager') else [('share', '=', False)])</field>
         <field name="perm_read" eval="True"/>
         <field name="perm_write" eval="False"/>
         <field name="perm_create" eval="False"/>

@@ -116,6 +116,9 @@ class TestWall(FraternityCommon):
         self._move(self._membership(self.novice_a, self.lodge_a), "fraternity.movement_type_resignation")
         self.novice_a._block(self.today)
         self.assertFalse(self._allowed(portal, admin, "read"))
+        # The member is archived too, and an ordinary request skips those.
+        domain = [("id", "=", portal.id), ("active", "in", (True, False))]
+        self.assertFalse(self._rpc(admin, "res.users", "search", domain))
 
     def test_a_transfer_is_of_its_two_bodies(self):
         third = self._create_body("Lamp of the West", "78", self.type_lodge, self.grand)
