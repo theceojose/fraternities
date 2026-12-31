@@ -4,6 +4,12 @@ from odoo.tests import tagged
 from odoo.addons.fraternity.tests.common import CANARY_FACTORIES
 from odoo.addons.fraternity.tests.test_leaks import LeakMixin
 
+# Imported so that their records of lodge B are always in the walk.
+from odoo.addons.fraternity_account.tests import common as _account  # noqa: F401
+from odoo.addons.fraternity_event.tests import common as _event  # noqa: F401
+from odoo.addons.fraternity_library.tests import common as _library  # noqa: F401
+from odoo.addons.fraternity_return.tests import common as _return  # noqa: F401
+
 from .common import FraternityGrandCommon
 
 
@@ -25,7 +31,7 @@ class TestGrandLeaks(LeakMixin, FraternityGrandCommon):
 
     def test_lodge_b_finds_its_own(self):
         leaks = self._find_leaks(self.user_secretary_b)
-        for model in ("fraternity.access.grant", "fraternity.access.grant.log", "fraternity.diploma", "fraternity.body.export"):
+        for model in ("fraternity.access.grant", "fraternity.access.grant.log", "fraternity.diploma", "fraternity.body.export", "fraternity.request", "fraternity.return"):
             self.assertTrue([leak for leak in leaks if leak.startswith(f"{model}(")], model)
 
     def test_lodge_a(self):
