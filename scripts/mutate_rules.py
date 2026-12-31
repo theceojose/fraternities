@@ -10,13 +10,15 @@ could not be tried is "BROKEN", with the last lines of Odoo.
     scripts/mutate_rules.py DATABASE -- ODOO_COMMAND   # odoo-bin with --addons-path and the connection
 
 Options: --module, --tags (tests to run, the quick ones first; separate the
-stages with a space), --rules (without the access rights), --jobs, --only TEXT. It uses the PG* variables of psql.
+stages with a space), --rules (without the access rights), --quick (a rule of
+all the operations is only taken out of reading), --jobs, --only TEXT. It uses
+the PG* variables of psql.
 """
 
 import argparse
 import concurrent.futures
-import os
 import re
+import socket
 import subprocess
 import sys
 import threading
@@ -28,7 +30,7 @@ def psql(database, sql):
     return [line.split("\t") for line in subprocess.run(command, check=True, capture_output=True, text=True).stdout.splitlines()]
 
 
-def rule_mutations(database, module):
+def rule_mutations(database, module, quick=False):
     rows = psql(
         database,
         f"""SELECT r.id, d.name, r.perm_read, r.perm_write, r.perm_create, r.perm_unlink, replace(r.domain_force, E'\\n', ' ')
@@ -39,7 +41,7 @@ def rule_mutations(database, module):
         yield f"{name}: off", f"UPDATE ir_rule SET active = false WHERE id = {rule_id}"
         operations = [op for op, on in zip(("read", "write", "create", "unlink"), perms) if on == "t"]
         if len(operations) > 1:
-            for operation in operations:
+            for operation in operations[:1] if quick else operations:
                 yield f"{name}: not on {operation}", f"UPDATE ir_rule SET perm_{operation} = false WHERE id = {rule_id}"
         # Each condition on its own, replaced by one that is always true.
         for term in re.findall(r"\('[\w.]+', '[^']+', (?:\([^()]*\)|[^()]+)\)", domain):
@@ -64,6 +66,12 @@ def access_mutations(database, module):
         yield f"{name}: removed", f"DELETE FROM ir_model_access WHERE id = {access_id}"
 
 
+def free_port():
+    with socket.socket() as server:
+        server.bind(("127.0.0.1", 0))
+        return server.getsockname()[1]
+
+
 COPYING = threading.Lock()  # a database is copied once at a time
 
 
@@ -85,7 +93,7 @@ def run(database, index, name, sql, stages, odoo):
             psql("postgres", f'CREATE DATABASE "{copy}" TEMPLATE "{database}"')
         psql(copy, sql)
         for tags in stages:
-            command = [*odoo, "-d", copy, "--test-tags", tags, "--stop-after-init", "--http-interface=127.0.0.1", "--http-port", str(22000 + (os.getpid() * 7 + index) % 30000)]
+            command = [*odoo, "-d", copy, "--test-tags", tags, "--stop-after-init", "--http-interface=127.0.0.1", "--http-port", str(free_port())]
             result = subprocess.run(command, capture_output=True, text=True, check=False)
             if result.returncode:
                 output = result.stdout + result.stderr
@@ -111,9 +119,10 @@ def main():
     parser.add_argument("--jobs", type=int, default=2)
     parser.add_argument("--only", default="")
     parser.add_argument("--rules", action="store_true")
+    parser.add_argument("--quick", action="store_true")
     options = parser.parse_args(argv[:split])
     stages = options.tags.split() or [f"/{options.module}"]
-    mutations = [*rule_mutations(options.database, options.module)]
+    mutations = [*rule_mutations(options.database, options.module, options.quick)]
     if not options.rules:
         mutations += access_mutations(options.database, options.module)
     mutations = [(name, sql) for name, sql in mutations if options.only in name]
