@@ -100,6 +100,9 @@ class MeetingPortal(FraternityPortal):
   `_portal_close()`.
 - Una tarjeta con contador va en la página aunque esté oculta. Por eso la de `/my` no se envía a
   quien no es miembro.
+- El usuario del portal lo comparten las logias del miembro, y Odoo enseñaría a cada una su compañía
+  principal, quién lo creó y su última entrada. Una regla global lo oculta a los cargos; un módulo
+  que lo necesite lo lee con `sudo()` y no lo enseña.
 - Los correos sobre el acceso salen con `partner._fraternity_send_account_mail()`: no nombran nada.
 - El correo del miembro no se escribe en ningún formulario propio: tiene su página, con contraseña
   y confirmación.

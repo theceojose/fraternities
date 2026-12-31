@@ -5,6 +5,7 @@ from odoo.tests import tagged
 from odoo.tools import mute_logger
 
 from odoo.addons.fraternity.tests.common import CANARY, FraternityCommon, register_canary
+from odoo.addons.fraternity.tests.test_leaks import LeakMixin
 from odoo.addons.mail.tests.common import MailCase
 
 
@@ -21,7 +22,7 @@ def _create_portal_records(case):
 
 
 @tagged("post_install", "-at_install")
-class TestPortalAccess(FraternityCommon, MailCase):
+class TestPortalAccess(LeakMixin, FraternityCommon, MailCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -139,6 +140,19 @@ class TestPortalAccess(FraternityCommon, MailCase):
                 self._as(self.in_a, self.user_secretary_a).write({field: value})
         with self.assertRaises(AccessError):
             self._as(self.in_a, self.user_secretary_a).portal_token  # noqa: B018
+
+    def test_both_open_and_no_leak(self):
+        """The user is shared, and A may read it: nothing in it names B."""
+        self._open(self.in_b, self.user_secretary_b)
+        user = self._user()
+        user.with_user(user)._update_last_login()
+        self._open(self.in_a, self.user_secretary_a)
+        self.env.flush_all()
+        self.env.invalidate_all()
+        for officer in (self.user_secretary_a, self.user_treasurer_a, self.user_presiding_a):
+            self.assertFalse(self._find_leaks(officer))
+        seen = self._as(user, self.user_secretary_a)
+        self.assertFalse(seen.has_access("read") and seen.login_date, "A sees that he already used the portal")
 
     # Conditions --------------------------------------------------------------
 
