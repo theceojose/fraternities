@@ -97,7 +97,7 @@ class FraternityExchangeLibrary(models.AbstractModel):
             subject = f"{document.uuid}:{document.state}"
             if subject in sent or (document.state == "withdrawn" and f"{document.uuid}:published" not in sent):
                 continue
-            Message._queue(peer, "publication", self._prepare_publication(document), document, subject=subject, revision=document.version)
+            Message._queue(peer, "publication", self._prepare_publication(document), document, subject=subject, revision=document.version, by_hand=False)
 
     @api.model
     def _prepare_publication(self, document):
@@ -186,7 +186,7 @@ class FraternityExchangeLibrary(models.AbstractModel):
                 [("peer_id", "=", peer.id), ("type", "=", "publication.receipts"), ("subject", "=", document.uuid)], order="id desc", limit=1
             )
             if last.sha256 != digest(canonical(payload)) and (last or receipts):
-                Message._queue(peer, "publication.receipts", payload, document, subject=document.uuid)
+                Message._queue(peer, "publication.receipts", payload, document, subject=document.uuid, by_hand=False)
 
     @api.model
     def _from_receipts(self, payload, body):

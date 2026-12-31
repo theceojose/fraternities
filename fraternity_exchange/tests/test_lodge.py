@@ -136,8 +136,10 @@ class TestLodge(ExchangeCommon):
         # The answer may arrive before the acknowledgement: then it proves it.
         answer = {"uuid": request.uuid, "state": "granted", "reference": "GL-3", "date": "2026-01-02", "note": None, "number": "7007"}
         message = self._down("request.answer", answer)
-        self.assertEqual((message.state, message.answered), ("acknowledged", True))
+        self.assertEqual((message.state, message.answered), ("acknowledged", False))
         self.assertEqual((request.state, candidate.number, candidate.registration_ref), ("granted", "7007", "GL-3"))
+        self._exchange()
+        self.assertTrue(message.answered)
         polls = [data for data in self.received if data["type"] == "poll"]
         self.assertEqual(polls[-1]["payload"]["answers"][0]["state"], "acknowledged", "and the Grand Lodge is told")
 
@@ -241,13 +243,13 @@ class TestLodge(ExchangeCommon):
             def __exit__(self, *_args):
                 return False
 
-        def post(url, **options):
+        def post(_session, url, **options):
             calls.append((url, options["allow_redirects"], options["timeout"]))
             return Response()
 
         from ..models.fraternity_peer import FraternityPeer  # noqa: PLC0415
 
-        with patch.object(requests, "post", post), self.assertRaises(UserError), mute_logger(LOGGER):
+        with patch.object(requests.Session, "post", post), self.assertRaises(UserError), mute_logger(LOGGER):
             FraternityPeer._post(self.peer, "{}")
         self.assertEqual(calls, [("http://localhost:1/fraternity/exchange/v1", False, (10, 60))])
 

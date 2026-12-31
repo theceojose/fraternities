@@ -17,7 +17,7 @@ from odoo.exceptions import ValidationError
 
 MAX_TEXT = 250
 MAX_LINES = 5000
-CODE = re.compile(r"^[\w.\-:/ ]{1,120}$")
+CODE = re.compile(r"[\w.\-:/ ]{1,120}")
 CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 
 
@@ -57,9 +57,9 @@ def _is_text(value):
 
 # bool is an int for Python, and it is not a number here.
 CHECKS = {
-    "char": lambda v: _is_text(v) and "\n" not in v,
+    "char": lambda v: _is_text(v) and v.splitlines() in ([], [v]),
     "text": _is_text,
-    "code": lambda v: isinstance(v, str) and bool(CODE.match(v)),
+    "code": lambda v: isinstance(v, str) and bool(CODE.fullmatch(v)),
     "uuid": _is_uuid,
     "date": _is_date,
     "datetime": _is_datetime,
@@ -155,7 +155,7 @@ class FraternityExchangeRegistry(models.AbstractModel):
             raise ExchangeSchemaError(_("“%s” is not a document.", path))
         unknown = [name for name in values if name not in declared]
         if unknown:
-            raise ExchangeSchemaError(_("“%(path)s” has fields that were not asked for: %(names)s.", path=path, names=", ".join(str(n)[:40] for n in unknown[:5])))
+            raise ExchangeSchemaError(_("“%(path)s” has fields that were not asked for: %(names)s.", path=path, names=", ".join(ascii(str(n)[:40]) for n in unknown[:5])))
         for name, options in declared.items():
             value, where = values.get(name), f"{path}.{name}"
             if value is None:

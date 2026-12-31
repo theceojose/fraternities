@@ -16,6 +16,11 @@ import uuid
 from datetime import UTC, datetime
 from urllib.parse import urlsplit
 
+import requests
+from requests.adapters import HTTPAdapter
+from urllib3.connection import HTTPSConnection
+from urllib3.connectionpool import HTTPSConnectionPool
+
 VERSION = 1
 PATH = "/fraternity/exchange/v1"
 # The same key never signs anything that could be taken for something else.
@@ -25,6 +30,7 @@ MAX_BYTES = 12 * 1024 * 1024  # of a request
 MAX_ANSWER = 32 * 1024 * 1024
 MAX_CONTENT = 10 * 1024 * 1024  # of a document
 MAX_FILE = 7 * 1024 * 1024  # of a file, before base64
+MAX_PAIRING = 4096  # characters of the document of a system that is not known yet
 
 FIELDS = {"version", "sender", "recipient", "type", "uuid", "revision", "date", "nonce", "reply_to", "payload"}
 KIND = re.compile(r"[a-z][a-z._]{1,40}")
@@ -162,6 +168,8 @@ def fingerprint(*parties):
 
 # Address -----------------------------------------------------------------------
 
+EMBEDDED_IPV4 = ipaddress.ip_network("64:ff9b::/96")
+
 
 def check_url(url, allow_local=False):
     """Address of the other system, or the reason why it is not accepted.
@@ -192,5 +200,48 @@ def check_host(url, allow_local=False):
         found = {info[4][0] for info in socket.getaddrinfo(parts.hostname, parts.port or 443, type=socket.SOCK_STREAM)}
     except (OSError, UnicodeError) as error:
         raise EnvelopeError("unknown host") from error
-    if not found or any(not ipaddress.ip_address(address.split("%")[0]).is_global for address in found):
+    if not found or not all(map(is_public, found)):
         raise EnvelopeError("internal address")
+
+
+def is_public(address):
+    """Whether an IP address is of the internet, and not of a private network."""
+    address = ipaddress.ip_address(address.split("%")[0])
+    if address.version == 6 and address in EMBEDDED_IPV4:
+        address = ipaddress.ip_address(address.packed[-4:])  # what a NAT64 gateway calls
+    if address.version == 6 and (address.is_site_local or address.is_reserved):
+        return False
+    return address.is_global and not address.is_multicast
+
+
+class PublicConnection(HTTPSConnection):
+    """Looks at the address once connected, and before saying anything.
+
+    The name is resolved again for the connection, so a server of names could
+    give a public address to ``check_host`` and an internal one here.
+    """
+
+    def _new_conn(self):
+        connection = super()._new_conn()
+        if not is_public(connection.getpeername()[0]):
+            connection.close()
+            raise EnvelopeError("internal address")
+        return connection
+
+
+class PublicPool(HTTPSConnectionPool):
+    ConnectionCls = PublicConnection
+
+
+class PublicAdapter(HTTPAdapter):
+    """With a proxy in the settings of the system, the proxy decides."""
+
+    def init_poolmanager(self, *args, **kwargs):
+        super().init_poolmanager(*args, **kwargs)
+        self.poolmanager.pool_classes_by_scheme = {"https": PublicPool}
+
+
+def open_session():
+    session = requests.Session()
+    session.mount("https://", PublicAdapter())
+    return session

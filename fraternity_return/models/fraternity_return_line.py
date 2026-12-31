@@ -87,6 +87,8 @@ class FraternityReturnLine(models.Model):
                 text = name(line, "fraternity.degree", data.get("degree"))
                 if data.get("cancelled"):
                     text = _("Cancelled: %s", text)
+                elif data.get("initial_load"):
+                    text = _("%s (from an earlier register)", text)
             elif line.kind == "officer":
                 text = name(line, "fraternity.office", data.get("office"))
             elif line.kind == "count":
