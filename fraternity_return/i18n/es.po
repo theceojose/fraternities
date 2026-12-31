@@ -1,0 +1,1750 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* fraternity_return
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_origin.py:0
+msgid ""
+"A dispensation is for a proposed degree that does not meet some requirement."
+msgstr ""
+"Una dispensa es para un grado propuesto que no cumple algún requisito."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/wizards/answer.py:0
+msgid "A line belongs to another return."
+msgstr "Una línea es de otro retorno."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "A request advances with its buttons."
+msgstr "Una solicitud avanza con sus botones."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "A request does not change body: delete it and open another."
+msgstr "Una solicitud no cambia de cuerpo: elimínela y abra otra."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "A request has an answer."
+msgstr "Una solicitud tiene respuesta."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "A request is about one thing only, of its same kind."
+msgstr "Una solicitud trata de una sola cosa, y de su misma clase."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid ""
+"A request that has been sent is not edited: cancel it and open another."
+msgstr "Una solicitud enviada no se edita: anúlela y abra otra."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "A request that has been sent is part of the history: cancel it."
+msgstr "Una solicitud enviada forma parte del historial: anúlela."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "A request waits for an answer."
+msgstr "Una solicitud espera respuesta."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "A return advances with its buttons."
+msgstr "Un retorno avanza con sus botones."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "A return does not change body or type: delete it and open another."
+msgstr "Un retorno no cambia de cuerpo ni de tipo: elimínelo y abra otro."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "A return has an answer."
+msgstr "Un retorno tiene respuesta."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "A return that has been approved or sent is not deleted."
+msgstr "Un retorno aprobado o enviado no se elimina."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "A return waits for an answer."
+msgstr "Un retorno espera respuesta."
+
+#. module: fraternity_return
+#: model_terms:ir.ui.view,arch_db:fraternity_return.return_view_form
+msgid "Accept"
+msgstr "Aceptar"
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_return__state__accepted
+msgid "Accepted"
+msgstr "Aceptado"
+
+#. module: fraternity_return
+#: model:ir.model.fields,help:fraternity_return.field_fraternity_return__rectifies_id
+msgid "Accepted return in which a mistake was found later."
+msgstr "Retorno aceptado en el que se encontró un error después."
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_return_line__kind__member
+msgid "Active members"
+msgstr "Miembros activos"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "Active, direct"
+msgstr "Activos, directos"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "Active, honorary"
+msgstr "Activos, honorarios"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "Active, principal"
+msgstr "Activos, principales"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "Active, secondary"
+msgstr "Activos, secundarios"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "Admitted in the period"
+msgstr "Admitidos en el periodo"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid ""
+"An authorization has arrived, but it could not be recorded: open it and "
+"record it."
+msgstr ""
+"Ha llegado una autorización, pero no se ha podido registrar: ábrala y "
+"regístrela."
+
+#. module: fraternity_return
+#: model_terms:ir.ui.view,arch_db:fraternity_return.return_view_search
+msgid "Annual Returns"
+msgstr "Retornos anuales"
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_return__type__annual
+msgid "Annual return"
+msgstr "Retorno anual"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__answer
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__answer
+#: model_terms:ir.ui.view,arch_db:fraternity_return.request_view_form
+msgid "Answer"
+msgstr "Respuesta"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__deadline
+msgid "Answer Needed By"
+msgstr "Respuesta necesaria antes del"
+
+#. module: fraternity_return
+#: model:ir.model,name:fraternity_return.model_fraternity_request_answer_wizard
+msgid "Answer a Request"
+msgstr "Contestar una solicitud"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "Answer needed by"
+msgstr "Respuesta necesaria antes del"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/exchange_document.py:0
+msgid "Answer to a request"
+msgstr "Respuesta a una solicitud"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/exchange_document.py:0
+msgid "Answer to a return"
+msgstr "Respuesta a un retorno"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__answered_by_id
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__answered_by_id
+msgid "Answered By"
+msgstr "Contestado por"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__answer_date
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__answer_date
+msgid "Answered On"
+msgstr "Contestado el"
+
+#. module: fraternity_return
+#: model_terms:ir.ui.view,arch_db:fraternity_return.return_view_form
+msgid "Approve"
+msgstr "Aprobar"
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_return__state__approved
+msgid "Approved"
+msgstr "Aprobado"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__approved_by_id
+msgid "Approved By"
+msgstr "Aprobado por"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__approved_date
+msgid "Approved On"
+msgstr "Aprobado el"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "Approved on"
+msgstr "Aprobado el"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "Arrived from other bodies in the period"
+msgstr "Llegados de otros cuerpos en el periodo"
+
+#. module: fraternity_return
+#: model_terms:ir.ui.view,arch_db:fraternity_return.candidate_view_form
+msgid "Ask for Registration"
+msgstr "Pedir registro"
+
+#. module: fraternity_return
+#: model_terms:ir.ui.view,arch_db:fraternity_return.degree_award_view_form
+msgid "Ask for a Dispensation"
+msgstr "Pedir dispensa"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__superior_body_id
+msgid "Asked To"
+msgstr "Se pide a"
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_request__kind__movement
+msgid "Authorization of a movement"
+msgstr "Autorización de un movimiento"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_line__award_id
+msgid "Award"
+msgstr "Grado"
+
+#. module: fraternity_return
+#: model_terms:ir.ui.view,arch_db:fraternity_return.return_view_form
+msgid "Back to Draft"
+msgstr "Volver a borrador"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__birth_date
+msgid "Birth Date"
+msgstr "Fecha de nacimiento"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "Birth date"
+msgstr "Fecha de nacimiento"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__blocked
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_line__blocked
+msgid "Blocked"
+msgstr "Bloqueado"
+
+#. module: fraternity_return
+#: model:ir.model,name:fraternity_return.model_fraternity_body
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__body_id
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__body_id
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_line__body_id
+#: model_terms:ir.ui.view,arch_db:fraternity_return.request_view_search
+#: model_terms:ir.ui.view,arch_db:fraternity_return.return_view_search
+msgid "Body"
+msgstr "Cuerpo"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__can_answer
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__can_answer
+msgid "Can Answer"
+msgstr "Puede contestar"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__can_inform
+msgid "Can Inform"
+msgstr "Puede dar su opinión"
+
+#. module: fraternity_return
+#: model_terms:ir.ui.view,arch_db:fraternity_return.request_answer_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity_return.return_answer_wizard_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: fraternity_return
+#: model_terms:ir.ui.view,arch_db:fraternity_return.request_view_form
+msgid "Cancel Request"
+msgstr "Anular solicitud"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_request__state__cancelled
+msgid "Cancelled"
+msgstr "Anulado"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/exchange_document.py:0
+msgid "Cancelled request"
+msgstr "Solicitud anulada"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "Cancelled: %s"
+msgstr "Anulado: %s"
+
+#. module: fraternity_return
+#: model:ir.model,name:fraternity_return.model_fraternity_candidate
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__candidate_id
+msgid "Candidate"
+msgstr "Candidato"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "Category"
+msgstr "Categoría"
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_request__kind__date_place
+msgid "Change of date or place"
+msgstr "Cambio de fecha o de lugar"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "Choose what the request is about."
+msgstr "Elija de qué trata la solicitud."
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__company_id
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__company_id
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_line__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__superior_company_id
+msgid "Company Asked"
+msgstr "Compañía a la que se pide"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__superior_company_id
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_line__superior_company_id
+msgid "Company It Is Declared To"
+msgstr "Compañía a la que se declara"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__intermediate_company_id
+msgid "Company It Passes Through"
+msgstr "Compañía por la que pasa"
+
+#. module: fraternity_return
+#: model_terms:ir.ui.view,arch_db:fraternity_return.return_view_form
+msgid "Correct"
+msgstr "Corregir"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__previous_revision_id
+msgid "Corrects"
+msgstr "Corrige"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__create_uid
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request_answer_wizard__create_uid
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__create_uid
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_answer_wizard__create_uid
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_answer_wizard_line__create_uid
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_line__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__create_date
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request_answer_wizard__create_date
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__create_date
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_answer_wizard__create_date
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_answer_wizard_line__create_date
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_line__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_line__data
+msgid "Data"
+msgstr "Datos"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "Data destroyed"
+msgstr "Datos destruidos"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_answer_wizard_line__date
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_line__date
+msgid "Date"
+msgstr "Fecha"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "Date of the answer"
+msgstr "Fecha de la respuesta"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "Deceased in the period"
+msgstr "Fallecidos en el periodo"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request_answer_wizard__decision
+msgid "Decision"
+msgstr "Decisión"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__superior_body_id
+msgid "Declared To"
+msgstr "Se declara a"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__degree_id
+msgid "Degree"
+msgstr "Grado"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__award_id
+msgid "Degree Proposed"
+msgstr "Grado propuesto"
+
+#. module: fraternity_return
+#: model:ir.model,name:fraternity_return.model_fraternity_degree_award
+msgid "Degree Received"
+msgstr "Grado recibido"
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_return_line__kind__degree
+msgid "Degrees"
+msgstr "Grados"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_answer_wizard_line__description
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_line__description
+msgid "Description"
+msgstr "Descripción"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__details
+msgid "Details"
+msgstr "Detalles"
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_request__kind__dispensation
+msgid "Dispensation for a degree"
+msgstr "Dispensa para un grado"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_body__display_name
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_candidate__display_name
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_degree_award__display_name
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_entry_request__display_name
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_exchange_document__display_name
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_exchange_registry__display_name
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_member__display_name
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_movement__display_name
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__display_name
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request_answer_wizard__display_name
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request_origin__display_name
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__display_name
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_answer_wizard__display_name
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_answer_wizard_line__display_name
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_line__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_request__state__draft
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_return__state__draft
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_request__kind__duplicate
+msgid "Duplicate of a document"
+msgstr "Duplicado de un documento"
+
+#. module: fraternity_return
+#: model:ir.model,name:fraternity_return.model_fraternity_entry_request
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__entry_request_id
+msgid "Entry Request"
+msgstr "Solicitud de ingreso"
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_request__kind__entry
+msgid "Entry of somebody from another body"
+msgstr "Ingreso de alguien de otro cuerpo"
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_request__intermediate_state__favourable
+msgid "Favourable"
+msgstr "Favorable"
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_request_answer_wizard__decision__favourable
+#: model_terms:ir.ui.view,arch_db:fraternity_return.request_view_form
+msgid "Favourable Opinion"
+msgstr "Opinión favorable"
+
+#. module: fraternity_return
+#: model_terms:ir.ui.view,arch_db:fraternity_return.return_view_form
+msgid "Fill In"
+msgstr "Rellenar"
+
+#. module: fraternity_return
+#: model_terms:ir.ui.view,arch_db:fraternity_return.return_view_form
+msgid "Fill In Again"
+msgstr "Rellenar otra vez"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "Fill in the return first."
+msgstr "Rellene antes el retorno."
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__collected_date
+msgid "Filled On"
+msgstr "Rellenado el"
+
+#. module: fraternity_return
+#: model:ir.model,name:fraternity_return.model_fraternity_exchange_registry
+msgid "Fraternity: documents that can be exchanged"
+msgstr "Fraternidad: documentos que se pueden intercambiar"
+
+#. module: fraternity_return
+#: model:ir.model,name:fraternity_return.model_fraternity_exchange_document
+msgid "Fraternity: record that can be exchanged"
+msgstr "Fraternidad: registro que se puede intercambiar"
+
+#. module: fraternity_return
+#: model:ir.model,name:fraternity_return.model_fraternity_request_origin
+msgid "Fraternity: what a request is about"
+msgstr "Fraternidad: de qué trata una solicitud"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__date_from
+msgid "From"
+msgstr "Desde"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_answer_wizard__note
+msgid "General Reason"
+msgstr "Motivo general"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+#: model_terms:ir.ui.view,arch_db:fraternity_return.return_answer_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity_return.return_view_form
+msgid "Give Back"
+msgstr "Devolver"
+
+#. module: fraternity_return
+#: model:ir.model,name:fraternity_return.model_fraternity_return_answer_wizard
+msgid "Give a Return Back"
+msgstr "Devolver un retorno"
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_request_answer_wizard__decision__grant
+#: model_terms:ir.ui.view,arch_db:fraternity_return.request_answer_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity_return.request_view_form
+msgid "Grant"
+msgstr "Conceder"
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_request__state__granted
+msgid "Granted"
+msgstr "Concedido"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_body__id
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_candidate__id
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_degree_award__id
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_entry_request__id
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_exchange_document__id
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_exchange_registry__id
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_member__id
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_movement__id
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__id
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request_answer_wizard__id
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request_origin__id
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__id
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_answer_wizard__id
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_answer_wizard_line__id
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/exchange_document.py:0
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "Identifier"
+msgstr "Identificador"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "Identifier of the member"
+msgstr "Identificador del miembro"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "Identifier of the membership"
+msgstr "Identificador de la afiliación"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "Identifier of the person"
+msgstr "Identificador de la persona"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "Identifier of the return"
+msgstr "Identificador del retorno"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "Installed on"
+msgstr "Instalado el"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__is_corrected
+msgid "Is Corrected"
+msgstr "Está corregido"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__kind
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request_answer_wizard__kind
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_line__kind
+#: model_terms:ir.ui.view,arch_db:fraternity_return.request_view_search
+msgid "Kind"
+msgstr "Clase"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "Kind of membership"
+msgstr "Tipo de afiliación"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__write_uid
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request_answer_wizard__write_uid
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__write_uid
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_answer_wizard__write_uid
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_answer_wizard_line__write_uid
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_line__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__write_date
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request_answer_wizard__write_date
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__write_date
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_answer_wizard__write_date
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_answer_wizard_line__write_date
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_line__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: fraternity_return
+#: model_terms:ir.ui.view,arch_db:fraternity_return.request_view_search
+msgid "Late"
+msgstr "Con retraso"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "Left in the period"
+msgstr "Bajas en el periodo"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_answer_wizard__line_ids
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_answer_wizard_line__line_id
+msgid "Line"
+msgstr "Línea"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__line_count
+msgid "Line Count"
+msgstr "Número de líneas"
+
+#. module: fraternity_return
+#: model:ir.model,name:fraternity_return.model_fraternity_return_line
+msgid "Line of a Return"
+msgstr "Línea de un retorno"
+
+#. module: fraternity_return
+#: model:ir.model,name:fraternity_return.model_fraternity_return_answer_wizard_line
+msgid "Line of an Answer to a Return"
+msgstr "Línea de la respuesta a un retorno"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__line_ids
+#: model_terms:ir.ui.view,arch_db:fraternity_return.return_view_list
+msgid "Lines"
+msgstr "Líneas"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "Loaded from an earlier register"
+msgstr "Cargado de un registro anterior"
+
+#. module: fraternity_return
+#: model:ir.model,name:fraternity_return.model_fraternity_member
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_answer_wizard_line__member_name
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_line__member_name
+msgid "Member"
+msgstr "Miembro"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__subject_number
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request_answer_wizard__number
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_answer_wizard_line__member_number
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_line__member_number
+msgid "Member Number"
+msgstr "Matrícula"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__number_given
+msgid "Member Number Given"
+msgstr "Matrícula asignada"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_line__member_uuid
+msgid "Member Uuid"
+msgstr "Identificador del miembro"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "Member number"
+msgstr "Matrícula"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "Member number given"
+msgstr "Matrícula asignada"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "Member since"
+msgstr "Miembro desde"
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_return_line__kind__count
+msgid "Members by category"
+msgstr "Miembros por categoría"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_line__membership_id
+msgid "Membership"
+msgstr "Afiliación"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__note
+msgid "Message for the Superior Body"
+msgstr "Mensaje para el cuerpo superior"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+#: model_terms:ir.ui.view,arch_db:fraternity_return.return_view_form
+msgid "Message for the superior body"
+msgstr "Mensaje para el cuerpo superior"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+#: model:ir.model,name:fraternity_return.model_fraternity_movement
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__movement_id
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_line__movement_id
+msgid "Movement"
+msgstr "Movimiento"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "Movement that it cancels"
+msgstr "Movimiento que anula"
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_return__type__movements
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_return_line__kind__movement
+msgid "Movements"
+msgstr "Movimientos"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "Name"
+msgstr "Nombre"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "Name of the person"
+msgstr "Nombre de la persona"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__nationality_id
+msgid "Nationality"
+msgstr "Nacionalidad"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__needs_number
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request_answer_wizard__needs_number
+msgid "Needs Number"
+msgstr "Necesita matrícula"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_answer_wizard_line__sequence
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_line__sequence
+msgid "No."
+msgstr "N.º"
+
+#. module: fraternity_return
+#: model_terms:ir.ui.view,arch_db:fraternity_return.return_view_search
+msgid "Not Accepted Yet"
+msgstr "Sin aceptar todavía"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_origin.py:0
+msgid "Nothing has been asked for yet."
+msgstr "Todavía no se ha pedido nada."
+
+#. module: fraternity_return
+#: model_terms:ir.actions.act_window,help:fraternity_return.return_action
+msgid "Nothing has been declared yet"
+msgstr "Todavía no se ha declarado nada"
+
+#. module: fraternity_return
+#: model_terms:ir.actions.act_window,help:fraternity_return.request_action
+msgid "Nothing waits for an answer"
+msgstr "Nada espera respuesta"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "Number of members"
+msgstr "Número de miembros"
+
+#. module: fraternity_return
+#: model:ir.model.fields,help:fraternity_return.field_fraternity_request_answer_wizard__reference
+msgid "Number of the letter. Empty: the reference of the request."
+msgstr "Número de la carta. Vacío: la referencia de la solicitud."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "Number of the line"
+msgstr "Número de la línea"
+
+#. module: fraternity_return
+#: model:ir.model.fields,help:fraternity_return.field_fraternity_request__date
+msgid "Of the ceremony, or from which the movement is valid."
+msgstr "De la ceremonia, o desde la que vale el movimiento."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "Office"
+msgstr "Cargo"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "Officer who approved it"
+msgstr "Oficial que lo aprobó"
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_return__type__officers
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_return_line__kind__officer
+msgid "Officers"
+msgstr "Oficiales"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "On leave"
+msgstr "En retirada temporal"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "Only a draft return can be approved."
+msgstr "Solo se puede aprobar un retorno en borrador."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "Only a draft return can be edited."
+msgstr "Solo se puede editar un retorno en borrador."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "Only a draft return can be filled in."
+msgstr "Solo se puede rellenar un retorno en borrador."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "Only a request without an answer can be cancelled."
+msgstr "Solo se puede anular una solicitud sin respuesta."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "Only a returned return is corrected."
+msgstr "Solo se corrige un retorno devuelto."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "Only an accepted return is rectified. One that came back is corrected."
+msgstr "Solo se rectifica un retorno aceptado. El que ha vuelto se corrige."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "Only an approved return that has not been sent goes back to draft."
+msgstr "Solo vuelve a borrador un retorno aprobado que no se ha enviado."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "Only the body that the request passes through gives an opinion."
+msgstr "Solo da su opinión el cuerpo por el que pasa la solicitud."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "Only the presiding officer approves a return."
+msgstr "Solo quien preside aprueba un retorno."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "Only the superior body answers a request."
+msgstr "Solo el cuerpo superior contesta una solicitud."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "Only the superior body answers a return."
+msgstr "Solo el cuerpo superior contesta un retorno."
+
+#. module: fraternity_return
+#: model_terms:ir.ui.view,arch_db:fraternity_return.candidate_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity_return.degree_award_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity_return.entry_request_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity_return.movement_view_form
+msgid "Open Request"
+msgstr "Abrir solicitud"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__intermediate_state
+#: model_terms:ir.ui.view,arch_db:fraternity_return.request_view_form
+msgid "Opinion"
+msgstr "Opinión"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__order_id
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__order_id
+msgid "Order"
+msgstr "Orden"
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_request__kind__other
+msgid "Other"
+msgstr "Otro"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__overdue
+msgid "Overdue"
+msgstr "Con retraso"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__intermediate_body_id
+msgid "Passes Through"
+msgstr "Pasa por"
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_request__intermediate_state__pending
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__subject_name
+msgid "Person"
+msgstr "Persona"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__date
+msgid "Planned Date"
+msgstr "Fecha prevista"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "Planned date"
+msgstr "Fecha prevista"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "Planned end"
+msgstr "Fin previsto"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_line__quantity
+msgid "Quantity"
+msgstr "Cantidad"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__reason
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__intermediate_note
+msgid "Reason of the Opinion"
+msgstr "Motivo de la opinión"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "Reason written for the superior body"
+msgstr "Motivo escrito para el cuerpo superior"
+
+#. module: fraternity_return
+#: model_terms:ir.ui.view,arch_db:fraternity_return.request_view_form
+msgid "Reason, for the superior body."
+msgstr "Motivo, para el cuerpo superior."
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_return__state__rectified
+msgid "Rectified later"
+msgstr "Rectificado después"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__rectifies_id
+msgid "Rectifies"
+msgstr "Rectifica"
+
+#. module: fraternity_return
+#: model_terms:ir.ui.view,arch_db:fraternity_return.return_view_form
+msgid "Rectify"
+msgstr "Rectificar"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__name
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request_answer_wizard__reference
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__name
+msgid "Reference"
+msgstr "Referencia"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__answer_ref
+msgid "Reference of the Answer"
+msgstr "Referencia de la respuesta"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "Reference of the answer"
+msgstr "Referencia de la respuesta"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "Reference of the authorization"
+msgstr "Referencia de la autorización"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "Reference of the dispensation"
+msgstr "Referencia de la dispensa"
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_request_answer_wizard__decision__refuse
+#: model_terms:ir.ui.view,arch_db:fraternity_return.request_answer_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity_return.request_view_form
+msgid "Refuse"
+msgstr "Denegar"
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_request__state__refused
+msgid "Refused"
+msgstr "Denegado"
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_request__kind__registration
+msgid "Registration of a candidate"
+msgstr "Registro de un candidato"
+
+#. module: fraternity_return
+#: model_terms:ir.actions.act_window,help:fraternity_return.request_action
+msgid ""
+"Registration of candidates, authorizations, dispensations and changes of "
+"date or place that the superior body answers."
+msgstr ""
+"Registro de candidatos, autorizaciones, dispensas y cambios de fecha o de "
+"lugar que contesta el cuerpo superior."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/exchange_document.py:0
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request_answer_wizard__request_id
+msgid "Request"
+msgstr "Solicitud"
+
+#. module: fraternity_return
+#: model:ir.model,name:fraternity_return.model_fraternity_request
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_candidate__request_state
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_degree_award__request_state
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_entry_request__request_state
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_movement__request_state
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request_origin__request_state
+msgid "Request to the Superior Body"
+msgstr "Solicitud al cuerpo superior"
+
+#. module: fraternity_return
+#: model:ir.actions.act_window,name:fraternity_return.request_action
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_candidate__request_ids
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_degree_award__request_ids
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_entry_request__request_ids
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_movement__request_ids
+#: model:ir.ui.menu,name:fraternity_return.menu_requests
+msgid "Requests"
+msgstr "Solicitudes"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/exchange_document.py:0
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_answer_wizard__return_id
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_line__return_id
+msgid "Return"
+msgstr "Retorno"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "Return that it rectifies"
+msgstr "Retorno que rectifica"
+
+#. module: fraternity_return
+#: model:ir.model,name:fraternity_return.model_fraternity_return
+msgid "Return to the Superior Body"
+msgstr "Retorno al cuerpo superior"
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_return__state__returned
+msgid "Returned"
+msgstr "Devuelto"
+
+#. module: fraternity_return
+#: model:ir.actions.act_window,name:fraternity_return.return_action
+#: model:ir.ui.menu,name:fraternity_return.menu_returns
+msgid "Returns"
+msgstr "Retornos"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__revision
+msgid "Revision"
+msgstr "Revisión"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "See each line."
+msgstr "Vea cada línea."
+
+#. module: fraternity_return
+#: model_terms:ir.ui.view,arch_db:fraternity_return.request_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity_return.return_view_form
+msgid "Send"
+msgstr "Enviar"
+
+#. module: fraternity_return
+#: model_terms:ir.ui.view,arch_db:fraternity_return.request_answer_wizard_view_form
+msgid "Send Opinion"
+msgstr "Enviar la opinión"
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_request__state__sent
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_return__state__sent
+msgid "Sent"
+msgstr "Enviado"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__sent_date
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__sent_date
+msgid "Sent On"
+msgstr "Enviado el"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "Sent on"
+msgstr "Enviado el"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__series
+msgid "Series"
+msgstr "Serie"
+
+#. module: fraternity_return
+#: model:ir.model.fields,help:fraternity_return.field_fraternity_return__series
+msgid "Shared by all its revisions."
+msgstr "La comparten todas sus revisiones."
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__approved_by_name
+msgid "Signed By"
+msgstr "Firmado por"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid ""
+"Some movements have not been accepted yet: declare them first, and fill in "
+"the annual return again."
+msgstr ""
+"Algunos movimientos no se han aceptado todavía: declárelos antes y rellene "
+"otra vez el retorno anual."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__state
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__state
+#: model_terms:ir.ui.view,arch_db:fraternity_return.request_view_search
+#: model_terms:ir.ui.view,arch_db:fraternity_return.return_view_search
+msgid "State"
+msgstr "Estado"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__subject_uuid
+msgid "Subject Uuid"
+msgstr "Identificador de la persona"
+
+#. module: fraternity_return
+#: model_terms:ir.ui.view,arch_db:fraternity_return.request_view_form
+msgid "Summary"
+msgstr "Resumen"
+
+#. module: fraternity_return
+#: model:ir.ui.menu,name:fraternity_return.menu_superior
+msgid "Superior Body"
+msgstr "Cuerpo superior"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+msgid "Suspended"
+msgstr "Suspendido"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_line__term_id
+msgid "Term"
+msgstr "Cargo ejercido"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request_answer_wizard__note
+msgid "Text of the Answer"
+msgstr "Texto de la respuesta"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "Text of the answer"
+msgstr "Texto de la respuesta"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "The answer is about a request that does not exist."
+msgstr "La respuesta es de una solicitud que no existe."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "The answer is about a return that does not exist."
+msgstr "La respuesta es de un retorno que no existe."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "The body does not depend on any superior one in this system."
+msgstr "El cuerpo no depende de ninguno superior en este sistema."
+
+#. module: fraternity_return
+#: model:ir.model.fields,help:fraternity_return.field_fraternity_request_answer_wizard__note
+msgid "The body that asked reads it."
+msgstr "La lee el cuerpo que lo ha pedido."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_origin.py:0
+msgid "The candidate already has a number."
+msgstr "El candidato ya tiene matrícula."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_origin.py:0
+msgid "The candidate has not been accepted yet."
+msgstr "El candidato todavía no ha sido aceptado."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_origin.py:0
+msgid "The candidate is no longer waiting for a number."
+msgstr "El candidato ya no espera una matrícula."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "The candidate must be accepted by the ballot first."
+msgstr "La votación tiene que aceptar antes al candidato."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "The dispensation is asked for before the degree is approved."
+msgstr "La dispensa se pide antes de aprobar el grado."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "The identifier is already in use."
+msgstr "El identificador ya está en uso."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "The member number %s is already in use."
+msgstr "La matrícula %s ya está en uso."
+
+#. module: fraternity_return
+#: model_terms:ir.actions.act_window,help:fraternity_return.return_action
+msgid ""
+"The movements of a period, the officers after the installation and the "
+"annual return, approved by whoever presides the body."
+msgstr ""
+"Los movimientos de un periodo, los oficiales tras la instalación y el "
+"retorno anual, aprobados por quien preside el cuerpo."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+#: model:ir.model.constraint,message:fraternity_return.constraint_fraternity_return_dates_ok
+msgid "The period ends before it starts."
+msgstr "El periodo termina antes de empezar."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "The presiding officer must approve the return first."
+msgstr "Quien preside tiene que aprobar antes el retorno."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "The previous revision has not been given back: it cannot be replaced."
+msgstr "La revisión anterior no se ha devuelto: no se puede sustituir."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "The request does not wait for an answer."
+msgstr "La solicitud no espera respuesta."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "The request does not wait for an opinion."
+msgstr "La solicitud no espera una opinión."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "The request has already been sent."
+msgstr "La solicitud ya se ha enviado."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "The request waits for the opinion of %s."
+msgstr "La solicitud espera la opinión de %s."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "The return belongs to another body."
+msgstr "El retorno es de otro cuerpo."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "The return does not wait for an answer."
+msgstr "El retorno no espera respuesta."
+
+#. module: fraternity_return
+#: model_terms:ir.ui.view,arch_db:fraternity_return.return_view_form
+msgid ""
+"The return fills itself from the register. If something is wrong, correct it"
+" in the register and fill in the return again. The presiding officer then "
+"approves it."
+msgstr ""
+"El retorno se rellena solo con el registro. Si algo está mal, corríjalo en "
+"el registro y rellénelo otra vez. Después lo aprueba quien preside."
+
+#. module: fraternity_return
+#: model_terms:ir.ui.view,arch_db:fraternity_return.return_answer_wizard_view_form
+msgid ""
+"The return goes back whole. Write what is wrong in each line, or a general "
+"reason."
+msgstr ""
+"El retorno vuelve entero. Escriba qué está mal en cada línea, o un motivo "
+"general."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "The return has lines that are not of its type."
+msgstr "El retorno tiene líneas que no son de su tipo."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "The return that it rectifies does not exist or has not been accepted."
+msgstr "El retorno que rectifica no existe o no se ha aceptado."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "The revision %s is older than the last one received."
+msgstr "La revisión %s es anterior a la última recibida."
+
+#. module: fraternity_return
+#: model_terms:ir.ui.view,arch_db:fraternity_return.return_view_form
+msgid "The superior body has given the return back:"
+msgstr "El cuerpo superior ha devuelto el retorno:"
+
+#. module: fraternity_return
+#: model_terms:ir.ui.view,arch_db:fraternity_return.request_view_form
+msgid ""
+"The superior body reads only what you see here. It does not open the file of"
+" the candidate or of the member."
+msgstr ""
+"El cuerpo superior lee solo lo que se ve aquí. No abre el expediente del "
+"candidato ni la ficha del miembro."
+
+#. module: fraternity_return
+#: model_terms:ir.ui.view,arch_db:fraternity_return.request_view_form
+msgid "The superior body will not answer it. Continue?"
+msgstr "El cuerpo superior no la contestará. ¿Continuar?"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "There is nothing to declare in this period."
+msgstr "No hay nada que declarar en este periodo."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/exchange_document.py:0
+msgid "This kind of document is not accepted."
+msgstr "Este tipo de documento no se acepta."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid ""
+"This revision has already arrived with another content: send the next one."
+msgstr "Esta revisión ya llegó con otro contenido: envíe la siguiente."
+
+#. module: fraternity_return
+#: model:ir.model.constraint,message:fraternity_return.constraint_fraternity_return_series_revision_uniq
+msgid "This revision of the return already exists."
+msgstr "Esta revisión del retorno ya existe."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__date_to
+msgid "To"
+msgstr "Hasta"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__type
+#: model_terms:ir.ui.view,arch_db:fraternity_return.return_view_search
+msgid "Type"
+msgstr "Tipo"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__movement_type_id
+msgid "Type of Movement"
+msgstr "Tipo de movimiento"
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_request__intermediate_state__unfavourable
+msgid "Unfavourable"
+msgstr "Desfavorable"
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_request_answer_wizard__decision__unfavourable
+#: model_terms:ir.ui.view,arch_db:fraternity_return.request_view_form
+msgid "Unfavourable Opinion"
+msgstr "Opinión desfavorable"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_request__uuid
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return__uuid
+msgid "Unique Identifier"
+msgstr "Identificador único"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return_line.py:0
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_line__date_end
+msgid "Until"
+msgstr "Hasta"
+
+#. module: fraternity_return
+#: model_terms:ir.ui.view,arch_db:fraternity_return.request_view_form
+msgid "What Is Asked For"
+msgstr "Qué se pide"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_answer_wizard_line__error
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_line__error
+msgid "What Is Wrong"
+msgstr "Qué está mal"
+
+#. module: fraternity_return
+#: model_terms:ir.ui.view,arch_db:fraternity_return.return_view_form
+msgid ""
+"What has been accepted does not change. Another return that points to this "
+"one will be opened. Continue?"
+msgstr ""
+"Lo aceptado no cambia. Se abrirá otro retorno que apunta a este. ¿Continuar?"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "What is asked for belongs to another body."
+msgstr "Lo que se pide es de otro cuerpo."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "What is wrong"
+msgstr "Qué está mal"
+
+#. module: fraternity_return
+#: model:ir.model.fields,help:fraternity_return.field_fraternity_request__details
+msgid "What the system knows, for example the requirements that are not met."
+msgstr "Lo que sabe el sistema, por ejemplo los requisitos que no se cumplen."
+
+#. module: fraternity_return
+#: model:ir.model.fields.selection,name:fraternity_return.selection__fraternity_request__state__informed
+msgid "With an opinion"
+msgstr "Con opinión"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "Without a reason."
+msgstr "Sin motivo."
+
+#. module: fraternity_return
+#: model_terms:ir.ui.view,arch_db:fraternity_return.request_view_search
+msgid "Without an Answer"
+msgstr "Sin respuesta"
+
+#. module: fraternity_return
+#: model:ir.model.fields,field_description:fraternity_return.field_fraternity_return_answer_wizard_line__wizard_id
+msgid "Wizard"
+msgstr "Asistente"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "Write the member number that the candidate receives."
+msgstr "Escriba la matrícula que recibe el candidato."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "Write the reason of the opinion."
+msgstr "Escriba el motivo de la opinión."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "Write the reason: the body that asked reads it."
+msgstr "Escriba el motivo: lo lee el cuerpo que lo ha pedido."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "Write what is wrong, in general or in each line."
+msgstr "Escriba qué está mal, en general o en cada línea."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_request.py:0
+msgid "Write what you ask for."
+msgstr "Escriba qué pide."
+
+#. module: fraternity_return
+#: model:ir.model.fields,help:fraternity_return.field_fraternity_request__reason
+msgid "Written for the superior body, which reads it."
+msgstr "Escrito para el cuerpo superior, que lo lee."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/fraternity_return.py:0
+msgid "revision %s"
+msgstr "revisión %s"
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/exchange_document.py:0
+msgid "“%(path)s” has fields that were not asked for: %(names)s."
+msgstr "«%(path)s» tiene campos que no se han pedido: %(names)s."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/exchange_document.py:0
+msgid "“%s” does not have an accepted value."
+msgstr "«%s» no tiene un valor aceptado."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/exchange_document.py:0
+msgid "“%s” is missing."
+msgstr "Falta «%s»."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/exchange_document.py:0
+msgid "“%s” is not a document."
+msgstr "«%s» no es un documento."
+
+#. module: fraternity_return
+#. odoo-python
+#: code:addons/fraternity_return/models/exchange_document.py:0
+msgid "“%s” is not a valid list."
+msgstr "«%s» no es una lista válida."

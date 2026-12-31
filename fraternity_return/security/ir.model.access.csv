@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_request_secretary,fraternity.request secretary,model_fraternity_request,fraternity.group_secretary,1,1,1,1
+access_request_presiding,fraternity.request presiding,model_fraternity_request,fraternity.group_presiding,1,0,0,0
+access_request_supervisor,fraternity.request supervisor,model_fraternity_request,fraternity.group_supervisor,1,0,0,0
+access_return_secretary,fraternity.return secretary,model_fraternity_return,fraternity.group_secretary,1,1,1,1
+access_return_presiding,fraternity.return presiding,model_fraternity_return,fraternity.group_presiding,1,0,0,0
+access_return_supervisor,fraternity.return supervisor,model_fraternity_return,fraternity.group_supervisor,1,0,0,0
+access_return_line_secretary,fraternity.return.line secretary,model_fraternity_return_line,fraternity.group_secretary,1,0,0,0
+access_return_line_presiding,fraternity.return.line presiding,model_fraternity_return_line,fraternity.group_presiding,1,0,0,0
+access_return_line_supervisor,fraternity.return.line supervisor,model_fraternity_return_line,fraternity.group_supervisor,1,0,0,0
+access_request_answer_wizard_secretary,fraternity.request.answer.wizard secretary,model_fraternity_request_answer_wizard,fraternity.group_secretary,1,1,1,1
+access_request_answer_wizard_presiding,fraternity.request.answer.wizard presiding,model_fraternity_request_answer_wizard,fraternity.group_presiding,1,1,1,1
+access_return_answer_wizard_secretary,fraternity.return.answer.wizard secretary,model_fraternity_return_answer_wizard,fraternity.group_secretary,1,1,1,1
+access_return_answer_wizard_presiding,fraternity.return.answer.wizard presiding,model_fraternity_return_answer_wizard,fraternity.group_presiding,1,1,1,1
+access_return_answer_wizard_line_secretary,fraternity.return.answer.wizard.line secretary,model_fraternity_return_answer_wizard_line,fraternity.group_secretary,1,1,1,1
+access_return_answer_wizard_line_presiding,fraternity.return.answer.wizard.line presiding,model_fraternity_return_answer_wizard_line,fraternity.group_presiding,1,1,1,1
