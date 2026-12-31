@@ -70,7 +70,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:fraternity_account.membership_view_form
 msgid "A credit note will be posted for the months charged that the member does not owe. Go on?"
 msgstr ""
-"Se contabilizará una factura rectificativa por los meses cobrados que el miembro no debe. ¿Seguir?"
+"Se contabilizará una factura rectificativa por los meses emitidos que el miembro no debe. ¿Seguir?"
 
 #. module: fraternity_account
 #: model:ir.model.fields,help:fraternity_account.field_fraternity_treasury__reminder_days
@@ -100,6 +100,11 @@ msgid "Account"
 msgstr "Cuenta"
 
 #. module: fraternity_account
+#: model:ir.model,name:fraternity_account.model_account_move_reversal
+msgid "Account Move Reversal"
+msgstr "Reversión de movimiento de cuenta"
+
+#. module: fraternity_account
 #: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
 msgid "Account of the members"
 msgstr "Cuenta de los miembros"
@@ -120,6 +125,16 @@ msgstr "Activo"
 #: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_plan__amount
 msgid "Amount"
 msgstr "Importe"
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/account_move.py:0
+msgid ""
+"An invoice of dues does not change member: cancel it and issue the dues "
+"again."
+msgstr ""
+"Una factura de cuotas no cambia de miembro: cancélela y emita las cuotas de "
+"nuevo."
 
 #. module: fraternity_account
 #. odoo-python
@@ -155,6 +170,11 @@ msgstr "Banco"
 #: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury_setup__acc_number
 msgid "Bank Account (IBAN)"
 msgstr "Cuenta bancaria (IBAN)"
+
+#. module: fraternity_account
+#: model:ir.model,name:fraternity_account.model_res_partner_bank
+msgid "Bank Accounts"
+msgstr "Cuentas bancarias"
 
 #. module: fraternity_account
 #: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content
@@ -338,6 +358,12 @@ msgstr "Contenido"
 #: model:ir.model.fields,help:fraternity_account.field_fraternity_treasury__opening_account_id
 msgid "Counterpart of the debt that the members bring from before."
 msgstr "Contrapartida de la deuda que los miembros traen de antes."
+
+#. module: fraternity_account
+#: model:ir.model.fields,field_description:fraternity_account.field_account_setup_bank_manual_config__fraternity_company_id
+#: model:ir.model.fields,field_description:fraternity_account.field_res_partner_bank__fraternity_company_id
+msgid "Created For"
+msgstr "Creada para"
 
 #. module: fraternity_account
 #: model:ir.model.fields,field_description:fraternity_account.field_fraternity_charity_entry__create_uid
@@ -888,6 +914,11 @@ msgid "Last Updated on"
 msgstr "Última modificación el"
 
 #. module: fraternity_account
+#: model:ir.model,name:fraternity_account.model_fraternity_member_loader
+msgid "Load of Existing Members"
+msgstr "Carga de miembros que ya lo eran"
+
+#. module: fraternity_account
 #: model:ir.model,name:fraternity_account.model_fraternity_member
 #: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_charge__membership_id
 #: model:ir.model.fields,field_description:fraternity_account.field_fraternity_dues_exemption__membership_id
@@ -1032,6 +1063,16 @@ msgid "Overdue invoices"
 msgstr "Facturas vencidas"
 
 #. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/fraternity_charity.py:0
+msgid ""
+"Part of this money has already been given: record the right amount first, "
+"and then cancel this entry."
+msgstr ""
+"Parte de este dinero ya se ha entregado: registre primero el importe "
+"correcto y después cancele este apunte."
+
+#. module: fraternity_account
 #: model_terms:ir.ui.view,arch_db:fraternity_account.portal_overdue_by_body
 msgid "Pay Now"
 msgstr "Pagar ahora"
@@ -1132,6 +1173,11 @@ msgid "Record"
 msgstr "Registrar"
 
 #. module: fraternity_account
+#: model:ir.model,name:fraternity_account.model_ir_rule
+msgid "Record Rule"
+msgstr "Regla de registro"
+
+#. module: fraternity_account
 #: model:ir.model.fields.selection,name:fraternity_account.selection__fraternity_charity_entry__state__posted
 msgid "Recorded"
 msgstr "Registrado"
@@ -1209,7 +1255,7 @@ msgstr "Entre para ver el detalle:"
 #. odoo-python
 #: code:addons/fraternity_account/models/fraternity_membership.py:0
 msgid "Some months were charged and are not owed: review the dues."
-msgstr "Hay meses cobrados que no se deben: revise las cuotas."
+msgstr "Hay meses emitidos que no se deben: revise las cuotas."
 
 #. module: fraternity_account
 #. odoo-python
@@ -1279,6 +1325,11 @@ msgstr ""
 #: code:addons/fraternity_account/models/fraternity_charity.py:0
 msgid "The charity fund does not have that much."
 msgstr "El fondo de beneficencia no tiene tanto."
+
+#. module: fraternity_account
+#: model:ir.model.constraint,message:fraternity_account.constraint_res_partner_bank_unique_number
+msgid "The combination Account Number/Partner must be unique."
+msgstr "Ese contacto ya tiene una cuenta bancaria con ese número."
 
 #. module: fraternity_account
 #. odoo-python
@@ -1375,12 +1426,12 @@ msgstr "El miembro debe cuotas al cuerpo: hay que saldarlas antes."
 #. module: fraternity_account
 #: model:ir.model.constraint,message:fraternity_account.constraint_fraternity_dues_charge_membership_plan_month_uniq
 msgid "The month is already charged to this member for the same concept."
-msgstr "Ese mes ya está cobrado a este miembro por el mismo concepto."
+msgstr "Ese mes ya está emitido a este miembro por el mismo concepto."
 
 #. module: fraternity_account
 #: model_terms:ir.actions.act_window,help:fraternity_account.dues_run_action
 msgid "The months already charged are never charged again."
-msgstr "Los meses ya cobrados nunca se vuelven a cobrar."
+msgstr "Los meses ya emitidos nunca se vuelven a emitir."
 
 #. module: fraternity_account
 #: model:ir.model.fields,help:fraternity_account.field_fraternity_membership__dues_opening_date
@@ -1459,13 +1510,19 @@ msgstr "No hay ningún mes que devolver."
 #. odoo-python
 #: code:addons/fraternity_account/models/fraternity_dues_run.py:0
 msgid "There is nothing to issue: those months are already charged, or nobody has to pay them."
-msgstr "No hay nada que emitir: esos meses ya están cobrados o nadie tiene que pagarlos."
+msgstr "No hay nada que emitir: esos meses ya están emitidos o nadie tiene que pagarlos."
 
 #. module: fraternity_account
 #. odoo-python
 #: code:addons/fraternity_account/models/fraternity_dues_run.py:0
 msgid "These dues are already issued."
 msgstr "Estas cuotas ya están emitidas."
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/account_move.py:0
+msgid "This entry is of the charity fund: cancel it there."
+msgstr "Este asiento es del fondo de beneficencia: cancélelo allí."
 
 #. module: fraternity_account
 #. odoo-python
@@ -1485,6 +1542,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:fraternity_account.field_fraternity_treasury_report__date_to
 msgid "To"
 msgstr "Hasta"
+
+#. module: fraternity_account
+#. odoo-python
+#: code:addons/fraternity_account/models/account_move.py:0
+msgid "To correct an invoice of dues, cancel it and issue the dues again."
+msgstr ""
+"Para corregir una factura de cuotas, cancélela y emita las cuotas de nuevo."
 
 #. module: fraternity_account
 #: model_terms:ir.ui.view,arch_db:fraternity_account.treasury_report_content

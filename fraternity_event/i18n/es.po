@@ -155,6 +155,11 @@ msgid "Approved minutes are not edited: write an amendment."
 msgstr "Un acta aprobada no se edita: escriba una enmienda."
 
 #. module: fraternity_event
+#: model:ir.model,name:fraternity_event.model_ir_attachment
+msgid "Attachment"
+msgstr "Archivo adjunto"
+
+#. module: fraternity_event
 #. odoo-python
 #: code:addons/fraternity_event/models/event_event.py:0
 #: model:ir.actions.act_window,name:fraternity_event.event_registration_action_meetings
@@ -1000,6 +1005,14 @@ msgstr "Avisar en persona"
 #: model_terms:ir.ui.view,arch_db:fraternity_event.fraternity_minutes_view_form
 msgid "Text"
 msgstr "Texto"
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/event_registration.py:0
+msgid ""
+"The attendance is closed: press “Correct Attendance” in the meeting first."
+msgstr ""
+"La asistencia está cerrada: pulse antes «Corregir asistencia» en la reunión."
 
 #. module: fraternity_event
 #. odoo-python

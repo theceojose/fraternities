@@ -16,8 +16,8 @@ Desde código es `body._setup_treasury(chart_template=None, acc_number=None)`.
    Provincial o la Gran Logia); quién paga, y desde qué edad o antigüedad no se paga.
 2. **Exenciones:** las que se conceden a un miembro concreto, con fechas.
 3. **Emitir cuotas:** se eligen los meses, se revisa la propuesta y se emite una factura por miembro.
-   Doce meses dan un recibo anual que no pierde la cuenta de los meses. Un mes ya cobrado nunca se
-   vuelve a cobrar. En los ajustes se puede dejar que se emitan solas.
+   Doce meses dan un recibo anual que no pierde la cuenta de los meses. Un mes ya emitido nunca se
+   vuelve a emitir. En los ajustes se puede dejar que se emitan solas.
 
 - Paga un mes quien es miembro **el día 1**. Quien entra el 10 de junio paga desde julio.
 - Un importe anual se reparte por meses: quien entra a mitad de año paga su parte.
@@ -26,6 +26,8 @@ Desde código es `body._setup_treasury(chart_template=None, acc_number=None)`.
   cuerpo y la del fondo de beneficencia.
 - Si alguien causa baja con meses cobrados por adelantado, el tesorero recibe una tarea y los
   devuelve con un botón.
+- **Para corregir una factura de cuotas** (importe, meses o miembro), se cancela y se emiten las
+  cuotas de nuevo. Una factura rectificativa hecha a mano perdona los meses: no se vuelven a emitir.
 
 ## «A plomo»
 
@@ -42,6 +44,8 @@ la tarea de valorar la baja; nadie causa baja automáticamente.
 | Tesorero | Factura, registra cobros y lee los asientos, solo de su logia |
 | Secretario y quien preside | Ven el saldo de cada miembro. Quien preside ve también el informe y el fondo |
 | Supervisión | Lee las cuentas de sus logias y no escribe |
+
+La cuenta bancaria de un miembro es de la logia que la anotó: las demás no la ven.
 
 Nadie con permiso de facturación puede tener varias compañías, salvo el administrador técnico.
 
