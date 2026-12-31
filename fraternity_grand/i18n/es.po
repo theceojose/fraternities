@@ -1,0 +1,2551 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* fraternity_grand
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 12:42+0000\n"
+"PO-Revision-Date: 2026-12-31 12:42+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_capita.py:0
+msgid "%(category)s: correction of %(month)s"
+msgstr "%(category)s: corrección de %(month)s"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_diploma.py:0
+msgid "%(issuer)s certifies that %(member)s received the degree of %(degree)s on %(date)s in %(body)s."
+msgstr "%(issuer)s certifica que %(member)s recibió el grado de %(degree)s el %(date)s en %(body)s."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_access_grant.py:0
+msgid "%(kind)s no. %(number)s"
+msgstr "%(kind)s n.º %(number)s"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_access_grant.py:0
+msgid "%(office)s has opened the %(subject)s until %(end)s. Reason: %(reason)s"
+msgstr "%(office)s ha abierto: %(subject)s, hasta el %(end)s. Motivo: %(reason)s"
+
+#. module: fraternity_grand
+#: model:ir.actions.report,print_report_name:fraternity_grand.diploma_report
+msgid "(object.number or '').replace('/', '-')"
+msgstr "(object.number or '').replace('/', '-')"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_charter.py:0
+msgid "A body is created with its button."
+msgstr "Un cuerpo se crea con su botón."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_diploma.py:0
+msgid "A cancelled diploma is not printed."
+msgstr "Un diploma anulado no se imprime."
+
+#. module: fraternity_grand
+#: model_terms:ir.actions.act_window,help:fraternity_grand.body_export_action
+msgid "A copy of everything that belongs to the lodge"
+msgstr "Una copia de todo lo que es de la logia"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_visit.py:0
+msgid "A delivered report is not deleted."
+msgstr "Un informe entregado no se borra."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_visit.py:0
+msgid "A delivered report is not edited: take it back first."
+msgstr "Un informe entregado no se edita: recupérelo antes."
+
+#. module: fraternity_grand
+#: model_terms:ir.actions.act_window,help:fraternity_grand.capita_rate_action
+msgid "A member counts in the first category that fits him, from top to bottom. An exemption, for example fifty years in the order, is a category with a zero amount placed above the rest."
+msgstr "Cada miembro cuenta en la primera categoría que le corresponde, de arriba abajo. Una exención, por ejemplo cincuenta años en la orden, es una categoría de importe cero puesta por encima de las demás."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_capita_rate__sequence
+msgid "A member counts in the first category that fits."
+msgstr "Cada miembro cuenta en la primera categoría que le corresponde."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_request.py:0
+msgid "A request waits for an answer."
+msgstr "Una solicitud espera respuesta."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_visit.py:0
+msgid "A superior body only visits those below it."
+msgstr "Un cuerpo superior solo visita a los que dependen de él."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_diploma_template__background
+msgid "A4, landscape. It covers the whole page."
+msgstr "A4, horizontal. Ocupa toda la página."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_movement_type__authority_role
+msgid "Access that answers it when the superior body is in this system."
+msgstr "Acceso que lo contesta cuando el cuerpo superior está en este sistema."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__message_needaction
+msgid "Action Needed"
+msgstr "Acción necesaria"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_rate__active model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma_template__active model:ir.model.fields,field_description:fraternity_grand.field_fraternity_district__active model:ir.model.fields,field_description:fraternity_grand.field_fraternity_dues_template__active model:ir.model.fields,field_description:fraternity_grand.field_fraternity_recognized_body__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_member_add_wizard
+msgid "Add Somebody Who Was Already a Member"
+msgstr "Añadir a alguien que ya era miembro"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_rate__min_age
+msgid "Age"
+msgstr "Edad"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_line__previous
+msgid "Already Charged"
+msgstr "Ya cobrados"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_movement_type__accepts_unrecognized
+msgid "Also for somebody whose jurisdiction of origin is not recognized, as a regularization."
+msgstr "También para quien viene de una obediencia no reconocida, como en una regularización."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_line__amount model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_statement__amount model:ir.model.fields,field_description:fraternity_grand.field_fraternity_dues_template__amount
+msgid "Amount"
+msgstr "Importe"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_rate__amount
+msgid "Amount per Month"
+msgstr "Importe al mes"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_capita.py:0
+msgid "An issued capitation is not deleted: undo it."
+msgstr "Una capitación emitida no se borra: deshágala."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_access__kind
+msgid "An office of a superior body needs both: a user that writes in its own company, and another one, with another mailbox, that reads the bodies below and writes nothing."
+msgstr "Un cargo de un cuerpo superior necesita los dos: un usuario que escribe en su propia compañía y otro, con otro buzón, que lee los cuerpos de debajo y no escribe nada."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_charter.py:0
+msgid "Another body is being created: put this one in the queue."
+msgstr "Se está creando otro cuerpo: ponga este en la cola."
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_request_answer_wizard
+msgid "Answer a Request"
+msgstr "Contestar una solicitud"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body_export__answered_by_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_movement_type__authority_role
+msgid "Answered By"
+msgstr "Contesta"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body_export__answered_on
+msgid "Answered On"
+msgstr "Contestada el"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body__answers_requests
+msgid "Answers the Requests Here"
+msgstr "Contesta aquí las solicitudes"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_capita_run__month model:ir.model.fields,help:fraternity_grand.field_fraternity_capita_statement__month
+msgid "Any day of the month."
+msgstr "Cualquier día del mes."
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.body_export_view_form
+msgid "Approve"
+msgstr "Aprobar"
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_close_body_wizard__way_out__transfer
+msgid "Ask another body to receive them"
+msgstr "Pedir a otro cuerpo que los reciba"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body_export__requested_by_id
+msgid "Asked By"
+msgstr "Pedida por"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body_export__requested_on
+msgid "Asked On"
+msgstr "Pedida el"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_request_answer_wizard__asks_origin
+msgid "Asks Origin"
+msgstr "Pregunta la procedencia"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_ir_attachment
+msgid "Attachment"
+msgstr "Archivo adjunto"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de adjuntos"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma_template__background
+msgid "Background"
+msgstr "Fondo"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_charter__acc_number
+msgid "Bank Account (IBAN)"
+msgstr "Cuenta bancaria (IBAN)"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_close_body_wizard__pending
+msgid "Before Closing"
+msgstr "Antes de cerrar"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_diploma_template__prefix
+msgid "Before the number. Each type counts its own."
+msgstr "Va delante del número. Cada tipo lleva su propia cuenta."
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.grand_block_view_form
+msgid "Block"
+msgstr "Bloquear"
+
+#. module: fraternity_grand
+#: model:ir.actions.act_window,name:fraternity_grand.grand_block_action model:ir.ui.menu,name:fraternity_grand.menu_grand_block
+msgid "Block a Former Member"
+msgstr "Bloquear a un antiguo miembro"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_grand_block_wizard
+msgid "Block the Data of a Former Member"
+msgstr "Bloquear los datos de un antiguo miembro"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma__blocked
+msgid "Blocked"
+msgstr "Bloqueado"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__statement_ids model:ir.model.fields,field_description:fraternity_grand.field_fraternity_district__member_body_ids
+msgid "Bodies"
+msgstr "Cuerpos"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_body model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant__body_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body_export__body_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_statement__body_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_charter__body_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_close_body_wizard__body_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma__body_id model_terms:ir.ui.view,arch_db:fraternity_grand.access_grant_view_search model_terms:ir.ui.view,arch_db:fraternity_grand.capita_statement_view_search model_terms:ir.ui.view,arch_db:fraternity_grand.charter_view_form model_terms:ir.ui.view,arch_db:fraternity_grand.diploma_view_search
+msgid "Body"
+msgstr "Cuerpo"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_close_body_wizard__destination_id
+msgid "Body That Receives Them"
+msgstr "Cuerpo que los recibe"
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.capita_statement_view_search
+msgid "By Month"
+msgstr "Por mes"
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_body__capita_auto__no
+msgid "By hand"
+msgstr "A mano"
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.close_body_view_form model_terms:ir.ui.view,arch_db:fraternity_grand.diploma_view_form model_terms:ir.ui.view,arch_db:fraternity_grand.grand_block_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_diploma__state__cancelled
+msgid "Cancelled"
+msgstr "Anulado"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_candidate
+msgid "Candidate"
+msgstr "Candidato"
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_access_grant__subject__candidates model_terms:ir.ui.view,arch_db:fraternity_grand.access_grant_view_search
+msgid "Candidates"
+msgstr "Candidatos"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body__capita_currency_id
+msgid "Capita Currency"
+msgstr "Moneda de la capitación"
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.body_view_form
+msgid "Capitation"
+msgstr "Capitación"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body__capita_debt
+msgid "Capitation Owed"
+msgstr "Capitación pendiente"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_capita_rate
+msgid "Capitation Rate"
+msgstr "Tarifa de capitación"
+
+#. module: fraternity_grand
+#: model:ir.actions.act_window,name:fraternity_grand.capita_rate_action model:ir.ui.menu,name:fraternity_grand.menu_capita_rate
+msgid "Capitation Rates"
+msgstr "Tarifas de capitación"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_capita_line
+msgid "Capitation by Category"
+msgstr "Capitación por categoría"
+
+#. module: fraternity_grand
+#: model:ir.actions.act_window,name:fraternity_grand.capita_statement_action model:ir.ui.menu,name:fraternity_grand.menu_capita_statement model:ir.ui.menu,name:fraternity_grand.menu_capita_statement_body
+msgid "Capitation of Each Lodge"
+msgstr "Capitación de cada logia"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_capita_statement
+msgid "Capitation of a Body"
+msgstr "Capitación de un cuerpo"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_capita_run
+msgid "Capitation of a Month"
+msgstr "Capitación de un mes"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_line__rate_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_rate__name
+msgid "Category"
+msgstr "Categoría"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_line__category
+msgid "Category Name"
+msgstr "Nombre de la categoría"
+
+#. module: fraternity_grand
+#: model_terms:ir.actions.act_window,help:fraternity_grand.capita_run_action
+msgid "Charge the capitation of a month"
+msgstr "Cobrar la capitación de un mes"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_rate__body_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__body_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_statement__issuer_id
+msgid "Charged By"
+msgstr "La cobra"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_statement__collected
+msgid "Charged to the Members"
+msgstr "Cobrado a los miembros"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_capita_statement__difference
+msgid "Charged to the members less the capitation of the month."
+msgstr "Lo cobrado a los miembros menos la capitación del mes."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_charter__chart_template
+msgid "Chart of Accounts"
+msgstr "Plan contable"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_charter model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body__charter_ids model_terms:ir.ui.view,arch_db:fraternity_grand.charter_view_form
+msgid "Charter"
+msgstr "Carta patente"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_charter__reference
+msgid "Charter Number"
+msgstr "Número de la carta"
+
+#. module: fraternity_grand
+#: model:ir.actions.act_window,name:fraternity_grand.charter_action model:ir.ui.menu,name:fraternity_grand.menu_charter
+msgid "Charters"
+msgstr "Cartas patentes"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_access_grant.py:0
+msgid "Choose a body that you supervise, and its company in the menu above."
+msgstr "Elija un cuerpo que usted supervise y, arriba, su compañía en el menú."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/wizards/close_body.py:0
+msgid "Choose a body with a number to receive the members."
+msgstr "Elija un cuerpo con número para recibir a los miembros."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_request.py:0
+msgid "Choose a jurisdiction of the list of your superior body."
+msgstr "Elija una obediencia de la lista de su cuerpo superior."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_charter.py:0
+msgid "Choose a type of body of the same order."
+msgstr "Elija un tipo de cuerpo de la misma orden."
+
+#. module: fraternity_grand
+#: model_terms:ir.actions.act_window,help:fraternity_grand.body_overview_action
+msgid "Choose in the menu of companies, at the top, the lodges that you want to see."
+msgstr "Elija arriba, en el menú de compañías, las logias que quiere ver."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_request.py:0
+msgid "Choose the jurisdiction from which the person comes, or write its name."
+msgstr "Elija la obediencia de la que viene la persona o escriba su nombre."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/wizards/close_body.py:0
+msgid "Choose the movement that ends the memberships."
+msgstr "Elija el movimiento que termina las afiliaciones."
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.access_grant_view_form
+msgid "Close Now"
+msgstr "Cerrar ahora"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_close_body_wizard
+msgid "Close a Body"
+msgstr "Cerrar un cuerpo"
+
+#. module: fraternity_grand
+#: model:ir.actions.act_window,name:fraternity_grand.close_body_action model:ir.ui.menu,name:fraternity_grand.menu_close_body
+msgid "Close a Lodge"
+msgstr "Cerrar una logia"
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.close_body_view_form
+msgid "Close the Body"
+msgstr "Cerrar el cuerpo"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_close_body_wizard__date
+msgid "Closed On"
+msgstr "Cerrado el"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/wizards/close_body.py:0
+msgid "Closed on %(date)s: %(reason)s"
+msgstr "Cerrado el %(date)s: %(reason)s"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/wizards/close_body.py:0
+msgid "Closing of the body: %s"
+msgstr "Cierre del cuerpo: %s"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_request__recognized_body_id
+msgid "Comes From"
+msgstr "Viene de"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_request.py:0
+msgid "Comes from: %s"
+msgstr "Viene de: %s"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant__company_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant_log__company_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body_export__company_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_line__company_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_rate__company_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__company_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_statement__company_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_charter__company_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma__company_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma_template__company_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_district__company_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_dues_template__company_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_recognized_body__company_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_visit__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_line__body_company_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_statement__body_company_id
+msgid "Company of the Body"
+msgstr "Compañía del cuerpo"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma__issuer_company_id
+msgid "Company of the Issuer"
+msgstr "Compañía de quien lo emite"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_dues_template__name
+msgid "Concept"
+msgstr "Concepto"
+
+#. module: fraternity_grand
+#: model_terms:ir.actions.act_window,help:fraternity_grand.dues_template_action
+msgid "Concepts that each new lodge starts with"
+msgstr "Conceptos con los que empieza cada logia nueva"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_res_partner
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body_export__summary
+msgid "Content"
+msgstr "Contenido"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_body_export.py:0
+msgid "Copy of %s"
+msgstr "Copia del %s"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_body_export
+msgid "Copy of Everything of a Body"
+msgstr "Copia de todo lo de un cuerpo"
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.capita_run_view_form
+msgid "Count"
+msgstr "Contar"
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.capita_run_view_form
+msgid "Count Again"
+msgstr "Contar otra vez"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_charter__country_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_recognized_body__country_id
+msgid "Country"
+msgstr "País"
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.charter_view_form
+msgid "Create the Body"
+msgstr "Crear el cuerpo"
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_charter__state__done
+msgid "Created"
+msgstr "Creado"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant__create_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant_log__create_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body_export__create_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_line__create_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_rate__create_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__create_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_statement__create_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_charter__create_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_close_body_wizard__create_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma__create_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma_template__create_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_district__create_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_dues_template__create_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_grand_block_wizard__create_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_recognized_body__create_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_visit__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant__create_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant_log__create_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body_export__create_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_line__create_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_rate__create_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__create_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_statement__create_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_charter__create_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_close_body_wizard__create_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma__create_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma_template__create_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_district__create_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_dues_template__create_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_grand_block_wizard__create_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_recognized_body__create_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_visit__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_line__currency_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_rate__currency_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__currency_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_statement__currency_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_dues_template__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant_log__date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_visit__date
+msgid "Date"
+msgstr "Fecha"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body__grant_days
+msgid "Days of an Opening"
+msgstr "Días de una apertura"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_request__debt_warning
+msgid "Debt"
+msgstr "Deuda"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma__degree_id
+msgid "Degree"
+msgstr "Grado"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_degree_award model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma__award_id
+msgid "Degree Received"
+msgstr "Grado recibido"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma__date
+msgid "Degree Received On"
+msgstr "Grado recibido el"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_degree_rule
+msgid "Degree Rule"
+msgstr "Regla del grado"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma_template__degree_ids
+msgid "Degrees"
+msgstr "Grados"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_capita.py:0
+msgid "Delete this one and prepare the month that you need."
+msgstr "Borre esta y prepare el mes que necesita."
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_body_export__state__expired
+msgid "Deleted"
+msgstr "Borrada"
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.visit_view_form
+msgid "Deliver"
+msgstr "Entregar"
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_diploma__state__delivered model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_visit__state__done model_terms:ir.ui.view,arch_db:fraternity_grand.diploma_view_form model_terms:ir.ui.view,arch_db:fraternity_grand.diploma_view_list
+msgid "Delivered"
+msgstr "Entregado"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma__date_delivered
+msgid "Delivered On"
+msgstr "Entregado el"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_charter__parent_id
+msgid "Depends On"
+msgstr "Depende de"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_grand_block_wizard__purge_date
+msgid "Destroy On"
+msgstr "Destruir el"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_statement__difference
+msgid "Difference"
+msgstr "Diferencia"
+
+#. module: fraternity_grand
+#: model:ir.actions.report,name:fraternity_grand.diploma_report model:ir.model,name:fraternity_grand.model_fraternity_diploma model_terms:ir.ui.view,arch_db:fraternity_grand.diploma_template_view_form
+msgid "Diploma"
+msgstr "Diploma"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_request__diploma_id
+msgid "Diploma to Issue Again"
+msgstr "Diploma que se vuelve a emitir"
+
+#. module: fraternity_grand
+#: model:ir.actions.act_window,name:fraternity_grand.diploma_action model:ir.model.fields,field_description:fraternity_grand.field_fraternity_degree_award__diploma_ids model:ir.ui.menu,name:fraternity_grand.menu_diploma model:ir.ui.menu,name:fraternity_grand.menu_diploma_body
+msgid "Diplomas"
+msgstr "Diplomas"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_rate__for_direct model:ir.model.fields,field_description:fraternity_grand.field_fraternity_dues_template__for_direct
+msgid "Direct Members"
+msgstr "Miembros directos"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_degree_rule__dispensation_role
+msgid "Dispensation Answered By"
+msgstr "Quién contesta la dispensa"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant_log__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_authority_mixin__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body_export__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_candidate__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_candidate_report__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_line__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_rate__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_statement__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_charter__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_close_body_wizard__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_degree_award__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_degree_rule__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma_template__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_district__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_document__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_dues_template__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_entry_request__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_grand_block_wizard__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_member_add_wizard__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_membership__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_minutes__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_minutes_signature__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_movement__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_movement_type__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_office__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_recognized_body__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_request__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_request_answer_wizard__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_return__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_supervised_mixin__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_treasury__display_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_visit__display_name model:ir.model.fields,field_description:fraternity_grand.field_ir_attachment__display_name model:ir.model.fields,field_description:fraternity_grand.field_res_partner__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_district
+msgid "District"
+msgstr "Distrito"
+
+#. module: fraternity_grand
+#: model:ir.actions.act_window,name:fraternity_grand.district_action model:ir.ui.menu,name:fraternity_grand.menu_district
+msgid "Districts"
+msgstr "Distritos"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_document
+msgid "Document"
+msgstr "Documento"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_charter__document_name
+msgid "Document Name"
+msgstr "Nombre del documento"
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.body_export_view_form
+msgid "Download"
+msgstr "Descargar"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body_export__downloaded_on
+msgid "Downloaded On"
+msgstr "Descargada el"
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_capita_run__state__draft model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_charter__state__draft model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_visit__state__draft
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_dues_template
+msgid "Dues of a New Body"
+msgstr "Cuotas de un cuerpo nuevo"
+
+#. module: fraternity_grand
+#: model:ir.actions.act_window,name:fraternity_grand.dues_template_action model:ir.ui.menu,name:fraternity_grand.menu_dues_template
+msgid "Dues of a New Lodge"
+msgstr "Cuotas de una logia nueva"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma__duplicate_of_id
+msgid "Duplicate Of"
+msgstr "Duplicado de"
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.report_diploma
+msgid "Duplicate of"
+msgstr "Duplicado de"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_request.py:0
+msgid "Duplicate of the diploma %s"
+msgstr "Duplicado del diploma %s"
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.diploma_view_search
+msgid "Duplicates"
+msgstr "Duplicados"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_body_export.py:0
+msgid "Each body only takes out what belongs to it."
+msgstr "Cada cuerpo solo se lleva lo que es suyo."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_charter__parent_id
+msgid "Empty: directly on the body that grants the charter."
+msgstr "Vacío: directamente del cuerpo que concede la carta."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_body__capita_product_id
+msgid "Empty: that of the dues. It decides the account of the income."
+msgstr "Vacío: el de las cuotas. Decide la cuenta del ingreso."
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_close_body_wizard__way_out__end
+msgid "End their memberships"
+msgstr "Terminar sus afiliaciones"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_entry_request
+msgid "Entry Request"
+msgstr "Solicitud de ingreso"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_charter__error
+msgid "Error"
+msgstr "Error"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_dues_template__exempt_years
+msgid "Exempt After (years as a member)"
+msgstr "Exento a partir de (años como miembro)"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_dues_template__exempt_age
+msgid "Exempt From (age)"
+msgstr "Exento desde (edad)"
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_access_grant_log__operation__export
+msgid "Exported"
+msgstr "Exportado"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body_export__file
+msgid "File"
+msgstr "Archivo"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body_export__file_name
+msgid "File Name"
+msgstr "Nombre del archivo"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (contactos)"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_capita_rate__date_to
+msgid "For a new amount, end this one and create another."
+msgstr "Para un importe nuevo, termine esta y cree otra."
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.grand_block_view_form
+msgid "For somebody who has left every lodge. Nobody will be able to read the data, the superior body included, and it will be destroyed on the date below."
+msgstr "Para quien ya no está en ninguna logia. Nadie podrá leer sus datos, tampoco el cuerpo superior, y se destruirán en la fecha de abajo."
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_authority_mixin
+msgid "Fraternity: authority that answers"
+msgstr "Fraternidad: autoridad que contesta"
+
+#. module: fraternity_grand
+#: model:ir.actions.server,name:fraternity_grand.cron_capita_ir_actions_server
+msgid "Fraternity: capitation of the month"
+msgstr "Fraternidad: capitación del mes"
+
+#. module: fraternity_grand
+#: model:ir.actions.server,name:fraternity_grand.cron_create_bodies_ir_actions_server
+msgid "Fraternity: create the bodies in the queue"
+msgstr "Fraternidad: crear los cuerpos de la cola"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_supervised_mixin
+msgid "Fraternity: reading with a reason"
+msgstr "Fraternidad: lectura con un motivo"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant__date_start model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_rate__date_from
+msgid "From"
+msgstr "Desde"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_movement_type__accepts_unrecognized
+msgid "From Any Jurisdiction"
+msgstr "De cualquier obediencia"
+
+#. module: fraternity_grand
+#: model_terms:ir.actions.act_window,help:fraternity_grand.charter_action
+msgid "From it the system creates the lodge, its company, its accounts and the accesses of its officers."
+msgstr "A partir de ella el sistema crea la logia, su compañía, su contabilidad y los accesos de sus oficiales."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_dues_template__payee
+msgid "Goes To"
+msgstr "Destino"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_access.py:0 model:res.groups,name:fraternity_grand.group_grand_master
+msgid "Grand Master"
+msgstr "Gran Maestro"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_access.py:0 model:res.groups,name:fraternity_grand.group_grand_secretary
+msgid "Grand Secretary"
+msgstr "Gran Secretario"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_access.py:0 model:res.groups,name:fraternity_grand.group_grand_treasurer
+msgid "Grand Treasurer"
+msgstr "Gran Tesorero"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant_log__grant_id
+msgid "Grant"
+msgstr "Conceder"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_charter__grantor_id
+msgid "Granted By"
+msgstr "Concedida por"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_charter__date
+msgid "Granted On"
+msgstr "Concedida el"
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_access_grant_log__operation__list
+msgid "Grouped list"
+msgstr "Lista agrupada"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__has_corrections
+msgid "Has Corrections"
+msgstr "Con correcciones"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__has_message
+msgid "Has Message"
+msgstr "Tiene mensajes"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_rate__for_honorary model:ir.model.fields,field_description:fraternity_grand.field_fraternity_dues_template__for_honorary
+msgid "Honorary Members"
+msgstr "Miembros honorarios"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant_log__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_authority_mixin__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body_export__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_candidate__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_candidate_report__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_line__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_rate__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_statement__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_charter__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_close_body_wizard__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_degree_award__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_degree_rule__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma_template__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_district__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_document__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_dues_template__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_entry_request__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_grand_block_wizard__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_member_add_wizard__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_membership__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_minutes__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_minutes_signature__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_movement__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_movement_type__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_office__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_recognized_body__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_request__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_request_answer_wizard__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_return__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_supervised_mixin__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_treasury__id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_visit__id model:ir.model.fields,field_description:fraternity_grand.field_ir_attachment__id model:ir.model.fields,field_description:fraternity_grand.field_res_partner__id
+msgid "ID"
+msgstr "ID"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body__debt_policy
+msgid "If a Body Owes Capitation"
+msgstr "Si un cuerpo debe capitación"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_capita_run__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, hay mensajes nuevos que atender."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_capita_run__message_has_error model:ir.model.fields,help:fraternity_grand.field_fraternity_capita_run__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes no se han podido entregar."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_district__visitor
+msgid "In Charge"
+msgstr "Responsable"
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_charter__state__queued
+msgid "In the queue"
+msgstr "En la cola"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_candidate_report
+msgid "Investigation Report"
+msgstr "Informe de investigación"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_statement__move_id
+msgid "Invoice"
+msgstr "Factura"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__invoice_count model_terms:ir.ui.view,arch_db:fraternity_grand.capita_run_view_form
+msgid "Invoices"
+msgstr "Facturas"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_candidate__is_answered_here model:ir.model.fields,field_description:fraternity_grand.field_fraternity_degree_award__is_answered_here model:ir.model.fields,field_description:fraternity_grand.field_fraternity_entry_request__is_answered_here model:ir.model.fields,field_description:fraternity_grand.field_fraternity_member_add_wizard__is_answered_here model:ir.model.fields,field_description:fraternity_grand.field_fraternity_movement__is_answered_here
+msgid "Is Answered Here"
+msgstr "Se contesta aquí"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_body__capita_auto__issue
+msgid "Issue it"
+msgstr "Emitirla"
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.capita_run_view_form
+msgid "Issue the Invoices"
+msgstr "Emitir las facturas"
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_capita_run__state__done model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_diploma__state__issued model_terms:ir.ui.view,arch_db:fraternity_grand.capita_statement_view_search
+msgid "Issued"
+msgstr "Emitido"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma__issuer_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma_template__body_id
+msgid "Issued By"
+msgstr "Lo emite"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__issued_on model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma__date_issued
+msgid "Issued On"
+msgstr "Emitido el"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_body_export.py:0
+msgid "It already has an answer."
+msgstr "Ya tiene respuesta."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_capita_line__category model:ir.model.fields,help:fraternity_grand.field_fraternity_capita_rate__name
+msgid "It appears in the invoice to the body, with a number and never with names."
+msgstr "Sale en la factura al cuerpo, con un número y nunca con nombres."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_dues_template__name
+msgid "It appears in the invoices of the members. Do not write the name of the body or of the order."
+msgstr "Sale en las facturas de los miembros. No escriba el nombre del cuerpo ni el de la orden."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_charter__chart_template
+msgid "It cannot be changed after the first entry."
+msgstr "No se puede cambiar después del primer asiento."
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_charter__state__failed
+msgid "It could not be created"
+msgstr "No se ha podido crear"
+
+#. module: fraternity_grand
+#: model_terms:ir.actions.act_window,help:fraternity_grand.capita_run_action
+msgid "It counts the active members of each lodge on the first of the month. The invoices carry numbers, never names."
+msgstr "Cuenta los miembros activos de cada logia el día 1 del mes. Las facturas llevan números, nunca nombres."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_body.py:0
+msgid "It has %(count)s members and its type asks for %(minimum)s."
+msgstr "Tiene %(count)s miembros y su tipo pide %(minimum)s."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_capita_run__has_corrections
+msgid "It has looked at the months before it."
+msgstr "Ha revisado los meses anteriores."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/wizards/close_body.py:0
+msgid "It has open files of candidates: %s."
+msgstr "Tiene expedientes de candidatos abiertos: %s."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/wizards/close_body.py:0
+msgid "It has requests without an answer."
+msgstr "Tiene solicitudes sin respuesta."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_access_grant.py:0
+msgid "It is already closed."
+msgstr "Ya está cerrada."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/wizards/close_body.py:0
+msgid "It owes capitation: %s."
+msgstr "Debe capitación: %s."
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.movement_view_form
+msgid "It waits for the answer of the superior body, and it is recorded by itself when it arrives."
+msgstr "Espera la respuesta del cuerpo superior y se registra solo cuando llega."
+
+#. module: fraternity_grand
+#: model_terms:ir.actions.act_window,help:fraternity_grand.dues_template_action
+msgid "Its treasurer changes them later. The ones already created do not change."
+msgstr "Su tesorero los cambia después. Los que ya se han creado no cambian."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_entry_request__recognized_body_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_member_add_wizard__recognized_body_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_request_answer_wizard__recognized_body_id
+msgid "Jurisdiction of Origin"
+msgstr "Obediencia de origen"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body_export__date_expiry
+msgid "Kept Until"
+msgstr "Se guarda hasta"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant_log__res_model
+msgid "Kind of Record"
+msgstr "Clase de registro"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant_log__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body_export__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_line__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_rate__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_statement__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_charter__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_close_body_wizard__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma_template__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_district__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_dues_template__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_grand_block_wizard__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_recognized_body__write_uid model:ir.model.fields,field_description:fraternity_grand.field_fraternity_visit__write_uid
+msgid "Last Updated by"
+msgstr "Última modificación por"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant__write_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant_log__write_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body_export__write_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_line__write_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_rate__write_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__write_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_statement__write_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_charter__write_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_close_body_wizard__write_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma__write_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma_template__write_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_district__write_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_dues_template__write_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_grand_block_wizard__write_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_recognized_body__write_date model:ir.model.fields,field_description:fraternity_grand.field_fraternity_visit__write_date
+msgid "Last Updated on"
+msgstr "Última modificación el"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_body.py:0
+msgid "Leaves or suspensions that are over: %s."
+msgstr "Retiradas o suspensiones ya vencidas: %s."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_statement__line_ids
+msgid "Line"
+msgstr "Línea"
+
+#. module: fraternity_grand
+#: model:ir.actions.act_window,name:fraternity_grand.body_overview_action model:ir.ui.menu,name:fraternity_grand.menu_body_overview
+msgid "Lodges at a Glance"
+msgstr "Logias de un vistazo"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_charter__presiding_login
+msgid "Mailbox of the Presiding Officer"
+msgstr "Buzón de quien preside"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_charter__secretary_login
+msgid "Mailbox of the Secretary"
+msgstr "Buzón del secretario"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_charter__treasurer_login
+msgid "Mailbox of the Treasurer"
+msgstr "Buzón del tesorero"
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.charter_view_form
+msgid "Mailboxes of the Officers"
+msgstr "Buzones de los oficiales"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_charter__meeting_place
+msgid "Meeting Place"
+msgstr "Lugar de reunión"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma__member_name
+msgid "Member"
+msgstr "Miembro"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_grand_block_wizard__number
+msgid "Member Number"
+msgstr "Matrícula"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__member_count model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_statement__member_count model:ir.model.fields,field_description:fraternity_grand.field_fraternity_close_body_wizard__way_out
+msgid "Members"
+msgstr "Miembros"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_line__count
+msgid "Members Now"
+msgstr "Miembros ahora"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_close_body_wizard__member_count
+msgid "Members Who Have Not Left"
+msgstr "Miembros que no han causado baja"
+
+#. module: fraternity_grand
+#: model:ir.actions.act_window,name:fraternity_grand.membership_pivot_action model:ir.ui.menu,name:fraternity_grand.menu_membership_pivot model_terms:ir.ui.view,arch_db:fraternity_grand.membership_view_pivot
+msgid "Members by Degree"
+msgstr "Miembros por grado"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_membership
+msgid "Membership"
+msgstr "Afiliación"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de entrega de mensajes"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_minutes model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_access_grant__subject__minutes model_terms:ir.ui.view,arch_db:fraternity_grand.access_grant_view_search
+msgid "Minutes"
+msgstr "Acta"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_body_export.py:0
+msgid "Minutes reserved to a degree that the secretary does not hold, not included: %s"
+msgstr "Actas reservadas a un grado que el secretario no tiene, no incluidas: %s"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_line__month model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__month model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_statement__month model_terms:ir.ui.view,arch_db:fraternity_grand.capita_run_view_list model_terms:ir.ui.view,arch_db:fraternity_grand.capita_statement_view_search
+msgid "Month"
+msgstr "Mes"
+
+#. module: fraternity_grand
+#: model:ir.actions.act_window,name:fraternity_grand.capita_run_action model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body__capita_auto model:ir.ui.menu,name:fraternity_grand.menu_capita_run
+msgid "Monthly Capitation"
+msgstr "Capitación mensual"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body__debt_months
+msgid "Months of Debt Allowed"
+msgstr "Meses de deuda permitidos"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_movement
+msgid "Movement"
+msgstr "Movimiento"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_movement_type
+msgid "Movement Type"
+msgstr "Tipo de movimiento"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma_template__name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_district__name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_recognized_body__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_charter__name
+msgid "Name of the Body"
+msgstr "Nombre del cuerpo"
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.charter_view_form
+msgid "Name of the body"
+msgstr "Nombre del cuerpo"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_visit__visitor
+msgid "Name of the visitor, if it is to be written."
+msgstr "Nombre de quien visita, si se quiere escribir."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_charter.py:0
+msgid "New Body"
+msgstr "Cuerpo nuevo"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma_template__next_number
+msgid "Next Number"
+msgstr "Número siguiente"
+
+#. module: fraternity_grand
+#: model_terms:ir.actions.act_window,help:fraternity_grand.diploma_action
+msgid "No diplomas yet"
+msgstr "Todavía no hay diplomas"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/wizards/block_member.py:0
+msgid "No member matches that number and surname."
+msgstr "Ningún miembro coincide con esa matrícula y ese apellido."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_charter.py:0
+msgid "No office of this type of body has the access “%s”."
+msgstr "Ningún cargo de este tipo de cuerpo tiene el acceso «%s»."
+
+#. module: fraternity_grand
+#: model_terms:ir.actions.act_window,help:fraternity_grand.access_grant_action
+msgid "Nobody of the superior body has opened the candidates or the minutes"
+msgstr "Nadie del cuerpo superior ha abierto los candidatos ni las actas"
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.charter_view_search
+msgid "Not Created"
+msgstr "Sin crear"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_recognized_body__note
+msgid "Note"
+msgstr "Nota"
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_body__debt_policy__none
+msgid "Nothing"
+msgstr "Nada"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma__number
+msgid "Number"
+msgstr "Número"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_capita_run__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que piden una acción"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_capita_run__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes sin entregar"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_charter__number
+msgid "Number on the Roll"
+msgstr "Número en el registro"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_statement__corrections
+msgid "Of Which Corrections"
+msgstr "De ello, correcciones"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_office model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant__office
+msgid "Office"
+msgstr "Cargo"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_access_grant__office
+msgid "Office and holder on that day."
+msgstr "Cargo y titular en ese día."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_visit__office_id
+msgid "Office of the Visitor"
+msgstr "Cargo de quien visita"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_district__visitor
+msgid "Office of whoever visits them."
+msgstr "Cargo de quien los visita."
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_access
+msgid "Officer Access"
+msgstr "Acceso de un cargo"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_body.py:0
+msgid "Officers whose term is over: %s."
+msgstr "Oficiales con el mandato vencido: %s."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_diploma_template__signers
+msgid "Offices under the lines to sign, separated by commas."
+msgstr "Cargos bajo las líneas para firmar, separados por comas."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_body__capita_auto
+msgid "On the first days of each month."
+msgstr "En los primeros días de cada mes."
+
+#. module: fraternity_grand
+#: model_terms:ir.actions.act_window,help:fraternity_grand.diploma_action
+msgid "One is issued by itself when a lodge records a degree that has a type of diploma."
+msgstr "Se emite uno solo cuando una logia registra un grado que tiene tipo de diploma."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_diploma_template__degree_ids
+msgid "One is issued when any of them is received."
+msgstr "Se emite uno al recibir cualquiera de ellos."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_charter.py:0
+msgid "Only a charter without a body can be queued."
+msgstr "Solo una carta sin cuerpo puede ponerse en la cola."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_dues_template.py:0
+msgid "Only a superior body prepares the dues of the bodies below it."
+msgstr "Solo un cuerpo superior prepara las cuotas de los que dependen de él."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_capita.py:0
+msgid "Only a superior or an intermediate body charges capitation."
+msgstr "Solo un cuerpo superior o intermedio cobra capitación."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_diploma.py:0
+msgid "Only an issued diploma is delivered."
+msgstr "Solo se entrega un diploma emitido."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_capita_rate__min_age
+msgid "Only from this age. 0: anybody."
+msgstr "Solo desde esta edad. 0: cualquiera."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_request.py:0
+msgid "Only the Grand Secretary answers this request."
+msgstr "Esta solicitud solo la contesta el Gran Secretario."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/wizards/block_member.py:0
+msgid "Only the Grand Secretary blocks the data of somebody who has been in several bodies."
+msgstr "Solo el Gran Secretario bloquea los datos de quien ha estado en varios cuerpos."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_document.py:0
+msgid "Only the Grand Secretary publishes the documents of the superior body."
+msgstr "Solo el Gran Secretario publica los documentos del cuerpo superior."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_request.py:0
+msgid "Only the Grand Secretary reviews the returns."
+msgstr "Solo el Gran Secretario revisa los retornos."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_charter.py:0
+msgid "Only the Grand Secretary, or whoever configures the system, creates a body."
+msgstr "Solo el Gran Secretario, o quien configura el sistema, crea un cuerpo."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_diploma.py:0
+msgid "Only the body that issues the diploma can do this."
+msgstr "Solo puede hacerlo el cuerpo que emite el diploma."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_body_export.py:0
+msgid "Only the presiding officer of the body answers."
+msgstr "Solo contesta quien preside el cuerpo."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/wizards/block_member.py:0
+msgid "Only the superior body can do this."
+msgstr "Solo puede hacerlo el cuerpo superior."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_body.py:0
+msgid "Only the superior body changes the rules of the jurisdiction."
+msgstr "Solo el cuerpo superior cambia las reglas de la jurisdicción."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/wizards/close_body.py:0
+msgid "Only the superior body closes another one."
+msgstr "Solo el cuerpo superior cierra otro."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_charter.py:0
+msgid "Only the superior body grants a charter."
+msgstr "Solo el cuerpo superior concede una carta patente."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_access_grant.py:0
+msgid "Only the supervision of a superior body opens these records."
+msgstr "Solo la supervisión de un cuerpo superior abre estos registros."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_capita.py:0
+msgid "Only the treasurer of the body charges its capitation."
+msgstr "Solo el tesorero del cuerpo cobra su capitación."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_body_export.py:0
+msgid "Only whoever asked for the copy downloads it, while it is kept."
+msgstr "Solo descarga la copia quien la pidió, mientras se guarda."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_capita_rate__min_years
+msgid "Only whoever has been a member for this long. 0: anybody."
+msgstr "Solo quien es miembro desde hace tanto tiempo. 0: cualquiera."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_access_grant.py:0
+msgid "Only whoever opened the records closes them before their time."
+msgstr "Solo quien abrió los registros los cierra antes de tiempo."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant__is_open model_terms:ir.ui.view,arch_db:fraternity_grand.access_grant_view_search
+msgid "Open"
+msgstr "Abierta"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_access_grant
+msgid "Opening by the Superior Body"
+msgstr "Apertura del cuerpo superior"
+
+#. module: fraternity_grand
+#: model:ir.actions.act_window,name:fraternity_grand.access_grant_action model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body__grant_ids model:ir.ui.menu,name:fraternity_grand.menu_access_grant model:ir.ui.menu,name:fraternity_grand.menu_access_grant_body
+msgid "Openings by the Superior Body"
+msgstr "Aperturas del cuerpo superior"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access__open_when_installed
+msgid "Opens by Itself"
+msgstr "Se abre solo"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant_log__operation
+msgid "Operation"
+msgstr "Operación"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_charter__order_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_close_body_wizard__order_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma_template__order_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_visit__order_id
+msgid "Order"
+msgstr "Orden"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_entry_request__origin_name model:ir.model.fields,field_description:fraternity_grand.field_fraternity_member_add_wizard__origin_name
+msgid "Origin Not in the List"
+msgstr "Procedencia que no está en la lista"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/wizards/close_body.py:0
+msgid "Other bodies depend on this one: close them or change where they depend first."
+msgstr "Otros cuerpos dependen de este: ciérrelos o cambie antes de quién dependen."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body__capita_overdue_since
+msgid "Owed Since"
+msgstr "Pendiente desde"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_line__price
+msgid "Per Member"
+msgstr "Por miembro"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_dues_template__period
+msgid "Period"
+msgstr "Periodo"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma_template__prefix
+msgid "Prefix"
+msgstr "Prefijo"
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_body__capita_auto__prepare
+msgid "Prepare it for review"
+msgstr "Prepararla para revisarla"
+
+#. module: fraternity_grand
+#: model:res.groups,comment:fraternity_grand.group_grand_master
+msgid "Presides over the superior body and answers what its rules reserve to him."
+msgstr "Preside el cuerpo superior y contesta lo que sus reglas le reservan."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_rate__for_principal model:ir.model.fields,field_description:fraternity_grand.field_fraternity_dues_template__for_principal
+msgid "Principal Members"
+msgstr "Miembros principales"
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.diploma_view_form model_terms:ir.ui.view,arch_db:fraternity_grand.diploma_view_list
+msgid "Print"
+msgstr "Imprimir"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body__capita_product_id
+msgid "Product of the Capitation"
+msgstr "Producto de la capitación"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_access.py:0 model:res.groups,name:fraternity_grand.group_provincial_secretary
+msgid "Provincial Secretary"
+msgstr "Secretario provincial"
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.charter_view_form model_terms:ir.ui.view,arch_db:fraternity_grand.charter_view_list
+msgid "Put in the Queue"
+msgstr "Poner en la cola"
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_access_grant_log__operation__read
+msgid "Read"
+msgstr "Leído"
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.access_grant_view_form
+msgid "Read the Records"
+msgstr "Leer los registros"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_access_grant_log
+msgid "Reading by the Superior Body"
+msgstr "Lectura del cuerpo superior"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant__log_count
+msgid "Readings"
+msgstr "Lecturas"
+
+#. module: fraternity_grand
+#: model:res.groups,comment:fraternity_grand.group_accounts_supervisor
+msgid "Reads the accounts of the bodies of its companies, and changes nothing."
+msgstr "Lee las cuentas de los cuerpos de sus compañías y no cambia nada."
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_access__kind__supervision
+msgid "Reads the bodies below"
+msgstr "Lee los cuerpos de debajo"
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_body_export__state__ready
+msgid "Ready"
+msgstr "Lista"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant__reason model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body_export__reason model:ir.model.fields,field_description:fraternity_grand.field_fraternity_close_body_wizard__reason model:ir.model.fields,field_description:fraternity_grand.field_fraternity_grand_block_wizard__reason
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.close_body_view_form
+msgid "Reason, for the record of the body"
+msgstr "Motivo, para el historial del cuerpo"
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_recognized_body__state__recognized
+msgid "Recognized"
+msgstr "Reconocida"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_recognized_body__body_id
+msgid "Recognized By"
+msgstr "Reconocida por"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_recognized_body
+msgid "Recognized Jurisdiction"
+msgstr "Obediencia reconocida"
+
+#. module: fraternity_grand
+#: model:ir.actions.act_window,name:fraternity_grand.recognized_body_action model:ir.ui.menu,name:fraternity_grand.menu_recognized_body
+msgid "Recognized Jurisdictions"
+msgstr "Obediencias reconocidas"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant_log__res_id
+msgid "Record"
+msgstr "Registro"
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.body_export_view_form
+msgid "Refuse"
+msgstr "Rechazar"
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_body_export__state__refused
+msgid "Refused"
+msgstr "Rechazada"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_visit__report
+msgid "Report"
+msgstr "Informe"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_request
+msgid "Request to the Superior Body"
+msgstr "Solicitud al cuerpo superior"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_return
+msgid "Return to the Superior Body"
+msgstr "Retorno al cuerpo superior"
+
+#. module: fraternity_grand
+#: model:ir.ui.menu,name:fraternity_grand.menu_grand_config
+msgid "Rules of the Jurisdiction"
+msgstr "Reglas de la jurisdicción"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_line__run_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_statement__run_id
+msgid "Run"
+msgstr "Emisión"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de entrega de SMS"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_rate__for_secondary model:ir.model.fields,field_description:fraternity_grand.field_fraternity_dues_template__for_secondary
+msgid "Secondary Members"
+msgstr "Miembros secundarios"
+
+#. module: fraternity_grand
+#: model:res.groups,comment:fraternity_grand.group_provincial_secretary
+msgid "Secretary of an intermediate body: gives an opinion on the requests and writes visit reports."
+msgstr "Secretario de un cuerpo intermedio: informa las solicitudes y escribe informes de visita."
+
+#. module: fraternity_grand
+#: model:res.groups,comment:fraternity_grand.group_grand_secretary
+msgid "Secretary of the superior body: creates bodies, answers requests, reviews returns and publishes documents."
+msgstr "Secretario del cuerpo superior: crea cuerpos, contesta solicitudes, revisa retornos y publica documentos."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_rate__sequence model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma_template__sequence model:ir.model.fields,field_description:fraternity_grand.field_fraternity_dues_template__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_capita.py:0
+msgid "Set up first the treasury of the body."
+msgstr "Prepare antes la tesorería del cuerpo."
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_minutes_signature
+msgid "Signature of Minutes"
+msgstr "Firma de un acta"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma_template__signers
+msgid "Signed By"
+msgstr "Firman"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_charter__document
+msgid "Signed Copy"
+msgstr "Copia firmada"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_capita.py:0
+msgid "Some of these invoices already have a payment: correct them one by one."
+msgstr "Algunas de estas facturas ya tienen un pago: corríjalas una a una."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body_export__state model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__state model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_statement__state model:ir.model.fields,field_description:fraternity_grand.field_fraternity_charter__state model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma__state model:ir.model.fields,field_description:fraternity_grand.field_fraternity_recognized_body__state model:ir.model.fields,field_description:fraternity_grand.field_fraternity_visit__state
+msgid "State"
+msgstr "Estado"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_line__statement_id
+msgid "Statement"
+msgstr "Resumen"
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_body__debt_policy__block
+msgid "Stop its requests"
+msgstr "Parar sus solicitudes"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_district__body_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_dues_template__body_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_grand_block_wizard__body_id
+msgid "Superior Body"
+msgstr "Cuerpo superior"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_access.py:0 model_terms:ir.ui.view,arch_db:fraternity_grand.body_view_form
+msgid "Supervision"
+msgstr "Supervisión"
+
+#. module: fraternity_grand
+#: model:res.groups,name:fraternity_grand.group_accounts_supervisor
+msgid "Supervision of the accounts (read only)"
+msgstr "Supervisión de las cuentas (solo lectura)"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_grand_block_wizard__surname
+msgid "Surname"
+msgstr "Apellido"
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_recognized_body__state__suspended
+msgid "Suspended"
+msgstr "Suspendida"
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.visit_view_form
+msgid "Take Back"
+msgstr "Recuperar"
+
+#. module: fraternity_grand
+#: model:ir.actions.act_window,name:fraternity_grand.body_export_action model:ir.ui.menu,name:fraternity_grand.menu_body_export
+msgid "Take Everything of My Lodge"
+msgstr "Llevarme todo lo de mi logia"
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.charter_view_form
+msgid "Take Out of the Queue"
+msgstr "Sacar de la cola"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma__text model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma_template__text
+msgid "Text"
+msgstr "Texto"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_visit__shared
+msgid "The Visited Body Reads It"
+msgstr "La lee el cuerpo visitado"
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.close_body_view_form
+msgid "The accesses are closed and the company is archived. Nothing is deleted."
+msgstr "Se cierran los accesos y se archiva la compañía. No se borra nada."
+
+#. module: fraternity_grand
+#: model:ir.model.constraint,message:fraternity_grand.constraint_fraternity_capita_rate_amount_check model:ir.model.constraint,message:fraternity_grand.constraint_fraternity_dues_template_amount_check
+msgid "The amounts and the years cannot be negative."
+msgstr "Los importes y los años no pueden ser negativos."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_request.py:0 code:addons/fraternity_grand/wizards/member_add.py:0
+msgid "The authorization arrives with the answer of the superior body: it is not written by hand."
+msgstr "La autorización llega con la respuesta del cuerpo superior: no se escribe a mano."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_body__answers_requests
+msgid "The authorizations, numbers and dispensations that the bodies below need are answered in this system, and their secretaries can no longer write down a letter by hand."
+msgstr "Las autorizaciones, matrículas y dispensas que necesitan los cuerpos de debajo se contestan en este sistema, y sus secretarios ya no pueden anotar una carta a mano."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_charter.py:0
+msgid "The body already exists."
+msgstr "El cuerpo ya existe."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_charter.py:0
+msgid "The body already exists: change it in its own form."
+msgstr "El cuerpo ya existe: cámbielo en su ficha."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/wizards/close_body.py:0
+msgid "The body is already closed."
+msgstr "El cuerpo ya está cerrado."
+
+#. module: fraternity_grand
+#: model:ir.model.constraint,message:fraternity_grand.constraint_fraternity_capita_statement_body_uniq
+msgid "The body is already in this capitation."
+msgstr "El cuerpo ya está en esta capitación."
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_dues_template__payee__body
+msgid "The body itself"
+msgstr "El propio cuerpo"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_capita.py:0
+msgid "The body owes capitation since %(date)s, and the limit is %(months)s months."
+msgstr "El cuerpo debe capitación desde el %(date)s, y el límite es de %(months)s meses."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_access_grant__reason
+msgid "The body reads it."
+msgstr "La lee el cuerpo."
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.access_grant_view_form
+msgid "The body reads your reason at once, who you are, and each record that you open."
+msgstr "El cuerpo lee al momento el motivo, quién es usted y cada registro que abra."
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.charter_view_form
+msgid "The body, its company and its accounts will be created. It takes about ten seconds, and the chart of accounts cannot be changed later. Continue?"
+msgstr "Se crearán el cuerpo, su compañía y su contabilidad. Tarda unos diez segundos, y el plan contable no se puede cambiar después. ¿Continuar?"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_capita.py:0
+msgid "The capitation could not be prepared"
+msgstr "No se ha podido preparar la capitación"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_capita.py:0
+msgid "The capitation is issued with its button."
+msgstr "La capitación se emite con su botón."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_capita.py:0
+msgid "The capitation of the month is ready to review"
+msgstr "La capitación del mes está lista para revisar"
+
+#. module: fraternity_grand
+#: model:ir.model.constraint,message:fraternity_grand.constraint_fraternity_capita_run_month_uniq
+msgid "The capitation of this month already exists."
+msgstr "Ya existe la capitación de este mes."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_charter.py:0
+msgid "The charter belongs to another body."
+msgstr "La carta patente es de otro cuerpo."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_charter.py:0
+msgid "The charter is not in the queue."
+msgstr "La carta patente no está en la cola."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_charter.py:0
+msgid "The charter of an existing body is not deleted."
+msgstr "La carta patente de un cuerpo que existe no se borra."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_body_export.py:0
+msgid "The copy of everything is ready: download it in the next days"
+msgstr "La copia de todo está lista: descárguela en los próximos días"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/wizards/block_member.py:0
+msgid "The data of the member number %(number)s has been blocked until %(date)s. Reason: %(reason)s"
+msgstr "Se han bloqueado los datos del miembro con matrícula %(number)s hasta el %(date)s. Motivo: %(reason)s"
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.grand_block_view_form
+msgid "The data will no longer be readable. Continue?"
+msgstr "Los datos ya no se podrán leer. ¿Continuar?"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/wizards/close_body.py:0
+msgid "The date of the closing is in the future."
+msgstr "La fecha del cierre es futura."
+
+#. module: fraternity_grand
+#: model:ir.model.constraint,message:fraternity_grand.constraint_fraternity_body_grant_days_check
+msgid "The days and months are out of range."
+msgstr "Los días y los meses están fuera de los límites."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_request.py:0
+msgid "The diploma belongs to another body, or the request is not about a duplicate."
+msgstr "El diploma es de otro cuerpo, o la solicitud no es de un duplicado."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_request.py:0
+msgid "The dispensation arrives with the answer of the superior body: ask for it."
+msgstr "La dispensa llega con la respuesta del cuerpo superior: pídala."
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.body_export_view_form
+msgid "The file has everything of the body, without the protection of the system. Whoever downloads it answers for it. It is deleted from here after seven days."
+msgstr "El archivo tiene todo lo del cuerpo, sin la protección del sistema. Quien lo descarga responde de él. Se borra de aquí a los siete días."
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.body_export_view_form
+msgid "The file will have the members, the candidates, the minutes and the accounts of the body. Continue?"
+msgstr "El archivo llevará los miembros, los candidatos, las actas y las cuentas del cuerpo. ¿Continuar?"
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.diploma_template_view_form
+msgid "The image is the background of the page: A4, landscape. Use only one that belongs to your organization."
+msgstr "La imagen es el fondo de la página: A4, horizontal. Use solo una que sea de su organización."
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_dues_template__payee__intermediate
+msgid "The intermediate body"
+msgstr "El cuerpo intermedio"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_access__open_when_installed
+msgid "The invitation is sent when the first officer is installed."
+msgstr "La invitación se envía cuando se instala el primer oficial."
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.capita_run_view_form
+msgid "The invoices of this month will be cancelled. Continue?"
+msgstr "Se anularán las facturas de este mes. ¿Continuar?"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/wizards/block_member.py:0
+msgid "The jurisdiction keeps the data for %s months at least."
+msgstr "La jurisdicción guarda los datos %s meses como mínimo."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_request.py:0
+msgid "The jurisdiction “%s” is not verified as recognized: the entry waits."
+msgstr "La obediencia «%s» no consta como reconocida: el ingreso espera."
+
+#. module: fraternity_grand
+#: model:ir.model.constraint,message:fraternity_grand.constraint_fraternity_capita_rate_date_check
+msgid "The last day is before the first one."
+msgstr "El último día es anterior al primero."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_charter.py:0
+msgid "The new body must depend on the one that grants the charter."
+msgstr "El cuerpo nuevo debe depender del que concede la carta patente."
+
+#. module: fraternity_grand
+#: model:ir.model.constraint,message:fraternity_grand.constraint_fraternity_diploma_template_number_check
+msgid "The next number must be positive."
+msgstr "El número siguiente debe ser positivo."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_request.py:0
+msgid "The number arrives with the answer of the superior body: ask for the registration."
+msgstr "La matrícula llega con la respuesta del cuerpo superior: pida el registro."
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.diploma_view_form
+msgid "The number is not used again. Continue?"
+msgstr "El número no se vuelve a usar. ¿Continuar?"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_access.py:0
+msgid "The office “%s” does not supervise other bodies."
+msgstr "El cargo «%s» no supervisa otros cuerpos."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_access.py:0
+msgid "The office “%s” is not of a lodge."
+msgstr "El cargo «%s» no es de una logia."
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.close_body_view_form
+msgid "The officers will not be able to sign in. Continue?"
+msgstr "Los oficiales no podrán entrar. ¿Continuar?"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/wizards/close_body.py:0
+msgid "The other body has been asked to receive them. Close this one when it has accepted."
+msgstr "Se ha pedido al otro cuerpo que los reciba. Cierre este cuando haya aceptado."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_visit.py:0
+msgid "The report is delivered with its button."
+msgstr "El informe se entrega con su botón."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_request.py:0
+msgid "The rules reserve this answer to the Grand Master."
+msgstr "Las reglas reservan esta respuesta al Gran Maestro."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_body_export.py:0
+msgid "The secretary asks for a copy of everything: approve it or refuse it"
+msgstr "El secretario pide una copia de todo: apruébela o rechácela"
+
+#. module: fraternity_grand
+#: model_terms:ir.actions.act_window,help:fraternity_grand.body_export_action
+msgid "The secretary asks for it and the presiding officer approves it."
+msgstr "La pide el secretario y la aprueba quien preside."
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_dues_template__payee__superior
+msgid "The superior body"
+msgstr "El cuerpo superior"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_request.py:0
+msgid "The superior body does not take requests until it is paid. %s"
+msgstr "El cuerpo superior no admite solicitudes hasta que se pague. %s"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_access_grant.py:0
+msgid "The superior body has entered reserved records"
+msgstr "El cuerpo superior ha entrado en registros reservados"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_request.py:0
+msgid "The superior body has not answered yet."
+msgstr "El cuerpo superior todavía no ha contestado."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_member_add_wizard__origin_name
+msgid "The superior body verifies it before it answers."
+msgstr "El cuerpo superior la verifica antes de contestar."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_diploma.py:0
+msgid "The text of the diploma is not correct: write %% for a percentage."
+msgstr "El texto del diploma no es correcto: escriba %% para un porcentaje."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_access.py:0
+msgid "The use of an access that already has a user does not change: add another one."
+msgstr "El uso de un acceso que ya tiene usuario no cambia: añada otro."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/wizards/close_body.py:0
+msgid "The user “%s” only works in this company: archive it or change its company first."
+msgstr "El usuario «%s» solo trabaja en esta compañía: archívelo o cambie antes su compañía."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_visit.py:0
+msgid "The visit has not taken place yet."
+msgstr "La visita todavía no se ha hecho."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/wizards/close_body.py:0
+msgid "There are still members in the body: transfer them or end their memberships first."
+msgstr "Todavía hay miembros en el cuerpo: trasládelos o termine antes sus afiliaciones."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_visit.py:0
+msgid "There is a visit report about the body"
+msgstr "Hay un informe de visita sobre el cuerpo"
+
+#. module: fraternity_grand
+#: model:ir.model.constraint,message:fraternity_grand.constraint_fraternity_charter_reference_uniq
+msgid "There is already a charter with this number."
+msgstr "Ya hay una carta patente con este número."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_charter.py:0
+msgid "There is already a company called “%s”."
+msgstr "Ya hay una compañía llamada «%s»."
+
+#. module: fraternity_grand
+#: model:ir.model.constraint,message:fraternity_grand.constraint_fraternity_dues_template_name_uniq
+msgid "There is already a concept with this name."
+msgstr "Ya hay un concepto con este nombre."
+
+#. module: fraternity_grand
+#: model:ir.model.constraint,message:fraternity_grand.constraint_fraternity_district_name_uniq
+msgid "There is already a district with this name."
+msgstr "Ya hay un distrito con este nombre."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_diploma.py:0
+msgid "These words cannot be replaced: %s."
+msgstr "Estas palabras no se pueden sustituir: %s."
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_close_body_wizard__way_out__none
+msgid "They have already left"
+msgstr "Ya han causado baja"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_capita.py:0
+msgid "This capitation belongs to another body."
+msgstr "Esta capitación es de otro cuerpo."
+
+#. module: fraternity_grand
+#: model:ir.model.constraint,message:fraternity_grand.constraint_fraternity_recognized_body_name_uniq
+msgid "This jurisdiction is already in the list."
+msgstr "Esta obediencia ya está en la lista."
+
+#. module: fraternity_grand
+#: model:ir.model.constraint,message:fraternity_grand.constraint_fraternity_diploma_number_uniq
+msgid "This number is already in use."
+msgstr "Este número ya se usa."
+
+#. module: fraternity_grand
+#: model:ir.model.constraint,message:fraternity_grand.constraint_fraternity_access_body_office_uniq
+msgid "This office already has an access of this kind in the body."
+msgstr "Este cargo ya tiene un acceso de esta clase en el cuerpo."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_capita.py:0
+msgid "This rate has already been charged: end it and create another one from the new date."
+msgstr "Esta tarifa ya se ha cobrado: termínela y cree otra desde la fecha nueva."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_capita.py:0
+msgid "This rate has already been charged: write its last day instead."
+msgstr "Esta tarifa ya se ha cobrado: escriba en su lugar el último día."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_capita.py:0
+msgid "This step is not possible with the present status of the capitation."
+msgstr "Este paso no es posible con el estado actual de la capitación."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_body__grant_days
+msgid "Time that the supervision reads the candidates or the minutes of a body after writing its reason."
+msgstr "Tiempo que la supervisión lee los candidatos o las actas de un cuerpo después de escribir su motivo."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_diploma_template__name
+msgid "Title printed on the diploma."
+msgstr "Título que se imprime en el diploma."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_line__quantity
+msgid "To Charge"
+msgstr "Por cobrar"
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.diploma_view_search
+msgid "To Deliver"
+msgstr "Por entregar"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant__subject
+msgid "To Read"
+msgstr "Para leer"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body__review_notes
+msgid "To Review"
+msgstr "Por revisar"
+
+#. module: fraternity_grand
+#: model_terms:ir.actions.act_window,help:fraternity_grand.access_grant_action
+msgid "To do it, the supervision writes a reason here. The lodge reads it."
+msgstr "Para hacerlo, la supervisión escribe aquí un motivo. Lo lee la logia."
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_recognized_body__state__pending
+msgid "To verify"
+msgstr "Por verificar"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__amount_total model_terms:ir.ui.view,arch_db:fraternity_grand.body_overview_view_list model_terms:ir.ui.view,arch_db:fraternity_grand.capita_run_view_form model_terms:ir.ui.view,arch_db:fraternity_grand.capita_statement_view_form model_terms:ir.ui.view,arch_db:fraternity_grand.capita_statement_view_list
+msgid "Total"
+msgstr "Total"
+
+#. module: fraternity_grand
+#: model:res.groups,comment:fraternity_grand.group_grand_treasurer
+msgid "Treasurer of the superior body: charges the capitation."
+msgstr "Tesorero del cuerpo superior: cobra la capitación."
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_treasury model_terms:ir.ui.view,arch_db:fraternity_grand.charter_view_form
+msgid "Treasury"
+msgstr "Tesorería"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_charter__type_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_diploma__template_id model_terms:ir.ui.view,arch_db:fraternity_grand.diploma_view_search
+msgid "Type"
+msgstr "Tipo"
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_diploma_template
+msgid "Type of Diploma"
+msgstr "Tipo de diploma"
+
+#. module: fraternity_grand
+#: model:ir.actions.act_window,name:fraternity_grand.diploma_template_action model:ir.ui.menu,name:fraternity_grand.menu_diploma_template
+msgid "Types of Diploma"
+msgstr "Tipos de diploma"
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.capita_run_view_form
+msgid "Undo"
+msgstr "Deshacer"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_capita.py:0
+msgid "Undo first the later months: they correct this one."
+msgstr "Deshaga antes los meses posteriores: corrigen este."
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_capita_run__state__cancelled
+msgid "Undone"
+msgstr "Deshecha"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_charter.py:0
+msgid "Unexpected error: ask the administrator of the system."
+msgstr "Error inesperado: avise al administrador del sistema."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant__date_end model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_rate__date_to
+msgid "Until"
+msgstr "Hasta"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body__capita_up_to_date
+msgid "Up to Date With the Capitation"
+msgstr "Al corriente de la capitación"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access__kind
+msgid "Use"
+msgstr "Uso"
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.charter_view_form
+msgid "Use mailboxes of the lodge, not of the persons. Each access opens by itself, and its invitation leaves, when its first officer is added in <i>Configuration › Add a First Officer</i>."
+msgstr "Use buzones de la logia, no de las personas. Cada acceso se abre solo y envía su invitación cuando se añade a su primer oficial en <i>Configuración › Añadir un primer oficial</i>."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body__vacant_offices
+msgid "Vacant"
+msgstr "Vacantes"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body__vacant_office_count
+msgid "Vacant Offices"
+msgstr "Cargos vacantes"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_recognized_body__date_verified
+msgid "Verified On"
+msgstr "Verificada el"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_request.py:0
+msgid "Verify the jurisdiction of origin, “%s”, add it to the list and choose it in the answer."
+msgstr "Verifique la obediencia de origen, «%s», añádala a la lista y elíjala en la respuesta."
+
+#. module: fraternity_grand
+#: model:ir.model,name:fraternity_grand.model_fraternity_visit
+msgid "Visit Report"
+msgstr "Informe de visita"
+
+#. module: fraternity_grand
+#: model:ir.actions.act_window,name:fraternity_grand.visit_action model:ir.ui.menu,name:fraternity_grand.menu_visit model:ir.ui.menu,name:fraternity_grand.menu_visit_body
+msgid "Visit Reports"
+msgstr "Informes de visita"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_visit__body_id
+msgid "Visited Body"
+msgstr "Cuerpo visitado"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_visit__author_body_id
+msgid "Visited By"
+msgstr "La visita"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_visit__body_company_id
+msgid "Visited Company"
+msgstr "Compañía visitada"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_visit__visitor
+msgid "Visitor"
+msgstr "Visitante"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_district__visit_count
+msgid "Visits"
+msgstr "Visitas"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_body__pending_count
+msgid "Waiting for an Answer"
+msgstr "Esperan respuesta"
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_body_export__state__requested
+msgid "Waits for approval"
+msgstr "Espera aprobación"
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_body__debt_policy__warn
+msgid "Warn"
+msgstr "Avisar"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_run__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_capita_run__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicación del sitio web"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant_log__record_name
+msgid "What"
+msgstr "Qué"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant__log_ids
+msgid "What Was Read"
+msgstr "Qué se ha leído"
+
+#. module: fraternity_grand
+#: model_terms:ir.actions.act_window,help:fraternity_grand.capita_rate_action
+msgid "What each category pays per month"
+msgstr "Lo que paga cada categoría al mes"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_capita_statement__collected
+msgid "What the body has charged its members for this month on behalf of the issuer."
+msgstr "Lo que el cuerpo ha cobrado a sus miembros por este mes para quien emite la capitación."
+
+#. module: fraternity_grand
+#: model_terms:ir.ui.view,arch_db:fraternity_grand.visit_view_form
+msgid "What was seen in the visit"
+msgstr "Lo que se vio en la visita"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant__user_id model:ir.model.fields,field_description:fraternity_grand.field_fraternity_access_grant_log__user_id
+msgid "Who"
+msgstr "Quién"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_request__authority_role
+msgid "Who Answers"
+msgstr "Quién contesta"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_body_export.py:0
+msgid "Whoever asked for it is no longer in the office: ask for it again."
+msgstr "Quien la pidió ya no está en el cargo: pídala de nuevo."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_visit__shared
+msgid "Whoever presides over the visited body."
+msgstr "Quien preside el cuerpo visitado."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_recognized_body__contact
+msgid "Whom to Ask"
+msgstr "A quién preguntar"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_close_body_wizard__type_id
+msgid "With the Movement"
+msgstr "Con el movimiento"
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_recognized_body__state__withdrawn
+msgid "Withdrawn"
+msgstr "Retirada"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_diploma_template__text
+msgid "Words that are replaced: %(member)s, %(degree)s, %(date)s, %(body)s, %(issuer)s and %(number)s."
+msgstr "Palabras que se sustituyen: %(member)s, %(degree)s, %(date)s, %(body)s, %(issuer)s y %(number)s."
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_access__kind__working
+msgid "Works in its body"
+msgstr "Trabaja en su cuerpo"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_capita.py:0
+msgid "Write first the rates of the capitation."
+msgstr "Escriba antes las tarifas de la capitación."
+
+#. module: fraternity_grand
+#: model_terms:ir.actions.act_window,help:fraternity_grand.charter_action
+msgid "Write the charter of a new lodge"
+msgstr "Escriba la carta patente de una logia nueva"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_access_grant.py:0
+msgid "Write the reason in a sentence: the body will read it."
+msgstr "Escriba el motivo en una frase: lo leerá el cuerpo."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_body_export.py:0
+msgid "Write the reason."
+msgstr "Escriba el motivo."
+
+#. module: fraternity_grand
+#: model:ir.model.fields,field_description:fraternity_grand.field_fraternity_capita_rate__min_years
+msgid "Years in the Order"
+msgstr "Años en la orden"
+
+#. module: fraternity_grand
+#: model:ir.model.fields,help:fraternity_grand.field_fraternity_capita_line__price model:ir.model.fields,help:fraternity_grand.field_fraternity_capita_rate__amount
+msgid "Zero: exempt."
+msgstr "Cero: exento."
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_dues_template__period__monthly
+msgid "per month"
+msgstr "al mes"
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_dues_template__period__quarterly
+msgid "per quarter"
+msgstr "al trimestre"
+
+#. module: fraternity_grand
+#: model:ir.model.fields.selection,name:fraternity_grand.selection__fraternity_dues_template__period__yearly
+msgid "per year"
+msgstr "al año"
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_visit.py:0
+msgid "“%(body)s” is already in the district “%(district)s”."
+msgstr "«%(body)s» ya está en el distrito «%(district)s»."
+
+#. module: fraternity_grand
+#. odoo-python
+#: code:addons/fraternity_grand/models/fraternity_visit.py:0
+msgid "“%s” does not depend on this superior body."
+msgstr "«%s» no depende de este cuerpo superior."

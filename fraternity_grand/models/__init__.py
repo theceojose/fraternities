@@ -16,5 +16,6 @@ from . import (
     fraternity_capita,
     fraternity_body_export,
     ir_attachment,
+    ir_binary,
     res_partner,
 )

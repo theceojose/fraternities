@@ -114,6 +114,15 @@ class TestAccessGrant(FraternityGrandCommon):
         self._rpc(self.supervisor, "fraternity.candidate", "name_search", "Lucas")
         self.assertEqual(grant.log_ids.res_id, self.candidate.id)
 
+    def test_a_file_opened_by_its_address_is_registered(self):
+        file = self.env["ir.attachment"].create({"name": "petition.pdf", "raw": b"x", "res_model": "fraternity.candidate", "res_id": self.candidate.id})
+        binary = self.env(user=self.supervisor.id, context={"allowed_company_ids": self.supervisor.company_ids.ids})["ir.binary"]
+        with self.assertRaises(AccessError):
+            binary._find_record(res_model="ir.attachment", res_id=file.id)
+        grant = self._grant(self.supervisor, self.lodge_c)
+        binary._find_record(res_model="ir.attachment", res_id=file.id)
+        self.assertEqual(grant.log_ids.res_id, self.candidate.id)
+
     def test_nobody_edits_the_trace(self):
         grant = self._grant(self.supervisor, self.lodge_c)
         self._read(self.candidate).read(["name"])
