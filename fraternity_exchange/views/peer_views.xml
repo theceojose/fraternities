@@ -13,8 +13,8 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_new_code" type="object" string="Give a Code" class="btn-primary" invisible="role != 'subordinate' or state not in ('draft', 'waiting', 'pairing', 'suspended') or not id" groups="fraternity.group_secretary"/>
-                    <button name="%(fraternity_exchange.connect_action)d" type="action" string="Connect" class="btn-primary" invisible="role != 'superior' or state not in ('draft', 'suspended') or not id" context="{'default_peer_id': id}" groups="fraternity.group_secretary"/>
+                    <button name="action_new_code" type="object" string="Give a Code" class="btn-primary" invisible="role != 'subordinate' or state not in ('draft', 'waiting', 'pairing', 'suspended')" groups="fraternity.group_secretary"/>
+                    <button name="%(fraternity_exchange.connect_action)d" type="action" string="Connect" class="btn-primary" invisible="role != 'superior' or state not in ('draft', 'suspended')" context="{'default_peer_id': id}" groups="fraternity.group_secretary"/>
                     <button name="action_confirm_fingerprint" type="object" string="The Numbers Match" class="btn-primary" invisible="state != 'pairing' or local_confirmed" confirm="Have you read all the numbers by phone with the other secretary, and are they the same?" groups="fraternity.group_secretary"/>
                     <button name="action_synchronise" type="object" string="Exchange Now" invisible="role != 'superior' or state not in ('pairing', 'confirmed') or not local_confirmed" groups="fraternity.group_secretary"/>
                     <button name="action_suspend" type="object" string="Cut the Connection" invisible="state not in ('waiting', 'pairing', 'confirmed')" confirm="Nothing will be accepted from the other system until it connects again with another code. Continue?" groups="fraternity.group_secretary"/>
