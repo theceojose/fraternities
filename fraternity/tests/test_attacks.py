@@ -100,6 +100,14 @@ class TestAttacks(FraternityCommon):
         [channel] = self._rpc(user, "discuss.channel", "create", [{"name": "x", "channel_type": "group"}])
         self._refused(user, "discuss.channel", "add_members", [channel], partner_ids=partner.ids)
 
+    def test_the_secretary_writes_to_his_own_members(self):
+        """The chatter failed: Odoo reads the contact of its robot."""
+        membership = self._as(self.in_a, self.user_secretary_a)
+        self.assertIsInstance(membership._message_get_suggested_recipients(no_create=True), list)
+        partner = self.novice_a.partner_id
+        self._rpc(self.user_secretary_a, "fraternity.membership", "message_post", self.in_a.ids, body="Hello", partner_ids=partner.ids)
+        self.assertIn(partner, self.in_a.message_ids[:1].partner_ids)
+
     def test_a_channel_does_not_take_a_whole_group(self):
         """All the users of all the lodges would join it by themselves."""
         groups = [(4, self.env.ref("base.group_user").id)]

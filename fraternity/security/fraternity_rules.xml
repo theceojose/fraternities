@@ -81,7 +81,8 @@
     <record id="rule_partner_visible" model="ir.rule">
         <field name="name">Contacts: hidden unless linked to the own company</field>
         <field name="model_id" ref="base.model_res_partner"/>
-        <field name="domain_force">['|', ('id', '=', user.partner_id.id), ('fraternity_company_ids', 'in', company_ids)]</field>
+        <!-- And OdooBot: the chatter reads it, and without it nobody could write a message. -->
+        <field name="domain_force" eval="&quot;['|', ('id', 'in', (user.partner_id.id, %d)), ('fraternity_company_ids', 'in', company_ids)]&quot; % ref('base.partner_root')"/>
         <field name="perm_read" eval="True"/>
         <field name="perm_write" eval="True"/>
         <field name="perm_create" eval="False"/>

@@ -105,6 +105,9 @@ class FraternityBody(models.Model):
 
     @api.depends("membership_ids.state")
     def _compute_member_count(self):
+        if not self.env["fraternity.membership"].has_access("read"):
+            self.member_count = 0  # whoever configures the system sees the bodies, not their members
+            return
         counts = dict(
             self.env["fraternity.membership"]._read_group(
                 [("body_id", "in", self.ids), ("state", "in", ("active", "leave", "suspended"))], ["body_id"], ["__count"]

@@ -1,4 +1,5 @@
 from . import (
+    test_access_matrix,
     test_access_office,
     test_attacks,
     test_candidate,
