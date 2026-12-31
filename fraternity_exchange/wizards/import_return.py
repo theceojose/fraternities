@@ -78,6 +78,8 @@ class FraternityReturnImportWizard(models.TransientModel):
             for records in whats:
                 for record in records.with_context(lang=lang):
                     choices["what"].setdefault(plain_key(record.name), record.with_env(self.env))
+                    if "code" in record._fields:
+                        choices["what"].setdefault(plain_key(record.code), record.with_env(self.env))
             Membership = self.env["fraternity.membership"].with_context(lang=lang)
             for name in ("kind", "state"):
                 for value, label in Membership._fields[name]._description_selection(Membership.env):
