@@ -376,6 +376,10 @@ class FraternityMemberLoader(models.AbstractModel):
                 messages.append(("warning", _("Possible duplicate: there is already somebody called “%s” in the body.", row["name"])))
         if row["number"] and (member := elsewhere.get(row["number"])):
             if member.blocked or not share_surname(row["name"], member.name):
+                # A list of numbers with common surnames would read the roll.
+                attempts = self.env["fraternity.affiliate.wizard"]
+                attempts._check_attempts()
+                attempts._count_attempt()
                 return "new", [("error", taken)]
             return "join", messages
         return "new", messages

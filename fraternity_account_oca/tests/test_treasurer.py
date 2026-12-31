@@ -60,10 +60,10 @@ class TestTreasurer(FraternityAccountCommon):
 
     def test_ledger_of_another_body_is_empty(self):
         self._issue(self.user_treasurer_b, date(2026, 1, 1), date(2026, 1, 31), body=self.lodge_b)
-        wizard = self._as(self.env["general.ledger.report.wizard"], self.user_treasurer_a).create(
-            {"company_id": self.lodge_b.company_id.id, "date_from": date(2026, 1, 1), "date_to": date(2026, 12, 31)}
-        )
         try:
+            wizard = self._as(self.env["general.ledger.report.wizard"], self.user_treasurer_a).create(
+                {"company_id": self.lodge_b.company_id.id, "date_from": date(2026, 1, 1), "date_to": date(2026, 12, 31)}
+            )
             values = self.env["report.account_financial_report.general_ledger"].with_env(wizard.env)._get_report_values(
                 wizard.ids, wizard._prepare_report_data()
             )

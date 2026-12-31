@@ -5,16 +5,19 @@ Para que otra sesión pueda seguir sin la conversación. Se actualiza en cada fu
 | Fase | Estado |
 |---|---|
 | 0. Preparación y prototipo | Hecha (PR 1) |
-| 1. Base | En revisión |
-| 2. Accesos y separación | En revisión por un agente que no la escribió |
-| 3. Masonería e importación | En curso |
-| 4. Tesorería | En curso |
-| 5. Portal mínimo | En curso; el uso real de dos semanas depende de Luis |
-| 6. Reuniones | En curso |
-| 7. Biblioteca | En curso |
-| 8. Gran Logia | Pendiente |
+| 1. Base | Hecha |
+| 2. Accesos y separación | Hecha; la revisó un agente que no la escribió |
+| 3. Masonería e importación | Hecha; falta que alguien de la orden valide los datos |
+| 4. Tesorería | Hecha con extractos inventados; falta probar uno real |
+| 5. Portal mínimo | Hecho el módulo; faltan el servidor y las dos semanas de uso real |
+| 6. Reuniones | Hecha |
+| 7. Biblioteca | Hecha |
+| 8. Gran Logia | En curso: `fraternity_return`, `fraternity_grand`, `fraternity_grand_oca` |
 | 9. Piloto | Depende de Luis |
-| 10. Envío entre sistemas | Pendiente |
+| 10. Envío entre sistemas | En curso: `fraternity_exchange` |
+
+Al terminar: revisión de seguridad de los módulos nuevos, prueba completa con datos inventados,
+guía de instalación (`docs/instalacion.md`) y repaso de `docs/arquitectura.md`.
 
 ## Pendiente de Luis
 

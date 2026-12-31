@@ -318,6 +318,13 @@ class TestDues(FraternityAccountCommon):
 
     # Opening balance -------------------------------------------------------
 
+    def test_the_import_posts_the_opening_debt(self):
+        """The secretary loads the list; the debt becomes an entry."""
+        membership = self._membership(self.novice_a, self.lodge_a)
+        loader = self._as(self.env["fraternity.member.loader"], self.user_secretary_a)
+        self.assertTrue(loader._import_opening_balance(membership, 45.5, date(2026, 3, 31)))
+        self.assertEqual(membership.dues_opening_move_id.amount_total, 45.5)
+
     def test_opening_balance(self):
         membership = self._membership(self.novice_a, self.lodge_a)
         move = membership._create_opening_balance(120.0, date(2026, 3, 31))

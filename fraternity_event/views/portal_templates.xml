@@ -2,10 +2,12 @@
 <odoo>
     <template id="portal_my_home" name="My Meetings" inherit_id="portal.portal_my_home" priority="45">
         <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
-            <t t-set="portal_service_category_enable" t-value="True"/>
+            <!-- Whoever is not a member does not find the card in the page. -->
+            <t t-set="fraternity_event_member" t-value="bool(request.env.user.sudo().partner_id.fraternity_member_ids)"/>
+            <t t-if="fraternity_event_member" t-set="portal_service_category_enable" t-value="True"/>
         </xpath>
         <div id="portal_service_category" position="inside">
-            <t t-call="portal.portal_docs_entry">
+            <t t-if="fraternity_event_member" t-call="portal.portal_docs_entry">
                 <t t-set="title">Meetings</t>
                 <t t-set="text">Read the summons, answer and see your attendance</t>
                 <t t-set="url" t-value="'/my/fraternity/meetings'"/>

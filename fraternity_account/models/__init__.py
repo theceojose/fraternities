@@ -9,6 +9,7 @@ from . import account_move
 from . import fraternity_charity
 from . import fraternity_membership
 from . import fraternity_member
+from . import fraternity_member_loader
 from . import fraternity_movement
 from . import fraternity_transfer
 from . import fraternity_body
