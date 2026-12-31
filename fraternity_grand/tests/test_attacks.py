@@ -1,4 +1,5 @@
 from datetime import date
+from unittest.mock import patch
 
 from dateutil.relativedelta import relativedelta
 from freezegun import freeze_time
@@ -82,6 +83,18 @@ class TestAmounts(FraternityGrandCommon):
 
 @tagged("post_install", "-at_install")
 class TestGrandAttacks(FraternityGrandCommon):
+    def test_a_debt_also_stops_what_comes_from_another_system(self):
+        payload = {
+            "uuid": "7b6c5f6e-6f0f-4f0e-9d8e-3f1f0a2b4c5d", "reference": "S/1", "kind": "other", "reason": "The hall",
+            "deadline": str(self.today), "sent_date": "2026-01-02 10:00:00",
+        }
+        Request = self.env["fraternity.request"]
+        with patch.object(self.env.registry["fraternity.body"], "_is_stopped_by_debt", lambda body: ("block", "It owes")), self.assertRaisesRegex(UserError, "It owes"):
+            Request._from_payload(payload, self.lodge_a)
+        request = Request._from_payload(payload, self.lodge_a)
+        with patch.object(self.env.registry["fraternity.body"], "_is_stopped_by_debt", lambda body: ("block", "It owes")):
+            self.assertEqual(Request._from_payload(payload, self.lodge_a), request, "one that had already arrived")
+
     def test_the_run_is_born_empty(self):
         """What the count writes is not chosen through a default."""
         self.env["fraternity.capita.rate"].create({"name": "Members", "body_id": self.grand.id, "amount": 8.0, "date_from": date(2026, 1, 1)})

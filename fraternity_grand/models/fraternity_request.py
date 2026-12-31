@@ -46,11 +46,21 @@ class FraternityRequest(models.Model):
                 raise ValidationError(_("The diploma belongs to another body, or the request is not about a duplicate."))
 
     def _get_problems(self):
-        problems = super()._get_problems()
-        policy, message = self.body_id._is_stopped_by_debt()
-        if policy == "block":
-            problems.append(_("The superior body does not take requests until it is paid. %s", message))
-        return problems
+        return super()._get_problems() + self._get_debt_problems(self.body_id)
+
+    @api.model
+    def _get_debt_problems(self, body):
+        policy, message = body._is_stopped_by_debt()
+        return [_("The superior body does not take requests until it is paid. %s", message)] if policy == "block" else []
+
+    @api.model
+    def _from_payload(self, payload, body):
+        """A lodge with its own system does not know this rule until it asks."""
+        if not self.sudo().search_count([("uuid", "=", payload["uuid"])], limit=1):
+            problems = self._get_debt_problems(body)
+            if problems:
+                raise ValidationError(problems[0])
+        return super()._from_payload(payload, body)
 
     def _check_can_answer(self):
         """Only the authority that the rules name, and never for its own body."""
