@@ -39,7 +39,7 @@ class TestCandidate(FraternityCommon):
         membership = candidate.membership_id
         self.assertEqual((membership.state, membership.number, membership.degree_id), ("active", "1500", self.degree_1))
         self.assertFalse(candidate.report_ids)
-        self.assertEqual(membership.member_id.partner_id.fraternity_company_ids, self.lodge_a.company_id)
+        self.assertEqual(membership.member_id.partner_id.sudo().fraternity_company_ids, self.lodge_a.company_id)
         # He then receives the next degree.
         award = self.env["fraternity.degree.award"].create(
             {"membership_id": membership.id, "degree_id": self.degree_2.id, "date": self.today}

@@ -1,4 +1,5 @@
 from . import (
+    base_guard,
     fraternity_mixins,
     fraternity_order,
     fraternity_body_type,
@@ -17,7 +18,12 @@ from . import (
     fraternity_candidate,
     fraternity_transfer,
     ir_rule,
+    discuss_channel,
+    ir_attachment,
     mail_mail,
+    mail_message,
+    mail_thread,
+    password_request,
     res_company,
     res_partner,
     res_users,

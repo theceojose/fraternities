@@ -1,5 +1,11 @@
-from odoo import _, api, fields, models
+import logging
+
+from odoo import SUPERUSER_ID, _, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
+
+from .fraternity_movement import ALLOWED_FROM
+
+_logger = logging.getLogger(__name__)
 
 
 class FraternityMembership(models.Model):
@@ -59,9 +65,17 @@ class FraternityMembership(models.Model):
     keeps_portal = fields.Boolean(readonly=True, copy=False)
     can_attend = fields.Boolean(compute="_compute_can_attend", store=True, compute_sudo=True)
     standing_id = fields.Many2one("fraternity.standing", compute="_compute_standing_id", store=True, compute_sudo=True)
-    public_state = fields.Selection(related="standing_id.public_state", string="Standing in the Order")
-    degree_id = fields.Many2one(related="standing_id.degree_id", string="Degree", store=True)
-    degree_history = fields.Char(related="member_id.degree_history")
+    # Of whoever has left, the body keeps what he was then, not what he is now.
+    public_state = fields.Selection(
+        [("active", "In good standing"), ("restricted", "May not attend"), ("deceased", "Deceased")],
+        string="Standing in the Order",
+        compute="_compute_public_state",
+        compute_sudo=True,
+    )
+    degree_id = fields.Many2one(
+        "fraternity.degree", string="Degree", compute="_compute_degree_id", store=True, compute_sudo=True
+    )
+    degree_history = fields.Char(string="Degrees Received", compute="_compute_degree_history", compute_sudo=True)
     movement_ids = fields.One2many("fraternity.movement", "membership_id", string="Movements")
     email = fields.Char(related="member_id.email")
     phone = fields.Char(related="member_id.phone")
@@ -98,10 +112,45 @@ class FraternityMembership(models.Model):
         for membership in self:
             membership.can_attend = membership.state == "active" and membership.standing_id.can_attend
 
+    def _has_left_for_another(self):
+        """He left this body and lives in another one, which is not told here."""
+        self.ensure_one()
+        return self.state == "ended" and any(
+            membership.state != "ended" for membership in self.with_context(active_test=False).member_id.membership_ids
+        )
+
+    @api.depends("state", "standing_id.public_state", "member_id.membership_ids.state")
+    def _compute_public_state(self):
+        for membership in self:
+            membership.public_state = False if membership._has_left_for_another() else membership.standing_id.public_state
+
+    @api.depends("standing_id.degree_id", "state", "date_end", "member_id.membership_ids.state", "member_id.award_ids.date")
+    def _compute_degree_id(self):
+        for membership in self:
+            degree = membership.standing_id.degree_id
+            if membership._has_left_for_another():
+                degree = membership._get_awards_until_end().degree_id.filtered("track_id.is_main").sorted("sequence")[-1:]
+            membership.degree_id = degree
+
+    @api.depends("member_id.degree_history", "state", "date_end", "member_id.membership_ids.state")
+    def _compute_degree_history(self):
+        for membership in self:
+            if membership._has_left_for_another():
+                membership.degree_history = membership.member_id._format_awards(membership._get_awards_until_end())
+            else:
+                membership.degree_history = membership.member_id.degree_history
+
+    def _get_awards_until_end(self):
+        """Degrees that the body knew when the member left."""
+        self.ensure_one()
+        return self.member_id.award_ids.filtered(
+            lambda a: a.state == "done" and a.order_id == self.order_id and a.date <= self.date_end
+        )
+
     @api.constrains("kind", "state", "member_id", "order_id")
     def _check_single_principal(self):
         for membership in self.filtered(lambda m: m.kind == "principal" and m.state in ("active", "leave", "suspended")):
-            others = self.sudo().search_count(
+            others = self.sudo().with_context(active_test=False).search_count(
                 [
                     ("member_id", "=", membership.member_id.id),
                     ("order_id", "=", membership.order_id.id),
@@ -129,15 +178,35 @@ class FraternityMembership(models.Model):
     def create(self, vals_list):
         for vals in vals_list:
             self._check_protected_fields(vals, self._state_fields)
-        memberships = super().create(vals_list)
+        memberships = super().create(self._with_protected_defaults(vals_list, self._state_fields))
         for membership in memberships:
             membership.member_id._get_standing(membership.order_id, create=True)
-        memberships._compute_standing_id()
         return memberships
 
     def write(self, vals):
         self._check_protected_fields(vals, self._state_fields | {"member_id", "body_id"})
         return super().write(vals)
+
+    def _raise_if_later_ones_break(self):
+        """What is recorded in the past must leave sense in what came after.
+
+        For example, with a resignation before a leave, or without the
+        admission, the later movement would bring the member back to life.
+        """
+        for membership in self.sudo():
+            state = "pending"
+            movements = membership.movement_ids.filtered(lambda m: m.state == "done" and m.type_id.membership_state)
+            for movement in movements.sorted(lambda m: (m.date_effective, m.id)):
+                allowed = ALLOWED_FROM.get(movement.type_id.kind)
+                if allowed and state not in allowed:
+                    raise ValidationError(
+                        _(
+                            "The movement “%(type)s” of %(date)s would no longer be possible: cancel it first.",
+                            type=movement.type_id.name,
+                            date=fields.Date.to_string(movement.date_effective),
+                        )
+                    )
+                state = movement.type_id.membership_state
 
     @api.ondelete(at_uninstall=False)
     def _unlink_except_with_history(self):
@@ -199,10 +268,19 @@ class FraternityMembership(models.Model):
                     "keeps_portal": fold["keeps_portal"],
                 }
             )
+        for membership in self.sudo().filtered(lambda m: m.state == "ended"):
+            # Nobody holds an office in a body to which he does not belong.
+            membership._end_offices()
         for member in self.sudo().member_id:
             for order in self.sudo().filtered(lambda m, member=member: m.member_id == member).order_id:
                 member._get_standing(order, create=True)._refresh()
         self._after_refresh()
+
+    def _end_offices(self):
+        terms = self.env["fraternity.office.term"].sudo().search([("membership_id", "in", self.ids), ("state", "=", "active")])
+        for term in terms:
+            term._end(term.membership_id.date_end)
+        terms._sync_accesses()
 
     def _after_refresh(self):
         """Hook: the portal closes the access of whoever has left."""
@@ -250,13 +328,15 @@ class FraternityMembership(models.Model):
 
     def _notify_officers(self, role, summary, note=False, deadline=None):
         """Leave a task to whoever holds a role in the body, once."""
-        for membership in self:
+        # As the superuser: the activity says who created it, and that would be
+        # the secretary of the body that recorded the movement.
+        for membership in self.with_user(SUPERUSER_ID):
             for user in membership.body_id._get_officer_users(role):
-                pending = membership.sudo().activity_ids.filtered(
+                pending = membership.activity_ids.filtered(
                     lambda a, user=user: a.user_id == user and a.summary == summary
                 )
                 if not pending:
-                    membership.sudo().with_context(mail_activity_quick_update=True).activity_schedule(
+                    membership.with_context(mail_activity_quick_update=True).activity_schedule(
                         "mail.mail_activity_data_todo", deadline, summary=summary, note=note, user_id=user.id
                     )
 
@@ -269,7 +349,11 @@ class FraternityMembership(models.Model):
             [("state", "=", "done"), ("applied", "=", False), ("date_effective", "<=", today)]
         )
         for movement in due:
-            movement._apply()
+            try:
+                with self.env.cr.savepoint():
+                    movement._apply()
+            except Exception:  # noqa: BLE001 - what fails in one body must not stop the others
+                _logger.exception("The movement %s could not be applied on its date", movement.id)
         overdue = memberships.search([("state", "in", ("leave", "suspended")), ("state_until", "<", today)])
         overdue._notify_officers("secretary", _("The leave or suspension is over: record the return or its extension."))
         self.env["fraternity.office.term"].sudo()._warn_overdue()

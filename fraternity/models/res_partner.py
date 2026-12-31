@@ -13,9 +13,18 @@ class ResPartner(models.Model):
     _inherit = "res.partner"
 
     fraternity_member_ids = fields.One2many("fraternity.member", "partner_id", string="Member", groups="base.group_system")
-    fraternity_ref_company_ids = fields.One2many("res.company", "partner_id", string="Company of This Contact")
+    # The next three would name the other bodies of a member.
+    fraternity_ref_company_ids = fields.One2many(
+        "res.company", "partner_id", string="Company of This Contact", groups="base.group_system"
+    )
     fraternity_owner_company_id = fields.Many2one(
-        "res.company", string="Created For", default=lambda self: self.env.company, copy=False, index=True, ondelete="set null"
+        "res.company",
+        string="Created For",
+        default=lambda self: self.env.company,
+        copy=False,
+        index=True,
+        ondelete="set null",
+        groups="base.group_system",
     )
     fraternity_company_ids = fields.Many2many(
         "res.company",
@@ -28,7 +37,12 @@ class ResPartner(models.Model):
         recursive=True,
         compute_sudo=True,
         copy=False,
+        groups="base.group_system",
     )
+
+    # On the contact of a member nobody writes what the other bodies would
+    # read, nor hides it from them.
+    _fraternity_shared_fields = {"active", "comment", "company_id", "user_id", "category_id", "ref"}
 
     @api.depends(
         "company_id",
@@ -36,7 +50,8 @@ class ResPartner(models.Model):
         "fraternity_ref_company_ids",
         "user_ids.company_id",
         "user_ids.share",
-        "fraternity_member_ids.company_ids",
+        "fraternity_member_ids.membership_ids.company_id",
+        "fraternity_member_ids.membership_ids.blocked",
         "fraternity_member_ids.blocked",
         "fraternity_owner_company_id",
     )
@@ -44,7 +59,9 @@ class ResPartner(models.Model):
         for partner in self:
             members = partner.with_context(active_test=False).fraternity_member_ids
             if members:
-                partner.fraternity_company_ids = members.filtered(lambda m: not m.blocked).company_ids
+                # Also the bodies he has left: their invoices still need the contact.
+                memberships = members.filtered(lambda m: not m.blocked).membership_ids
+                partner.fraternity_company_ids = memberships.filtered(lambda m: not m.blocked).company_id
                 continue
             companies = partner.company_id | partner.fraternity_ref_company_ids
             if partner.parent_id:
@@ -68,9 +85,32 @@ class ResPartner(models.Model):
                 raise ValidationError(_("A member is a person, not a company."))
 
     def write(self, vals):
-        if "email" in vals and not self.env.su:
-            self._check_fraternity_email_change(vals["email"])
+        if not self.env.su:
+            if "email" in vals:
+                self._check_fraternity_email_change(vals["email"])
+            if self._fraternity_shared_fields & vals.keys() and self._fraternity_is_member():
+                raise UserError(_("The contact is shared with the other bodies of the member: write it in the membership."))
         return super().write(vals)
+
+    def _fraternity_is_member(self):
+        """The contacts of ``self`` that belong to a member."""
+        return self.sudo().with_context(active_test=False).filtered("fraternity_member_ids").with_env(self.env)
+
+    @api.depends("vat", "company_id", "company_registry", "country_id")
+    def _compute_same_vat_partner_id(self):
+        """Odoo looks in every body: typing an identity number told who is a member."""
+        super()._compute_same_vat_partner_id()
+        if self.env.su:
+            return
+        for partner in self:
+            partner.same_vat_partner_id = partner.same_vat_partner_id._fraternity_readable()
+            partner.same_company_registry_partner_id = partner.same_company_registry_partner_id._fraternity_readable()
+
+    def _mail_get_operation_for_mail_message_operation(self, message_operation):
+        """The history of a member's contact says which bodies he belongs to."""
+        return super(ResPartner, self - self._fraternity_is_member())._mail_get_operation_for_mail_message_operation(
+            message_operation
+        )
 
     def _check_fraternity_email_change(self, email):
         """The password is recovered with the email, so its owner changes it."""
@@ -81,14 +121,23 @@ class ResPartner(models.Model):
 
     def message_post(self, **kwargs):
         """What one body writes here would be read by the others."""
-        if not self.env.su and kwargs.get("message_type") == "comment" and self.sudo().fraternity_member_ids:
+        if not self.env.su and self._fraternity_is_member():
             raise UserError(_("Write the note in the membership: the contact is shared with the other bodies of the member."))
         return super().message_post(**kwargs)
 
     def _fraternity_forget(self):
         """Remove the personal data of a contact whose member was destroyed."""
         self.ensure_one()
-        self.user_ids.filtered("share").unlink()
+        partner = self.with_context(active_test=False)
+        users = partner.user_ids.filtered("share")
+        try:
+            with self.env.cr.savepoint():
+                users.unlink()
+        except Exception:  # noqa: BLE001 - a user that another record needs
+            for user in users.exists():
+                user.write({"login": f"erased-{user.id}", "active": False})
+        # Odoo writes the name and the address in each message, apart from the author.
+        self.env["mail.message"].search([("author_id", "=", self.id)]).write({"email_from": False})
         try:
             with self.env.cr.savepoint():
                 self.with_context(active_test=False).child_ids.unlink()
@@ -103,7 +152,12 @@ class ResPartner(models.Model):
                     "street2": False,
                     "zip": False,
                     "city": False,
+                    "state_id": False,
+                    "country_id": False,
                     "vat": False,
+                    "ref": False,
+                    "function": False,
+                    "website": False,
                     "comment": False,
                     "image_1920": False,
                     "active": False,

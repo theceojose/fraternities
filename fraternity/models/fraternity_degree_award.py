@@ -74,7 +74,7 @@ class FraternityDegreeAward(models.Model):
     def create(self, vals_list):
         if not self.env.su and any(self._protected_fields & vals.keys() for vals in vals_list):
             raise AccessError(_("A degree is approved and recorded with its buttons."))
-        return super().create(vals_list)
+        return super().create(self._with_protected_defaults(vals_list, self._protected_fields))
 
     def write(self, vals):
         if not self.env.su:

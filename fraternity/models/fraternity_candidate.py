@@ -1,7 +1,8 @@
 from dateutil.relativedelta import relativedelta
 
-from odoo import _, api, fields, models
+from odoo import SUPERUSER_ID, _, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.tools.misc import clean_context
 
 
 class FraternityCandidate(models.Model):
@@ -90,7 +91,7 @@ class FraternityCandidate(models.Model):
     def create(self, vals_list):
         for vals in vals_list:
             self._check_protected_fields(vals, self._protected)
-        candidates = super().create(vals_list)
+        candidates = super().create(self._with_protected_defaults(vals_list, self._protected))
         candidates._check_wait()
         return candidates
 
@@ -99,6 +100,12 @@ class FraternityCandidate(models.Model):
         if "body_id" in vals and not self.env.su:
             raise UserError(_("A candidate does not change body: withdraw the file and open another."))
         return super().write(vals)
+
+    @api.constrains("sponsor_ids", "body_id")
+    def _check_sponsors(self):
+        for candidate in self:
+            if candidate.sponsor_ids.body_id - candidate.body_id:
+                raise ValidationError(_("The sponsors must belong to the body."))
 
     @api.ondelete(at_uninstall=False)
     def _unlink_except_admitted(self):
@@ -240,7 +247,10 @@ class FraternityCandidate(models.Model):
         if self.admission_date > fields.Date.context_today(self):
             raise ValidationError(_("The ceremony has not taken place yet."))
         candidate = self.sudo()
-        partner = self.env["res.partner"].sudo().create(
+        # As the superuser: the contact and the member are shared by all his
+        # bodies, and the defaults of the user must not get into them.
+        root = self.with_user(SUPERUSER_ID).with_context(clean_context(self.env.context)).env
+        partner = root["res.partner"].create(
             {
                 "name": candidate.name,
                 "email": candidate.email,
@@ -252,7 +262,7 @@ class FraternityCandidate(models.Model):
                 "fraternity_owner_company_id": candidate.company_id.id,
             }
         )
-        member = self.env["fraternity.member"].sudo().create(
+        member = root["fraternity.member"].create(
             {
                 "partner_id": partner.id,
                 "birth_date": candidate.birth_date,
@@ -262,7 +272,7 @@ class FraternityCandidate(models.Model):
             }
         )
         membership = self.env["fraternity.membership"].sudo().create(
-            {"member_id": member.id, "body_id": candidate.body_id.id, "kind": candidate.membership_kind}
+            {"member_id": member.id, "body_id": candidate.body_id.id, "kind": candidate.membership_kind, "active": True}
         )
         if candidate.number:
             membership._set_number(candidate.number)
@@ -314,6 +324,12 @@ class FraternityCandidateReport(models.Model):
     date = fields.Date(default=fields.Date.context_today)
     favourable = fields.Selection([("yes", "Favourable"), ("no", "Unfavourable")], string="Opinion")
     content = fields.Html()
+
+    @api.constrains("investigator_id", "candidate_id")
+    def _check_investigator(self):
+        for report in self:
+            if report.investigator_id and report.investigator_id.body_id != report.candidate_id.body_id:
+                raise ValidationError(_("The investigator must belong to the body."))
 
     def write(self, vals):
         if "candidate_id" in vals and not self.env.su:

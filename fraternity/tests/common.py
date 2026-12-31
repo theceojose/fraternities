@@ -11,6 +11,7 @@ from datetime import date
 from dateutil.relativedelta import relativedelta
 
 from odoo import fields
+from odoo.service.model import call_kw
 from odoo.tests import TransactionCase, new_test_user
 
 CANARY = "Zzkanario"
@@ -206,9 +207,21 @@ class FraternityCommon(TransactionCase):
     def _membership(cls, member, body):
         return member.membership_ids.filtered(lambda m: m.body_id == body)
 
-    def _as(self, record, user, all_companies=False):
+    @classmethod
+    def _as(cls, record, user, all_companies=False):
         companies = user.company_ids if all_companies else user.company_id
         return record.with_user(user).with_context(allowed_company_ids=companies.ids)
+
+    @classmethod
+    def _rpc(cls, user, model, method, *args, context=None, **kwargs):
+        """Call a method as the browser of ``user`` does, without the context
+        of the tests: tracking on, no superuser, only public methods."""
+        context = {"allowed_company_ids": user.company_ids.ids, **(context or {})}
+        env = cls.env(user=user, context=context, su=False)
+        result = call_kw(env[model], method, list(args), {**kwargs, "context": context})
+        cls.env.flush_all()
+        cls.env.invalidate_all()
+        return result
 
     @classmethod
     def _holders(cls, degree):

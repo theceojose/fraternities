@@ -1,5 +1,5 @@
 from odoo import _, api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessDenied, ValidationError
 
 
 class ResUsers(models.Model):
@@ -64,7 +64,8 @@ class ResUsers(models.Model):
     @api.model
     def _get_fraternity_forbidden_for_supervisor(self):
         """Groups that a supervisor, who reads every company, cannot have."""
-        return self._get_fraternity_writer_groups()
+        groups = self._get_fraternity_writer_groups()
+        return groups | self.env.ref("base.group_partner_manager")
 
     @api.constrains("group_ids", "company_ids", "active")
     def _check_fraternity_scope(self):
@@ -80,6 +81,27 @@ class ResUsers(models.Model):
                     raise ValidationError(
                         _("A supervision access only reads: use another access to work in the superior body (“%s”).", user.login)
                     )
+
+    def _login(self, credential, user_agent_env):
+        """Take the same time whether the address has an account or not.
+
+        Checking a password takes some tenths of a second on purpose, and Odoo
+        skips it when there is no user: the clock would tell who is a member.
+        """
+        try:
+            return super()._login(credential, user_agent_env)
+        except AccessDenied:
+            password = credential.get("password")
+            if password and credential.get("type") == "password":
+                user = self.sudo().search(self._get_login_domain(credential["login"]), limit=1)
+                if not user or not user._fraternity_has_password():
+                    self._crypt_context().hash(password)
+            raise
+
+    def _fraternity_has_password(self):
+        self.ensure_one()
+        self.env.cr.execute("SELECT 1 FROM res_users WHERE id = %s AND COALESCE(password, '') != ''", [self.id])
+        return bool(self.env.cr.fetchone())
 
     def _is_superuser_or_admin(self):
         self.ensure_one()

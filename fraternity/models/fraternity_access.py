@@ -2,7 +2,7 @@ import logging
 import secrets
 
 from odoo import _, api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 _logger = logging.getLogger(__name__)
 
@@ -26,10 +26,31 @@ class FraternityAccess(models.Model):
     role = fields.Selection(related="office_id.access_role", string="Access", store=True)
     login = fields.Char(string="Email of the Office", required=True, help="Mailbox of the body, not of the person.")
     user_id = fields.Many2one("res.users", string="User", readonly=True, copy=False, ondelete="set null", index=True)
-    term_id = fields.Many2one("fraternity.office.term", string="Current Term", readonly=True, copy=False, ondelete="set null")
-    member_id = fields.Many2one(related="term_id.member_id", store=True, string="Holder")
+    # Whoever configures the accesses does not read the members.
+    term_id = fields.Many2one(
+        "fraternity.office.term",
+        string="Current Term",
+        readonly=True,
+        copy=False,
+        ondelete="set null",
+        groups="fraternity.group_officer,fraternity.group_supervisor",
+    )
+    member_id = fields.Many2one(
+        related="term_id.member_id",
+        store=True,
+        string="Holder",
+        groups="fraternity.group_officer,fraternity.group_supervisor",
+    )
     state = fields.Selection(
-        [("draft", "Without a user"), ("active", "Open"), ("closed", "Closed")], default="draft", required=True, readonly=True
+        [
+            ("draft", "Without a user"),
+            ("active", "Open"),
+            ("paused", "Paused: the holder may not attend"),
+            ("closed", "Closed"),
+        ],
+        default="draft",
+        required=True,
+        readonly=True,
     )
 
     _body_office_uniq = models.Constraint("UNIQUE(body_id, office_id)", "This office already has an access in the body.")
@@ -79,11 +100,26 @@ class FraternityAccess(models.Model):
 
     def action_close(self):
         self.check_access("write")
+        self._close("closed")
+        return True
+
+    def _close(self, state):
         for access in self.sudo():
             access._revoke()
-            access.write({"state": "closed"})
+            access.write({"state": state})
             access.user_id.active = False
-        return True
+
+    def write(self, vals):
+        if not self.env.su and {"user_id", "term_id", "state"} & vals.keys():
+            raise AccessError(_("An access is opened and closed with its buttons."))
+        return super().write(vals)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        protected = {"user_id", "term_id", "state"}
+        if not self.env.su and any(protected & vals.keys() for vals in vals_list):
+            raise AccessError(_("An access is opened and closed with its buttons."))
+        return super().create(self._with_protected_defaults(vals_list, protected))
 
     def _prepare_user_values(self):
         self.ensure_one()
@@ -107,15 +143,22 @@ class FraternityAccess(models.Model):
             changed = access.term_id.member_id != term.member_id
             access.term_id = term
             if not term:
-                if access.state == "active":
-                    access.action_close()
+                if access.state in ("active", "paused"):
+                    access._close("closed")
                 if open_it:
                     raise UserError(_("Install first the officer who will use this access."))
                 continue
-            if access.state != "active" and not open_it:
+            if not term.membership_id.standing_id.can_attend:
+                # Suspended or expelled in the order, maybe by another body.
+                if access.state == "active":
+                    access._close("paused")
+                if open_it:
+                    raise UserError(_("The holder of the office may not attend: install another officer first."))
+                continue
+            if access.state not in ("active", "paused") and not open_it:
                 continue
             values = access._prepare_user_values()
-            user = access.user_id.with_context(active_test=False, no_reset_password=True)
+            user = access.user_id.with_context(no_reset_password=True)
             if user:
                 user.write({**values, "active": True})
             else:
@@ -135,6 +178,11 @@ class FraternityAccess(models.Model):
             self.env["auth_totp.device"].sudo().search([("user_id", "=", user.id)]).unlink()
             if "auth_passkey_key_ids" in user._fields:
                 user.auth_passkey_key_ids.unlink()
+            # The browsers where the previous holder accepted notifications.
+            self.env["mail.push.device"].sudo().search([("partner_id", "=", user.partner_id.id)]).unlink()
+            # A link to set the password is valid until the next sign-in, so
+            # this entry cancels those already sent.
+            user.with_user(user)._update_last_login()
 
     def _invite(self):
         for user in self.sudo().user_id:

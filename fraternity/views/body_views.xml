@@ -12,15 +12,15 @@
         <field name="model">fraternity.body</field>
         <field name="arch" type="xml">
             <form>
-                <header><field name="state" widget="statusbar" options="{'clickable': '1'}"/></header>
+                <header><field name="can_configure" invisible="1"/><field name="state" widget="statusbar" options="{'clickable': '1'}" readonly="not can_configure"/></header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
                         <button name="%(fraternity_membership_action)d" type="action" class="oe_stat_button" icon="fa-users" context="{'search_default_body_id': id, 'search_default_current': 1}" groups="fraternity.group_officer,fraternity.group_supervisor"><field name="member_count" widget="statinfo" string="Members"/></button>
                     </div>
-                    <div class="oe_title"><h1><field name="name" placeholder="Name of the body"/></h1></div>
+                    <div class="oe_title"><h1><field name="name" placeholder="Name of the body" readonly="not can_configure"/></h1></div>
                     <group>
-                        <group><field name="number"/><field name="type_id"/><field name="order_id"/><field name="parent_id"/><field name="company_id"/></group>
-                        <group><field name="date_founded"/><field name="date_closed" invisible="state != 'closed'"/><field name="meeting_place"/><field name="active" invisible="1"/><field name="level" invisible="1"/></group>
+                        <group><field name="number" readonly="not can_configure"/><field name="type_id" readonly="not can_configure"/><field name="order_id"/><field name="parent_id" readonly="not can_configure"/><field name="company_id" readonly="not can_configure"/></group>
+                        <group><field name="date_founded"/><field name="date_closed" invisible="state != 'closed'" readonly="not can_configure"/><field name="meeting_place"/><field name="active" invisible="1"/><field name="level" invisible="1"/></group>
                     </group>
                     <notebook>
                         <page string="Officers" name="officers" groups="fraternity.group_officer,fraternity.group_supervisor">
@@ -28,7 +28,7 @@
                         </page>
                         <page string="Accesses" name="accesses" groups="fraternity.group_manager,fraternity.group_secretary,fraternity.group_supervisor">
                             <p class="text-muted">One user for each office, with the mailbox of the body. It passes to the successor when the new officer is installed.</p>
-                            <field name="access_ids"><list editable="bottom"><field name="office_id" domain="[('order_id', '=', parent.order_id), ('access_role', '!=', False)]"/><field name="role"/><field name="login" readonly="state == 'active'"/><field name="member_id" groups="fraternity.group_officer,fraternity.group_supervisor"/><field name="state" widget="badge" decoration-success="state == 'active'"/><button name="action_open" type="object" string="Open" invisible="state == 'active'" groups="fraternity.group_manager"/><button name="action_close" type="object" string="Close" invisible="state != 'active'" groups="fraternity.group_manager" confirm="The user will not be able to sign in. Continue?"/></list></field>
+                            <field name="access_ids"><list editable="bottom"><field name="office_id" domain="[('order_id', '=', parent.order_id), ('access_role', '!=', False)]"/><field name="role"/><field name="login" readonly="state == 'active'"/><field name="member_id" groups="fraternity.group_officer,fraternity.group_supervisor"/><field name="state" widget="badge" decoration-success="state == 'active'" decoration-warning="state == 'paused'"/><button name="action_open" type="object" string="Open" invisible="state in ('active', 'paused')" groups="fraternity.group_manager"/><button name="action_close" type="object" string="Close" invisible="state not in ('active', 'paused')" groups="fraternity.group_manager" confirm="The user will not be able to sign in. Continue?"/></list></field>
                         </page>
                         <page string="Jurisdiction" name="jurisdiction" invisible="parent_id" groups="fraternity.group_manager,fraternity.group_supervisor">
                             <group><field name="member_number_mode"/><field name="retention_months"/><field name="rejected_months"/></group>

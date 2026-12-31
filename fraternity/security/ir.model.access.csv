@@ -50,3 +50,4 @@ access_fraternity_award_wizard_group_secretary,fraternity.award.wizard group_sec
 access_fraternity_number_wizard_group_secretary,fraternity.number.wizard group_secretary,model_fraternity_number_wizard,group_secretary,1,1,1,1
 access_fraternity_block_wizard_group_secretary,fraternity.block.wizard group_secretary,model_fraternity_block_wizard,group_secretary,1,1,1,1
 access_res_partner_group_secretary,res.partner group_secretary,base.model_res_partner,group_secretary,1,1,1,0
+access_fraternity_password_request_group_system,fraternity.password.request group_system,model_fraternity_password_request,base.group_system,1,0,0,1

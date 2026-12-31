@@ -1,4 +1,5 @@
 import logging
+import time
 import unicodedata
 
 from odoo import _, fields, models
@@ -41,8 +42,10 @@ class FraternityAffiliateWizard(models.TransientModel):
         self.body_id.check_access("read")
         if self.body_id.company_id not in self.env.companies:
             raise UserError(_("Choose your own body."))
+        self._check_attempts()
         member = self._find_member()
         if not member:
+            self._count_attempt()
             _logger.info("Affiliation by number without a match, user %s", self.env.uid)
             raise ValidationError(_("No member matches that number and surname."))
         Membership = self.env["fraternity.membership"].sudo()
@@ -69,6 +72,24 @@ class FraternityAffiliateWizard(models.TransientModel):
             "view_mode": "form",
             "res_id": membership.id,
         }
+
+    # Somebody who tried numbers with common surnames would read the roll of
+    # the order. Like the sign-in of Odoo, the count is kept by each process.
+    MAX_ATTEMPTS = 10
+    ATTEMPTS_PERIOD = 3600
+
+    def _get_attempts(self):
+        attempts = self.env.registry.__dict__.setdefault("_fraternity_affiliate_attempts", {})
+        since = time.monotonic() - self.ATTEMPTS_PERIOD
+        attempts[self.env.uid] = [moment for moment in attempts.get(self.env.uid, ()) if moment > since]
+        return attempts[self.env.uid]
+
+    def _check_attempts(self):
+        if len(self._get_attempts()) >= self.MAX_ATTEMPTS:
+            raise UserError(_("Too many attempts that did not match: try again in an hour."))
+
+    def _count_attempt(self):
+        self._get_attempts().append(time.monotonic())
 
     def _find_member(self):
         """Exact number in this jurisdiction, and one of the surnames."""

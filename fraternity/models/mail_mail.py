@@ -5,6 +5,14 @@ from odoo.tools import html2plaintext
 
 # Records whose emails say nothing: the content is read inside the system.
 RESERVED_MODEL_PREFIXES = ("fraternity.",)
+# Their names do not leave in any email.
+RESERVED_CATALOGUES = (
+    "fraternity.order",
+    "fraternity.body.type",
+    "fraternity.track",
+    "fraternity.degree",
+    "fraternity.office",
+)
 
 
 class MailMail(models.Model):
@@ -57,7 +65,9 @@ class IrMailServer(models.Model):
         for body in env["fraternity.body"].search([]):
             words |= {body.name, body.display_name, body.company_id.name}
         for lang in languages:
-            for model in ("fraternity.order", "fraternity.degree"):
+            # The sender of a message is the user of an office, and some
+            # offices ("Worshipful Master") are enough to know what this is.
+            for model in RESERVED_CATALOGUES:
                 words |= set(env[model].with_context(lang=lang, active_test=False).search([]).mapped("name"))
         words = sorted((word.strip() for word in words if word and len(word.strip()) > 2), key=len, reverse=True)
         return tuple(words)

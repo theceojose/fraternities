@@ -4,6 +4,7 @@ from odoo import fields, models
 class FraternityBodyType(models.Model):
     _name = "fraternity.body.type"
     _description = "Body Type"
+    _inherit = "fraternity.reserved.name.mixin"
     _order = "order_id, sequence, name"
 
     name = fields.Char(required=True, translate=True)

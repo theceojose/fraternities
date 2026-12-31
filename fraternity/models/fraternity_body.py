@@ -1,5 +1,5 @@
 from odoo import _, api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, ValidationError
 
 
 class FraternityBody(models.Model):
@@ -39,6 +39,7 @@ class FraternityBody(models.Model):
         store=True,
         recursive=True,
         compute_sudo=True,
+        groups="base.group_system",
         help="Its own company and those of the bodies below it.",
     )
     superior_company_ids = fields.Many2many(
@@ -51,6 +52,7 @@ class FraternityBody(models.Model):
         store=True,
         recursive=True,
         compute_sudo=True,
+        groups="base.group_system",
         help="Those of the bodies it depends on: a superior body knows which ones it has.",
     )
     state = fields.Selection(
@@ -66,6 +68,8 @@ class FraternityBody(models.Model):
     member_count = fields.Integer(string="Active Members", compute="_compute_member_count")
     term_ids = fields.One2many("fraternity.office.term", "body_id", string="Officers")
     access_ids = fields.One2many("fraternity.access", "body_id", string="Officer Accesses")
+
+    can_configure = fields.Boolean(compute="_compute_can_configure")
 
     # Settings of a jurisdiction: read from the nearest body that sets them.
     member_number_mode = fields.Selection(
@@ -128,7 +132,31 @@ class FraternityBody(models.Model):
             if body.company_id.parent_id:
                 raise ValidationError(_("The company of a body must be independent, not a branch."))
 
+    # Where the body is in the tree and how its jurisdiction works.
+    _structural_fields = {
+        "name",
+        "number",
+        "active",
+        "type_id",
+        "parent_id",
+        "company_id",
+        "state",
+        "date_closed",
+        "member_number_mode",
+        "member_sequence_id",
+        "retention_months",
+        "rejected_months",
+    }
+
+    @api.depends_context("uid")
+    def _compute_can_configure(self):
+        self.can_configure = self.env.su or self.env.user.has_group("fraternity.group_manager")
+
     def write(self, vals):
+        if self._structural_fields & vals.keys() and not (
+            self.env.su or self.env.user.has_group("fraternity.group_manager")
+        ):
+            raise AccessError(_("Only whoever configures the system changes this data of a body."))
         if "company_id" in vals:
             for body in self:
                 if body.company_id.id != vals["company_id"] and body.sudo().with_context(active_test=False).membership_ids:
@@ -174,7 +202,8 @@ class FraternityBody(models.Model):
                         "name": _("Member numbers: %s", body.display_name),
                         "code": f"fraternity.member.{body.id}",
                         "padding": 5,
-                        "company_id": False,
+                        # Its name and its next number are of this body only.
+                        "company_id": body.company_id.id,
                     }
                 )
             )

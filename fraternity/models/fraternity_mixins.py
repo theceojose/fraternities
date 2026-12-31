@@ -56,8 +56,44 @@ class FraternityBlockMixin(models.AbstractModel):
     def create(self, vals_list):
         for vals in vals_list:
             self._check_protected_fields(vals, {"blocked", "purge_date"})
-        return super().create(vals_list)
+        return super().create(self._with_protected_defaults(vals_list, {"blocked", "purge_date"}))
 
     def write(self, vals):
         self._check_protected_fields(vals, {"blocked", "purge_date"})
         return super().write(vals)
+
+    @api.model
+    def _hide_messages(self, records):
+        """Hide what was written on records that are now blocked.
+
+        Who wrote or received a message reads it whatever the access to its
+        record, so the record rule of the record is not enough.
+        """
+        documents = [("model", "=", records._name), ("res_id", "in", records.ids)]
+        self.env["mail.message"].sudo().search(documents).write({"fraternity_blocked": True})
+        self.env["mail.activity"].sudo().with_context(active_test=False).search(
+            [("res_model", "=", records._name), ("res_id", "in", records.ids)]
+        ).unlink()
+
+
+class FraternityReservedName(models.AbstractModel):
+    """Catalogue whose names are taken out of the emails."""
+
+    _name = "fraternity.reserved.name.mixin"
+    _description = "Fraternity: name that no email carries"
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        records = super().create(vals_list)
+        self.env.registry.clear_cache()
+        return records
+
+    def write(self, vals):
+        result = super().write(vals)
+        if "name" in vals:
+            self.env.registry.clear_cache()
+        return result
+
+    def update_field_translations(self, field_name, translations, source_lang=""):
+        self.env.registry.clear_cache()
+        return super().update_field_translations(field_name, translations, source_lang=source_lang)

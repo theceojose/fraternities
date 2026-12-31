@@ -1,4 +1,4 @@
-from odoo import _, api, fields, models
+from odoo import SUPERUSER_ID, _, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
 
@@ -41,6 +41,8 @@ class FraternityTransfer(models.Model):
         readonly=True,
         copy=False,
     )
+    _protected_fields = {"state", "destination_id", "date_effective"}
+
     is_destination = fields.Boolean(compute="_compute_side")
     is_origin = fields.Boolean(compute="_compute_side")
 
@@ -58,17 +60,18 @@ class FraternityTransfer(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        if not self.env.su and any({"state", "destination_id", "date_effective"} & vals.keys() for vals in vals_list):
+        if not self.env.su and any(self._protected_fields & vals.keys() for vals in vals_list):
             raise AccessError(_("A transfer advances with its buttons."))
-        return super().create(vals_list)
+        return super().create(self._with_protected_defaults(vals_list, self._protected_fields))
 
     def write(self, vals):
         if not self.env.su:
-            if {"state", "destination_id", "date_effective"} & vals.keys():
+            if self._protected_fields & vals.keys():
                 raise AccessError(_("A transfer advances with its buttons."))
             for transfer in self:
-                fields_of_side = {"answer"} if not transfer.is_origin else set(vals)
-                if vals.keys() - fields_of_side or (transfer.state not in ("draft", "requested")):
+                # Once requested nobody changes who is transferred, nor where to.
+                editable = set(vals) if transfer.state == "draft" else {"reason"} if transfer.is_origin else {"answer"}
+                if vals.keys() - editable or transfer.state not in ("draft", "requested"):
                     raise UserError(_("The transfer can no longer be edited."))
         return super().write(vals)
 
@@ -82,7 +85,8 @@ class FraternityTransfer(models.Model):
         for transfer in self:
             if transfer.state != "draft" or not transfer.is_origin:
                 raise UserError(_("Only the body of origin can request a draft transfer."))
-            if transfer.membership_id.state not in ("active", "leave"):
+            membership = transfer.membership_id.sudo()
+            if membership.state not in ("active", "leave") or not membership.standing_id.can_attend:
                 raise ValidationError(_("Only an active member can be transferred."))
             root = transfer.body_id._get_root()
             bodies = self.env["fraternity.body"].sudo().search(
@@ -94,7 +98,8 @@ class FraternityTransfer(models.Model):
             transfer._notify_destination()
 
     def _notify_destination(self):
-        for transfer in self.sudo():
+        # As the superuser, so that the task does not name who created it.
+        for transfer in self.with_user(SUPERUSER_ID):
             for user in transfer.destination_id._get_officer_users("secretary"):
                 transfer.destination_id.activity_schedule(
                     "mail.mail_activity_data_todo", summary=_("A transfer waits for an answer."), user_id=user.id
@@ -108,10 +113,12 @@ class FraternityTransfer(models.Model):
     def action_accept(self):
         self._check_destination()
         types = self.env["fraternity.movement.type"]
-        for transfer in self.sudo():
+        # Without following them, the secretary would receive the messages that
+        # the other body writes later on its movement.
+        for transfer in self.sudo().with_context(mail_create_nosubscribe=True):
             today = fields.Date.context_today(transfer)
             origin = transfer.membership_id
-            departure = self.env["fraternity.movement"].sudo().create(
+            departure = transfer.env["fraternity.movement"].create(
                 {
                     "membership_id": origin.id,
                     "type_id": types._find("transfer_out", transfer.order_id).id,
@@ -119,15 +126,18 @@ class FraternityTransfer(models.Model):
                     "reason": _("Transfer accepted by the destination."),
                 }
             )
-            departure._check_and_record()
-            membership = origin.search([("member_id", "=", origin.member_id.id), ("body_id", "=", transfer.destination_id.id)])
+            if departure._get_problems():
+                # The reasons, a debt for example, are of the body of origin.
+                raise ValidationError(_("The body of origin has a pending step: ask its secretary."))
+            departure._record()
+            membership = origin.with_context(active_test=False).search([("member_id", "=", origin.member_id.id), ("body_id", "=", transfer.destination_id.id)])
             if not membership:
                 membership = origin.create(
                     {"member_id": origin.member_id.id, "body_id": transfer.destination_id.id, "kind": origin.kind}
                 )
             else:
-                membership.kind = origin.kind
-            arrival = self.env["fraternity.movement"].sudo().create(
+                membership.write({"kind": origin.kind, "active": True})
+            arrival = transfer.env["fraternity.movement"].create(
                 {
                     "membership_id": membership.id,
                     "type_id": types._find("transfer_in", transfer.order_id).id,
@@ -139,8 +149,10 @@ class FraternityTransfer(models.Model):
             transfer.write({"state": "accepted", "date_effective": today})
 
     def action_refuse(self):
+        """The destination stops seeing the person, so it goes back to the list."""
         self._check_destination()
         self.sudo().state = "refused"
+        return self.env["ir.actions.act_window"]._for_xml_id("fraternity.fraternity_transfer_action")
 
     def action_cancel(self):
         self.check_access("write")

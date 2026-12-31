@@ -84,12 +84,14 @@ class FraternityMovement(models.Model):
 
     _protected_fields = {"state", "applied", "date_recorded", "reverses_id", "reversed_by_id"}
     _frozen_fields = {"membership_id", "type_id", "date_effective", "date_end", "reason"}
+    # Typed in while the movement waits, and part of the record afterwards.
+    _authorization_fields = {"authorization_ref", "authorization_date", "authorization_file", "authorization_filename"}
 
     @api.model_create_multi
     def create(self, vals_list):
         if not self.env.su and any(self._protected_fields & vals.keys() for vals in vals_list):
             raise AccessError(_("A movement is recorded with its button."))
-        return super().create(vals_list)
+        return super().create(self._with_protected_defaults(vals_list, self._protected_fields))
 
     def write(self, vals):
         if not self.env.su:
@@ -97,7 +99,15 @@ class FraternityMovement(models.Model):
                 raise AccessError(_("A movement is recorded with its button."))
             if self._frozen_fields & vals.keys() and self.filtered(lambda m: m.state != "draft"):
                 raise UserError(_("A recorded movement is not edited: cancel it and record the right one."))
+            if self._authorization_fields & vals.keys() and self.filtered(lambda m: m.state not in ("draft", "waiting")):
+                raise UserError(_("A recorded movement is not edited: cancel it and record the right one."))
         return super().write(vals)
+
+    @api.constrains("type_id", "membership_id")
+    def _check_type_order(self):
+        for movement in self:
+            if movement.type_id.order_id and movement.type_id.order_id != movement.order_id:
+                raise ValidationError(_("The type of the movement belongs to another order."))
 
     @api.ondelete(at_uninstall=False)
     def _unlink_except_recorded(self):
@@ -123,6 +133,9 @@ class FraternityMovement(models.Model):
             problems.append(
                 _("“%(type)s” is not possible: on that date the membership is “%(state)s”.", type=self.type_id.name, state=labels[state])
             )
+        elif not self._is_allowed_by_order():
+            # Neither why nor since when: another body may have recorded it.
+            problems.append(_("The standing of the member in the order does not allow it: ask the superior body."))
         if self.type_id.reason_required and not self.reason:
             problems.append(_("Write the reason."))
         months = self.type_id.max_months
@@ -139,6 +152,25 @@ class FraternityMovement(models.Model):
         if self.type_id.authorization == "registration" and not self.membership_id._has_number():
             problems.append(_("The member number is missing: it must be received before the ceremony."))
         return problems
+
+    def _is_allowed_by_order(self):
+        """Whoever is suspended or expelled in the order does not join a body.
+
+        Only the body that recorded it ends that situation, or a reinstatement
+        that the superior body has authorized.
+        """
+        self.ensure_one()
+        joins = self.type_id.kind in ("admission", "affiliation", "transfer_in", "reinstatement")
+        standing = self.membership_id.sudo().standing_id
+        if not joins or not standing or self.type_id._reinstates_in_order():
+            return True
+        others = standing._fold(self.date_effective, ignoring=self.membership_id)
+        return others["state"] in ("active", "leave")
+
+    def _get_public_standing(self):
+        """What the other bodies see of the member."""
+        standing = self.membership_id.sudo().standing_id
+        return (standing.public_state, standing.can_attend)
 
     def _count_renewals(self):
         """Extensions already given to the leave in force."""
@@ -187,14 +219,16 @@ class FraternityMovement(models.Model):
     def _record(self):
         for movement in self.sudo():
             movement.write({"state": "done", "date_recorded": fields.Datetime.now()})
+            movement.membership_id._raise_if_later_ones_break()
             if movement.date_effective <= fields.Date.context_today(movement):
                 movement._apply()
 
     def _apply(self):
         for movement in self.sudo():
             movement.applied = True
+            before = movement._get_public_standing()
             movement.membership_id._refresh()
-            if movement.type_id.standing_state:
+            if movement._get_public_standing() != before:
                 movement._warn_other_bodies()
 
     def _warn_other_bodies(self):
@@ -236,8 +270,10 @@ class FraternityMovement(models.Model):
                     "reverses_id": movement.id,
                 }
             )
+            before = movement._get_public_standing()
             movement.sudo().write({"state": "cancelled", "reversed_by_id": reversal.id})
+            movement.membership_id._raise_if_later_ones_break()
             movement.membership_id._refresh()
-            if movement.type_id.standing_state:
+            if movement._get_public_standing() != before:
                 movement._warn_other_bodies()
         return True

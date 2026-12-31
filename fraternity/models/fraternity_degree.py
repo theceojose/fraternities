@@ -5,6 +5,7 @@ from odoo.exceptions import ValidationError
 class FraternityTrack(models.Model):
     _name = "fraternity.track"
     _description = "Degree Track"
+    _inherit = "fraternity.reserved.name.mixin"
     _order = "order_id, sequence, name"
 
     name = fields.Char(required=True, translate=True)
@@ -17,6 +18,7 @@ class FraternityTrack(models.Model):
 class FraternityDegree(models.Model):
     _name = "fraternity.degree"
     _description = "Degree"
+    _inherit = "fraternity.reserved.name.mixin"
     _order = "track_id, sequence, id"
 
     name = fields.Char(required=True, translate=True)

@@ -4,6 +4,7 @@ from odoo import fields, models
 class FraternityOrder(models.Model):
     _name = "fraternity.order"
     _description = "Fraternal Order"
+    _inherit = "fraternity.reserved.name.mixin"
     _order = "sequence, name"
 
     name = fields.Char(required=True, translate=True)

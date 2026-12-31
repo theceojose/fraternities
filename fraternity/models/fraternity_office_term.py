@@ -66,13 +66,13 @@ class FraternityOfficeTerm(models.Model):
     def create(self, vals_list):
         if not self.env.su and any(self._protected_fields & vals.keys() for vals in vals_list):
             raise AccessError(_("An officer is installed with the button."))
-        return super().create(vals_list)
+        return super().create(self._with_protected_defaults(vals_list, self._protected_fields))
 
     def write(self, vals):
         if not self.env.su:
             if self._protected_fields & vals.keys():
                 raise AccessError(_("An officer is installed with the button."))
-            if {"membership_id", "office_id"} & vals.keys() and self.filtered(lambda t: t.state != "draft"):
+            if {"membership_id", "office_id", "date_start"} & vals.keys() and self.filtered(lambda t: t.state != "draft"):
                 raise UserError(_("An installed officer is not replaced here: install the successor."))
         return super().write(vals)
 
@@ -107,6 +107,8 @@ class FraternityOfficeTerm(models.Model):
         for term in self:
             if term.state != "draft":
                 raise UserError(_("Only an elected officer can be installed."))
+            if term.date_start > fields.Date.context_today(term):
+                raise UserError(_("The installation has not taken place yet."))
             if term.office_id.single_holder:
                 term._get_predecessors()._end(term.date_start)
         for term in self:

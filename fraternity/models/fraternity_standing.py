@@ -2,6 +2,10 @@ from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, ValidationError
 
 
+# From the lightest to the most serious.
+SEVERITY = ["leave", "dormant", "suspended", "expelled", "deceased"]
+
+
 class FraternityStanding(models.Model):
     """Situation of a member in the whole order, above that of each body.
 
@@ -16,7 +20,7 @@ class FraternityStanding(models.Model):
 
     member_id = fields.Many2one("fraternity.member", required=True, ondelete="cascade", index=True)
     order_id = fields.Many2one("fraternity.order", required=True, ondelete="restrict", index=True)
-    company_ids = fields.Many2many(related="member_id.company_ids")
+    company_ids = fields.Many2many(related="member_id.company_ids", groups="base.group_system")
     blocked = fields.Boolean(related="member_id.blocked", store=True)
     number = fields.Char(string="Member Number", index=True, readonly=True)
     state = fields.Selection(
@@ -89,8 +93,16 @@ class FraternityStanding(models.Model):
         if any(body._get_root() == root for body in memberships.body_id):
             raise ValidationError(_("The member number %s is already in use.", number))
 
-    def _fold(self, date=None):
-        """State that the movements of the whole order give on ``date``."""
+    def _fold(self, date=None, ignoring=None):
+        """State that the movements of the whole order give on ``date``.
+
+        Each body ends only the situation that it recorded itself, and the
+        most serious one wins: a lodge does not lift the suspension of another
+        by suspending and forgiving the member. An authorized reinstatement
+        ends all of them.
+
+        :param ignoring: membership whose movements do not count.
+        """
         self.ensure_one()
         date = date or fields.Date.context_today(self)
         movements = (
@@ -107,12 +119,23 @@ class FraternityStanding(models.Model):
                 order="date_effective, id",
             )
         )
-        last = movements[-1:]
+        in_force = {}
+        for movement in movements:
+            if ignoring and movement.membership_id == ignoring:
+                continue
+            movement_type = movement.type_id
+            if movement_type._reinstates_in_order():
+                in_force = {key: m for key, m in in_force.items() if m.type_id.standing_state == "deceased"}
+            in_force.pop(movement.membership_id.id, None)
+            if movement_type.standing_state != "active":
+                in_force[movement.membership_id.id] = movement
+        in_force = sorted(in_force.values(), key=lambda m: SEVERITY.index(m.type_id.standing_state))
+        worst = in_force[-1] if in_force else self.env["fraternity.movement"]
         return {
-            "state": last.type_id.standing_state or "active",
-            "until": last.date_end,
-            "bears_dues": last.type_id.bears_dues if last else True,
-            "keeps_portal": last.type_id.keeps_portal if last else True,
+            "state": worst.type_id.standing_state or "active",
+            "until": worst.date_end,
+            "bears_dues": all(m.type_id.bears_dues for m in in_force),
+            "keeps_portal": all(m.type_id.keeps_portal for m in in_force),
         }
 
     def _refresh(self):
@@ -126,3 +149,7 @@ class FraternityStanding(models.Model):
                 state = "unattached"
             if standing.state != state or standing.state_until != fold["until"]:
                 standing.write({"state": state, "state_until": fold["until"]})
+                # An office waits while its holder may not attend.
+                standing.member_id.term_ids.filtered(
+                    lambda t, order=standing.order_id: t.state == "active" and t.order_id == order
+                )._sync_accesses()
