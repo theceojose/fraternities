@@ -56,8 +56,9 @@ logs=${LOG_DIR:-$home/logs}
 export PGHOST=${PGHOST:-localhost} PGPORT=${PGPORT:-5432} PGUSER=${PGUSER:-odoo}
 mkdir -p "$logs"
 
-db=$(echo "test_${name:0:40}_$(date +%s)_$$" | tr '[:upper:]' '[:lower:]')
-log=$logs/$db.log
+# A neutral name, as in a real installation: the links of the emails carry it.
+db=ci_$(date +%s)_$$
+log=$logs/${name:0:40}_$db.log
 data=$(mktemp -d)
 cleanup() {
     rm -rf "$data"

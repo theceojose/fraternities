@@ -104,7 +104,7 @@ class TestPortalPages(FraternityCommon, HttpCase, MailCase):
         self.assertEqual(home.status_code, 200)
         self.assertNotIn("fraternity", home.text.lower())
         self.assertNotIn("membership", home.text.lower())
-        for url in ("/my/fraternity", "/my/fraternity/card", "/my/fraternity/email", "/my/fraternity/email/confirm/x"):
+        for url in ("/my/fraternity", "/my/fraternity/card", "/my/fraternity/email", "/my/email/confirm/x"):
             self.assertEqual(self._get(url).status_code, 404, url)
         account = self._get("/my/account").text
         self.assertNotIn("/my/fraternity", account)
@@ -198,7 +198,7 @@ class TestPortalPages(FraternityCommon, HttpCase, MailCase):
             return self._post("/my/fraternity/email", email=email, password=password).text
 
     def _link(self):
-        return re.search(r"/my/fraternity/email/confirm/[\w-]+", self._mails[0]["body"]).group()
+        return re.search(r"/my/email/confirm/[\w-]+", self._mails[0]["body"]).group()
 
     def test_change_of_email(self):
         previous = self.user.login

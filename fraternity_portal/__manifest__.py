@@ -6,7 +6,7 @@
     "author": "José Luis Hernández",
     "website": "https://github.com/theceojose/fraternities",
     "license": "LGPL-3",
-    "depends": ["fraternity"],
+    "depends": ["fraternity", "auth_totp_portal"],
     "data": [
         "security/ir.model.access.csv",
         "security/fraternity_portal_rules.xml",

@@ -109,7 +109,7 @@ class ResUsers(models.Model):
             user.env, EMAIL_SCOPE, [user.id, email, user._get_fraternity_email_digest()], expiration_hours=24
         )
         user.partner_id._fraternity_send_account_mail(
-            email, "confirm", f"{user.get_base_url()}/my/fraternity/email/confirm/{token}"
+            email, "confirm", f"{user.get_base_url()}/my/email/confirm/{token}"
         )
 
     def _fraternity_read_email_token(self, token):

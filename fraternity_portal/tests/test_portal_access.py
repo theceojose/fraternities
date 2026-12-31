@@ -320,7 +320,7 @@ class TestPortalAccess(LeakMixin, FraternityCommon, MailCase):
         self.assertGreaterEqual(len(sent), 6)
         for mail in sent:
             for part in ("subject", "body", "email_from", "reply_to", "headers", "attachments"):
-                content = str(mail.get(part) or "").replace("/my/fraternity/email/confirm/", "").lower()
+                content = str(mail.get(part) or "").lower()
                 for word in ("lamp of the north", "lighthouse", "lightkeeper", CANARY.lower(), "fraternity", "great light"):
                     self.assertNotIn(word, content, part)
 

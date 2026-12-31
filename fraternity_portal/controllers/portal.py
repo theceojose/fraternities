@@ -178,7 +178,7 @@ class FraternityPortal(CustomerPortal):
         return request.redirect("/my/fraternity/email")
 
     @route(
-        "/my/fraternity/email/confirm/<string:token>", type="http", auth="user", website=True, methods=["GET", "POST"]
+        "/my/email/confirm/<string:token>", type="http", auth="user", website=True, methods=["GET", "POST"]
     )
     def fraternity_email_confirm(self, token, **kw):
         """The link shows a button: a mail filter that opens it changes nothing."""
