@@ -31,7 +31,6 @@ MATRIX = {
     "fraternity.candidate.report": ("", "rwcu", "", "r", "", "", "", ""),
     "fraternity.transfer": ("", "rwcu", "", "r", "r", "", "", ""),
     "fraternity.password.request": ("",) * 8,
-    "res.partner": ("r", "rwc", "r", "r", "r", "r", "r", "r"),
     "fraternity.affiliate.wizard": SECRETARY,
     "fraternity.award.wizard": SECRETARY,
     "fraternity.block.wizard": SECRETARY,
@@ -55,6 +54,9 @@ class TestAccessMatrix(FraternityCommon):
             user = self._user(role)
             for name, rights in MATRIX.items():
                 self.assertEqual(self._rights(name, user), rights[index], f"{role} on {name}")
+            # Other modules let more roles write contacts, and none delete them.
+            self.assertNotIn("u", self._rights("res.partner", user), role)
+        self.assertEqual(self._rights("res.partner", self.user_secretary_a), "rwc")
         admin = new_test_user(self.env, login="matrix.admin", groups="base.group_system")
         self.assertEqual(self._rights("fraternity.password.request", admin), "ru")
 

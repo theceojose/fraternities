@@ -372,9 +372,9 @@ class TestAttacks(FraternityCommon):
         self._refused(user, "mail.activity", "create", [{**activity, "summary": "x"}])
         self._refused(user, "ir.attachment", "create", [{"name": "x", "res_model": "fraternity.membership", "res_id": self.in_a.id}])
         for model in self.env.registry:
-            if model.startswith("fraternity."):
+            if model.startswith("fraternity.") and not self.env[model]._abstract and not self.env[model]._transient:
                 for operation in ("create", "write", "unlink"):
-                    self.assertFalse(self.env[model].with_user(user).has_access(operation) and not self.env[model]._abstract, model)
+                    self.assertFalse(self.env[model].with_user(user).has_access(operation), model)
         with self.assertRaises(ValidationError):
             user.group_ids |= self.env.ref("base.group_partner_manager")
 
