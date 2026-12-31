@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="affiliate_view_form" model="ir.ui.view">
+        <field name="name">fraternity.affiliate.wizard.form</field>
+        <field name="model">fraternity.affiliate.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <p>For somebody who already belongs to another body of the jurisdiction. Ask the member for the number and a surname.</p>
+                <group><group><field name="body_id" options="{'no_create': True}"/><field name="number"/><field name="surname"/></group><group><field name="kind"/><field name="date_effective"/></group></group>
+                <footer><button name="action_affiliate" type="object" string="Affiliate" class="btn-primary"/><button special="cancel" string="Discard"/></footer>
+            </form>
+        </field>
+    </record>
+    <record id="affiliate_action" model="ir.actions.act_window">
+        <field name="name">Affiliate by Number</field><field name="res_model">fraternity.affiliate.wizard</field><field name="view_mode">form</field><field name="target">new</field>
+    </record>
+    <record id="number_view_form" model="ir.ui.view">
+        <field name="name">fraternity.number.wizard.form</field>
+        <field name="model">fraternity.number.wizard</field>
+        <field name="arch" type="xml">
+            <form><group><field name="candidate_id" invisible="1"/><field name="number"/><field name="reference"/></group><footer><button name="action_save" type="object" string="Save" class="btn-primary"/><button special="cancel" string="Discard"/></footer></form>
+        </field>
+    </record>
+</odoo>

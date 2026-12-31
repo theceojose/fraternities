@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fraternity_order_view_form" model="ir.ui.view">
+        <field name="name">fraternity.order.form</field>
+        <field name="model">fraternity.order</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" placeholder="Name of the order"/></h1></div>
+                    <group>
+                        <group><field name="code"/><field name="sequence" groups="base.group_no_one"/><field name="active" invisible="1"/></group>
+                        <group><field name="member_term"/><field name="body_term"/></group>
+                    </group>
+                    <notebook>
+                        <page string="Body Types" name="body_types">
+                            <field name="body_type_ids"><list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="code"/><field name="level"/><field name="parent_type_ids" widget="many2many_tags" domain="[('order_id', '=', parent.id)]"/><field name="min_members"/><field name="quorum"/><field name="number_policy"/></list></field>
+                        </page>
+                        <page string="Tracks" name="tracks">
+                            <field name="track_ids"><list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="is_main"/></list></field>
+                        </page>
+                        <page string="Offices" name="offices"><field name="office_ids"><list><field name="sequence" widget="handle"/><field name="name"/><field name="kind"/><field name="access_role"/><field name="single_holder"/></list></field></page>
+                        <page string="Movements" name="movements"><field name="movement_type_ids"><list><field name="sequence" widget="handle"/><field name="name"/><field name="kind"/><field name="authorization"/><field name="authority"/></list></field></page>
+                        <page string="Meetings" name="meetings"><field name="meeting_type_ids"><list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="code"/><field name="needs_quorum"/><field name="counts_attendance"/><field name="notice_days"/></list></field></page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="fraternity_order_action" model="ir.actions.act_window">
+        <field name="name">Orders</field><field name="res_model">fraternity.order</field><field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Install the module of an order, or create one here</p></field>
+    </record>
+
+    <record id="fraternity_body_type_action" model="ir.actions.act_window">
+        <field name="name">Body Types</field><field name="res_model">fraternity.body.type</field><field name="view_mode">list,form</field>
+    </record>
+
+    <record id="fraternity_degree_view_list" model="ir.ui.view">
+        <field name="name">fraternity.degree.list</field>
+        <field name="model">fraternity.degree</field>
+        <field name="arch" type="xml">
+            <list><field name="sequence" widget="handle"/><field name="name"/><field name="track_id"/><field name="order_id"/><field name="kind"/><field name="prerequisite_degree_ids" widget="many2many_tags"/></list>
+        </field>
+    </record>
+    <record id="fraternity_degree_view_form" model="ir.ui.view">
+        <field name="name">fraternity.degree.form</field>
+        <field name="model">fraternity.degree</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group><field name="name"/><field name="track_id"/><field name="order_id"/></group>
+                        <group><field name="kind"/><field name="sequence"/><field name="prerequisite_degree_ids" widget="many2many_tags"/><field name="active" widget="boolean_toggle"/></group>
+                    </group>
+                    <notebook>
+                        <page string="Rules" name="rules">
+                            <field name="rule_ids"><list editable="bottom"><field name="jurisdiction_id" placeholder="Every body"/><field name="min_months"/><field name="min_attendance"/><field name="min_age"/><field name="needs_registration"/><field name="dispensation_authority"/></list></field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="fraternity_degree_action" model="ir.actions.act_window">
+        <field name="name">Degrees</field><field name="res_model">fraternity.degree</field><field name="view_mode">list,form</field>
+    </record>
+
+    <record id="fraternity_office_view_list" model="ir.ui.view">
+        <field name="name">fraternity.office.list</field>
+        <field name="model">fraternity.office</field>
+        <field name="arch" type="xml">
+            <list><field name="sequence" widget="handle"/><field name="name"/><field name="order_id"/><field name="kind"/><field name="body_type_ids" widget="many2many_tags"/><field name="access_role"/></list>
+        </field>
+    </record>
+    <record id="fraternity_office_view_form" model="ir.ui.view">
+        <field name="name">fraternity.office.form</field>
+        <field name="model">fraternity.office</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group><field name="name"/><field name="code"/><field name="order_id"/><field name="body_type_ids" widget="many2many_tags" domain="[('order_id', '=', order_id)]"/></group>
+                        <group><field name="kind"/><field name="single_holder"/><field name="min_degree_id" domain="[('order_id', '=', order_id)]"/><field name="incompatible_office_ids" widget="many2many_tags" domain="[('order_id', '=', order_id)]"/><field name="access_role"/><field name="active" widget="boolean_toggle"/></group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="fraternity_office_action" model="ir.actions.act_window">
+        <field name="name">Offices</field><field name="res_model">fraternity.office</field><field name="view_mode">list,form</field>
+    </record>
+
+    <record id="fraternity_movement_type_view_list" model="ir.ui.view">
+        <field name="name">fraternity.movement.type.list</field>
+        <field name="model">fraternity.movement.type</field>
+        <field name="arch" type="xml">
+            <list><field name="sequence" widget="handle"/><field name="name"/><field name="order_id"/><field name="kind"/><field name="membership_state"/><field name="standing_state"/><field name="authorization"/></list>
+        </field>
+    </record>
+    <record id="fraternity_movement_type_view_form" model="ir.ui.view">
+        <field name="name">fraternity.movement.type.form</field>
+        <field name="model">fraternity.movement.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="Movement"><field name="name"/><field name="code"/><field name="order_id"/><field name="kind"/><field name="active" widget="boolean_toggle"/></group>
+                        <group string="Effect"><field name="membership_state"/><field name="standing_state"/><field name="bears_dues"/><field name="keeps_portal"/><field name="max_months"/><field name="max_renewals" invisible="not max_months"/></group>
+                        <group string="Conditions"><field name="authorization"/><field name="authority" invisible="authorization == 'none'"/><field name="blocked_by_debt"/><field name="reason_required"/></group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="fraternity_movement_type_action" model="ir.actions.act_window">
+        <field name="name">Movement Types</field><field name="res_model">fraternity.movement.type</field><field name="view_mode">list,form</field>
+    </record>
+    <record id="fraternity_meeting_type_action" model="ir.actions.act_window">
+        <field name="name">Meeting Types</field><field name="res_model">fraternity.meeting.type</field><field name="view_mode">list,form</field>
+    </record>
+</odoo>

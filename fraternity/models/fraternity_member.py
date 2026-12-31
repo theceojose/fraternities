@@ -1,0 +1,159 @@
+from odoo import _, api, fields, models
+from odoo.exceptions import AccessError, ValidationError
+
+
+class FraternityMember(models.Model):
+    """The person. Only one record in the whole database, whatever the bodies.
+
+    It has no chatter: what one body wrote would be read by the others.
+    """
+
+    _name = "fraternity.member"
+    _description = "Member"
+    _inherit = ["fraternity.uuid.mixin", "fraternity.block.mixin"]
+    _order = "name, id"
+
+    partner_id = fields.Many2one(
+        "res.partner", string="Contact", required=True, ondelete="restrict", index=True, copy=False
+    )
+    name = fields.Char(related="partner_id.name", store=True, readonly=False)
+    active = fields.Boolean(default=True)
+    email = fields.Char(related="partner_id.email", readonly=False)
+    phone = fields.Char(related="partner_id.phone", readonly=False)
+    street = fields.Char(related="partner_id.street", readonly=False)
+    street2 = fields.Char(related="partner_id.street2", readonly=False)
+    zip = fields.Char(related="partner_id.zip", readonly=False)
+    city = fields.Char(related="partner_id.city", readonly=False)
+    state_id = fields.Many2one(related="partner_id.state_id", readonly=False)
+    country_id = fields.Many2one(related="partner_id.country_id", readonly=False)
+    lang = fields.Selection(related="partner_id.lang", readonly=False)
+    image_128 = fields.Image(related="partner_id.image_128")
+    image_1920 = fields.Image(related="partner_id.image_1920", readonly=False)
+    birth_date = fields.Date()
+    birth_place = fields.Char()
+    nationality_id = fields.Many2one("res.country")
+    occupation = fields.Char()
+    membership_ids = fields.One2many("fraternity.membership", "member_id", string="Memberships")
+    standing_ids = fields.One2many("fraternity.standing", "member_id", string="Standing", readonly=True)
+    award_ids = fields.One2many("fraternity.degree.award", "member_id", string="Degrees")
+    term_ids = fields.One2many("fraternity.office.term", "member_id", string="Offices")
+    company_ids = fields.Many2many(
+        "res.company",
+        "fraternity_member_company_rel",
+        "member_id",
+        "company_id",
+        string="Companies of Its Bodies",
+        compute="_compute_company_ids",
+        store=True,
+        compute_sudo=True,
+    )
+    degree_id = fields.Many2one("fraternity.degree", string="Highest Degree", compute="_compute_degree", compute_sudo=True)
+    degree_history = fields.Char(
+        string="Degrees Received", compute="_compute_degree", compute_sudo=True, help="Without the body that conferred them."
+    )
+
+    _partner_uniq = models.Constraint("UNIQUE(partner_id)", "This contact already belongs to a member.")
+
+    @api.depends("membership_ids.company_id", "membership_ids.blocked")
+    def _compute_company_ids(self):
+        for member in self:
+            memberships = member.with_context(active_test=False).membership_ids
+            member.company_ids = memberships.filtered(lambda m: not m.blocked).company_id
+
+    @api.depends("award_ids.state", "award_ids.degree_id", "award_ids.date")
+    def _compute_degree(self):
+        for member in self:
+            awards = member.award_ids.filtered(lambda a: a.state == "done").sorted(lambda a: (a.date, a.degree_id.sequence))
+            main = awards.degree_id.filtered(lambda d: d.track_id.is_main)
+            member.degree_id = main.sorted("sequence")[-1:]
+            member.degree_history = ", ".join(
+                f"{award.degree_id.name} ({fields.Date.to_string(award.date)})" for award in awards
+            )
+
+    @api.constrains("partner_id")
+    def _check_partner(self):
+        self.partner_id._check_fraternity_member_partner()
+        for member in self:
+            if any(not user.share for user in member.partner_id.sudo().with_context(active_test=False).user_ids):
+                raise ValidationError(
+                    _("The contact of a member cannot be that of an internal user: offices use an access of their own.")
+                )
+
+    def write(self, vals):
+        if "partner_id" in vals and not self.env.su:
+            raise AccessError(_("The contact of a member cannot be replaced."))
+        return super().write(vals)
+
+    def unlink(self):
+        partners = self.partner_id
+        result = super().unlink()
+        # Without a member the contact has no company and nobody would see it.
+        partners.sudo()._compute_fraternity_company_ids()
+        return result
+
+    def _get_standing(self, order, create=False):
+        self.ensure_one()
+        standing = self.sudo().with_context(active_test=False).standing_ids.filtered(lambda s: s.order_id == order)[:1]
+        if not standing and create:
+            standing = self.env["fraternity.standing"].sudo().create({"member_id": self.id, "order_id": order.id})
+        return standing
+
+    def _get_degrees(self, order=None):
+        """Degrees held, with the lower ones of the same track."""
+        awards = self.sudo().award_ids.filtered(lambda a: a.state == "done")
+        degrees = awards.degree_id
+        if order:
+            degrees = degrees.filtered(lambda d: d.order_id == order)
+        return degrees._with_lower()
+
+    def action_open_memberships(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Memberships"),
+            "res_model": "fraternity.membership",
+            "view_mode": "list,form",
+            "domain": [("member_id", "=", self.id)],
+        }
+
+    def action_block(self):
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Block Data"),
+            "res_model": "fraternity.block.wizard",
+            "view_mode": "form",
+            "target": "new",
+            "context": {"default_member_id": self.id},
+        }
+
+    def _block(self, purge_date):
+        """Hide everything about these members until ``purge_date``."""
+        members = self.sudo().with_context(active_test=False)
+        if members.membership_ids.filtered(lambda m: m.state != "ended"):
+            raise ValidationError(_("Only the data of somebody who has left every body can be blocked."))
+        values = {"blocked": True, "purge_date": purge_date}
+        users = members.partner_id.user_ids
+        users.filtered("share").write({"active": False})
+        members.membership_ids.write(values)
+        members.write({**values, "active": False})
+        members.partner_id.write({"active": False})
+        members.partner_id._compute_fraternity_company_ids()
+
+    @api.autovacuum
+    def _gc_blocked(self):
+        """Destroy the blocked data whose time is over."""
+        members = self.sudo().with_context(active_test=False).search([("blocked", "=", True), ("purge_date", "<=", fields.Date.today())])
+        members._purge()
+
+    def _purge(self):
+        """Delete what this module knows; other modules extend it."""
+        partners = self.partner_id
+        self.env["fraternity.movement"].sudo().search([("member_id", "in", self.ids)])._purge()
+        self.env["fraternity.transfer"].sudo().search([("member_id", "in", self.ids)]).unlink()
+        self.sudo().award_ids.unlink()
+        self.sudo().term_ids.unlink()
+        self.sudo().with_context(active_test=False).membership_ids.unlink()
+        self.sudo().standing_ids.unlink()
+        self.sudo().unlink()
+        for partner in partners.sudo():
+            partner._fraternity_forget()

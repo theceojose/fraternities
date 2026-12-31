@@ -1,0 +1,17 @@
+# Fraternity (`fraternity`)
+
+Base de todos los módulos: órdenes, cuerpos (logias, Gran Logia), miembros, afiliaciones,
+movimientos, grados, cargos y candidatos. No menciona a ninguna orden concreta: los grados,
+cargos y trámites los pone un módulo de orden, por ejemplo `fraternity_order_mason`.
+
+- **El estado no se escribe a mano.** Sale de repasar los movimientos registrados. Un error se
+  corrige cancelando el movimiento, y los dos quedan en el historial.
+- **Cada logia es una compañía.** Las reglas de acceso comparan la compañía del registro con las
+  del usuario. Una logia nunca ve a otra.
+- **Cada cargo tiene su usuario**, distinto del acceso de miembro. Al instalar al sucesor se
+  cambia la contraseña y dejan de valer las sesiones del anterior.
+- **Los correos no dicen nada.** Ni la logia, ni la orden, ni el grado.
+- **Los datos se bloquean antes de borrarse.** Nadie los lee, tampoco la Gran Logia, hasta que
+  vence el plazo y se destruyen.
+
+La instalación está en `docs/instalacion.md` y el diseño, en `docs/arquitectura.md`.

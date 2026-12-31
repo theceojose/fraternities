@@ -1,0 +1,65 @@
+# Arquitectura
+
+Resumen para quien programe un módulo más. El plan completo lo tiene Luis en su documento; aquí
+está lo que el código da por hecho.
+
+## Reglas que ningún módulo puede romper
+
+1. **La pared es la compañía.** Todo modelo con datos de una logia lleva `company_id` guardado e
+   indexado (`related="body_id.company_id", store=True`) y una regla global
+   `[('company_id', 'in', company_ids)]`. Si puede quedar bloqueado, también
+   `('blocked', '=', False)`.
+2. **Quien escribe tiene una sola compañía.** La supervisión lee varias y no escribe en ninguna.
+   Los grupos que escriben se declaran en `res.users._get_fraternity_writer_groups()` y los
+   vedados a la supervisión, en `_get_fraternity_forbidden_for_supervisor()`.
+3. **El portal no tiene permisos directos** sobre los modelos `fraternity.*`. Las páginas usan
+   `sudo()` con un dominio explícito sobre `request.env.user.partner_id`.
+4. **El contenido reservado a un grado** lleva una regla global que termina en
+   `('degree_id.user_ids', 'in', user.id)`, nunca en un campo propio del usuario: Odoo guarda en
+   caché ese otro resultado.
+5. **Nada de texto en el miembro ni en su contacto.** Los comparten todas sus logias. Las notas y
+   el historial van en la afiliación.
+6. **Todo correo sale neutro.** Un modelo cuyo nombre no empieza por `fraternity.` pero lleva
+   contenido reservado se añade a `RESERVED_MODEL_PREFIXES` (`models/mail_mail.py`).
+7. **Un estado protegido solo cambia con su método.** `write` comprueba `self.env.su`, y nunca una
+   clave del contexto, porque el contexto lo puede enviar cualquiera.
+8. **Cada módulo registra sus textos en la prueba de fugas** con `register_canary`
+   (`fraternity/tests/common.py`).
+
+## Modelos de la base
+
+| Modelo | Qué es | Compañía |
+|---|---|---|
+| `fraternity.order`, `.body.type`, `.track`, `.degree`, `.degree.rule`, `.office`, `.movement.type`, `.meeting.type` | Catálogo de la orden | No |
+| `fraternity.body` | Cuerpo, en árbol | Sí |
+| `fraternity.member` | Persona, una sola en toda la base | `company_ids`, las de sus logias |
+| `fraternity.standing` | Situación en la orden y matrícula de la jurisdicción | Las del miembro |
+| `fraternity.membership` | Un miembro en un cuerpo; pieza central | Sí |
+| `fraternity.movement` | Hecho que cambia una afiliación | Sí |
+| `fraternity.degree.award` | Grado recibido | Sí |
+| `fraternity.office.term` | Cargo ejercido | Sí |
+| `fraternity.access` | Usuario de un cargo | Sí |
+| `fraternity.candidate`, `.candidate.report` | Expediente de candidato | Sí |
+| `fraternity.transfer` | Traslado en dos pasos | Origen y destino |
+
+## Puntos de extensión
+
+| Método | Para qué |
+|---|---|
+| `movement._get_problems()` | Añadir motivos que impiden registrar, por ejemplo una deuda |
+| `movement._is_authorized()`, `_after_waiting()` | Que conteste la Gran Logia |
+| `movement.action_confirm()` / `_record()` / `_apply()` | Pasos de un movimiento |
+| `candidate._is_registered()` | Registro previo en la Gran Logia |
+| `degree.award._is_dispensed()`, `_get_attendance_rate(desde)`, `_after_done()` | Dispensa, asistencia y diploma |
+| `membership._bears_dues_on(fecha)`, `_fold(fecha)` | Saber cómo estaba en un mes pasado |
+| `membership._after_refresh()` | Abrir o cerrar el portal |
+| `membership._notify_officers(rol, texto)` | Dejar una tarea a un cargo |
+| `access._get_roles()` | Añadir un tipo de acceso |
+| `member._block()`, `member._purge()` | Bloquear y destruir los datos de cada módulo |
+
+## Diferencias con el plan
+
+- La separación va por compañía y no además por cuerpo. Un triángulo que comparte compañía con su
+  logia comparte también su secretario; si quiere separarse, se le crea una compañía propia.
+- El portal no recibe permisos sobre los modelos: así hay menos puertas que vigilar.
+- `fraternity.standing` guarda la situación por orden, porque un miembro puede estar en varias.

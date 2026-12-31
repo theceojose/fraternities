@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fraternity_candidate_view_list" model="ir.ui.view">
+        <field name="name">fraternity.candidate.list</field>
+        <field name="model">fraternity.candidate</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state in ('rejected', 'withdrawn', 'admitted')"><field name="date_petition"/><field name="name"/><field name="body_id" optional="hide"/><field name="number"/><field name="state" widget="badge" decoration-success="state in ('accepted', 'admitted')"/></list>
+        </field>
+    </record>
+    <record id="fraternity_candidate_view_form" model="ir.ui.view">
+        <field name="name">fraternity.candidate.form</field>
+        <field name="model">fraternity.candidate</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_investigate" type="object" string="Start Investigation" class="btn-primary" invisible="state != 'petition'" groups="fraternity.group_secretary"/>
+                    <button name="action_ballot" type="object" string="Send to Ballot" class="btn-primary" invisible="state != 'investigation'" groups="fraternity.group_secretary"/>
+                    <button name="action_accept" type="object" string="The Ballot Accepts" class="btn-primary" invisible="state != 'ballot'" groups="fraternity.group_secretary"/>
+                    <button name="action_open_number_wizard" type="object" string="Number Received" invisible="state != 'accepted' or number_mode != 'manual' or number" groups="fraternity.group_secretary"/>
+                    <button name="action_assign_number" type="object" string="Assign Number" invisible="state != 'accepted' or number_mode != 'auto' or number" groups="fraternity.group_secretary"/>
+                    <button name="action_admit" type="object" string="Admit" class="btn-primary" invisible="state != 'accepted'" groups="fraternity.group_secretary"/>
+                    <button name="action_reject" type="object" string="Reject" invisible="state not in ('petition', 'investigation', 'ballot')" confirm="The reports and the personal data will be deleted. Continue?" groups="fraternity.group_secretary"/>
+                    <button name="action_withdraw" type="object" string="Withdraw" invisible="state not in ('petition', 'investigation', 'ballot', 'accepted')" confirm="The reports and the personal data will be deleted. Continue?" groups="fraternity.group_secretary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="petition,investigation,ballot,accepted,admitted"/>
+                </header>
+                <sheet>
+                    <field name="number_mode" invisible="1"/><field name="order_id" invisible="1"/>
+                    <div class="oe_title"><h1><field name="name" placeholder="Full name"/></h1></div>
+                    <group>
+                        <group string="File"><field name="body_id" readonly="id" options="{'no_create': True}"/><field name="date_petition"/><field name="sponsor_ids" widget="many2many_tags" options="{'no_create': True}"/><field name="date_ballot" invisible="not date_ballot"/><field name="wait_until" invisible="not wait_until"/></group>
+                        <group string="Admission" invisible="state not in ('accepted', 'admitted')"><field name="number"/><field name="registration_ref"/><field name="membership_kind"/><field name="admission_date"/><field name="admission_degree_id" options="{'no_create': True}"/><field name="membership_id" invisible="not membership_id"/></group>
+                        <group string="Contact"><field name="email"/><field name="phone"/><field name="street"/><field name="zip"/><field name="city"/><field name="country_id"/></group>
+                        <group string="Person"><field name="birth_date"/><field name="birth_place"/><field name="nationality_id"/><field name="occupation"/></group>
+                    </group>
+                    <notebook>
+                        <page string="Reports" name="reports" invisible="state in ('admitted', 'rejected', 'withdrawn')">
+                            <p class="text-muted">The reports are deleted when the file is closed. Write only the result of the ballot, never the votes.</p>
+                            <field name="report_ids"><list><field name="date"/><field name="investigator_id"/><field name="favourable"/></list><form><group><field name="date"/><field name="investigator_id" domain="[('body_id', '=', parent.body_id)]"/><field name="favourable"/></group><field name="content"/></form></field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="fraternity_candidate_view_search" model="ir.ui.view">
+        <field name="name">fraternity.candidate.search</field>
+        <field name="model">fraternity.candidate</field>
+        <field name="arch" type="xml">
+            <search><field name="name"/><filter name="open" string="Open" domain="[('state', 'in', ('petition', 'investigation', 'ballot', 'accepted'))]"/><group><filter name="group_state" string="Stage" context="{'group_by': 'state'}"/></group></search>
+        </field>
+    </record>
+    <record id="fraternity_candidate_action" model="ir.actions.act_window">
+        <field name="name">Candidates</field><field name="res_model">fraternity.candidate</field><field name="view_mode">list,form</field><field name="context">{'search_default_open': 1}</field>
+    </record>
+</odoo>

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+    A rule without a group restricts everybody, the Grand Lodge included.
+    The wall between bodies is the company; blocked data is hidden from all.
+    -->
+    <record id="rule_membership_company" model="ir.rule">
+        <field name="name">Memberships: own company, not blocked</field>
+        <field name="model_id" ref="model_fraternity_membership"/>
+        <field name="domain_force">[('company_id', 'in', company_ids), ('blocked', '=', False)]</field>
+    </record>
+    <record id="rule_movement_company" model="ir.rule">
+        <field name="name">Movements: own company, not blocked</field>
+        <field name="model_id" ref="model_fraternity_movement"/>
+        <field name="domain_force">[('company_id', 'in', company_ids), ('blocked', '=', False)]</field>
+    </record>
+    <record id="rule_degree_award_company" model="ir.rule">
+        <field name="name">Degrees received: own company, not blocked</field>
+        <field name="model_id" ref="model_fraternity_degree_award"/>
+        <field name="domain_force">[('company_id', 'in', company_ids), ('blocked', '=', False)]</field>
+    </record>
+    <record id="rule_office_term_company" model="ir.rule">
+        <field name="name">Offices held: own company, not blocked</field>
+        <field name="model_id" ref="model_fraternity_office_term"/>
+        <field name="domain_force">[('company_id', 'in', company_ids), ('blocked', '=', False)]</field>
+    </record>
+    <record id="rule_candidate_company" model="ir.rule">
+        <field name="name">Candidates: own company, not blocked</field>
+        <field name="model_id" ref="model_fraternity_candidate"/>
+        <field name="domain_force">[('company_id', 'in', company_ids), ('blocked', '=', False)]</field>
+    </record>
+    <record id="rule_candidate_report_company" model="ir.rule">
+        <field name="name">Investigation reports: own company, not blocked</field>
+        <field name="model_id" ref="model_fraternity_candidate_report"/>
+        <field name="domain_force">[('company_id', 'in', company_ids), ('blocked', '=', False)]</field>
+    </record>
+    <record id="rule_access_company" model="ir.rule">
+        <field name="name">Officer accesses: own company</field>
+        <field name="model_id" ref="model_fraternity_access"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_member_company" model="ir.rule">
+        <field name="name">Members: of the own bodies, not blocked</field>
+        <field name="model_id" ref="model_fraternity_member"/>
+        <field name="domain_force">[('company_ids', 'in', company_ids), ('blocked', '=', False)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_standing_company" model="ir.rule">
+        <field name="name">Standing: members of the own bodies, not blocked</field>
+        <field name="model_id" ref="model_fraternity_standing"/>
+        <field name="domain_force">[('member_id.company_ids', 'in', company_ids), ('blocked', '=', False)]</field>
+    </record>
+    <record id="rule_transfer_company" model="ir.rule">
+        <field name="name">Transfers: body of origin or of destination</field>
+        <field name="model_id" ref="model_fraternity_transfer"/>
+        <field name="domain_force">[('blocked', '=', False), '|', ('company_id', 'in', company_ids), '&amp;', ('destination_company_id', 'in', company_ids), ('state', '!=', 'draft')]</field>
+    </record>
+    <record id="rule_body_read" model="ir.rule">
+        <field name="name">Bodies: own ones and those above</field>
+        <field name="model_id" ref="model_fraternity_body"/>
+        <field name="domain_force">[('visible_company_ids', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_body_write" model="ir.rule">
+        <field name="name">Bodies: change the own ones</field>
+        <field name="model_id" ref="model_fraternity_body"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <!-- What Odoo leaves readable and here would show who belongs to a body. -->
+    <record id="rule_partner_visible" model="ir.rule">
+        <field name="name">Contacts: hidden unless linked to the own company</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="domain_force">['|', ('id', '=', user.partner_id.id), ('fraternity_company_ids', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_mail_notification_own" model="ir.rule">
+        <field name="name">Notifications: own ones</field>
+        <field name="model_id" ref="mail.model_mail_notification"/>
+        <field name="domain_force">['|', ('res_partner_id', '=', user.partner_id.id), ('author_id', '=', user.partner_id.id)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_mail_followers_own" model="ir.rule">
+        <field name="name">Followers: own ones</field>
+        <field name="model_id" ref="mail.model_mail_followers"/>
+        <field name="domain_force">[('partner_id', '=', user.partner_id.id)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_discuss_channel_member" model="ir.rule">
+        <field name="name">Channels: only those joined</field>
+        <field name="model_id" ref="mail.model_discuss_channel"/>
+        <field name="domain_force">['|', ('channel_type', '!=', 'channel'), ('is_member', '=', True)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>

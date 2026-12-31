@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="neutral_notice">
+        <div style="font-family: Arial, sans-serif; font-size: 14px; color: #333333;">
+            <p t-out="text"/>
+            <p><a t-att-href="url" t-out="url"/></p>
+        </div>
+    </template>
+</odoo>

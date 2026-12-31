@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="award_wizard_view_form" model="ir.ui.view">
+        <field name="name">fraternity.award.wizard.form</field>
+        <field name="model">fraternity.award.wizard</field>
+        <field name="arch" type="xml">
+            <form><group><field name="order_id" invisible="1"/><field name="membership_ids" widget="many2many_tags" options="{'no_create': True}"/><field name="degree_ids" widget="many2many_tags" options="{'no_create': True}"/><field name="date"/></group><footer><button name="action_propose" type="object" string="Propose" class="btn-primary"/><button special="cancel" string="Discard"/></footer></form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fraternity_movement_view_list" model="ir.ui.view">
+        <field name="name">fraternity.movement.list</field>
+        <field name="model">fraternity.movement</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state in ('cancelled', 'refused')"><field name="date_effective"/><field name="type_id"/><field name="membership_id"/><field name="body_id" optional="hide"/><field name="date_recorded" optional="hide"/><field name="state" widget="badge" decoration-success="state == 'done'" decoration-warning="state == 'waiting'"/></list>
+        </field>
+    </record>
+    <record id="fraternity_movement_view_form" model="ir.ui.view">
+        <field name="name">fraternity.movement.form</field>
+        <field name="model">fraternity.movement</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Record" class="btn-primary" invisible="state not in ('draft', 'waiting')" groups="fraternity.group_secretary"/>
+                    <button name="action_back_to_draft" type="object" string="Back to Draft" invisible="state != 'waiting'" groups="fraternity.group_secretary"/>
+                    <button name="action_refuse" type="object" string="It Was Refused" invisible="state != 'waiting'" groups="fraternity.group_secretary"/>
+                    <button name="action_cancel" type="object" string="Cancel Movement" invisible="state != 'done' or kind == 'cancellation'" confirm="Another movement will cancel this one, and both stay in the history. Continue?" groups="fraternity.group_secretary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <div class="alert alert-info" role="alert" invisible="state != 'waiting'">It needs the authorization of <field name="authority" class="oe_inline"/>. Nothing changes until it arrives: write its reference and date below, and record the movement.</div>
+                <sheet>
+                    <group>
+                        <group><field name="membership_id" readonly="state != 'draft'" options="{'no_create': True}"/><field name="order_id" invisible="1"/><field name="kind" invisible="1"/><field name="type_id" readonly="state != 'draft'" options="{'no_create': True}"/><field name="date_effective" readonly="state != 'draft'"/><field name="date_end" readonly="state != 'draft'" invisible="kind not in ('leave', 'suspension') and not date_end"/></group>
+                        <group><field name="date_recorded" invisible="not date_recorded"/><field name="applied" invisible="state != 'done' or applied"/><field name="reverses_id" invisible="not reverses_id"/><field name="reversed_by_id" invisible="not reversed_by_id"/></group>
+                    </group>
+                    <group string="Authorization" name="authorization" invisible="authorization == 'none'">
+                        <group><field name="authorization"/><field name="authorization_ref"/><field name="authorization_date"/></group>
+                        <group><field name="authorization_filename" invisible="1"/><field name="authorization_file" filename="authorization_filename"/></group>
+                    </group>
+                    <field name="reason" readonly="state != 'draft'" placeholder="Reason. Only this body reads it."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="fraternity_movement_view_search" model="ir.ui.view">
+        <field name="name">fraternity.movement.search</field>
+        <field name="model">fraternity.movement</field>
+        <field name="arch" type="xml">
+            <search><field name="membership_id"/><field name="type_id"/><filter name="waiting" string="Waiting" domain="[('state', '=', 'waiting')]"/><filter name="done" string="Recorded" domain="[('state', '=', 'done')]"/><filter name="date" string="Date" date="date_effective"/><group><filter name="group_type" string="Type" context="{'group_by': 'type_id'}"/><filter name="group_date" string="Month" context="{'group_by': 'date_effective:month'}"/></group></search>
+        </field>
+    </record>
+    <record id="fraternity_movement_action" model="ir.actions.act_window">
+        <field name="name">Movements</field><field name="res_model">fraternity.movement</field><field name="view_mode">list,form</field>
+    </record>
+
+    <record id="fraternity_transfer_view_list" model="ir.ui.view">
+        <field name="name">fraternity.transfer.list</field>
+        <field name="model">fraternity.transfer</field>
+        <field name="arch" type="xml"><list><field name="member_name"/><field name="body_id"/><field name="destination_id"/><field name="state" widget="badge"/></list></field>
+    </record>
+    <record id="fraternity_transfer_view_form" model="ir.ui.view">
+        <field name="name">fraternity.transfer.form</field>
+        <field name="model">fraternity.transfer</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_request" type="object" string="Request" class="btn-primary" invisible="state != 'draft'" groups="fraternity.group_secretary"/>
+                    <button name="action_accept" type="object" string="Accept" class="btn-primary" invisible="state != 'requested' or not is_destination" groups="fraternity.group_secretary"/>
+                    <button name="action_refuse" type="object" string="Refuse" invisible="state != 'requested' or not is_destination" groups="fraternity.group_secretary"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('draft', 'requested') or not is_origin" groups="fraternity.group_secretary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,requested,accepted"/>
+                </header>
+                <sheet>
+                    <field name="is_origin" invisible="1"/><field name="is_destination" invisible="1"/>
+                    <group>
+                        <group><field name="membership_id" invisible="not is_origin" readonly="state != 'draft'" options="{'no_create': True}"/><field name="member_name"/><field name="member_number"/><field name="degree_history"/></group>
+                        <group><field name="body_id"/><field name="destination_number" readonly="state != 'draft'"/><field name="destination_id"/><field name="date_effective" invisible="not date_effective"/></group>
+                    </group>
+                    <group><field name="reason" readonly="state != 'draft'"/><field name="answer" readonly="state != 'requested' or not is_destination" invisible="state == 'draft'"/></group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="fraternity_transfer_action" model="ir.actions.act_window">
+        <field name="name">Transfers</field><field name="res_model">fraternity.transfer</field><field name="view_mode">list,form</field>
+    </record>
+</odoo>

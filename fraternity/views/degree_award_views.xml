@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fraternity_degree_award_view_list" model="ir.ui.view">
+        <field name="name">fraternity.degree.award.list</field>
+        <field name="model">fraternity.degree.award</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancelled'"><header><button name="action_approve" type="object" string="Approve" groups="fraternity.group_presiding"/><button name="action_done" type="object" string="Record as Received" groups="fraternity.group_secretary"/></header><field name="date"/><field name="membership_id"/><field name="degree_id"/><field name="unmet_requirements" optional="show"/><field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'approved'"/></list>
+        </field>
+    </record>
+    <record id="fraternity_degree_award_view_form" model="ir.ui.view">
+        <field name="name">fraternity.degree.award.form</field>
+        <field name="model">fraternity.degree.award</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'draft'" groups="fraternity.group_presiding"/>
+                    <button name="action_done" type="object" string="Record as Received" class="btn-primary" invisible="state != 'approved'" groups="fraternity.group_secretary"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state == 'cancelled'" confirm="The degree will be cancelled. Continue?" groups="fraternity.group_secretary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved,done"/>
+                </header>
+                <div class="alert alert-warning" role="alert" invisible="not unmet_requirements"><field name="unmet_requirements"/></div>
+                <sheet>
+                    <group>
+                        <group><field name="membership_id" readonly="state != 'draft'" options="{'no_create': True}"/><field name="degree_id" readonly="state != 'draft'" options="{'no_create': True}"/><field name="date" readonly="state != 'draft'"/><field name="minutes_ref"/></group>
+                        <group><field name="approved_by_id"/><field name="initial_load" invisible="not initial_load"/><field name="dispensation" readonly="state != 'draft'"/><field name="dispensation_ref" invisible="not dispensation" readonly="state != 'draft'"/><field name="dispensation_reason" invisible="not dispensation" readonly="state != 'draft'"/></group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="fraternity_degree_award_view_search" model="ir.ui.view">
+        <field name="name">fraternity.degree.award.search</field>
+        <field name="model">fraternity.degree.award</field>
+        <field name="arch" type="xml">
+            <search><field name="membership_id"/><field name="degree_id"/><filter name="open" string="Not Received Yet" domain="[('state', 'in', ('draft', 'approved'))]"/><group><filter name="group_degree" string="Degree" context="{'group_by': 'degree_id'}"/></group></search>
+        </field>
+    </record>
+    <record id="fraternity_degree_award_action" model="ir.actions.act_window">
+        <field name="name">Degrees Received</field><field name="res_model">fraternity.degree.award</field><field name="view_mode">list,form</field>
+    </record>
+</odoo>

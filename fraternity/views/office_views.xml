@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fraternity_office_term_view_list" model="ir.ui.view">
+        <field name="name">fraternity.office.term.list</field>
+        <field name="model">fraternity.office.term</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state in ('ended', 'cancelled')" decoration-warning="overdue"><header><button name="action_install" type="object" string="Install" groups="fraternity.group_secretary"/></header><field name="office_id"/><field name="membership_id"/><field name="date_start"/><field name="date_planned_end"/><field name="date_end"/><field name="overdue" column_invisible="1"/><field name="state" widget="badge" decoration-success="state == 'active'"/></list>
+        </field>
+    </record>
+    <record id="fraternity_office_term_view_form" model="ir.ui.view">
+        <field name="name">fraternity.office.term.form</field>
+        <field name="model">fraternity.office.term</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_install" type="object" string="Install" class="btn-primary" invisible="state != 'draft'" groups="fraternity.group_secretary"/>
+                    <button name="action_end" type="object" string="End Without a Successor" invisible="state != 'active'" confirm="The access of the office will be closed until another officer is installed. Continue?" groups="fraternity.group_secretary"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state != 'draft'" groups="fraternity.group_secretary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,ended"/>
+                </header>
+                <sheet>
+                    <field name="order_id" invisible="1"/><field name="overdue" invisible="1"/>
+                    <div class="alert alert-warning" role="alert" invisible="not overdue">The planned term is over. The officer keeps the access until the successor is installed.</div>
+                    <group>
+                        <group><field name="membership_id" readonly="state != 'draft'" options="{'no_create': True}"/><field name="office_id" readonly="state != 'draft'" options="{'no_create': True}"/></group>
+                        <group><field name="date_start" readonly="state != 'draft'"/><field name="date_planned_end"/><field name="date_end" invisible="not date_end"/></group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="fraternity_office_term_view_search" model="ir.ui.view">
+        <field name="name">fraternity.office.term.search</field>
+        <field name="model">fraternity.office.term</field>
+        <field name="arch" type="xml">
+            <search><field name="membership_id"/><field name="office_id"/><filter name="current" string="In Office" domain="[('state', 'in', ('draft', 'active'))]"/><group><filter name="group_office" string="Office" context="{'group_by': 'office_id'}"/><filter name="group_body" string="Body" context="{'group_by': 'body_id'}"/></group></search>
+        </field>
+    </record>
+    <record id="fraternity_office_term_action" model="ir.actions.act_window">
+        <field name="name">Officers</field><field name="res_model">fraternity.office.term</field><field name="view_mode">list,form</field><field name="context">{'search_default_current': 1}</field>
+    </record>
+</odoo>

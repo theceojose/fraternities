@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fraternity_body_view_list" model="ir.ui.view">
+        <field name="name">fraternity.body.list</field>
+        <field name="model">fraternity.body</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'closed'"><field name="number"/><field name="name"/><field name="type_id"/><field name="parent_id" optional="show"/><field name="member_count"/><field name="company_id" groups="base.group_multi_company" optional="hide"/><field name="state" widget="badge" decoration-success="state == 'active'" decoration-warning="state == 'suspended'"/></list>
+        </field>
+    </record>
+    <record id="fraternity_body_view_form" model="ir.ui.view">
+        <field name="name">fraternity.body.form</field>
+        <field name="model">fraternity.body</field>
+        <field name="arch" type="xml">
+            <form>
+                <header><field name="state" widget="statusbar" options="{'clickable': '1'}"/></header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="%(fraternity_membership_action)d" type="action" class="oe_stat_button" icon="fa-users" context="{'search_default_body_id': id, 'search_default_current': 1}" groups="fraternity.group_officer,fraternity.group_supervisor"><field name="member_count" widget="statinfo" string="Members"/></button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name" placeholder="Name of the body"/></h1></div>
+                    <group>
+                        <group><field name="number"/><field name="type_id"/><field name="order_id"/><field name="parent_id"/><field name="company_id"/></group>
+                        <group><field name="date_founded"/><field name="date_closed" invisible="state != 'closed'"/><field name="meeting_place"/><field name="active" invisible="1"/><field name="level" invisible="1"/></group>
+                    </group>
+                    <notebook>
+                        <page string="Officers" name="officers" groups="fraternity.group_officer,fraternity.group_supervisor">
+                            <field name="term_ids" readonly="1" domain="[('state', '=', 'active')]"><list decoration-warning="overdue" decoration-muted="state != 'active'"><field name="office_id"/><field name="member_name"/><field name="date_start"/><field name="date_planned_end"/><field name="state"/><field name="overdue" column_invisible="1"/></list></field>
+                        </page>
+                        <page string="Accesses" name="accesses" groups="fraternity.group_manager,fraternity.group_secretary,fraternity.group_supervisor">
+                            <p class="text-muted">One user for each office, with the mailbox of the body. It passes to the successor when the new officer is installed.</p>
+                            <field name="access_ids"><list editable="bottom"><field name="office_id" domain="[('order_id', '=', parent.order_id), ('access_role', '!=', False)]"/><field name="role"/><field name="login" readonly="state == 'active'"/><field name="member_id" groups="fraternity.group_officer,fraternity.group_supervisor"/><field name="state" widget="badge" decoration-success="state == 'active'"/><button name="action_open" type="object" string="Open" invisible="state == 'active'" groups="fraternity.group_manager"/><button name="action_close" type="object" string="Close" invisible="state != 'active'" groups="fraternity.group_manager" confirm="The user will not be able to sign in. Continue?"/></list></field>
+                        </page>
+                        <page string="Jurisdiction" name="jurisdiction" invisible="parent_id" groups="fraternity.group_manager,fraternity.group_supervisor">
+                            <group><field name="member_number_mode"/><field name="retention_months"/><field name="rejected_months"/></group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="fraternity_body_view_search" model="ir.ui.view">
+        <field name="name">fraternity.body.search</field>
+        <field name="model">fraternity.body</field>
+        <field name="arch" type="xml">
+            <search><field name="name" filter_domain="['|', ('name', 'ilike', self), ('number', 'ilike', self)]"/><field name="parent_id" operator="child_of"/><filter name="local" string="Local Bodies" domain="[('level', '=', 'local')]"/><filter name="archived" string="Archived" domain="[('active', '=', False)]"/><group><filter name="group_parent" string="Depends On" context="{'group_by': 'parent_id'}"/><filter name="group_type" string="Type" context="{'group_by': 'type_id'}"/></group></search>
+        </field>
+    </record>
+    <record id="fraternity_body_action" model="ir.actions.act_window">
+        <field name="name">Bodies</field><field name="res_model">fraternity.body</field><field name="view_mode">list,form</field>
+    </record>
+</odoo>

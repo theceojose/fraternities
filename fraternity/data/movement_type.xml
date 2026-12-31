@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- General types. An order module adds its own, which go first. -->
+    <record id="movement_type_admission" model="fraternity.movement.type">
+        <field name="name">Admission</field><field name="code">admission</field><field name="sequence">10</field>
+        <field name="kind">admission</field><field name="membership_state">active</field>
+    </record>
+    <record id="movement_type_affiliation" model="fraternity.movement.type">
+        <field name="name">Affiliation</field><field name="code">affiliation</field><field name="sequence">20</field>
+        <field name="kind">affiliation</field><field name="membership_state">active</field>
+    </record>
+    <record id="movement_type_transfer_in" model="fraternity.movement.type">
+        <field name="name">Arrival by transfer</field><field name="code">transfer_in</field><field name="sequence">30</field>
+        <field name="kind">transfer_in</field><field name="membership_state">active</field>
+    </record>
+    <record id="movement_type_transfer_out" model="fraternity.movement.type">
+        <field name="name">Departure by transfer</field><field name="code">transfer_out</field><field name="sequence">40</field>
+        <field name="kind">transfer_out</field><field name="membership_state">ended</field><field name="blocked_by_debt" eval="True"/>
+    </record>
+    <record id="movement_type_resignation" model="fraternity.movement.type">
+        <field name="name">Resignation</field><field name="code">resignation</field><field name="sequence">50</field>
+        <field name="kind">resignation</field><field name="membership_state">ended</field><field name="blocked_by_debt" eval="True"/>
+    </record>
+    <record id="movement_type_leave" model="fraternity.movement.type">
+        <field name="name">Temporary leave</field><field name="code">leave</field><field name="sequence">60</field>
+        <field name="kind">leave</field><field name="membership_state">leave</field><field name="bears_dues" eval="False"/>
+    </record>
+    <record id="movement_type_return" model="fraternity.movement.type">
+        <field name="name">Return to activity</field><field name="code">return</field><field name="sequence">70</field>
+        <field name="kind">return</field><field name="membership_state">active</field>
+    </record>
+    <record id="movement_type_suspension" model="fraternity.movement.type">
+        <field name="name">Suspension</field><field name="code">suspension</field><field name="sequence">80</field>
+        <field name="kind">suspension</field><field name="membership_state">suspended</field><field name="standing_state">suspended</field>
+        <field name="keeps_portal" eval="False"/><field name="reason_required" eval="True"/>
+    </record>
+    <record id="movement_type_lifting" model="fraternity.movement.type">
+        <field name="name">End of the suspension</field><field name="code">lifting</field><field name="sequence">85</field>
+        <field name="kind">return</field><field name="membership_state">active</field><field name="standing_state">active</field>
+    </record>
+    <record id="movement_type_exclusion" model="fraternity.movement.type">
+        <field name="name">Removal for non-payment or absence</field><field name="code">exclusion</field><field name="sequence">90</field>
+        <field name="kind">exclusion</field><field name="membership_state">ended</field><field name="reason_required" eval="True"/>
+    </record>
+    <record id="movement_type_expulsion" model="fraternity.movement.type">
+        <field name="name">Expulsion from the order</field><field name="code">expulsion</field><field name="sequence">100</field>
+        <field name="kind">expulsion</field><field name="membership_state">ended</field><field name="standing_state">expelled</field>
+        <field name="bears_dues" eval="False"/><field name="keeps_portal" eval="False"/><field name="reason_required" eval="True"/>
+        <field name="authorization">authorization</field>
+    </record>
+    <record id="movement_type_reinstatement" model="fraternity.movement.type">
+        <field name="name">Reinstatement</field><field name="code">reinstatement</field><field name="sequence">110</field>
+        <field name="kind">reinstatement</field><field name="membership_state">active</field><field name="standing_state">active</field>
+        <field name="authorization">authorization</field>
+    </record>
+    <record id="movement_type_death" model="fraternity.movement.type">
+        <field name="name">Death</field><field name="code">death</field><field name="sequence">120</field>
+        <field name="kind">death</field><field name="membership_state">ended</field><field name="standing_state">deceased</field>
+        <field name="bears_dues" eval="False"/><field name="keeps_portal" eval="False"/>
+    </record>
+    <record id="movement_type_initial" model="fraternity.movement.type">
+        <field name="name">Initial load: active</field><field name="code">initial</field><field name="sequence">200</field>
+        <field name="kind">initial</field><field name="membership_state">active</field>
+    </record>
+    <record id="movement_type_cancellation" model="fraternity.movement.type">
+        <field name="name">Cancellation</field><field name="code">cancellation</field><field name="sequence">300</field>
+        <field name="kind">cancellation</field>
+    </record>
+</odoo>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="block_wizard_view_form" model="ir.ui.view">
+        <field name="name">fraternity.block.wizard.form</field>
+        <field name="model">fraternity.block.wizard</field>
+        <field name="arch" type="xml">
+            <form><p>Nobody will read this person's data, not even the superior body. It is destroyed on the date below.</p><group><field name="member_id" readonly="1"/><field name="purge_date"/></group><footer><button name="action_block" type="object" string="Block" class="btn-primary" confirm="This cannot be undone from here. Continue?"/><button special="cancel" string="Discard"/></footer></form>
+        </field>
+    </record>
+</odoo>
