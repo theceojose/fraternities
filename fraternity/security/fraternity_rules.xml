@@ -59,9 +59,9 @@
         <field name="domain_force">[('blocked', '=', False), '|', ('company_id', 'in', company_ids), '&amp;', ('destination_company_id', 'in', company_ids), ('state', '!=', 'draft')]</field>
     </record>
     <record id="rule_body_read" model="ir.rule">
-        <field name="name">Bodies: own ones and those above</field>
+        <field name="name">Bodies: own ones, those above and those below</field>
         <field name="model_id" ref="model_fraternity_body"/>
-        <field name="domain_force">[('visible_company_ids', 'in', company_ids)]</field>
+        <field name="domain_force">['|', ('visible_company_ids', 'in', company_ids), ('superior_company_ids', 'in', company_ids)]</field>
         <field name="perm_read" eval="True"/>
         <field name="perm_write" eval="False"/>
         <field name="perm_create" eval="False"/>

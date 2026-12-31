@@ -41,6 +41,18 @@ class FraternityBody(models.Model):
         compute_sudo=True,
         help="Its own company and those of the bodies below it.",
     )
+    superior_company_ids = fields.Many2many(
+        "res.company",
+        "fraternity_body_superior_company_rel",
+        "body_id",
+        "company_id",
+        string="Companies Above It",
+        compute="_compute_superior_company_ids",
+        store=True,
+        recursive=True,
+        compute_sudo=True,
+        help="Those of the bodies it depends on: a superior body knows which ones it has.",
+    )
     state = fields.Selection(
         [("active", "Active"), ("suspended", "Suspended"), ("closed", "Closed")],
         required=True,
@@ -81,6 +93,11 @@ class FraternityBody(models.Model):
     def _compute_visible_company_ids(self):
         for body in self:
             body.visible_company_ids = body.company_id | body.child_ids.visible_company_ids
+
+    @api.depends("parent_id.company_id", "parent_id.superior_company_ids")
+    def _compute_superior_company_ids(self):
+        for body in self:
+            body.superior_company_ids = body.parent_id.company_id | body.parent_id.superior_company_ids
 
     @api.depends("membership_ids.state")
     def _compute_member_count(self):
@@ -126,6 +143,11 @@ class FraternityBody(models.Model):
         bodies = super().create(vals_list)
         self.env.registry.clear_cache()
         return bodies
+
+    def _mail_get_operation_for_mail_message_operation(self, message_operation):
+        """Bodies see each other up and down the tree, but not their notes."""
+        own = self if self.env.su else self.filtered(lambda body: body.sudo().company_id in self.env.companies)
+        return super(FraternityBody, own)._mail_get_operation_for_mail_message_operation(message_operation)
 
     def _get_root(self):
         """Highest body of the jurisdiction, for example the grand lodge."""

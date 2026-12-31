@@ -16,6 +16,7 @@ from . import (
     fraternity_access,
     fraternity_candidate,
     fraternity_transfer,
+    ir_rule,
     mail_mail,
     res_company,
     res_partner,
