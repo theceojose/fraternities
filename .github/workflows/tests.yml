@@ -1,0 +1,136 @@
+name: tests
+
+on:
+  push:
+    branches: ["19.0"]
+  pull_request:
+    branches: ["19.0"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  ODOO_HOME: .ci
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m compileall -q .
+      - run: python scripts/lint.py
+      - run: bash -n scripts/setup_odoo.sh && bash -n scripts/run_tests.sh
+
+  # Lists the modules and leaves the sources in the cache, so that the test
+  # jobs do not download them again one by one.
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      modules: ${{ steps.modules.outputs.modules }}
+      targets: ${{ steps.modules.outputs.targets }}
+      sources: ${{ steps.key.outputs.sources }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: modules
+        run: |
+          modules=$(python3 scripts/list_modules.py)
+          echo "modules=$modules" >> "$GITHUB_OUTPUT"
+          # The last target is every module together, with demo data.
+          echo "targets=$(jq -c '. + ["--all"]' <<< "$modules")" >> "$GITHUB_OUTPUT"
+      # Odoo's branch moves several times a day: the copy is renewed weekly.
+      - id: key
+        env:
+          FILES: ${{ hashFiles('oca_dependencies.txt', 'scripts/setup_odoo.sh') }}
+        run: echo "sources=sources-$(date +%G-W%V)-$FILES" >> "$GITHUB_OUTPUT"
+      - id: cache
+        uses: actions/cache@v5
+        with:
+          path: |
+            .ci/odoo
+            .ci/oca
+          key: ${{ steps.key.outputs.sources }}
+      - if: steps.cache.outputs.cache-hit != 'true'
+        env:
+          SKIP_VENV: "1"
+        run: scripts/setup_odoo.sh "$ODOO_HOME"
+
+  test:
+    needs: prepare
+    # An empty matrix is an error for GitHub, so there is no job without modules.
+    if: needs.prepare.outputs.modules != '[]'
+    name: test ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(needs.prepare.outputs.targets) }}
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: odoo
+          # Throwaway database, reachable only from this job.
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U odoo"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: "5432"
+      PGUSER: odoo
+    steps:
+      - uses: actions/checkout@v6
+      - id: python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v5
+        with:
+          path: |
+            .ci/odoo
+            .ci/oca
+          key: ${{ needs.prepare.outputs.sources }}
+      - uses: actions/cache@v5
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ runner.os }}-${{ steps.python.outputs.python-version }}-${{ hashFiles('.ci/odoo/requirements.txt') }}
+      - name: Install the headers that Odoo's Python packages need
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy --no-install-recommends libldap2-dev libpq-dev libsasl2-dev
+      - env:
+          PYTHON: python
+        run: scripts/setup_odoo.sh "$ODOO_HOME"
+      - env:
+          TARGET: ${{ matrix.target }}
+        run: scripts/run_tests.sh "$TARGET"
+
+  # One name to require in the branch protection, whatever modules exist.
+  result:
+    needs: [lint, prepare, test]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      LINT: ${{ needs.lint.result }}
+      PREPARE: ${{ needs.prepare.result }}
+      TEST: ${{ needs.test.result }}
+      MODULES: ${{ needs.prepare.outputs.modules }}
+    steps:
+      - run: |
+          echo "lint=$LINT prepare=$PREPARE test=$TEST modules=$MODULES"
+          [ "$LINT" = success ] && [ "$PREPARE" = success ]
+          [ "$TEST" = success ] || { [ "$TEST" = skipped ] && [ "$MODULES" = "[]" ]; }

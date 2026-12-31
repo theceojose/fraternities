@@ -1,0 +1,21 @@
+; Copy to odoo.conf. No passwords here: they come from .env
+[options]
+addons_path = /opt/addons/fraternities,/opt/addons/oca
+data_dir = /var/lib/odoo
+
+; One installation, one database: the login page must not list or manage
+; databases, and only this one is served.
+db_name = fraternities
+dbfilter = ^fraternities$
+list_db = False
+
+; Odoo runs behind a reverse proxy that ends HTTPS and sets X-Forwarded-*.
+; /websocket goes to port 8072 and everything else to port 8069.
+proxy_mode = True
+http_interface = 0.0.0.0
+
+; Starting point for 2 CPU and 4 GB. Rule of thumb: 2 x CPU + 1 workers.
+workers = 3
+max_cron_threads = 1
+limit_time_cpu = 120
+limit_time_real = 240
