@@ -32,11 +32,12 @@
     </record>
 
     <!-- The bank accounts of the contacts follow the contact, as Odoo shows
-         every internal user those without a company. -->
+         every internal user those without a company. That of a member is read
+         only by the body that wrote it down. -->
     <record id="rule_partner_bank_visible" model="ir.rule">
         <field name="name">Bank accounts: of visible contacts</field>
         <field name="model_id" ref="base.model_res_partner_bank"/>
-        <field name="domain_force">['|', ('partner_id', '=', user.partner_id.id), ('partner_id.fraternity_company_ids', 'in', company_ids)]</field>
+        <field name="domain_force">['|', ('partner_id', '=', user.partner_id.id), '&amp;', ('partner_id.fraternity_company_ids', 'in', company_ids), '|', ('partner_id.fraternity_member_ids', '=', False), ('fraternity_company_id', 'in', company_ids)]</field>
     </record>
 
     <!-- Odoo creates these for each company, carrying its name or that of its

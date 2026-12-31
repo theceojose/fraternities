@@ -3,6 +3,7 @@ from unittest.mock import patch
 
 from dateutil.relativedelta import relativedelta
 from freezegun import freeze_time
+from psycopg2 import IntegrityError
 
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import tagged
@@ -33,8 +34,9 @@ class TestDues(FraternityAccountCommon):
         """Two issues at the same time: the second one fails, never doubles."""
         run = self._issue(self.user_treasurer_a, date(2026, 1, 1), date(2026, 1, 31))
         charge = run.charge_ids[0].sudo()
-        with self.assertRaises(Exception), self.env.cr.savepoint():
-            charge.copy({"invoice_line_id": False, "run_id": False})
+        other = self._issue(self.user_treasurer_a, date(2026, 2, 1), date(2026, 2, 28))
+        with self.assertRaises(IntegrityError), self.env.cr.savepoint():
+            charge.copy({"invoice_line_id": other.charge_ids[0].invoice_line_id.id, "run_id": False})
             self.env.flush_all()
 
     def test_one_invoice_keeps_the_months(self):

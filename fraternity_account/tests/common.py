@@ -108,6 +108,7 @@ def _create_account_records(case):
     env["res.partner.bank"].create({"acc_number": f"{CANARY}0001", "partner_id": case.master_b.partner_id.id})
     move = run.charge_ids.move_id.filtered(lambda m: m.fraternity_membership_id == membership)
     move.message_post(body=f"{CANARY} about the invoice")
+    move.ref = f"{CANARY} reference"
     move.narration = f"<p>{CANARY} terms</p>"
     bill = env["account.move"].with_company(body.company_id).create(
         {

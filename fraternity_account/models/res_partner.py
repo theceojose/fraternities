@@ -1,8 +1,32 @@
-from odoo import _, api, models
+from odoo import _, api, fields, models
+
+from odoo.addons.fraternity.models.base_guard import REFERENCE_MODELS
+
+# Their names say who pays a body, how much and for what.
+REFERENCE_MODELS.update(
+    {
+        "account.bank.statement",
+        "account.bank.statement.line",
+        "account.journal",
+        "account.move",
+        "account.move.line",
+        "account.payment",
+        "payment.token",
+        "payment.transaction",
+        "res.partner.bank",
+    }
+)
 
 
 class ResPartner(models.Model):
     _inherit = "res.partner"
+
+    def _increase_rank(self, field, n=1):
+        """Odoo counts the invoices of a contact in every company together.
+
+        On a member the number told each body that another one charges him.
+        """
+        return super(ResPartner, self - self._fraternity_is_member())._increase_rank(field, n)
 
     @api.depends("fraternity_member_ids.blocked")
     def _compute_display_name(self):
@@ -70,3 +94,51 @@ class ResPartner(models.Model):
             [partners.ids],
         )
         self.env.invalidate_all()
+
+
+class ResPartnerBank(models.Model):
+    """The account of a member is of the body that wrote it down.
+
+    Odoo has one for each contact, and shows with it who recorded it: the
+    treasurer of another body.
+    """
+
+    _inherit = "res.partner.bank"
+
+    fraternity_company_id = fields.Many2one(
+        "res.company",
+        string="Created For",
+        default=lambda self: self.env.company,
+        copy=False,
+        index=True,
+        ondelete="set null",
+        groups="base.group_system",
+    )
+
+    _unique_number = models.Constraint(
+        "unique(sanitized_acc_number, partner_id, fraternity_company_id)",
+        "The combination Account Number/Partner must be unique.",
+    )
+
+    def _find_or_create_bank_account(self, account_number, partner, company, **kwargs):
+        if not partner._fraternity_is_member():
+            return super()._find_or_create_bank_account(account_number, partner, company, **kwargs)
+        # sudo: limited to what this body wrote down.
+        account = self.sudo().with_context(active_test=False).search(
+            [("acc_number", "=", account_number), ("partner_id", "=", partner.id), ("fraternity_company_id", "=", company.id)], limit=1
+        )
+        if not account:
+            account = self.with_company(company).create(
+                {**(kwargs.get("extra_create_vals") or {}), "acc_number": account_number, "partner_id": partner.id, "allow_out_payment": False}
+            )
+        return account.with_env(self.env).filtered("active")
+
+    @api.depends("acc_number")
+    def _compute_duplicate_bank_partner_ids(self):
+        """Typing an account number told whether somebody else uses it."""
+        super()._compute_duplicate_bank_partner_ids()
+        if not self.env.su:
+            for account in self:
+                # That of the same contact is the note of another body.
+                others = account.duplicate_bank_partner_ids - account.partner_id
+                account.duplicate_bank_partner_ids = others._fraternity_readable()

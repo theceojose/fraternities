@@ -58,7 +58,7 @@ class FraternityMembership(models.Model):
     def create(self, vals_list):
         for vals in vals_list:
             self._check_protected_dues(vals)
-        return super().create(vals_list)
+        return super().create(self._with_protected_defaults(vals_list, self._dues_fields))
 
     def write(self, vals):
         self._check_protected_dues(vals)

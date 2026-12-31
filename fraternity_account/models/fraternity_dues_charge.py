@@ -40,7 +40,7 @@ class FraternityDuesCharge(models.Model):
     )
 
     _membership_plan_month_uniq = models.UniqueIndex(
-        "(membership_id, plan_id, month) WHERE state != 'cancelled'",
+        "(membership_id, plan_id, month) WHERE state = 'issued'",
         "The month is already charged to this member for the same concept.",
     )
 

@@ -76,8 +76,13 @@ class TestTreasury(FraternityAccountCommon):
             collected.amount = 5.0
         with self.assertRaises(UserError):
             collected.unlink()
+        with self.assertRaises(UserError):  # 30 have already been given
+            collected.action_cancel()
+        Entry.create({"amount": 60.0, "date": date(2026, 2, 3)}).action_post()
         collected.action_cancel()
         self.assertEqual((collected.state, collected.move_id.state), ("cancelled", "cancel"))
+        self.env.invalidate_all()
+        self.assertEqual(self.treasury_a.charity_balance, 30.0)
 
     def test_report(self):
         capitation = self.env["fraternity.dues.plan"].create(

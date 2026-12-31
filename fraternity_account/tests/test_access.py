@@ -174,6 +174,6 @@ class TestAccess(FraternityAccountCommon):
     def test_bank_accounts_of_the_members(self):
         """Odoo shows every internal user the accounts without a company."""
         Bank = self.env["res.partner.bank"]
-        there = Bank.create({"acc_number": "ES000001", "partner_id": self.master_b.partner_id.id})
-        here = Bank.create({"acc_number": "ES000002", "partner_id": self.master_a.partner_id.id})
+        there = self._as(Bank, self.user_treasurer_b).create({"acc_number": "ES000001", "partner_id": self.master_b.partner_id.id})
+        here = self._as(Bank, self.user_treasurer_a).create({"acc_number": "ES000002", "partner_id": self.master_a.partner_id.id})
         self.assertEqual(self._as(Bank, self.user_treasurer_a).search([("id", "in", (there | here).ids)]), here)

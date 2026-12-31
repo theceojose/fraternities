@@ -77,7 +77,7 @@ class FraternityDuesRun(models.Model):
     def create(self, vals_list):
         if not self.env.su and any(vals.get("state", "draft") != "draft" for vals in vals_list):
             raise AccessError(_("The dues are issued with their button."))
-        return super().create(vals_list)
+        return super().create(self._with_protected_defaults(vals_list, {"state"}))
 
     def write(self, vals):
         if not self.env.su:
@@ -86,7 +86,11 @@ class FraternityDuesRun(models.Model):
                 raise AccessError(_("The dues are issued with their button."))
             if vals and self.filtered(lambda run: run.state != "draft"):
                 raise UserError(_("Dues already issued are not edited."))
-        return super().write(vals)
+        result = super().write(vals)
+        if {"body_id", "date_from", "date_to", "plan_ids"} & vals.keys():
+            # The proposal was for other months: it would be issued under this name.
+            self.sudo().charge_ids.filtered(lambda charge: charge.state == "draft").unlink()
+        return result
 
     @api.ondelete(at_uninstall=False)
     def _unlink_except_done(self):
@@ -122,6 +126,17 @@ class FraternityDuesRun(models.Model):
             self.env["fraternity.dues.charge"].sudo().create(run._prepare_charges())
         return True
 
+    def _get_charged(self):
+        """(membership, concept, month) already issued. The proposals of other
+        issues do not count: one that was left aside would hide its months."""
+        self.ensure_one()
+        return {
+            (membership.id, plan.id, month)
+            for membership, plan, month in self.env["fraternity.dues.charge"]
+            .sudo()
+            ._read_group([("body_id", "=", self.body_id.id), ("state", "=", "issued")], ["membership_id", "plan_id", "month:day"])
+        }
+
     def _prepare_charges(self):
         self.ensure_one()
         plans = self.plan_ids or self.env["fraternity.dues.plan"].search([("body_id", "=", self.body_id.id)])
@@ -129,12 +144,7 @@ class FraternityDuesRun(models.Model):
         memberships = self.env["fraternity.membership"].with_context(active_test=False).search(
             [("body_id", "=", self.body_id.id), ("state", "!=", "pending")]
         )
-        charged = {
-            (membership.id, plan.id, month)
-            for membership, plan, month in self.env["fraternity.dues.charge"]
-            .sudo()
-            ._read_group([("body_id", "=", self.body_id.id), ("state", "!=", "cancelled")], ["membership_id", "plan_id", "month:day"])
-        }
+        charged = self._get_charged()
         return [
             {
                 "run_id": self.id,
@@ -156,8 +166,11 @@ class FraternityDuesRun(models.Model):
         for run in self:
             if not run.charge_ids:
                 run.action_prepare()
-            # Somebody may have left since the proposal.
-            stale = run.charge_ids.filtered(lambda c: not c.plan_id._applies_to(c.membership_id, c.month))
+            # Since the proposal somebody may have left, or been charged in another issue.
+            charged = run._get_charged()
+            stale = run.charge_ids.filtered(
+                lambda c: (c.membership_id.id, c.plan_id.id, c.month) in charged or not c.plan_id._applies_to(c.membership_id, c.month)
+            )
             stale.sudo().unlink()
             if not run.charge_ids:
                 raise UserError(_("There is nothing to issue: those months are already charged, or nobody has to pay them."))
