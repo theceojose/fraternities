@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="portal_summary_view_form" model="ir.ui.view">
+        <field name="name">fraternity.portal.summary.form</field>
+        <field name="model">fraternity.portal.summary</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <group><field name="opened"/></group>
+                    <group string="Not Opened, or Not Told" invisible="not problems"><field name="problems" nolabel="1" colspan="2"/></group>
+                </sheet>
+                <footer><button string="Close" special="cancel" class="btn-primary"/></footer>
+            </form>
+        </field>
+    </record>
+</odoo>

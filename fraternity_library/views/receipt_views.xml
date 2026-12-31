@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="receipt_view_list" model="ir.ui.view">
+        <field name="name">fraternity.document.receipt.list</field>
+        <field name="model">fraternity.document.receipt</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_delivered_by_hand" type="object" string="Delivered by Hand" groups="fraternity.group_secretary"/>
+                    <button name="action_read_in_meeting" type="object" string="Read in a Meeting" groups="fraternity.group_secretary"/>
+                </header>
+                <field name="document_id" optional="show"/>
+                <field name="body_id" optional="hide"/>
+                <field name="member_name"/>
+                <field name="state" widget="badge" decoration-danger="state == 'pending'" decoration-info="state in ('notified', 'delivered')" decoration-success="state in ('read', 'acknowledged')"/>
+                <field name="notified_date" optional="show"/>
+                <field name="delivered_date" optional="show"/>
+                <field name="read_date" optional="show"/>
+                <field name="ack_date" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="receipt_view_search" model="ir.ui.view">
+        <field name="name">fraternity.document.receipt.search</field>
+        <field name="model">fraternity.document.receipt</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="member_name"/><field name="document_id"/><field name="body_id"/>
+                <filter name="missing" string="Not Delivered" domain="[('state', '=', 'pending')]"/>
+                <filter name="unread" string="Not Read" domain="[('state', 'in', ('pending', 'notified', 'delivered'))]"/>
+                <filter name="unanswered" string="Not Acknowledged" domain="[('document_id.needs_ack', '=', True), ('state', '!=', 'acknowledged')]"/>
+                <group>
+                    <filter name="group_document" string="Document" context="{'group_by': 'document_id'}"/>
+                    <filter name="group_body" string="Body" context="{'group_by': 'body_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="receipt_action" model="ir.actions.act_window">
+        <field name="name">To Deliver</field>
+        <field name="res_model">fraternity.document.receipt</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('membership_id', '!=', False), ('document_id.state', '=', 'published')]</field>
+        <field name="context">{'search_default_missing': 1, 'search_default_group_document': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Everybody has received the documents</p><p>Here you see the members who do not use the portal. Give them the document or read it in a meeting, and mark it.</p></field>
+    </record>
+</odoo>

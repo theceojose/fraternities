@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="peer_view_list" model="ir.ui.view">
+        <field name="name">fraternity.peer.list</field>
+        <field name="model">fraternity.peer</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'revoked'"><field name="display_name" string="Other System"/><field name="role" optional="hide"/><field name="last_contact"/><field name="pending_count"/><field name="last_error" optional="show"/><field name="state" widget="badge" decoration-success="state == 'confirmed'" decoration-warning="state in ('waiting', 'pairing')" decoration-danger="state == 'suspended'"/></list>
+        </field>
+    </record>
+    <record id="peer_view_form" model="ir.ui.view">
+        <field name="name">fraternity.peer.form</field>
+        <field name="model">fraternity.peer</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_new_code" type="object" string="Give a Code" class="btn-primary" invisible="role != 'subordinate' or state not in ('draft', 'waiting', 'pairing', 'suspended')" groups="fraternity.group_secretary"/>
+                    <button name="%(fraternity_exchange.connect_action)d" type="action" string="Connect" class="btn-primary" invisible="role != 'superior' or state not in ('draft', 'suspended')" context="{'default_peer_id': id}" groups="fraternity.group_secretary"/>
+                    <button name="action_confirm_fingerprint" type="object" string="The Numbers Match" class="btn-primary" invisible="state != 'pairing' or local_confirmed" confirm="Have you read all the numbers by phone with the other secretary, and are they the same?" groups="fraternity.group_secretary"/>
+                    <button name="action_synchronise" type="object" string="Exchange Now" invisible="role != 'superior' or state not in ('pairing', 'confirmed') or not local_confirmed" groups="fraternity.group_secretary"/>
+                    <button name="action_suspend" type="object" string="Cut the Connection" invisible="state not in ('waiting', 'pairing', 'confirmed')" confirm="Nothing will be accepted from the other system until it connects again with another code. Continue?" groups="fraternity.group_secretary"/>
+                    <button name="action_revoke" type="object" string="Close for Good" invisible="state != 'suspended'" confirm="This connection will not be used again. Continue?" groups="fraternity.group_secretary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,pairing,confirmed"/>
+                </header>
+                <div class="alert alert-info" role="alert" invisible="state != 'pairing' or local_confirmed">Call the secretary of the other body and read these numbers to each other. If one is different, somebody is in the middle: cut the connection.</div>
+                <div class="alert alert-info" role="alert" invisible="state != 'pairing' or not local_confirmed or remote_confirmed">You have compared the numbers. The other secretary has to do it too.</div>
+                <div class="alert alert-warning" role="alert" invisible="not last_error"><field name="last_error"/></div>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_messages" type="object" class="oe_stat_button" icon="fa-exchange" invisible="state == 'draft'"><field name="pending_count" widget="statinfo" string="Pending"/></button>
+                        <button name="action_open_snapshot" type="object" class="oe_stat_button" icon="fa-address-book-o" invisible="role != 'subordinate' or state == 'draft'"><div class="o_stat_info"><span class="o_stat_text">Copy</span></div></button>
+                    </div>
+                    <group>
+                        <group><field name="role" widget="radio" readonly="state != 'draft'"/><field name="body_id" readonly="state != 'draft'" options="{'no_create': True, 'no_open': True}"/><field name="url" invisible="role != 'superior'" readonly="state not in ('draft', 'suspended')" placeholder="https://odoo.example.com"/></group>
+                        <group><field name="code_expires" invisible="state != 'waiting'"/><field name="local_confirmed" invisible="state not in ('pairing', 'confirmed')"/><field name="remote_confirmed" invisible="state not in ('pairing', 'confirmed')"/><field name="last_contact" invisible="not last_contact"/></group>
+                    </group>
+                    <div class="text-center" invisible="not fingerprint or state not in ('pairing', 'confirmed')"><h2><field name="fingerprint" readonly="1"/></h2></div>
+                    <notebook><page string="Data That Leave" name="sent_fields"><field name="sent_fields" readonly="1"/></page></notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="peer_action" model="ir.actions.act_window">
+        <field name="name">Connections</field><field name="res_model">fraternity.peer</field><field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Every body works in this Odoo</p><p>Open a connection only if a body uses another Odoo, or if your superior body does.</p></field>
+    </record>
+</odoo>

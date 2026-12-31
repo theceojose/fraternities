@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="membership_view_form" model="ir.ui.view">
+        <field name="name">fraternity.membership.form.account</field>
+        <field name="model">fraternity.membership</field>
+        <field name="inherit_id" ref="fraternity.fraternity_membership_view_form"/>
+        <field name="arch" type="xml">
+            <header position="inside">
+                <button name="action_send_dues_reminder" type="object" string="Send Reminder" invisible="not dues_balance" groups="fraternity.group_treasurer"/>
+                <button name="action_credit_unowed" type="object" string="Give Back Months Not Owed" groups="fraternity.group_treasurer" confirm="A credit note will be posted for the months charged that the member does not owe. Go on?"/>
+            </header>
+            <page name="movements" position="after">
+                <page string="Dues" name="dues">
+                    <field name="currency_id" invisible="1"/>
+                    <group>
+                        <group><field name="dues_status" widget="badge" decoration-success="dues_status == 'ok'" decoration-warning="dues_status == 'review'" decoration-danger="dues_status == 'debt'"/><field name="dues_balance"/><field name="dues_overdue"/></group>
+                        <group><field name="dues_unpaid_months"/><field name="dues_review"/><field name="dues_opening_date" invisible="not dues_opening_date"/><field name="dues_reminded_on" invisible="not dues_reminded_on"/></group>
+                    </group>
+                    <field name="dues_exemption_ids"><list editable="bottom"><field name="body_id" column_invisible="1"/><field name="plan_id" options="{'no_create': True}" placeholder="Every concept"/><field name="date_start"/><field name="date_end"/><field name="decision"/></list></field>
+                    <field name="dues_charge_ids" readonly="1"/>
+                </page>
+            </page>
+        </field>
+    </record>
+    <record id="membership_view_list" model="ir.ui.view">
+        <field name="name">fraternity.membership.list.account</field>
+        <field name="model">fraternity.membership</field>
+        <field name="inherit_id" ref="fraternity.fraternity_membership_view_list"/>
+        <field name="arch" type="xml">
+            <header position="inside"><button name="action_send_dues_reminder" type="object" string="Send Reminder" groups="fraternity.group_treasurer"/></header>
+            <field name="state" position="before">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="dues_balance" optional="hide"/><field name="dues_unpaid_months" optional="hide"/>
+                <field name="dues_status" widget="badge" decoration-success="dues_status == 'ok'" decoration-warning="dues_status == 'review'" decoration-danger="dues_status == 'debt'" optional="show"/>
+            </field>
+        </field>
+    </record>
+    <record id="membership_view_search" model="ir.ui.view">
+        <field name="name">fraternity.membership.search.account</field>
+        <field name="model">fraternity.membership</field>
+        <field name="inherit_id" ref="fraternity.fraternity_membership_view_search"/>
+        <field name="arch" type="xml">
+            <filter name="ended" position="after">
+                <separator/><filter name="in_debt" string="In Debt" domain="[('dues_status', '=', 'debt')]"/><filter name="to_review" string="Payment to Review" domain="[('dues_status', '=', 'review')]"/>
+            </filter>
+        </field>
+    </record>
+    <record id="membership_debt_action" model="ir.actions.act_window">
+        <field name="name">Balances of the Members</field><field name="res_model">fraternity.membership</field><field name="view_mode">list,form</field>
+        <field name="context">{'search_default_in_debt': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Nobody is in debt</p></field>
+    </record>
+</odoo>

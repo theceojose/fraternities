@@ -1,0 +1,1367 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* fraternity_event
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 10:02+0000\n"
+"PO-Revision-Date: 2026-12-31 10:02+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/fraternity_minutes.py:0
+msgid "%(members)s members and %(visitors)s visitors attended."
+msgstr "Asistieron %(members)s miembros y %(visitors)s visitantes."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/fraternity_membership.py:0
+msgid "%s months without attending: talk to the member and decide what to do."
+msgstr "%s meses sin asistir: hable con el miembro y decida qué hacer."
+
+#. module: fraternity_event
+#: model:ir.actions.report,print_report_name:fraternity_event.action_report_summons
+msgid "'%s' % (object.meeting_date or '')"
+msgstr "'%s' % (object.meeting_date or '')"
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/event_event.py:0
+msgid "A meeting does not move to another body: create it there."
+msgstr "Una reunión no pasa a otro cuerpo: créela allí."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/event_event.py:0
+msgid "A meeting that was summoned is not deleted: cancel it."
+msgstr "Una reunión convocada no se borra: anúlela."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/event_registration.py:0
+msgid "A member of the body is not a visitor."
+msgstr "Un miembro del cuerpo no es un visitante."
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_membership__absence_warned_on
+msgid "Absence Warned On"
+msgstr "Ausencia avisada el"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_body__absence_months
+msgid "Absence Warning (months)"
+msgstr "Aviso de ausencia (meses)"
+
+#. module: fraternity_event
+#: model:ir.model.fields.selection,name:fraternity_event.selection__event_registration__result__absent
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_registration_view_search_meeting
+msgid "Absent"
+msgstr "Ausente"
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/event_event.py:0
+#: code:addons/fraternity_event/models/event_registration.py:0
+msgid "Administration"
+msgstr "Administración"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_event__part_ids
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_meeting
+#: model_terms:ir.ui.view,arch_db:fraternity_event.report_summons
+msgid "Agenda"
+msgstr "Orden del día"
+
+#. module: fraternity_event
+#: model:ir.model,name:fraternity_event.model_fraternity_meeting_part
+msgid "Agenda Item"
+msgstr "Punto del orden del día"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes__altered
+msgid "Altered"
+msgstr "Alterada"
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/fraternity_minutes.py:0
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_meeting
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_meetings
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_minutes
+msgid "Amendment"
+msgstr "Enmienda"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes__amendment_ids
+#: model_terms:ir.ui.view,arch_db:fraternity_event.fraternity_minutes_view_form
+msgid "Amendments"
+msgstr "Enmiendas"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes__amends_id
+msgid "Amends"
+msgstr "Enmienda a"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_registration__answer
+msgid "Answer"
+msgstr "Respuesta"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_event__answer_deadline
+msgid "Answer Before"
+msgstr "Responder antes del"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_meeting_result
+msgid "Answer pending"
+msgstr "Falta su respuesta"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_registration__answered_on
+msgid "Answered On"
+msgstr "Respondió el"
+
+#. module: fraternity_event
+#: model:ir.model.fields.selection,name:fraternity_event.selection__fraternity_minutes__state__approved
+#: model_terms:ir.ui.view,arch_db:fraternity_event.fraternity_minutes_view_form
+msgid "Approved"
+msgstr "Aprobada"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes__approved_event_id
+msgid "Approved In"
+msgstr "Aprobada en"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.fraternity_minutes_view_form
+msgid "Approved minutes are not edited. Continue?"
+msgstr "Un acta aprobada no se edita. ¿Continuar?"
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/fraternity_minutes.py:0
+msgid "Approved minutes are not edited: write an amendment."
+msgstr "Un acta aprobada no se edita: escriba una enmienda."
+
+#. module: fraternity_event
+#: model:ir.model,name:fraternity_event.model_ir_attachment
+msgid "Attachment"
+msgstr "Archivo adjunto"
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/event_event.py:0
+#: model:ir.actions.act_window,name:fraternity_event.event_registration_action_meetings
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_membership__registration_ids
+#: model:ir.ui.menu,name:fraternity_event.menu_attendance
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
+msgid "Attendance"
+msgstr "Asistencia"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_membership__attendance_rate
+msgid "Attendance (%)"
+msgstr "Asistencia (%)"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_search_meeting
+msgid "Attendance to Close"
+msgstr "Con asistencia por cerrar"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.fraternity_minutes_view_form
+msgid "Back to Draft"
+msgstr "Volver a borrador"
+
+#. module: fraternity_event
+#: model:ir.model,name:fraternity_event.model_fraternity_body
+#: model:ir.model.fields,field_description:fraternity_event.field_event_event__body_id
+#: model:ir.model.fields,field_description:fraternity_event.field_event_registration__body_id
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_meeting_part__body_id
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes__body_id
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_search_meeting
+msgid "Body"
+msgstr "Cuerpo"
+
+#. module: fraternity_event
+#: model:ir.model.fields.selection,name:fraternity_event.selection__event_registration__notice__email
+msgid "By email"
+msgstr "Por correo"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
+msgid "Cancel Meeting"
+msgstr "Anular reunión"
+
+#. module: fraternity_event
+#: model:ir.model.fields.selection,name:fraternity_event.selection__event_event__meeting_state__cancelled
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_meeting_result
+msgid "Cancelled"
+msgstr "Anulada"
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/event_registration.py:0
+msgid "Choose a member of the body, or write down a visitor."
+msgstr "Elija un miembro del cuerpo o apunte a un visitante."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/fraternity_minutes.py:0
+msgid "Choose the meeting that approved the minutes."
+msgstr "Elija la reunión que aprobó el acta."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/event_event.py:0
+msgid "Choose the type of meeting."
+msgstr "Elija el tipo de reunión."
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_meeting_part__citation
+msgid "Citation"
+msgstr "Citación"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
+msgid "Close Attendance"
+msgstr "Cerrar asistencia"
+
+#. module: fraternity_event
+#: model_terms:ir.actions.act_window,help:fraternity_event.fraternity_minutes_action
+msgid "Close the attendance of a meeting and press “Prepare Minutes”."
+msgstr "Cierre la asistencia de una reunión y pulse «Preparar actas»."
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_registration__visitor_body
+msgid "Comes From"
+msgstr "Procedencia"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_event__coming_count
+msgid "Coming"
+msgstr "Asistirán"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_meeting_part__company_id
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes__company_id
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes_signature__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes__content
+msgid "Content"
+msgstr "Contenido"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
+msgid "Correct Attendance"
+msgstr "Corregir asistencia"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_question__fraternity_company_id
+#: model:ir.model.fields,field_description:fraternity_event.field_event_stage__fraternity_company_id
+#: model:ir.model.fields,field_description:fraternity_event.field_event_tag__fraternity_company_id
+#: model:ir.model.fields,field_description:fraternity_event.field_event_tag_category__fraternity_company_id
+#: model:ir.model.fields,field_description:fraternity_event.field_event_type__fraternity_company_id
+msgid "Created For"
+msgstr "Creado para"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_meeting_part__create_uid
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes__create_uid
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes_signature__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_meeting_part__create_date
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes__create_date
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes_signature__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_registration__visitor_checked
+msgid "Credentials Checked"
+msgstr "Acreditación comprobada"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_list_meeting
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_search_meeting
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_registration_view_search_meeting
+#: model_terms:ir.ui.view,arch_db:fraternity_event.fraternity_minutes_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity_event.fraternity_minutes_view_search
+msgid "Date"
+msgstr "Fecha"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.fraternity_minutes_view_search
+msgid "Degree"
+msgstr "Grado"
+
+#. module: fraternity_event
+#: model:ir.model,name:fraternity_event.model_fraternity_degree_award
+msgid "Degree Received"
+msgstr "Grado recibido"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_meeting_part__content
+msgid "Details"
+msgstr "Detalle"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
+msgid "Details, for whoever may read this item."
+msgstr "Detalle, para quien puede leer este punto."
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_event__display_name
+#: model:ir.model.fields,field_description:fraternity_event.field_event_mail__display_name
+#: model:ir.model.fields,field_description:fraternity_event.field_event_question__display_name
+#: model:ir.model.fields,field_description:fraternity_event.field_event_registration__display_name
+#: model:ir.model.fields,field_description:fraternity_event.field_event_stage__display_name
+#: model:ir.model.fields,field_description:fraternity_event.field_event_tag__display_name
+#: model:ir.model.fields,field_description:fraternity_event.field_event_tag_category__display_name
+#: model:ir.model.fields,field_description:fraternity_event.field_event_type__display_name
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_body__display_name
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_degree_award__display_name
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_meeting_part__display_name
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_meeting_type__display_name
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_member__display_name
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_membership__display_name
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes__display_name
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes_signature__display_name
+#: model:ir.model.fields,field_description:fraternity_event.field_mail_mail__display_name
+#: model:ir.model.fields,field_description:fraternity_event.field_res_users__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes__document_name
+msgid "Document Name"
+msgstr "Nombre del documento"
+
+#. module: fraternity_event
+#: model:ir.model.fields.selection,name:fraternity_event.selection__fraternity_minutes__state__draft
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: fraternity_event
+#: model:ir.model.fields,help:fraternity_event.field_event_question__fraternity_company_id
+#: model:ir.model.fields,help:fraternity_event.field_event_stage__fraternity_company_id
+#: model:ir.model.fields,help:fraternity_event.field_event_tag__fraternity_company_id
+#: model:ir.model.fields,help:fraternity_event.field_event_tag_category__fraternity_company_id
+#: model:ir.model.fields,help:fraternity_event.field_event_type__fraternity_company_id
+msgid "Empty: every company sees it."
+msgstr "Vacío: lo ven todas las compañías."
+
+#. module: fraternity_event
+#: model:ir.model.fields,help:fraternity_event.field_fraternity_minutes__degree_id
+#: model:ir.model.fields,help:fraternity_event.field_fraternity_minutes_signature__degree_id
+msgid "Empty: every member of the body may read them once approved."
+msgstr ""
+"Vacío: cualquier miembro del cuerpo puede leerla cuando esté aprobada."
+
+#. module: fraternity_event
+#: model:ir.model.fields,help:fraternity_event.field_fraternity_meeting_part__degree_id
+msgid ""
+"Empty: every member of the body reads it. Otherwise, only those who hold "
+"this degree."
+msgstr ""
+"Vacío: lo lee cualquier miembro del cuerpo. Si no, solo quien tiene este "
+"grado."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/fraternity_member.py:0
+msgid "Erased"
+msgstr "Borrado"
+
+#. module: fraternity_event
+#: model:ir.model,name:fraternity_event.model_event_event
+msgid "Event"
+msgstr "Evento"
+
+#. module: fraternity_event
+#: model:ir.model,name:fraternity_event.model_event_mail
+msgid "Event Automated Mailing"
+msgstr "Correo automático de eventos"
+
+#. module: fraternity_event
+#: model:ir.model,name:fraternity_event.model_event_question
+msgid "Event Question"
+msgstr "Pregunta de evento"
+
+#. module: fraternity_event
+#: model:ir.model,name:fraternity_event.model_event_registration
+msgid "Event Registration"
+msgstr "Inscripción a evento"
+
+#. module: fraternity_event
+#: model:ir.model,name:fraternity_event.model_event_stage
+msgid "Event Stage"
+msgstr "Etapa de evento"
+
+#. module: fraternity_event
+#: model:ir.model,name:fraternity_event.model_event_tag
+msgid "Event Tag"
+msgstr "Etiqueta de evento"
+
+#. module: fraternity_event
+#: model:ir.model,name:fraternity_event.model_event_tag_category
+msgid "Event Tag Category"
+msgstr "Categoría de etiquetas de evento"
+
+#. module: fraternity_event
+#: model:ir.model,name:fraternity_event.model_event_type
+msgid "Event Template"
+msgstr "Plantilla de evento"
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/fraternity_meeting_type.py:0
+msgid ""
+"Every member reads the type of a meeting: it cannot name a degree. Reserve "
+"the item of the agenda instead."
+msgstr ""
+"El tipo de reunión lo leen todos los miembros: no puede nombrar un grado. "
+"Reserve el punto del orden del día."
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
+#: model_terms:ir.ui.view,arch_db:fraternity_event.fraternity_minutes_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity_event.fraternity_minutes_view_list
+msgid "Everybody"
+msgstr "Todos"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_event__excused_count
+#: model:ir.model.fields.selection,name:fraternity_event.selection__event_registration__answer__excuse
+#: model:ir.model.fields.selection,name:fraternity_event.selection__event_registration__result__excused
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_registration_view_search_meeting
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_meeting_result
+msgid "Excused"
+msgstr "Excusado"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_event__dinner_count
+msgid "For Dinner"
+msgstr "Se quedan a cenar"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
+msgid "For example: come at eight, in dark clothes."
+msgstr "Por ejemplo: venga a las ocho, con ropa oscura."
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes_signature__content_hash
+msgid "Hash of the Text"
+msgstr "Huella del texto"
+
+#. module: fraternity_event
+#: model:ir.model.fields.selection,name:fraternity_event.selection__event_event__meeting_state__held
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_search_meeting
+msgid "Held"
+msgstr "Celebrada"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_meeting
+msgid "I cannot attend"
+msgstr "No puedo asistir"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_meeting
+msgid "I stay for dinner"
+msgstr "Me quedo a cenar"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_meeting
+msgid "I will attend"
+msgstr "Asistiré"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_event__id
+#: model:ir.model.fields,field_description:fraternity_event.field_event_mail__id
+#: model:ir.model.fields,field_description:fraternity_event.field_event_question__id
+#: model:ir.model.fields,field_description:fraternity_event.field_event_registration__id
+#: model:ir.model.fields,field_description:fraternity_event.field_event_stage__id
+#: model:ir.model.fields,field_description:fraternity_event.field_event_tag__id
+#: model:ir.model.fields,field_description:fraternity_event.field_event_tag_category__id
+#: model:ir.model.fields,field_description:fraternity_event.field_event_type__id
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_body__id
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_degree_award__id
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_meeting_part__id
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_meeting_type__id
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_member__id
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_membership__id
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes__id
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes_signature__id
+#: model:ir.model.fields,field_description:fraternity_event.field_mail_mail__id
+#: model:ir.model.fields,field_description:fraternity_event.field_res_users__id
+msgid "ID"
+msgstr "ID"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_meeting
+msgid "If you cannot come, tell the secretary why (optional)"
+msgstr "Si no puede venir, dígale el motivo al secretario (opcional)"
+
+#. module: fraternity_event
+#: model:ir.model.fields.selection,name:fraternity_event.selection__event_event__meeting_state__draft
+msgid "In preparation"
+msgstr "En preparación"
+
+#. module: fraternity_event
+#: model:ir.model.fields,help:fraternity_event.field_fraternity_membership__attendance_rate
+msgid "In the last twelve months."
+msgstr "En los últimos doce meses."
+
+#. module: fraternity_event
+#: model:ir.model.fields,help:fraternity_event.field_event_event__meeting_date
+#: model:ir.model.fields,help:fraternity_event.field_event_registration__meeting_date
+#: model:ir.model.fields,help:fraternity_event.field_fraternity_minutes__meeting_date
+msgid "In the time zone of the meeting."
+msgstr "En la zona horaria de la reunión."
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.fraternity_minutes_view_form
+msgid ""
+"Internal signature: it shows who signed and that the text has not changed. "
+"It is not a legal electronic signature."
+msgstr ""
+"Firma interna: muestra quién firmó y que el texto no ha cambiado. No es una "
+"firma electrónica con valor legal."
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_membership__last_attendance
+msgid "Last Attended"
+msgstr "Última asistencia"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_meeting_part__write_uid
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes__write_uid
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes_signature__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_meeting_part__write_date
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes__write_date
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes_signature__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: fraternity_event
+#: model:ir.model.fields,help:fraternity_event.field_event_event__answer_deadline
+msgid "Last day to answer in the portal."
+msgstr "Último día para responder en el portal."
+
+#. module: fraternity_event
+#: model:ir.model.fields,help:fraternity_event.field_fraternity_minutes__approved_event_id
+msgid "Later meeting that approved these minutes."
+msgstr "Reunión posterior que aprobó esta acta."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/event_event.py:0
+msgid "Mark first who is present."
+msgstr "Marque antes quién está presente."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/event_event.py:0
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_meeting_part__event_id
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes__event_id
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_list_meeting
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_search_meeting
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_registration_view_search_meeting
+msgid "Meeting"
+msgstr "Reunión"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_event__meeting_date
+#: model:ir.model.fields,field_description:fraternity_event.field_event_registration__meeting_date
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes__meeting_date
+msgid "Meeting Day"
+msgstr "Día de la reunión"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_event__meeting_state
+#: model:ir.model.fields,field_description:fraternity_event.field_event_registration__meeting_state
+msgid "Meeting Status"
+msgstr "Estado de la reunión"
+
+#. module: fraternity_event
+#: model:ir.model,name:fraternity_event.model_fraternity_meeting_type
+#: model:ir.model.fields,field_description:fraternity_event.field_event_event__meeting_type_id
+msgid "Meeting Type"
+msgstr "Tipo de reunión"
+
+#. module: fraternity_event
+#: model:ir.actions.act_window,name:fraternity_event.event_event_action_meetings
+#: model:ir.ui.menu,name:fraternity_event.menu_meetings
+#: model:ir.ui.menu,name:fraternity_event.menu_meetings_root
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_breadcrumbs
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_my_home
+msgid "Meetings"
+msgstr "Reuniones"
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/fraternity_membership.py:0
+msgid "Meetings missed: %(missed)s, of them excused: %(excused)s."
+msgstr "Reuniones a las que faltó: %(missed)s; con excusa: %(excused)s."
+
+#. module: fraternity_event
+#: model:ir.model,name:fraternity_event.model_fraternity_member
+#: model:ir.model.fields,field_description:fraternity_event.field_event_registration__membership_id
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_registration_view_search_meeting
+msgid "Member"
+msgstr "Miembro"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_registration_view_search_meeting
+msgid "Members"
+msgstr "Miembros"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_event__present_count
+msgid "Members Present"
+msgstr "Miembros presentes"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_event__member_registration_ids
+msgid "Members Summoned"
+msgstr "Miembros convocados"
+
+#. module: fraternity_event
+#: model:ir.model.fields,help:fraternity_event.field_event_event__quorum
+msgid "Members that the type of body asks for."
+msgstr "Miembros que pide el tipo de cuerpo."
+
+#. module: fraternity_event
+#: model:ir.model,name:fraternity_event.model_fraternity_membership
+msgid "Membership"
+msgstr "Afiliación"
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/event_event.py:0
+#: code:addons/fraternity_event/models/fraternity_minutes.py:0
+#: model:ir.model,name:fraternity_event.model_fraternity_minutes
+#: model:ir.model.fields,field_description:fraternity_event.field_event_event__minutes_ids
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes_signature__minutes_id
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_meeting
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_meetings
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_minutes
+msgid "Minutes"
+msgstr "Acta"
+
+#. module: fraternity_event
+#: model:ir.actions.act_window,name:fraternity_event.fraternity_minutes_action
+#: model:ir.ui.menu,name:fraternity_event.menu_minutes
+msgid "Minutes of the Meetings"
+msgstr "Actas"
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/fraternity_minutes.py:0
+msgid "Minutes are approved in a later meeting of the same body."
+msgstr "Un acta se aprueba en una reunión posterior del mismo cuerpo."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/fraternity_minutes.py:0
+msgid "Minutes move forward with their buttons."
+msgstr "El acta avanza con sus botones."
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_search_meeting
+msgid "Month"
+msgstr "Mes"
+
+#. module: fraternity_event
+#: model:ir.model.fields,help:fraternity_event.field_fraternity_body__absence_months
+msgid ""
+"Months without attending after which the secretary gets a task. 0: no "
+"warning. The highest body sets it."
+msgstr ""
+"Meses sin asistir tras los que el secretario recibe una tarea. 0: sin aviso."
+" Lo fija el cuerpo superior."
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_registration_view_form_meeting
+msgid "Name"
+msgstr "Nombre"
+
+#. module: fraternity_event
+#: model:ir.model.fields,help:fraternity_event.field_event_registration__visitor_body
+msgid "Name of the body of the visitor."
+msgstr "Nombre del cuerpo del visitante."
+
+#. module: fraternity_event
+#: model:ir.model.fields.selection,name:fraternity_event.selection__event_registration__answer__none
+msgid "No answer"
+msgstr "Sin respuesta"
+
+#. module: fraternity_event
+#: model_terms:ir.actions.act_window,help:fraternity_event.event_registration_action_meetings
+msgid "No meeting has been held yet"
+msgstr "Todavía no se ha celebrado ninguna reunión"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_meetings
+msgid "No meeting has been held yet."
+msgstr "Todavía no se ha celebrado ninguna reunión."
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_registration_view_form_meeting
+msgid "Not Present"
+msgstr "No presente"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_registration__notice
+msgid "Notice"
+msgstr "Aviso"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes__number
+msgid "Number"
+msgstr "Número"
+
+#. module: fraternity_event
+#: model:ir.model.fields,help:fraternity_event.field_fraternity_minutes__number
+msgid "Number in the book of minutes."
+msgstr "Número en el libro de actas."
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes_signature__office
+msgid "Office"
+msgstr "Cargo"
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/fraternity_minutes.py:0
+msgid "Only a draft can be deleted."
+msgstr "Solo se puede borrar un borrador."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/fraternity_minutes.py:0
+msgid "Only approved minutes are amended, and always the original ones."
+msgstr "Solo se enmienda un acta aprobada, y siempre la original."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/fraternity_minutes.py:0
+msgid "Only approved minutes are signed."
+msgstr "Solo se firma un acta aprobada."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/fraternity_meeting_part.py:0
+msgid "Only members of the body can be cited."
+msgstr "Solo se puede citar a miembros del cuerpo."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/fraternity_meeting_part.py:0
+msgid "Only the meetings of a body have an agenda."
+msgstr "Solo las reuniones de un cuerpo tienen orden del día."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/fraternity_minutes.py:0
+msgid "Only the meetings of a body have minutes."
+msgstr "Solo las reuniones de un cuerpo tienen acta."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/fraternity_minutes.py:0
+msgid "Only the secretary and the presiding officer sign the minutes."
+msgstr "El acta la firman solo el secretario y quien preside."
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_event__order_id
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_meeting_part__order_id
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes__order_id
+msgid "Order"
+msgstr "Orden"
+
+#. module: fraternity_event
+#: model:ir.model,name:fraternity_event.model_mail_mail
+msgid "Outgoing Mails"
+msgstr "Correos salientes"
+
+#. module: fraternity_event
+#: model:ir.model.fields.selection,name:fraternity_event.selection__event_registration__result__pending
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_event__meeting_place
+msgid "Place"
+msgstr "Lugar"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.report_summons
+msgid "Please answer no later than"
+msgstr "Responda, como muy tarde, el"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
+msgid "Prepare Attendance List"
+msgstr "Preparar lista de asistencia"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
+msgid "Prepare Minutes"
+msgstr "Preparar actas"
+
+#. module: fraternity_event
+#: model_terms:ir.actions.act_window,help:fraternity_event.event_event_action_meetings
+msgid "Prepare the first meeting"
+msgstr "Prepare la primera reunión"
+
+#. module: fraternity_event
+#: model:ir.model.fields.selection,name:fraternity_event.selection__event_registration__result__present
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_registration_view_form_meeting
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_registration_view_list_meeting
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_registration_view_search_meeting
+msgid "Present"
+msgstr "Presente"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
+msgid "Print Summons"
+msgstr "Imprimir convocatoria"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_event__quorum
+msgid "Quorum"
+msgstr "Quórum"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_event__quorum_reached
+msgid "Quorum Reached"
+msgstr "Hay quórum"
+
+#. module: fraternity_event
+#: model:ir.model.fields.selection,name:fraternity_event.selection__fraternity_minutes__state__read
+msgid "Read"
+msgstr "Leída"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.fraternity_minutes_view_form
+msgid "Read Out"
+msgstr "Marcar como leída"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_my_home
+msgid "Read the summons, answer and see your attendance"
+msgstr "Lea la convocatoria, responda y vea su asistencia"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_registration__excuse
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/event_registration.py:0
+msgid "Remove the line and add the right one."
+msgstr "Quite la línea y añada la correcta."
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
+msgid ""
+"Reserve an item to a degree and nobody below it will know that it exists. "
+"The date, the place and the type of meeting are for everybody."
+msgstr ""
+"Reserve un punto a un grado y nadie por debajo sabrá que existe. La fecha, "
+"el lugar y el tipo de reunión los ven todos."
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_meeting_part__degree_id
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes__degree_id
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes_signature__degree_id
+msgid "Reserved To"
+msgstr "Reservado a"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_registration__result
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_registration_view_search_meeting
+msgid "Result"
+msgstr "Resultado"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
+msgid "Scan Codes"
+msgstr "Leer códigos"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes__document
+msgid "Scanned Copy"
+msgstr "Copia escaneada"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
+msgid "Send Summons"
+msgstr "Enviar convocatoria"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_meeting_part__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_event__short_notice
+msgid "Short Notice"
+msgstr "Poca antelación"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.fraternity_minutes_view_form
+msgid "Sign"
+msgstr "Firmar"
+
+#. module: fraternity_event
+#: model:ir.model,name:fraternity_event.model_fraternity_minutes_signature
+msgid "Signature of Minutes"
+msgstr "Firma de un acta"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes__signature_ids
+#: model_terms:ir.ui.view,arch_db:fraternity_event.fraternity_minutes_view_form
+msgid "Signatures"
+msgstr "Firmas"
+
+#. module: fraternity_event
+#: model:ir.model.fields.selection,name:fraternity_event.selection__fraternity_minutes__state__signed
+msgid "Signed"
+msgstr "Firmada"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes_signature__signed_on
+msgid "Signed On"
+msgstr "Firmada el"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes_signature__signer
+msgid "Signer"
+msgstr "Firmante"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes__state
+#: model_terms:ir.ui.view,arch_db:fraternity_event.fraternity_minutes_view_search
+msgid "State"
+msgstr "Estado"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_registration__dinner
+msgid "Stays for Dinner"
+msgstr "Se queda a cenar"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
+msgid "Summon Those Missing"
+msgstr "Convocar a los que faltan"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_event__summoned_count
+#: model:ir.model.fields.selection,name:fraternity_event.selection__event_event__meeting_state__summoned
+msgid "Summoned"
+msgstr "Convocada"
+
+#. module: fraternity_event
+#: model:ir.actions.report,name:fraternity_event.action_report_summons
+msgid "Summons (on paper)"
+msgstr "Convocatoria (en papel)"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_event__summoned_on
+msgid "Summons Sent On"
+msgstr "Convocatoria enviada el"
+
+#. module: fraternity_event
+#: model:ir.model.fields.selection,name:fraternity_event.selection__event_registration__notice__hand
+msgid "Tell in person"
+msgstr "Avisar en persona"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.fraternity_minutes_view_form
+msgid "Text"
+msgstr "Texto"
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/event_registration.py:0
+msgid ""
+"The attendance is closed: press “Correct Attendance” in the meeting first."
+msgstr ""
+"La asistencia está cerrada: pulse antes «Corregir asistencia» en la reunión."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/event_registration.py:0
+msgid "The attendance of a meeting already held is not deleted."
+msgstr "La asistencia de una reunión ya celebrada no se borra."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/event_event.py:0
+msgid ""
+"The day, the type and the place of a meeting already held do not change."
+msgstr "El día, el tipo y el lugar de una reunión ya celebrada no cambian."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/fraternity_meeting_part.py:0
+#: code:addons/fraternity_event/models/fraternity_minutes.py:0
+msgid "The degree belongs to another order."
+msgstr "El grado es de otra orden."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/event_event.py:0
+msgid "The last day to answer cannot be after the meeting."
+msgstr "El último día para responder no puede ser posterior a la reunión."
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
+msgid "The meeting did not reach the quorum of"
+msgstr "La reunión no alcanzó el quórum de"
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/event_event.py:0
+msgid "The meeting has already begun: record the attendance instead."
+msgstr "La reunión ya ha empezado: registre la asistencia."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/event_event.py:0
+msgid "The meeting has not begun yet."
+msgstr "La reunión todavía no ha empezado."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/event_mail.py:0
+msgid "The meetings of a body send their own notice, and no other email."
+msgstr ""
+"Las reuniones de un cuerpo envían su propio aviso y ningún otro correo."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/event_registration.py:0
+msgid "The member and the meeting are of different bodies."
+msgstr "El miembro y la reunión son de cuerpos distintos."
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
+msgid ""
+"The members who may attend some item of the agenda will receive a notice "
+"that does not name the body. Continue?"
+msgstr ""
+"Los miembros que pueden asistir a algún punto del orden del día recibirán un"
+" aviso que no nombra al cuerpo. ¿Continuar?"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
+msgid "The notice is shorter than this type of meeting asks for."
+msgstr "La antelación es menor que la que pide este tipo de reunión."
+
+#. module: fraternity_event
+#: model:ir.model.fields,help:fraternity_event.field_event_event__has_dinner
+msgid "The portal asks who stays for dinner."
+msgstr "El portal pregunta quién se queda a cenar."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/event_event.py:0
+msgid "The status of a meeting changes with its buttons."
+msgstr "El estado de una reunión cambia con sus botones."
+
+#. module: fraternity_event
+#: model:ir.model.fields,help:fraternity_event.field_fraternity_minutes__altered
+#: model_terms:ir.ui.view,arch_db:fraternity_event.fraternity_minutes_view_form
+msgid "The text is not the one that was signed."
+msgstr "El texto no es el que se firmó."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/event_registration.py:0
+msgid "The time to answer is over: write to the secretary."
+msgstr "El plazo para responder ha terminado: escriba al secretario."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/event_event.py:0
+msgid "The type of meeting belongs to another order."
+msgstr "El tipo de reunión es de otra orden."
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_meetings
+msgid "There are no meetings summoned."
+msgstr "No hay reuniones convocadas."
+
+#. module: fraternity_event
+#: model_terms:ir.actions.act_window,help:fraternity_event.fraternity_minutes_action
+msgid "There are no minutes yet"
+msgstr "Todavía no hay actas"
+
+#. module: fraternity_event
+#: model:ir.model.fields,help:fraternity_event.field_fraternity_meeting_part__cited_ids
+msgid ""
+"They are summoned without holding the degree, and only read their own "
+"citation."
+msgstr "Se les convoca sin tener el grado y solo leen su propia citación."
+
+#. module: fraternity_event
+#: model:ir.model.constraint,message:fraternity_event.constraint_fraternity_minutes_one_per_degree
+msgid ""
+"This meeting already has minutes of that degree: correct them or write an "
+"amendment."
+msgstr ""
+"Esta reunión ya tiene acta de ese grado: corríjala o escriba una enmienda."
+
+#. module: fraternity_event
+#: model:ir.model.constraint,message:fraternity_event.constraint_event_registration_membership_uniq
+msgid "This member is already in the list."
+msgstr "Este miembro ya está en la lista."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/event_event.py:0
+msgid "This step is not possible with the present status of the meeting."
+msgstr "El estado actual de la reunión no permite este paso."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/fraternity_minutes.py:0
+msgid "This step is not possible with the present status of the minutes."
+msgstr "El estado actual del acta no permite este paso."
+
+#. module: fraternity_event
+#: model:ir.model.constraint,message:fraternity_event.constraint_fraternity_minutes_signature_user_uniq
+msgid "This user has already signed."
+msgstr "Este usuario ya ha firmado."
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
+msgid "Time Zone"
+msgstr "Zona horaria"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_meeting_part__name
+msgid "Title"
+msgstr "Título"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.report_summons
+msgid "To"
+msgstr "Para"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.fraternity_minutes_view_search
+msgid "To Approve or Sign"
+msgstr "Por aprobar o firmar"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_meeting_part__cited_ids
+msgid "To Receive the Degree"
+msgstr "Van a recibir el grado"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_registration_view_search_meeting
+msgid "To Tell in Person"
+msgstr "Por avisar en persona"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_search_meeting
+msgid "Type"
+msgstr "Tipo"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
+msgid "Until the day of the meeting"
+msgstr "Hasta el día de la reunión"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_search_meeting
+msgid "Upcoming"
+msgstr "Próximas"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_meetings
+msgid "Upcoming meetings"
+msgstr "Próximas reuniones"
+
+#. module: fraternity_event
+#: model:ir.model,name:fraternity_event.model_res_users
+#: model:ir.model.fields,field_description:fraternity_event.field_fraternity_minutes_signature__user_id
+msgid "User"
+msgstr "Usuario"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_registration__is_visitor
+msgid "Visitor"
+msgstr "Visitante"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_registration__visitor_number
+msgid "Visitor's Number"
+msgstr "Número del visitante"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_event__visitor_registration_ids
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_registration_view_search_meeting
+msgid "Visitors"
+msgstr "Visitantes"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_event__visitor_count
+msgid "Visitors Present"
+msgstr "Visitantes presentes"
+
+#. module: fraternity_event
+#: model:ir.model.fields,help:fraternity_event.field_fraternity_meeting_part__citation
+msgid ""
+"What the members above read in the portal, in place of this item. Do not "
+"name the degree."
+msgstr ""
+"Lo que leen esos miembros en el portal, en lugar de este punto. No nombre el"
+" grado."
+
+#. module: fraternity_event
+#: model:ir.model.fields,help:fraternity_event.field_event_registration__notice
+msgid ""
+"Who has no portal access or no email receives no notice: print the summons."
+msgstr ""
+"Quien no tiene portal o correo no recibe aviso: imprima la convocatoria."
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
+msgid "Whoever was summoned will receive a notice. Continue?"
+msgstr "Los convocados recibirán un aviso. ¿Continuar?"
+
+#. module: fraternity_event
+#: model:ir.model.fields.selection,name:fraternity_event.selection__event_registration__answer__attend
+msgid "Will attend"
+msgstr "Asistirá"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_meeting
+msgid "Will you attend?"
+msgstr "¿Va a asistir?"
+
+#. module: fraternity_event
+#: model:ir.model.fields,field_description:fraternity_event.field_event_event__has_dinner
+msgid "With Dinner"
+msgstr "Con cena"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.fraternity_minutes_view_form
+msgid "Write an Amendment"
+msgstr "Escribir una enmienda"
+
+#. module: fraternity_event
+#: model_terms:ir.actions.act_window,help:fraternity_event.event_event_action_meetings
+msgid ""
+"Write the date and the agenda, reserve to a degree the items that need it, "
+"and send the summons."
+msgstr ""
+"Escriba la fecha y el orden del día, reserve a un grado los puntos que lo "
+"pidan y envíe la convocatoria."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/fraternity_minutes.py:0
+msgid "Write the minutes first."
+msgstr "Escriba antes el acta."
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/event_event.py:0
+msgid "You are cited"
+msgstr "Está citado"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_meeting_result
+msgid "You attended"
+msgstr "Asistió"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_meeting
+msgid "You can answer until"
+msgstr "Puede responder hasta el"
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/fraternity_minutes.py:0
+msgid "You cannot write minutes reserved to a degree that you do not hold."
+msgstr "No puede escribir un acta reservada a un grado que no tiene."
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_meeting_result
+msgid "You did not attend"
+msgstr "No asistió"
+
+#. module: fraternity_event
+#. odoo-python
+#: code:addons/fraternity_event/models/fraternity_minutes.py:0
+msgid "You have already signed these minutes."
+msgstr "Ya ha firmado esta acta."
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_meeting_result
+msgid "You will attend"
+msgstr "Asistirá"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_meetings
+msgid "Your attendance"
+msgstr "Su asistencia"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_meeting
+msgid "Your entry code"
+msgstr "Su código de entrada"
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_meeting
+msgid "Your entry code. Show it at the door."
+msgstr "Su código de entrada. Enséñelo en la puerta."
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_meetings
+msgid "meetings in the last year ("
+msgstr "reuniones en el último año ("
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.event_event_view_form_meeting
+msgid "members."
+msgstr "miembros."
+
+#. module: fraternity_event
+#: model_terms:ir.ui.view,arch_db:fraternity_event.portal_meetings
+msgid "of"
+msgstr "de"

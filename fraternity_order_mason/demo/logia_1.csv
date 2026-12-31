@@ -1,0 +1,13 @@
+ref;name;email;phone;street;zip;city;birth_date;number;kind;state;state_date;state_until;reason;date_joined;Aprendiz;Compañero;Maestro;office;office_date;debt
+F-01;Aurelio Farol Ensayo;aurelio.farol@example.com;600 000 1001;Calle Inventada, 1;00000;Villafarol;01/01/1955;1001;principal;active;;;;12/02/2008;12/02/2008;12/11/2008;12/09/2009;Venerable Maestro;12/09/2026;
+F-02;Basilio Marea Ficticio;basilio.marea@example.com;600 000 1002;Calle Inventada, 2;00000;Villafarol;08/02/1958;1002;principal;active;;;;12/02/2009;12/02/2009;12/11/2009;12/09/2010;Secretario;12/09/2026;
+F-03;Casimiro Duna Prueba;casimiro.duna@example.com;600 000 1003;Calle Inventada, 3;00000;Villafarol;15/03/1961;1003;principal;active;;;;12/02/2010;12/02/2010;12/11/2010;12/09/2011;Tesorero;12/09/2026;
+F-04;Dionisio Brújula Muestra;dionisio.brujula@example.com;600 000 1004;Calle Inventada, 4;00000;Villafarol;22/04/1964;1004;principal;active;;;;12/02/2011;12/02/2011;12/11/2011;12/09/2012;Primer Vigilante;12/09/2026;
+F-05;Eladio Ancla Ensayo;eladio.ancla@example.com;600 000 1005;Calle Inventada, 5;00000;Villafarol;01/05/1967;1005;principal;active;;;;12/02/2012;12/02/2012;12/11/2012;12/09/2013;Segundo Vigilante;12/09/2026;
+F-06;Fermín Puerto Simulado;fermin.puerto@example.com;600 000 1006;Calle Inventada, 6;00000;Villafarol;08/06/1970;1006;principal;active;;;;12/02/2013;12/02/2013;12/11/2013;12/09/2014;Orador;12/09/2026;
+F-07;Gaspar Timón Ejemplo;gaspar.timon@example.com;600 000 1007;Calle Inventada, 7;00000;Villafarol;15/07/1973;1007;principal;active;;;;12/02/2014;12/02/2014;12/11/2014;12/09/2015;Maestro de Ceremonias;12/09/2026;
+F-08;Horacio Vela Inventado;horacio.vela@example.com;600 000 1008;Calle Inventada, 8;00000;Villafarol;22/08/1976;1008;principal;leave;01/06/2026;31/05/2027;;12/02/2015;12/02/2015;12/11/2015;12/09/2016;;;
+F-09;Isidro Mástil Prueba;isidro.mastil@example.com;600 000 1009;Calle Inventada, 9;00000;Villafarol;01/09/1979;1009;principal;active;;;;12/02/2016;12/02/2016;12/11/2016;;;;
+F-10;Jacinto Coral Ficticio;jacinto.coral@example.com;600 000 1010;Calle Inventada, 10;00000;Villafarol;08/10/1982;1010;principal;active;;;;12/02/2017;12/02/2017;12/11/2017;;;;45,00
+F-11;Leandro Arena Muestra;leandro.arena@example.com;600 000 1011;Calle Inventada, 11;00000;Villafarol;15/11/1985;1011;principal;active;;;;12/02/2018;12/02/2018;;;;;
+F-12;Marcial Costa Ejemplo;marcial.costa@example.com;600 000 1012;Calle Inventada, 12;00000;Villafarol;22/12/1988;1012;principal;ended;30/06/2026;;Baja voluntaria;12/02/2019;12/02/2019;;;;;

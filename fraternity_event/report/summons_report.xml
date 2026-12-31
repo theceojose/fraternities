@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_summons" model="ir.actions.report">
+        <field name="name">Summons (on paper)</field>
+        <field name="model">event.registration</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fraternity_event.report_summons</field>
+        <field name="report_file">fraternity_event.report_summons</field>
+        <field name="print_report_name">'%s' % (object.meeting_date or '')</field>
+        <field name="binding_model_id" ref="event.model_event_registration"/>
+        <field name="binding_type">report</field>
+        <field name="group_ids" eval="[(4, ref('fraternity.group_secretary'))]"/>
+    </record>
+
+    <template id="report_summons">
+        <!-- One sheet for each member, with the items of his degree only. No header: it would only add the legal
+             name of the company and when it was printed. -->
+        <t t-call="web.basic_layout">
+            <t t-foreach="docs.filtered('membership_id')" t-as="doc">
+                <t t-set="event" t-value="doc.event_id"/>
+                <div class="page" t-attf-style="page-break-after: #{'auto' if doc_last else 'always'};">
+                    <h2 t-out="event.body_id.display_name"/>
+                    <p class="mt-4">To <strong t-out="doc.name"/></p>
+                    <h4 class="mt-4" t-out="event.meeting_type_id.name"/>
+                    <p>
+                        <span t-field="event.meeting_date" t-options="{'widget': 'date', 'format': 'full'}"/>, <span t-field="event.date_begin" t-options="{'widget': 'datetime', 'format': 'HH:mm', 'tz_name': event.date_tz}"/><br/>
+                        <span t-out="event.meeting_place"/>
+                    </p>
+                    <t t-set="agenda" t-value="doc._get_printed_agenda()"/>
+                    <h5 t-if="agenda" class="mt-4">Agenda</h5>
+                    <ol t-if="agenda">
+                        <li t-foreach="agenda" t-as="line" class="mb-2">
+                            <strong t-out="line['title']"/>
+                            <div t-if="line['text']" t-out="line['text']" style="white-space: pre-line"/>
+                            <div t-if="line['content']" t-out="line['content']"/>
+                        </li>
+                    </ol>
+                    <p t-if="event.answer_deadline" class="mt-4">Please answer no later than <span t-field="event.answer_deadline"/>.</p>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

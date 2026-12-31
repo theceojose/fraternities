@@ -1,0 +1,21 @@
+{
+    "name": "Fraternity Portal",
+    "summary": "Members see their membership, card and contact data in the portal",
+    "version": "19.0.1.0.0",
+    "category": "Services/Fraternity",
+    "author": "theceojose",
+    "website": "https://github.com/theceojose/fraternities",
+    "license": "LGPL-3",
+    "depends": ["fraternity", "auth_totp_portal"],
+    "data": [
+        "security/ir.model.access.csv",
+        "security/fraternity_portal_rules.xml",
+        "views/mail_templates.xml",
+        "views/body_views.xml",
+        "wizards/portal_summary_views.xml",
+        "wizards/propose_email_views.xml",
+        "views/membership_views.xml",
+        "views/portal_templates.xml",
+    ],
+    "installable": True,
+}

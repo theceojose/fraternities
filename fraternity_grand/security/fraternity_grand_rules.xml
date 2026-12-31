@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_charter_company" model="ir.rule">
+        <field name="name">Charters: own company</field>
+        <field name="model_id" ref="model_fraternity_charter"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_dues_template_company" model="ir.rule">
+        <field name="name">Dues of a new body: own company</field>
+        <field name="model_id" ref="model_fraternity_dues_template"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <!--
+    The supervision reads candidates and minutes only while an opening of its
+    own is alive. 'now' is a word that Odoo turns into a time in each query,
+    after its cache: an opening ends on its second.
+    -->
+    <record id="rule_candidate_supervision" model="ir.rule">
+        <field name="name">Candidates: the supervision needs an open reason</field>
+        <field name="model_id" ref="fraternity.model_fraternity_candidate"/>
+        <field name="domain_force">[('body_id.grant_ids', 'any', [('user_id', '=', user.id), ('subject', '=', 'candidates'), ('date_end', '>', 'now')])] if user.has_group('fraternity.group_supervisor') else [(1, '=', 1)]</field>
+    </record>
+    <record id="rule_candidate_report_supervision" model="ir.rule">
+        <field name="name">Investigation reports: the supervision needs an open reason</field>
+        <field name="model_id" ref="fraternity.model_fraternity_candidate_report"/>
+        <field name="domain_force">[('candidate_id.body_id.grant_ids', 'any', [('user_id', '=', user.id), ('subject', '=', 'candidates'), ('date_end', '>', 'now')])] if user.has_group('fraternity.group_supervisor') else [(1, '=', 1)]</field>
+    </record>
+    <record id="rule_minutes_supervision" model="ir.rule">
+        <field name="name">Minutes: the supervision needs an open reason</field>
+        <field name="model_id" ref="fraternity_event.model_fraternity_minutes"/>
+        <field name="domain_force">[('body_id.grant_ids', 'any', [('user_id', '=', user.id), ('subject', '=', 'minutes'), ('date_end', '>', 'now')])] if user.has_group('fraternity.group_supervisor') else [(1, '=', 1)]</field>
+    </record>
+    <record id="rule_minutes_signature_supervision" model="ir.rule">
+        <field name="name">Signatures of minutes: the supervision needs an open reason</field>
+        <field name="model_id" ref="fraternity_event.model_fraternity_minutes_signature"/>
+        <field name="domain_force">[('minutes_id.body_id.grant_ids', 'any', [('user_id', '=', user.id), ('subject', '=', 'minutes'), ('date_end', '>', 'now')])] if user.has_group('fraternity.group_supervisor') else [(1, '=', 1)]</field>
+    </record>
+    <record id="rule_grant_company" model="ir.rule">
+        <field name="name">Openings by the superior body: own company</field>
+        <field name="model_id" ref="model_fraternity_access_grant"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_grant_log_company" model="ir.rule">
+        <field name="name">Readings by the superior body: own company</field>
+        <field name="model_id" ref="model_fraternity_access_grant_log"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_body_export_company" model="ir.rule">
+        <field name="name">Copies of everything of a body: own company</field>
+        <field name="model_id" ref="model_fraternity_body_export"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_district_company" model="ir.rule">
+        <field name="name">Districts: own company</field>
+        <field name="model_id" ref="model_fraternity_district"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_visit_company" model="ir.rule">
+        <field name="name">Visit reports: whoever wrote them, and the visited body if shared</field>
+        <field name="model_id" ref="model_fraternity_visit"/>
+        <field name="domain_force">['|', ('company_id', 'in', company_ids), '&amp;', '&amp;', ('shared', '=', True), ('state', '=', 'done'), ('body_company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_visit_write" model="ir.rule">
+        <field name="name">Visit reports: only whoever wrote them changes them</field>
+        <field name="model_id" ref="model_fraternity_visit"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="rule_recognized_body_read" model="ir.rule">
+        <field name="name">Recognized jurisdictions: own list and that of the bodies above</field>
+        <field name="model_id" ref="model_fraternity_recognized_body"/>
+        <field name="domain_force">['|', ('company_id', 'in', company_ids), ('body_id.visible_company_ids', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_recognized_body_write" model="ir.rule">
+        <field name="name">Recognized jurisdictions: change the own list</field>
+        <field name="model_id" ref="model_fraternity_recognized_body"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="rule_diploma_template_company" model="ir.rule">
+        <field name="name">Types of diploma: own company</field>
+        <field name="model_id" ref="model_fraternity_diploma_template"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_diploma_company" model="ir.rule">
+        <field name="name">Diplomas: of the issuer and of the body, not blocked</field>
+        <field name="model_id" ref="model_fraternity_diploma"/>
+        <field name="domain_force">[('blocked', '=', False), '|', ('company_id', 'in', company_ids), ('issuer_company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_capita_rate_company" model="ir.rule">
+        <field name="name">Capitation rates: own company, and those of the bodies above</field>
+        <field name="model_id" ref="model_fraternity_capita_rate"/>
+        <field name="domain_force">['|', ('company_id', 'in', company_ids), ('body_id.visible_company_ids', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_capita_rate_write" model="ir.rule">
+        <field name="name">Capitation rates: change the own ones</field>
+        <field name="model_id" ref="model_fraternity_capita_rate"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_capita_run_company" model="ir.rule">
+        <field name="name">Capitation: own company</field>
+        <field name="model_id" ref="model_fraternity_capita_run"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_capita_statement_company" model="ir.rule">
+        <field name="name">Capitation of a body: the issuer, and the body once issued</field>
+        <field name="model_id" ref="model_fraternity_capita_statement"/>
+        <field name="domain_force">['|', ('company_id', 'in', company_ids), '&amp;', ('state', '=', 'done'), ('body_company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_capita_line_company" model="ir.rule">
+        <field name="name">Capitation by category: the issuer, and the body once issued</field>
+        <field name="model_id" ref="model_fraternity_capita_line"/>
+        <field name="domain_force">['|', ('company_id', 'in', company_ids), '&amp;', ('statement_id.state', '=', 'done'), ('body_company_id', 'in', company_ids)]</field>
+    </record>
+
+    <!-- A lodge and its superior body read each other's contact, to invoice.
+         The data and the bank account of a company are only for itself. -->
+    <record id="rule_partner_company_write" model="ir.rule">
+        <field name="name">Contacts: that of a company is only edited by itself</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="domain_force">['|', ('fraternity_ref_company_ids', '=', False), ('fraternity_ref_company_ids', 'in', company_ids)]</field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_partner_bank_company_write" model="ir.rule">
+        <field name="name">Bank accounts: those of a company are only edited by itself</field>
+        <field name="model_id" ref="base.model_res_partner_bank"/>
+        <field name="domain_force">['|', ('partner_id.fraternity_ref_company_ids', '=', False), ('partner_id.fraternity_ref_company_ids', 'in', company_ids)]</field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+</odoo>

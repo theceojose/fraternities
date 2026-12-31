@@ -156,9 +156,9 @@ class FraternityDegreeAward(models.Model):
                 authority = award.degree_id._get_rule(award.body_id).dispensation_authority
                 problems += unmet
                 problems.append(
-                    _("To go on, record the dispensation of %s, with its reason and its reference.", authority)
+                    _("To go on, the dispensation of %s is needed: ask for it, and write its reason and its reference if it does not arrive by itself.", authority)
                     if authority
-                    else _("To go on, record the dispensation, with its reason and its reference.")
+                    else _("To go on, a dispensation is needed, with its reason and its reference.")
                 )
             if problems:
                 raise ValidationError("\n".join(problems))

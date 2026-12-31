@@ -214,4 +214,4 @@ class FraternityBody(models.Model):
 
     def _get_officer_users(self, role):
         """Users that hold a role in this body now."""
-        return self.sudo().access_ids.filtered(lambda access: access.role == role and access.state == "active").user_id
+        return self.sudo().access_ids.filtered(lambda access: access._has_duty(role)).user_id

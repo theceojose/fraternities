@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dues_exemption_view_list" model="ir.ui.view">
+        <field name="name">fraternity.dues.exemption.list</field>
+        <field name="model">fraternity.dues.exemption</field>
+        <field name="arch" type="xml">
+            <list editable="top"><field name="body_id" column_invisible="1"/><field name="membership_id" options="{'no_create': True}"/><field name="plan_id" options="{'no_create': True}" placeholder="Every concept"/><field name="date_start"/><field name="date_end"/><field name="decision"/></list>
+        </field>
+    </record>
+    <record id="dues_exemption_view_search" model="ir.ui.view">
+        <field name="name">fraternity.dues.exemption.search</field>
+        <field name="model">fraternity.dues.exemption</field>
+        <field name="arch" type="xml">
+            <search><field name="membership_id"/><field name="plan_id"/><filter name="current" string="In Force" domain="['|', ('date_end', '=', False), ('date_end', '&gt;=', 'today')]"/></search>
+        </field>
+    </record>
+    <record id="dues_exemption_action" model="ir.actions.act_window">
+        <field name="name">Exemptions</field><field name="res_model">fraternity.dues.exemption</field><field name="view_mode">list</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">There are no exemptions</p><p>Those by kind of member, by age or by years go in the concept. Here, those granted to one member.</p></field>
+    </record>
+</odoo>

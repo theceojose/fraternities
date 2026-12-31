@@ -1,0 +1,201 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* fraternity_grand_oca
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 12:42+0000\n"
+"PO-Revision-Date: 2026-12-31 12:42+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: fraternity_grand_oca
+#. odoo-python
+#: code:addons/fraternity_grand_oca/wizards/compare_bodies.py:0 model:mis.report,name:fraternity_grand_oca.mis_report_bodies
+msgid "Accounts of the Lodges"
+msgstr "Cuentas de las logias"
+
+#. module: fraternity_grand_oca
+#: model:ir.model,name:fraternity_grand_oca.model_auditlog_log
+msgid "Auditlog - Log"
+msgstr "Auditlog - Registro"
+
+#. module: fraternity_grand_oca
+#: model:ir.model,name:fraternity_grand_oca.model_auditlog_rule
+msgid "Auditlog - Rule"
+msgstr "Auditlog - Regla"
+
+#. module: fraternity_grand_oca
+#: model:mis.report.kpi,description:fraternity_grand_oca.mis_kpi_cash
+msgid "Bank and cash"
+msgstr "Banco y caja"
+
+#. module: fraternity_grand_oca
+#: model:ir.ui.menu,name:fraternity_grand_oca.menu_budget_post
+msgid "Budgetary Positions"
+msgstr "Partidas presupuestarias"
+
+#. module: fraternity_grand_oca
+#: model:ir.ui.menu,name:fraternity_grand_oca.menu_budget
+msgid "Budgets"
+msgstr "Presupuestos"
+
+#. module: fraternity_grand_oca
+#: model_terms:ir.ui.view,arch_db:fraternity_grand_oca.compare_wizard_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: fraternity_grand_oca
+#. odoo-python
+#: code:addons/fraternity_grand_oca/wizards/compare_bodies.py:0
+msgid "Choose between one and %s lodges."
+msgstr "Elija entre una y %s logias."
+
+#. module: fraternity_grand_oca
+#: model_terms:ir.ui.view,arch_db:fraternity_grand_oca.compare_wizard_view_form
+msgid "Choose first, in the menu of companies at the top, the lodges that you want to compare. Up to twenty."
+msgstr "Elija antes, en el menú de compañías de arriba, las logias que quiere comparar. Veinte como máximo."
+
+#. module: fraternity_grand_oca
+#. odoo-python
+#: code:addons/fraternity_grand_oca/wizards/compare_bodies.py:0
+msgid "Choose the lodges in the menu of companies first."
+msgstr "Elija antes las logias en el menú de compañías."
+
+#. module: fraternity_grand_oca
+#: model_terms:ir.ui.view,arch_db:fraternity_grand_oca.compare_wizard_view_form
+msgid "Compare"
+msgstr "Comparar"
+
+#. module: fraternity_grand_oca
+#: model:ir.actions.act_window,name:fraternity_grand_oca.compare_wizard_action model:ir.model,name:fraternity_grand_oca.model_fraternity_compare_wizard model:ir.ui.menu,name:fraternity_grand_oca.menu_compare_bodies
+msgid "Compare Lodges"
+msgstr "Comparar logias"
+
+#. module: fraternity_grand_oca
+#: model:ir.model.fields,field_description:fraternity_grand_oca.field_fraternity_compare_wizard__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: fraternity_grand_oca
+#: model:ir.model.fields,field_description:fraternity_grand_oca.field_fraternity_compare_wizard__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: fraternity_grand_oca
+#: model:ir.model.fields,field_description:fraternity_grand_oca.field_account_move__display_name model:ir.model.fields,field_description:fraternity_grand_oca.field_account_move_line__display_name model:ir.model.fields,field_description:fraternity_grand_oca.field_auditlog_log__display_name model:ir.model.fields,field_description:fraternity_grand_oca.field_auditlog_rule__display_name model:ir.model.fields,field_description:fraternity_grand_oca.field_fraternity_compare_wizard__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: fraternity_grand_oca
+#: model:mis.report.kpi,description:fraternity_grand_oca.mis_kpi_expenses
+msgid "Expenses"
+msgstr "Gastos"
+
+#. module: fraternity_grand_oca
+#: model:ir.model.fields,field_description:fraternity_grand_oca.field_fraternity_compare_wizard__date_from
+msgid "From"
+msgstr "Desde"
+
+#. module: fraternity_grand_oca
+#: model:ir.model.fields,field_description:fraternity_grand_oca.field_account_move__id model:ir.model.fields,field_description:fraternity_grand_oca.field_account_move_line__id model:ir.model.fields,field_description:fraternity_grand_oca.field_auditlog_log__id model:ir.model.fields,field_description:fraternity_grand_oca.field_auditlog_rule__id model:ir.model.fields,field_description:fraternity_grand_oca.field_fraternity_compare_wizard__id
+msgid "ID"
+msgstr "ID"
+
+#. module: fraternity_grand_oca
+#: model:mis.report.kpi,description:fraternity_grand_oca.mis_kpi_income
+msgid "Income"
+msgstr "Ingresos"
+
+#. module: fraternity_grand_oca
+#: model:mis.report,description:fraternity_grand_oca.mis_report_bodies
+msgid "Income, expenses and money of several lodges side by side"
+msgstr "Ingresos, gastos y dinero de varias logias, una al lado de otra"
+
+#. module: fraternity_grand_oca
+#: model:ir.model,name:fraternity_grand_oca.model_account_move
+msgid "Journal Entry"
+msgstr "Asiento contable"
+
+#. module: fraternity_grand_oca
+#: model:ir.model,name:fraternity_grand_oca.model_account_move_line
+msgid "Journal Item"
+msgstr "Apunte contable"
+
+#. module: fraternity_grand_oca
+#: model:ir.model.fields,field_description:fraternity_grand_oca.field_fraternity_compare_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Última modificación por"
+
+#. module: fraternity_grand_oca
+#: model:ir.model.fields,field_description:fraternity_grand_oca.field_fraternity_compare_wizard__write_date
+msgid "Last Updated on"
+msgstr "Última modificación el"
+
+#. module: fraternity_grand_oca
+#: model:ir.model.fields,field_description:fraternity_grand_oca.field_fraternity_compare_wizard__body_ids
+msgid "Lodges"
+msgstr "Logias"
+
+#. module: fraternity_grand_oca
+#. odoo-python
+#: code:addons/fraternity_grand_oca/wizards/compare_bodies.py:0
+msgid "Only the supervision compares the accounts of several lodges."
+msgstr "Solo la supervisión compara las cuentas de varias logias."
+
+#. module: fraternity_grand_oca
+#: model:mis.report.kpi,description:fraternity_grand_oca.mis_kpi_owed_by_members
+msgid "Owed by members and customers"
+msgstr "Deben los miembros y clientes"
+
+#. module: fraternity_grand_oca
+#: model:mis.report.kpi,description:fraternity_grand_oca.mis_kpi_owed_to_others
+msgid "Owed to others"
+msgstr "Se debe a otros"
+
+#. module: fraternity_grand_oca
+#: model:mis.report.kpi,description:fraternity_grand_oca.mis_kpi_result
+msgid "Result"
+msgstr "Resultado"
+
+#. module: fraternity_grand_oca
+#: model:ir.model.fields,field_description:fraternity_grand_oca.field_fraternity_compare_wizard__date_to
+msgid "To"
+msgstr "Hasta"
+
+#. module: fraternity_grand_oca
+#. odoo-python
+#: code:addons/fraternity_grand_oca/models/auditlog.py:0
+msgid "no. %s"
+msgstr "n.º %s"
+
+#. module: fraternity_grand_oca
+#: model:ir.actions.act_window,name:fraternity_grand_oca.capita_bill_action
+#: model:ir.ui.menu,name:fraternity_grand_oca.menu_capita_bill
+msgid "Capitation Bills"
+msgstr "Facturas de la capitación"
+
+#. module: fraternity_grand_oca
+#: model_terms:ir.actions.act_window,help:fraternity_grand_oca.capita_bill_action
+msgid "Each month arrives as a draft: check it and post it."
+msgstr "Cada mes llega en borrador: revíselo y confírmelo."
+
+#. module: fraternity_grand_oca
+#. odoo-python
+#: code:addons/fraternity_grand_oca/models/account_move.py:0
+msgid ""
+"The capitation waits in a draft bill: check it and post it in Treasury › "
+"Capitation Bills."
+msgstr "La capitación espera en una factura en borrador: revísela y confírmela en Tesorería › Facturas de la capitación."
+
+#. module: fraternity_grand_oca
+#: model_terms:ir.actions.act_window,help:fraternity_grand_oca.capita_bill_action
+msgid "The superior body has not charged any capitation yet"
+msgstr "El cuerpo superior aún no ha emitido ninguna capitación"

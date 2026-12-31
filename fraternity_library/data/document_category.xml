@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="category_circular" model="fraternity.document.category"><field name="name">Circular</field><field name="sequence">10</field></record>
+    <record id="category_minutes" model="fraternity.document.category"><field name="name">Minutes</field><field name="sequence">20</field></record>
+    <record id="category_regulation" model="fraternity.document.category"><field name="name">Regulation or decree</field><field name="sequence">30</field></record>
+    <record id="category_study" model="fraternity.document.category"><field name="name">Study paper</field><field name="sequence">40</field></record>
+    <record id="category_form" model="fraternity.document.category"><field name="name">Form</field><field name="sequence">50</field></record>
+    <record id="category_other" model="fraternity.document.category"><field name="name">Other</field><field name="sequence">90</field></record>
+</odoo>

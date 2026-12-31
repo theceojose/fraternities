@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_library" name="Library" parent="fraternity.menu_root" sequence="50" groups="fraternity.group_officer,fraternity.group_supervisor"/>
+    <menuitem id="menu_documents" parent="menu_library" action="document_action" sequence="10"/>
+    <menuitem id="menu_receipts" parent="menu_library" action="receipt_action" sequence="20" groups="fraternity.group_secretary,fraternity.group_presiding"/>
+    <menuitem id="menu_categories" parent="fraternity.menu_config" action="category_action" sequence="70"/>
+</odoo>

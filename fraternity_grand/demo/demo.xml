@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- The jurisdiction of the demo of fraternity_order_mason, with its superior body at work.
+         That module may not be installed, so its records are looked for in Python. -->
+    <function model="fraternity.body" name="_load_grand_demo"/>
+</odoo>

@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- They replace the general types of the base. An authorization that is
+    needed leaves the movement waiting, without any effect. -->
+    <record id="movement_type_initiation" model="fraternity.movement.type">
+        <field name="name">Iniciación</field>
+        <field name="code">initiation</field>
+        <field name="sequence" eval="10"/>
+        <field name="order_id" ref="order_masonry"/>
+        <field name="kind">admission</field>
+        <field name="membership_state">active</field>
+        <field name="authorization">registration</field>
+        <field name="authority">Gran Logia</field>
+    </record>
+    <record id="movement_type_affiliation" model="fraternity.movement.type">
+        <field name="name">Afiliación dentro de la obediencia</field>
+        <field name="code">affiliation</field>
+        <field name="sequence" eval="20"/>
+        <field name="order_id" ref="order_masonry"/>
+        <field name="kind">affiliation</field>
+        <field name="membership_state">active</field>
+        <field name="authorization">none</field>
+    </record>
+    <record id="movement_type_affiliation_other" model="fraternity.movement.type">
+        <field name="name">Afiliación desde otra obediencia</field>
+        <field name="code">affiliation_other</field>
+        <field name="sequence" eval="30"/>
+        <field name="order_id" ref="order_masonry"/>
+        <field name="kind">affiliation</field>
+        <field name="membership_state">active</field>
+        <field name="from_outside" eval="True"/>
+        <field name="authorization">authorization</field>
+        <field name="authority">Gran Maestro</field>
+    </record>
+    <record id="movement_type_regularization" model="fraternity.movement.type">
+        <field name="name">Regularización</field>
+        <field name="code">regularization</field>
+        <field name="sequence" eval="40"/>
+        <field name="order_id" ref="order_masonry"/>
+        <field name="kind">affiliation</field>
+        <field name="membership_state">active</field>
+        <field name="from_outside" eval="True"/>
+        <field name="authorization">authorization</field>
+        <field name="authority">Gran Maestro</field>
+    </record>
+    <record id="movement_type_transfer_in" model="fraternity.movement.type">
+        <field name="name">Llegada por traslado</field>
+        <field name="code">transfer_in</field>
+        <field name="sequence" eval="50"/>
+        <field name="order_id" ref="order_masonry"/>
+        <field name="kind">transfer_in</field>
+        <field name="membership_state">active</field>
+    </record>
+    <record id="movement_type_transfer_out" model="fraternity.movement.type">
+        <field name="name">Salida por traslado</field>
+        <field name="code">transfer_out</field>
+        <field name="sequence" eval="60"/>
+        <field name="order_id" ref="order_masonry"/>
+        <field name="kind">transfer_out</field>
+        <field name="membership_state">ended</field>
+        <field name="blocked_by_debt" eval="True"/>
+    </record>
+    <record id="movement_type_resignation" model="fraternity.movement.type">
+        <field name="name">Baja voluntaria</field>
+        <field name="code">resignation</field>
+        <field name="sequence" eval="70"/>
+        <field name="order_id" ref="order_masonry"/>
+        <field name="kind">resignation</field>
+        <field name="membership_state">ended</field>
+        <field name="blocked_by_debt" eval="True"/>
+    </record>
+    <record id="movement_type_leave" model="fraternity.movement.type">
+        <field name="name">Retirada temporal</field>
+        <field name="code">leave</field>
+        <field name="sequence" eval="80"/>
+        <field name="order_id" ref="order_masonry"/>
+        <field name="kind">leave</field>
+        <field name="membership_state">leave</field>
+        <field name="bears_dues" eval="False"/>
+        <field name="keeps_portal" eval="True"/>
+        <field name="max_months" eval="12"/>
+        <field name="max_renewals" eval="1"/>
+    </record>
+    <record id="movement_type_return" model="fraternity.movement.type">
+        <field name="name">Vuelta a la actividad</field>
+        <field name="code">return</field>
+        <field name="sequence" eval="90"/>
+        <field name="order_id" ref="order_masonry"/>
+        <field name="kind">return</field>
+        <field name="membership_state">active</field>
+    </record>
+    <record id="movement_type_suspension" model="fraternity.movement.type">
+        <field name="name">Suspensión</field>
+        <field name="code">suspension</field>
+        <field name="sequence" eval="100"/>
+        <field name="order_id" ref="order_masonry"/>
+        <field name="kind">suspension</field>
+        <field name="membership_state">suspended</field>
+        <field name="standing_state">suspended</field>
+        <field name="keeps_portal" eval="False"/>
+        <field name="reason_required" eval="True"/>
+        <field name="authorization">authorization</field>
+        <field name="authority">Gran Logia</field>
+    </record>
+    <record id="movement_type_lifting" model="fraternity.movement.type">
+        <field name="name">Fin de la suspensión</field>
+        <field name="code">lifting</field>
+        <field name="sequence" eval="110"/>
+        <field name="order_id" ref="order_masonry"/>
+        <field name="kind">return</field>
+        <field name="membership_state">active</field>
+        <field name="standing_state">active</field>
+        <field name="authorization">authorization</field>
+        <field name="authority">Gran Logia</field>
+    </record>
+    <record id="movement_type_removal_debt" model="fraternity.movement.type">
+        <field name="name">Baja por impago</field>
+        <field name="code">removal_debt</field>
+        <field name="sequence" eval="120"/>
+        <field name="order_id" ref="order_masonry"/>
+        <field name="kind">exclusion</field>
+        <field name="membership_state">ended</field>
+        <field name="reason_required" eval="True"/>
+    </record>
+    <record id="movement_type_removal_absence" model="fraternity.movement.type">
+        <field name="name">Baja por falta de asistencia</field>
+        <field name="code">removal_absence</field>
+        <field name="sequence" eval="130"/>
+        <field name="order_id" ref="order_masonry"/>
+        <field name="kind">exclusion</field>
+        <field name="membership_state">ended</field>
+        <field name="reason_required" eval="True"/>
+    </record>
+    <record id="movement_type_exclusion" model="fraternity.movement.type">
+        <field name="name">Exclusión de la logia</field>
+        <field name="code">exclusion</field>
+        <field name="sequence" eval="140"/>
+        <field name="order_id" ref="order_masonry"/>
+        <field name="kind">exclusion</field>
+        <field name="membership_state">ended</field>
+        <field name="reason_required" eval="True"/>
+    </record>
+    <record id="movement_type_dormant" model="fraternity.movement.type">
+        <field name="name">Pase a sueños</field>
+        <field name="code">dormant</field>
+        <field name="sequence" eval="150"/>
+        <field name="order_id" ref="order_masonry"/>
+        <field name="kind">exclusion</field>
+        <field name="membership_state">ended</field>
+        <field name="standing_state">dormant</field>
+        <field name="bears_dues" eval="False"/>
+        <field name="keeps_portal" eval="False"/>
+    </record>
+    <record id="movement_type_expulsion" model="fraternity.movement.type">
+        <field name="name">Irradiación</field>
+        <field name="code">expulsion</field>
+        <field name="sequence" eval="160"/>
+        <field name="order_id" ref="order_masonry"/>
+        <field name="kind">expulsion</field>
+        <field name="membership_state">ended</field>
+        <field name="standing_state">expelled</field>
+        <field name="bears_dues" eval="False"/>
+        <field name="keeps_portal" eval="False"/>
+        <field name="reason_required" eval="True"/>
+        <field name="authorization">authorization</field>
+        <field name="authority">Gran Asamblea</field>
+    </record>
+    <record id="movement_type_reinstatement" model="fraternity.movement.type">
+        <field name="name">Reincorporación</field>
+        <field name="code">reinstatement</field>
+        <field name="sequence" eval="170"/>
+        <field name="order_id" ref="order_masonry"/>
+        <field name="kind">reinstatement</field>
+        <field name="membership_state">active</field>
+        <field name="standing_state">active</field>
+        <field name="authorization">authorization</field>
+        <field name="authority">Gran Maestro</field>
+    </record>
+    <record id="movement_type_death" model="fraternity.movement.type">
+        <field name="name">Tránsito al Oriente Eterno</field>
+        <field name="code">death</field>
+        <field name="sequence" eval="180"/>
+        <field name="order_id" ref="order_masonry"/>
+        <field name="kind">death</field>
+        <field name="membership_state">ended</field>
+        <field name="standing_state">deceased</field>
+        <field name="bears_dues" eval="False"/>
+        <field name="keeps_portal" eval="False"/>
+    </record>
+</odoo>

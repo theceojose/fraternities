@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fraternity_body_view_form" model="ir.ui.view">
+        <field name="name">fraternity.body.form.portal</field>
+        <field name="model">fraternity.body</field>
+        <field name="inherit_id" ref="fraternity.fraternity_body_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Portal" name="portal" invisible="level != 'superior'" groups="fraternity.group_manager,fraternity.group_secretary,fraternity.group_supervisor">
+                    <p class="text-muted">Conditions for the members of this body and of those below it. Left empty, each body decides who uses the portal. They are checked when the portal of a member is opened and when the membership changes.</p>
+                    <group><field name="portal_min_degree_id" options="{'no_create': True}"/><field name="portal_member_states"/></group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

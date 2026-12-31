@@ -1,0 +1,22 @@
+{
+    "name": "Fraternity Meetings",
+    "summary": "Summons, agenda by degree, attendance, quorum and minutes",
+    "version": "19.0.1.0.0",
+    "category": "Services/Fraternity",
+    "author": "theceojose",
+    "website": "https://github.com/theceojose/fraternities",
+    "license": "LGPL-3",
+    "depends": ["fraternity", "event", "portal"],
+    "data": [
+        "security/ir.model.access.csv",
+        "security/fraternity_event_rules.xml",
+        "report/summons_report.xml",
+        "views/event_registration_views.xml",
+        "views/fraternity_minutes_views.xml",
+        "views/event_event_views.xml",
+        "views/fraternity_membership_views.xml",
+        "views/portal_templates.xml",
+        "views/menus.xml",
+    ],
+    "installable": True,
+}

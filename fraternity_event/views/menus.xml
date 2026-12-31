@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_meetings_root" name="Meetings" parent="fraternity.menu_root" sequence="25" groups="fraternity.group_officer,fraternity.group_supervisor"/>
+    <menuitem id="menu_meetings" parent="menu_meetings_root" action="event_event_action_meetings" sequence="10"/>
+    <menuitem id="menu_attendance" parent="menu_meetings_root" action="event_registration_action_meetings" sequence="20"/>
+    <menuitem id="menu_minutes" parent="menu_meetings_root" action="fraternity_minutes_action" sequence="30" groups="fraternity.group_secretary,fraternity.group_presiding"/>
+</odoo>

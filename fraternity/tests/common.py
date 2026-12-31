@@ -11,6 +11,7 @@ from datetime import date
 from dateutil.relativedelta import relativedelta
 
 from odoo import fields
+from odoo.fields import Domain
 from odoo.service.model import call_kw
 from odoo.tests import TransactionCase, new_test_user
 
@@ -225,6 +226,13 @@ class FraternityCommon(TransactionCase):
         cls.env.flush_all()
         cls.env.invalidate_all()
         return result
+
+    def _allowed(self, records, user, operation):
+        """Records that the rules leave to ``user``, without looking at the rights
+        of his group: another module may give them tomorrow."""
+        rules = self.env["ir.rule"].with_user(user).with_context(allowed_company_ids=user.company_ids.ids)
+        records = records.with_user(user).sudo().with_context(active_test=False)
+        return records.search(rules._compute_domain(records._name, operation) & Domain("id", "in", records.ids))
 
     @classmethod
     def _holders(cls, degree):

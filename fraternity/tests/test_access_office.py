@@ -43,10 +43,60 @@ class TestOfficerAccess(FraternityCommon):
         self.assertTrue(self.scribe_a.term_ids.overdue)
         self.assertTrue(self._membership(self.scribe_a, self.lodge_a).activity_ids)
 
+    def test_a_role_may_do_the_duty_of_another(self):
+        """What a module that adds a role needs to receive the tasks of the secretary."""
+        body, user = self.lodge_a, self.user_treasurer_a
+        self.assertEqual(body._get_officer_users("secretary"), self.user_secretary_a)
+        has_duty = type(self.access_treasurer_a)._has_duty
+        self.patch(
+            type(self.access_treasurer_a), "_has_duty", lambda access, duty: duty == "secretary" if access.user_id == user else has_duty(access, duty)
+        )
+        self.assertEqual(body._get_officer_users("secretary"), self.user_secretary_a | user)
+        self.assertFalse(body._get_officer_users("treasurer"))
+
     def test_ending_without_a_successor_closes_the_access(self):
         self.scribe_a.term_ids.action_end()
         self.assertFalse(self.user_secretary_a.active)
         self.assertEqual(self.access_secretary_a.state, "closed")
+
+    def test_whoever_configures_creates_a_company_and_its_accesses(self):
+        """The first steps of a new installation, with the user of the guide."""
+        manager = new_test_user(
+            self.env,
+            login="manager.test",
+            groups="fraternity.group_manager,base.group_erp_manager",
+            company_id=self.grand.company_id.id,
+        )
+        company = self.env["res.company"].with_user(manager).create({"name": "Lamp of the West 78", "street": "Glass Street 7"})
+        self.assertEqual(company.env.uid, manager.id)
+        self.assertIn(company, manager.company_ids)
+        # Its contact is seen from that company, and from no other.
+        self.assertTrue(self._as(company.partner_id, manager, all_companies=True).has_access("read"))
+        self.assertFalse(self._as(company.partner_id, self.user_secretary_a).has_access("read"))
+        with self.assertRaises(AccessError):
+            self.env["res.company"].with_user(manager).create({"name": "Another", "partner_id": self.master_b.partner_id.id})
+        with self.assertRaises(AccessError):
+            self.env["res.company"].with_user(self.user_secretary_a).create({"name": "Another"})
+
+        body = self._create_body("Lamp of the West", "78", self.type_lodge, self.grand, company=company)
+        self._as(body, manager, all_companies=True).write(
+            {"access_ids": [(0, 0, {"office_id": self.office_secretary.id, "login": "west@example.com"})]}
+        )
+        self.assertEqual((body.access_ids.state, body.access_ids.term_id.id), ("draft", False))
+        term = self._membership(self.scribe_a, self.lodge_a).member_id.term_ids[:1]
+        with self.assertRaises(AccessError):
+            self._as(body, manager, all_companies=True).write(
+                {"access_ids": [(0, 0, {"office_id": self.office_treasurer.id, "login": "t@example.com", "term_id": term.id})]}
+            )
+        # Neither with "Set as default", for whoever could read the term.
+        self.env["ir.default"].set("fraternity.access", "term_id", term.id)
+        manager.group_ids |= self.env.ref("fraternity.group_supervisor")
+        manager.company_ids |= self.lodge_a.company_id
+        self._as(body, manager, all_companies=True).write(
+            {"access_ids": [(0, 0, {"office_id": self.office_treasurer.id, "login": "t@example.com"})]}
+        )
+        self.assertEqual(len(body.access_ids), 2)
+        self.assertFalse(body.access_ids.term_id)
 
     def test_office_requirements(self):
         with self.assertRaises(ValidationError):

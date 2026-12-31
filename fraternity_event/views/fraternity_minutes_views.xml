@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fraternity_minutes_view_list" model="ir.ui.view">
+        <field name="name">fraternity.minutes.list</field>
+        <field name="model">fraternity.minutes</field>
+        <field name="arch" type="xml">
+            <list create="0"><field name="meeting_date"/><field name="number"/><field name="event_id"/><field name="degree_id" placeholder="Everybody"/><field name="body_id" optional="hide"/><field name="amends_id" optional="show"/><field name="state" widget="badge" decoration-success="state == 'signed'" decoration-info="state == 'draft'" decoration-warning="state in ('read', 'approved')"/></list>
+        </field>
+    </record>
+    <record id="fraternity_minutes_view_form" model="ir.ui.view">
+        <field name="name">fraternity.minutes.form</field>
+        <field name="model">fraternity.minutes</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button name="action_read" type="object" string="Read Out" class="btn-primary" invisible="state != 'draft'" groups="fraternity.group_secretary"/>
+                    <button name="action_back_to_draft" type="object" string="Back to Draft" invisible="state != 'read'" groups="fraternity.group_secretary"/>
+                    <button name="action_approve" type="object" string="Approved" class="btn-primary" invisible="state != 'read'" groups="fraternity.group_secretary" confirm="Approved minutes are not edited. Continue?"/>
+                    <button name="action_sign" type="object" string="Sign" class="btn-primary" invisible="state != 'approved'" groups="fraternity.group_secretary,fraternity.group_presiding"/>
+                    <button name="action_amend" type="object" string="Write an Amendment" invisible="state not in ('approved', 'signed') or amends_id" groups="fraternity.group_secretary"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <div class="alert alert-danger" role="alert" invisible="not altered">The text is not the one that was signed.</div>
+                <sheet>
+                    <field name="body_id" invisible="1"/><field name="order_id" invisible="1"/>
+                    <group>
+                        <group><field name="event_id" readonly="1"/><field name="meeting_date"/><field name="degree_id" readonly="state != 'draft'" options="{'no_create': True, 'no_open': True}" placeholder="Everybody"/><field name="amends_id" invisible="not amends_id"/></group>
+                        <group><field name="number" readonly="state in ('approved', 'signed')"/><field name="approved_event_id" invisible="state == 'draft'" readonly="state != 'read'" options="{'no_create': True}"/><field name="document" filename="document_name" readonly="state in ('approved', 'signed')"/><field name="document_name" invisible="1"/></group>
+                    </group>
+                    <notebook>
+                        <page string="Text" name="text"><field name="content" readonly="state in ('approved', 'signed')"/></page>
+                        <page string="Signatures" name="signatures" invisible="not signature_ids"><field name="signature_ids"><list><field name="signer"/><field name="office"/><field name="signed_on"/><field name="content_hash" optional="show"/></list></field><p class="text-muted">Internal signature: it shows who signed and that the text has not changed. It is not a legal electronic signature.</p></page>
+                        <page string="Amendments" name="amendments" invisible="not amendment_ids"><field name="amendment_ids" readonly="1"><list><field name="number"/><field name="create_date" string="Date"/><field name="state"/></list></field></page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="fraternity_minutes_view_search" model="ir.ui.view">
+        <field name="name">fraternity.minutes.search</field>
+        <field name="model">fraternity.minutes</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="content"/><field name="number"/><field name="event_id"/><field name="degree_id"/>
+                <filter name="pending" string="To Approve or Sign" domain="[('state', '!=', 'signed')]"/><filter name="day" string="Date" date="meeting_date"/>
+                <group><filter name="group_state" string="State" context="{'group_by': 'state'}"/><filter name="group_degree" string="Degree" context="{'group_by': 'degree_id'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="fraternity_minutes_action" model="ir.actions.act_window">
+        <field name="name">Minutes of the Meetings</field>
+        <field name="res_model">fraternity.minutes</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">There are no minutes yet</p><p>Close the attendance of a meeting and press “Prepare Minutes”.</p></field>
+    </record>
+</odoo>

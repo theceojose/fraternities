@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="compare_wizard_view_form" model="ir.ui.view">
+        <field name="name">fraternity.compare.wizard.form</field>
+        <field name="model">fraternity.compare.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group><group><field name="date_from"/><field name="date_to"/></group><group><field name="body_ids" widget="many2many_tags" options="{'no_create': True}"/></group></group>
+                <p class="text-muted">Choose first, in the menu of companies at the top, the lodges that you want to compare. Up to twenty.</p>
+                <footer><button name="action_compare" type="object" string="Compare" class="btn-primary"/><button special="cancel" string="Cancel"/></footer>
+            </form>
+        </field>
+    </record>
+    <record id="compare_wizard_action" model="ir.actions.act_window">
+        <field name="name">Compare Lodges</field><field name="res_model">fraternity.compare.wizard</field><field name="view_mode">form</field><field name="target">new</field>
+    </record>
+    <record id="capita_bill_action" model="ir.actions.act_window">
+        <field name="name">Capitation Bills</field><field name="res_model">account.move</field><field name="view_mode">list,form</field>
+        <field name="view_id" ref="account.view_in_invoice_bill_tree"/><field name="search_view_id" ref="account.view_account_bill_filter"/>
+        <field name="domain">[('move_type', 'in', ('in_invoice', 'in_refund')), ('auto_generated', '=', True)]</field>
+        <field name="context">{'create': False, 'default_move_type': 'in_invoice'}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">The superior body has not charged any capitation yet</p><p>Each month arrives as a draft: check it and post it.</p></field>
+    </record>
+    <menuitem id="menu_capita_bill" parent="fraternity_account.menu_treasury" action="capita_bill_action" sequence="44" groups="fraternity.group_treasurer,fraternity_grand.group_accounts_supervisor"/>
+    <menuitem id="menu_compare_bodies" parent="fraternity_return.menu_superior" action="compare_wizard_action" sequence="84" groups="fraternity.group_supervisor,fraternity_grand.group_accounts_supervisor"/>
+    <menuitem id="menu_budget" name="Budgets" parent="fraternity_account.menu_treasury" action="account_budget_oca.act_crossovered_budget_view" sequence="46" groups="fraternity.group_treasurer,fraternity.group_presiding,fraternity.group_supervisor,fraternity_grand.group_accounts_supervisor"/>
+    <menuitem id="menu_budget_post" name="Budgetary Positions" parent="fraternity_account.menu_treasury" action="account_budget_oca.open_budget_post_form" sequence="47" groups="fraternity.group_treasurer"/>
+</odoo>

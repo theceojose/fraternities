@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="body_export_view_list" model="ir.ui.view">
+        <field name="name">fraternity.body.export.list</field>
+        <field name="model">fraternity.body.export</field>
+        <field name="arch" type="xml">
+            <list><field name="requested_on"/><field name="requested_by_id"/><field name="reason"/><field name="answered_by_id"/><field name="downloaded_on"/><field name="state" widget="badge" decoration-success="state == 'ready'"/></list>
+        </field>
+    </record>
+    <record id="body_export_view_form" model="ir.ui.view">
+        <field name="name">fraternity.body.export.form</field>
+        <field name="model">fraternity.body.export</field>
+        <field name="arch" type="xml">
+            <form edit="0">
+                <header>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'requested' or not id" groups="fraternity.group_presiding" confirm="The file will have the members, the candidates, the minutes and the accounts of the body. Continue?"/>
+                    <button name="action_refuse" type="object" string="Refuse" invisible="state != 'requested' or not id" groups="fraternity.group_presiding"/>
+                    <button name="action_download" type="object" string="Download" class="btn-primary" invisible="state != 'ready'" groups="fraternity.group_secretary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="requested,ready"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert">The file has everything of the body, without the protection of the system. Whoever downloads it answers for it. It is deleted from here after seven days.</div>
+                    <group>
+                        <group><field name="body_id" readonly="id" options="{'no_create': True}"/><field name="reason" readonly="id"/></group>
+                        <group invisible="not id"><field name="requested_by_id"/><field name="requested_on"/><field name="answered_by_id"/><field name="answered_on"/><field name="date_expiry"/><field name="downloaded_on"/></group>
+                    </group>
+                    <field name="summary" invisible="not summary"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="body_export_action" model="ir.actions.act_window">
+        <field name="name">Take Everything of My Lodge</field><field name="res_model">fraternity.body.export</field><field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">A copy of everything that belongs to the lodge</p><p>The secretary asks for it and the presiding officer approves it.</p></field>
+    </record>
+
+    <record id="grand_block_view_form" model="ir.ui.view">
+        <field name="name">fraternity.grand.block.wizard.form</field>
+        <field name="model">fraternity.grand.block.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <p>For somebody who has left every lodge. Nobody will be able to read the data, the superior body included, and it will be destroyed on the date below.</p>
+                <group><group><field name="number"/><field name="surname"/></group><group><field name="purge_date"/><field name="body_id" options="{'no_create': True}"/></group></group>
+                <group><field name="reason"/></group>
+                <footer><button name="action_block" type="object" string="Block" class="btn-primary" confirm="The data will no longer be readable. Continue?"/><button special="cancel" string="Cancel"/></footer>
+            </form>
+        </field>
+    </record>
+    <record id="grand_block_action" model="ir.actions.act_window">
+        <field name="name">Block a Former Member</field><field name="res_model">fraternity.grand.block.wizard</field><field name="view_mode">form</field><field name="target">new</field>
+    </record>
+</odoo>

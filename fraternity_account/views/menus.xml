@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_treasury" name="Treasury" parent="fraternity.menu_root" sequence="40" groups="fraternity.group_treasurer,fraternity.group_presiding,fraternity.group_supervisor"/>
+    <menuitem id="menu_dues_run" parent="menu_treasury" action="dues_run_action" sequence="10" groups="fraternity.group_treasurer,fraternity.group_supervisor"/>
+    <menuitem id="menu_membership_debt" parent="menu_treasury" action="membership_debt_action" sequence="20"/>
+    <menuitem id="menu_dues_charge" parent="menu_treasury" action="dues_charge_action" sequence="30" groups="fraternity.group_treasurer,fraternity.group_supervisor"/>
+    <menuitem id="menu_charity" parent="menu_treasury" action="charity_entry_action" sequence="40"/>
+    <menuitem id="menu_treasury_report" parent="menu_treasury" action="treasury_report_action" sequence="50"/>
+    <menuitem id="menu_dues_plan" parent="menu_treasury" action="dues_plan_action" sequence="60" groups="fraternity.group_treasurer,fraternity.group_supervisor"/>
+    <menuitem id="menu_dues_exemption" parent="menu_treasury" action="dues_exemption_action" sequence="70" groups="fraternity.group_treasurer,fraternity.group_supervisor"/>
+    <menuitem id="menu_treasury_settings" parent="menu_treasury" action="treasury_action" sequence="80" groups="fraternity.group_treasurer,fraternity.group_supervisor"/>
+</odoo>

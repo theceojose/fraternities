@@ -1,26 +1,22 @@
-# Instalar con Docker
+# Instalación con Docker
 
-Odoo 19 con los módulos de este repositorio, los de OCA que usan y PostgreSQL 16. Una instalación sirve una sola base de datos, `fraternities`.
+Odoo 19 con los módulos de este repositorio, los de OCA que usan y PostgreSQL 16. La guía completa, con lo
+que hay que decidir antes, está en [docs/instalacion.md](../docs/instalacion.md).
 
-```bash
-cd docker
-cp .env.example .env                 # cambia las dos contraseñas
-cp odoo.conf.example odoo.conf       # ajusta workers a tu servidor
-docker compose build
-docker compose up -d db
+| Archivo | Para qué |
+|---|---|
+| `.env.example` | Copiar a `.env`: contraseñas, dominio, remitente y puertos |
+| `odoo.conf.example` | Copiar a `odoo.conf`: procesos y nombre de la base |
+| `install.sh` | Crea la base una sola vez, con los módulos y los ajustes |
+| `settings.py` | Los ajustes que aplica `install.sh` |
+| `Caddyfile` | HTTPS, solo con `docker compose --profile https up -d` |
+| `Dockerfile`, `docker-compose.yml` | La imagen y los servicios |
 
-# Primera vez: crea la base. Añade a la lista los módulos que quieras.
-docker compose run --rm odoo odoo -i l10n_es --load-language es_ES --workers 0 --stop-after-init
+`./install.sh` pone lo que necesita una logia. Con `./install.sh fraternity_grand_oca` prepara una Gran Logia con sus
+logias dentro, y con `./install.sh fraternity_exchange`, una logia con su propio Odoo que se conecta a su Gran Logia.
 
-docker compose up -d
-```
+Una instalación sirve una sola base, `gestion`. Los puertos de Odoo solo escuchan en `127.0.0.1`. Las
+contraseñas de `.env` y los datos no van a git. Copias y restauración: `scripts/backup.sh` y
+`scripts/restore.sh`.
 
-Antes de abrirla al público:
-
-1. **Cambia la contraseña del usuario `admin`.** Odoo lo crea con la contraseña `admin`. Entra en `http://127.0.0.1:8069` desde el propio servidor o por un túnel SSH.
-2. Pon delante un proxy inverso con HTTPS que envíe `/websocket` al puerto 8072 y el resto al 8069, y que fije las cabeceras `X-Forwarded-Host`, `X-Forwarded-For` y `X-Forwarded-Proto`. Los dos puertos solo escuchan en `127.0.0.1`. Este repositorio no trae el proxy.
-3. Programa copias de los dos volúmenes: `db-data` (la base) y `odoo-data` (los archivos adjuntos). Este repositorio no las hace.
-
-Para actualizar: copia de seguridad, `git pull`, `docker compose build --no-cache`, y después `docker compose run --rm odoo odoo -u all --workers 0 --stop-after-init` con el servicio `odoo` parado.
-
-Las versiones exactas de OCA que lleva la imagen están en `/opt/addons/oca/versions.txt`.
+Los datos viven en los volúmenes `db-data` y `odoo-data`. **`docker compose down -v` los borra.**

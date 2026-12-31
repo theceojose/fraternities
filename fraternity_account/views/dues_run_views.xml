@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dues_run_view_list" model="ir.ui.view">
+        <field name="name">fraternity.dues.run.list</field>
+        <field name="model">fraternity.dues.run</field>
+        <field name="arch" type="xml">
+            <list><field name="display_name" string="Months"/><field name="invoice_date"/><field name="member_count"/><field name="amount_total"/><field name="currency_id" column_invisible="1"/><field name="body_id" optional="hide"/><field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'draft'"/></list>
+        </field>
+    </record>
+    <record id="dues_run_view_form" model="ir.ui.view">
+        <field name="name">fraternity.dues.run.form</field>
+        <field name="model">fraternity.dues.run</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_prepare" type="object" string="Propose" class="btn-primary" invisible="state != 'draft' or charge_ids" groups="fraternity.group_treasurer"/>
+                    <button name="action_issue" type="object" string="Issue" class="btn-primary" invisible="state != 'draft' or not charge_ids" confirm="One invoice per member will be posted. Go on?" groups="fraternity.group_treasurer"/>
+                    <button name="action_prepare" type="object" string="Propose Again" invisible="state != 'draft' or not charge_ids" groups="fraternity.group_treasurer"/>
+                    <button name="action_undo" type="object" string="Undo" invisible="state != 'done'" confirm="The invoices of this issue will be cancelled. Go on?" groups="fraternity.group_treasurer"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_invoices" type="object" class="oe_stat_button" icon="fa-file-text-o" invisible="not invoice_count"><field name="invoice_count" widget="statinfo"/></button>
+                    </div>
+                    <div class="oe_title"><h1><field name="display_name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="date_from" readonly="state != 'draft' or charge_ids"/><field name="date_to" readonly="state != 'draft' or charge_ids"/>
+                            <field name="plan_ids" widget="many2many_tags" options="{'no_create': True}" placeholder="Every concept" readonly="state != 'draft' or charge_ids"/>
+                            <field name="body_id" options="{'no_create': True, 'no_open': True}" readonly="state != 'draft' or charge_ids"/>
+                        </group>
+                        <group>
+                            <field name="invoice_date" readonly="state != 'draft'"/><field name="date_due" invisible="payment_term_id" readonly="state != 'draft'"/><field name="payment_term_id" options="{'no_create': True}" readonly="state != 'draft'"/>
+                            <field name="member_count"/><field name="amount_total"/><field name="currency_id" invisible="1"/><field name="company_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="charge_ids" readonly="state != 'draft'">
+                        <list create="0" edit="0"><field name="membership_id"/><field name="month"/><field name="plan_id"/><field name="amount" sum="Total"/><field name="currency_id" column_invisible="1"/><field name="move_id" column_invisible="parent.state == 'draft'"/><field name="state" column_invisible="parent.state == 'draft'"/></list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="dues_run_action" model="ir.actions.act_window">
+        <field name="name">Issue Dues</field><field name="res_model">fraternity.dues.run</field><field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Issue the dues of a month or of a whole year</p><p>The months already charged are never charged again.</p></field>
+    </record>
+</odoo>

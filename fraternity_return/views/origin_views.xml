@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="candidate_view_form" model="ir.ui.view">
+        <field name="name">fraternity.candidate.form: registration</field>
+        <field name="model">fraternity.candidate</field>
+        <field name="inherit_id" ref="fraternity.fraternity_candidate_view_form"/>
+        <field name="arch" type="xml">
+            <button name="action_open_number_wizard" position="before">
+                <button name="action_request_registration" type="object" string="Ask for Registration" class="btn-primary" invisible="state != 'accepted' or number or not can_request" groups="fraternity.group_secretary"/>
+                <button name="action_open_request" type="object" string="Open Request" invisible="not request_state"/>
+            </button>
+            <field name="registration_ref" position="after"><field name="can_request" invisible="1"/><field name="request_state" invisible="not request_state"/></field>
+        </field>
+    </record>
+    <record id="movement_view_form" model="ir.ui.view">
+        <field name="name">fraternity.movement.form: request</field>
+        <field name="model">fraternity.movement</field>
+        <field name="inherit_id" ref="fraternity.fraternity_movement_view_form"/>
+        <field name="arch" type="xml">
+            <button name="action_cancel" position="before"><button name="action_open_request" type="object" string="Open Request" invisible="not request_state" groups="fraternity.group_secretary,fraternity.group_presiding,fraternity.group_supervisor"/></button>
+            <field name="authorization" position="after"><field name="request_state" invisible="not request_state"/></field>
+        </field>
+    </record>
+    <record id="entry_request_view_form" model="ir.ui.view">
+        <field name="name">fraternity.entry.request.form: request</field>
+        <field name="model">fraternity.entry.request</field>
+        <field name="inherit_id" ref="fraternity.entry_request_view_form"/>
+        <field name="arch" type="xml">
+            <button name="action_refuse" position="after"><button name="action_open_request" type="object" string="Open Request" invisible="not request_state"/></button>
+            <field name="authorization_ref" position="before"><field name="request_state" invisible="not request_state"/></field>
+        </field>
+    </record>
+    <record id="degree_award_view_form" model="ir.ui.view">
+        <field name="name">fraternity.degree.award.form: dispensation</field>
+        <field name="model">fraternity.degree.award</field>
+        <field name="inherit_id" ref="fraternity.fraternity_degree_award_view_form"/>
+        <field name="arch" type="xml">
+            <button name="action_cancel" position="before">
+                <button name="action_request_dispensation" type="object" string="Ask for a Dispensation" invisible="state not in ('draft', 'approved') or not unmet_requirements or not can_request" groups="fraternity.group_secretary"/>
+                <button name="action_open_request" type="object" string="Open Request" invisible="not request_state" groups="fraternity.group_secretary,fraternity.group_presiding,fraternity.group_supervisor"/>
+            </button>
+            <field name="dispensation" position="before"><field name="can_request" invisible="1"/><field name="request_state" invisible="not request_state"/></field>
+        </field>
+    </record>
+</odoo>

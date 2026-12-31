@@ -1,0 +1,2283 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* fraternity_exchange
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid "%(column)s, one of: %(values)s"
+msgstr "%(column)s, uno de: %(values)s"
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.peer_view_form
+msgid "<span class=\"o_stat_text\">Copy</span>"
+msgstr "<span class=\"o_stat_text\">Copia</span>"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_peer__role__subordinate
+msgid "A body below us, which uses another Odoo"
+msgstr "Un cuerpo por debajo del nuestro, que usa otro Odoo"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid "A connection advances with its buttons."
+msgstr "Una conexión avanza con sus botones."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid "A connection that has been used is not deleted: close it."
+msgstr "Una conexión que se ha usado no se elimina: ciérrela."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_exchange_message.py:0
+msgid "A document could not be sent to the other system."
+msgstr "Un documento no se ha podido enviar al otro sistema."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_file.py:0
+msgid "A file that was asked for has arrived."
+msgstr "Ha llegado un archivo que se había pedido."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_invoice.py:0
+msgid "A notice is sent with its button."
+msgstr "Un aviso se envía con su botón."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_invoice.py:0
+msgid "A notice that has been sent is not edited."
+msgstr "Un aviso enviado no se edita."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_invoice.py:0
+msgid "A notice that has been sent is part of the history."
+msgstr "Un aviso enviado forma parte del historial."
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,help:fraternity_exchange.field_certificate_key__fraternity_exchange
+msgid "A record rule hides it from everybody, administrators included."
+msgstr "Una regla la oculta a todos, también a los administradores."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_file.py:0
+msgid "A request advances with its buttons."
+msgstr "Una solicitud avanza con sus botones."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_file.py:0
+msgid "A request that has been sent is part of the history."
+msgstr "Una solicitud enviada forma parte del historial."
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.connect_view_form
+msgid "ABCDE-FGHJK-LMNPQ-RSTUV"
+msgstr "ABCDE-FGHJK-LMNPQ-RSTUV"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_exchange_message__state__acknowledged
+msgid "Acknowledged"
+msgstr "Con acuse"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_message__date_done
+msgid "Acknowledged On"
+msgstr "Acuse recibido el"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_library.py:0
+msgid "Acknowledged by the body"
+msgstr "Con acuse del cuerpo"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_snapshot.py:0
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer__url
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_connect__url
+msgid "Address"
+msgstr "Dirección"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice_line__amount
+msgid "Amount"
+msgstr "Importe"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_invoice.py:0
+msgid "Amount per member"
+msgstr "Importe por miembro"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_return_import_wizard__kind__annual
+msgid "Annual return"
+msgstr "Retorno anual"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid ""
+"Another system has presented its code: compare the fingerprint by phone."
+msgstr "Otro sistema ha presentado su código: compare la huella por teléfono."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_file.py:0
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_file__note
+msgid "Answer"
+msgstr "Respuesta"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_message__answered
+msgid "Answered"
+msgstr "Contestado"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_return_import_wizard__approved_by
+msgid "Approved By"
+msgstr "Aprobado por"
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.file_view_form
+msgid "Ask For It"
+msgstr "Pedir"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_file__requested_date
+msgid "Asked On"
+msgstr "Pedido el"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_file__is_ours
+msgid "Asked by Us"
+msgstr "Lo pedimos nosotros"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_peer_file__state__requested
+msgid "Asked for"
+msgstr "Pedido"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_library.py:0
+msgid "Asks for acknowledgement"
+msgstr "Pide acuse de recibo"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_file.py:0
+msgid "Attach the file, or refuse the request."
+msgstr "Adjunte el archivo, o deniegue la solicitud."
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_message__attempts
+msgid "Attempts"
+msgstr "Intentos"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_file__expires
+msgid "Available Until"
+msgstr "Disponible hasta"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid "Birth Date"
+msgstr "Fecha de nacimiento"
+
+#. module: fraternity_exchange
+#: model:ir.model,name:fraternity_exchange.model_fraternity_body
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_file__peer_id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_snapshot__peer_id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_return_import_wizard__body_id
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.snapshot_view_search
+msgid "Body"
+msgstr "Cuerpo"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_message__body_id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer__body_id
+msgid "Body Below"
+msgstr "Cuerpo inferior"
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.peer_view_form
+msgid ""
+"Call the secretary of the other body and read these numbers to each other. "
+"If one is different, somebody is in the middle: cut the connection."
+msgstr ""
+"Llame al secretario del otro cuerpo y léanse estos números. Si uno es "
+"distinto, hay alguien en medio: corte la conexión."
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.connect_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.import_return_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_registry.py:0
+msgid "Capitation"
+msgstr "Capitación"
+
+#. module: fraternity_exchange
+#: model:ir.model,name:fraternity_exchange.model_fraternity_peer_invoice
+msgid "Capitation Notice"
+msgstr "Aviso de capitación"
+
+#. module: fraternity_exchange
+#: model:ir.actions.act_window,name:fraternity_exchange.invoice_action
+#: model:ir.ui.menu,name:fraternity_exchange.menu_invoices
+msgid "Capitation Notices"
+msgstr "Avisos de capitación"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_invoice.py:0
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice__line_ids
+msgid "Categories"
+msgstr "Categorías"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_library.py:0
+#: code:addons/fraternity_exchange/models/fraternity_peer_invoice.py:0
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice_line__name
+msgid "Category"
+msgstr "Categoría"
+
+#. module: fraternity_exchange
+#: model:ir.model,name:fraternity_exchange.model_fraternity_peer_invoice_line
+msgid "Category of a Capitation Notice"
+msgstr "Categoría de un aviso de capitación"
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.return_view_form
+msgid "Check Again"
+msgstr "Comprobar otra vez"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_return__check_pending
+msgid "Check Pending"
+msgstr "Pendiente de comprobar"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_snapshot.py:0
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_snapshot__city
+msgid "City"
+msgstr "Ciudad"
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.peer_view_form
+msgid "Close for Good"
+msgstr "Cerrar para siempre"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_peer__state__revoked
+msgid "Closed"
+msgstr "Cerrado"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_connect__code
+msgid "Code"
+msgstr "Código"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer__code_hash
+msgid "Code Hash"
+msgstr "Resumen del código"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer__code_expires
+msgid "Code Valid Until"
+msgstr "Código válido hasta"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid "Code: %s"
+msgstr "Código: %s"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_peer__state__pairing
+msgid "Compare the fingerprint"
+msgstr "Comparar la huella"
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.connect_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.peer_view_form
+msgid "Connect"
+msgstr "Conectar"
+
+#. module: fraternity_exchange
+#: model:ir.actions.act_window,name:fraternity_exchange.connect_action
+#: model:ir.model,name:fraternity_exchange.model_fraternity_peer_connect
+msgid "Connect with the Superior Body"
+msgstr "Conectar con el cuerpo superior"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_peer__state__confirmed
+msgid "Connected"
+msgstr "Conectado"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_message__peer_id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice__peer_id
+msgid "Connection"
+msgstr "Conexión"
+
+#. module: fraternity_exchange
+#: model:ir.model,name:fraternity_exchange.model_fraternity_peer
+msgid "Connection with Another System"
+msgstr "Conexión con otro sistema"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid "Connection with another system"
+msgstr "Conexión con otro sistema"
+
+#. module: fraternity_exchange
+#: model:ir.actions.act_window,name:fraternity_exchange.peer_action
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_body__peer_ids
+#: model:ir.ui.menu,name:fraternity_exchange.menu_peers
+msgid "Connections"
+msgstr "Conexiones"
+
+#. module: fraternity_exchange
+#: model:ir.actions.act_window,name:fraternity_exchange.snapshot_action
+#: model:ir.ui.menu,name:fraternity_exchange.menu_snapshots
+msgid "Consultation Copies"
+msgstr "Copias de consulta"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+#: model:ir.model,name:fraternity_exchange.model_fraternity_peer_snapshot
+msgid "Consultation Copy"
+msgstr "Copia de consulta"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_registry.py:0
+msgid "Consultation copy, each night"
+msgstr "Copia de consulta, cada noche"
+
+#. module: fraternity_exchange
+#: model_terms:ir.actions.act_window,help:fraternity_exchange.snapshot_action
+msgid ""
+"Contacts and balances of the bodies that use another Odoo, as they were last"
+" night. They are only to be consulted."
+msgstr ""
+"Contactos y saldos de los cuerpos que usan otro Odoo, como estaban anoche. "
+"Son solo para consultar."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_library.py:0
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_message__content
+msgid "Content"
+msgstr "Contenido"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_snapshot__date
+msgid "Copied On"
+msgstr "Copiado el"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_message__create_uid
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_nonce__create_uid
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer__create_uid
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_connect__create_uid
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_file__create_uid
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice__create_uid
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice_line__create_uid
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_snapshot__create_uid
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_return_import_wizard__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_message__create_date
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_nonce__create_date
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer__create_date
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_connect__create_date
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_file__create_date
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice__create_date
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice_line__create_date
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_snapshot__create_date
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_return_import_wizard__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: fraternity_exchange
+#: model:ir.model,name:fraternity_exchange.model_certificate_key
+msgid "Cryptographic Keys"
+msgstr "Claves criptográficas"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_invoice.py:0
+#: code:addons/fraternity_exchange/models/fraternity_peer_snapshot.py:0
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice__currency_id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice_line__currency_id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_snapshot__currency
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.peer_view_form
+msgid "Cut the Connection"
+msgstr "Cortar la conexión"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid "Data"
+msgstr "Datos"
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.peer_view_form
+msgid "Data That Leave"
+msgstr "Datos que salen"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_invoice.py:0
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice__date
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.message_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.message_view_list
+msgid "Date"
+msgstr "Fecha"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_snapshot.py:0
+msgid "Date of the copy"
+msgstr "Fecha de la copia"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_standing__superior_state__deceased
+msgid "Deceased"
+msgstr "Fallecido"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid "Declared by the body."
+msgstr "Declarada por el cuerpo."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid "Degree"
+msgstr "Grado"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_exchange_message__state__sent
+msgid "Delivered, without acknowledgement yet"
+msgstr "Entregado, todavía sin acuse"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_status__exchange_state
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_request__exchange_state
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_return__exchange_state
+msgid "Delivery"
+msgstr "Entrega"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_message__direction
+msgid "Direction"
+msgstr "Sentido"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_certificate_key__display_name
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_body__display_name
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_library__display_name
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_message__display_name
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_nonce__display_name
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_registry__display_name
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_status__display_name
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_member__display_name
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer__display_name
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_connect__display_name
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_file__display_name
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice__display_name
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice_line__display_name
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_snapshot__display_name
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_request__display_name
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_return__display_name
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_return_import_wizard__display_name
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_standing__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_message__type_label
+msgid "Document"
+msgstr "Documento"
+
+#. module: fraternity_exchange
+#: model:ir.model,name:fraternity_exchange.model_fraternity_exchange_message
+msgid "Document Exchanged"
+msgstr "Documento intercambiado"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_message__type
+msgid "Document Type"
+msgstr "Tipo de documento"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer__message_ids
+msgid "Documents"
+msgstr "Documentos"
+
+#. module: fraternity_exchange
+#: model:ir.actions.act_window,name:fraternity_exchange.message_action
+#: model:ir.ui.menu,name:fraternity_exchange.menu_messages
+msgid "Documents Exchanged"
+msgstr "Documentos intercambiados"
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.return_view_form
+msgid "Download as a File"
+msgstr "Descargar como archivo"
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.import_return_view_form
+msgid "Download the Template"
+msgstr "Descargar la plantilla"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_peer_file__state__draft
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_peer_invoice__state__draft
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice__date_due
+msgid "Due Date"
+msgstr "Vencimiento"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_invoice.py:0
+msgid "Due date"
+msgstr "Vencimiento"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_snapshot.py:0
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_snapshot__email
+msgid "Email"
+msgstr "Correo electrónico"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_message__error
+msgid "Error"
+msgstr "Error"
+
+#. module: fraternity_exchange
+#: model_terms:ir.actions.act_window,help:fraternity_exchange.peer_action
+msgid "Every body works in this Odoo"
+msgstr "Todos los cuerpos trabajan en este Odoo"
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.peer_view_form
+msgid "Exchange Now"
+msgstr "Intercambiar ahora"
+
+#. module: fraternity_exchange
+#: model:ir.model,name:fraternity_exchange.model_fraternity_exchange_library
+msgid "Exchange of Publications"
+msgstr "Intercambio de publicaciones"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_return__export_file
+msgid "Export File"
+msgstr "Archivo para exportar"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_file__file
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_return_import_wizard__file
+msgid "File"
+msgstr "Archivo"
+
+#. module: fraternity_exchange
+#: model:ir.model,name:fraternity_exchange.model_fraternity_peer_file
+msgid "File Asked For"
+msgstr "Archivo pedido"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_file__file_name
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice__file_name
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_return_import_wizard__file_name
+msgid "File Name"
+msgstr "Nombre del archivo"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_file.py:0
+msgid "File asked for with a reason"
+msgstr "Archivo pedido con un motivo"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid "File of %s"
+msgstr "Archivo del %s"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_peer_file__kind__candidate
+msgid "File of a candidate"
+msgstr "Expediente de un candidato"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_library.py:0
+msgid "Files"
+msgstr "Archivos"
+
+#. module: fraternity_exchange
+#: model:ir.actions.act_window,name:fraternity_exchange.file_action
+#: model:ir.ui.menu,name:fraternity_exchange.menu_files
+msgid "Files Asked For"
+msgstr "Archivos pedidos"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer__fingerprint
+msgid "Fingerprint"
+msgstr "Huella"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_message__sha256
+msgid "Fingerprint of the Content"
+msgstr "Huella del contenido"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_peer_file__state__expired
+msgid "Finished"
+msgstr "Terminado"
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.import_return_view_form
+msgid ""
+"For a body that does not use Odoo. Give it the template, and load here the "
+"file that it gives back."
+msgstr ""
+"Para un cuerpo que no usa Odoo. Dele la plantilla y cargue aquí el archivo "
+"que devuelva."
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_return__register_note
+msgid "Found by the Check"
+msgstr "Resultado de la comprobación"
+
+#. module: fraternity_exchange
+#: model:ir.actions.server,name:fraternity_exchange.ir_cron_check_ir_actions_server
+msgid "Fraternity: check the returns that have arrived"
+msgstr "Fraternidad: comprobar los retornos que han llegado"
+
+#. module: fraternity_exchange
+#: model:ir.model,name:fraternity_exchange.model_fraternity_exchange_status
+msgid "Fraternity: delivery of a record"
+msgstr "Fraternidad: entrega de un registro"
+
+#. module: fraternity_exchange
+#: model:ir.model,name:fraternity_exchange.model_fraternity_exchange_registry
+msgid "Fraternity: documents that can be exchanged"
+msgstr "Fraternidad: documentos que se pueden intercambiar"
+
+#. module: fraternity_exchange
+#: model:ir.actions.server,name:fraternity_exchange.ir_cron_exchange_ir_actions_server
+msgid "Fraternity: exchange documents with the superior body"
+msgstr "Fraternidad: intercambiar documentos con el cuerpo superior"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_return_import_wizard__date_from
+msgid "From"
+msgstr "Desde"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_status__from_outside
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_request__from_outside
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_return__from_outside
+msgid "From Another System"
+msgstr "De otro sistema"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid "Full Name"
+msgstr "Nombre completo"
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.peer_view_form
+msgid "Give a Code"
+msgstr "Dar un código"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid ""
+"Give this code and the address %(url)s to the secretary of the body, by "
+"phone or by hand. It works once, in the next %(hours)s hours, and it is not "
+"shown again."
+msgstr ""
+"Dé este código y la dirección %(url)s al secretario del cuerpo, por teléfono"
+" o en mano. Sirve una vez, en las próximas %(hours)s horas, y no se vuelve a"
+" enseñar."
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.peer_view_form
+msgid ""
+"Have you read all the numbers by phone with the other secretary, and are "
+"they the same?"
+msgstr ""
+"¿Ha leído todos los números por teléfono con el otro secretario, y son los "
+"mismos?"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_connect__has_read
+msgid "I have read which data will leave this system"
+msgstr "He leído qué datos van a salir de este sistema"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_certificate_key__id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_body__id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_library__id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_message__id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_nonce__id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_registry__id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_status__id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_member__id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer__id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_connect__id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_file__id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice__id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice_line__id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_snapshot__id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_request__id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_return__id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_return_import_wizard__id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_standing__id
+msgid "ID"
+msgstr "ID"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_library.py:0
+#: code:addons/fraternity_exchange/models/fraternity_peer_file.py:0
+#: code:addons/fraternity_exchange/models/fraternity_peer_invoice.py:0
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_message__uuid
+msgid "Identifier"
+msgstr "Identificador"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_library.py:0
+msgid "Identifier of the document"
+msgstr "Identificador del documento"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_library.py:0
+#: code:addons/fraternity_exchange/models/exchange_registry.py:0
+#: code:addons/fraternity_exchange/models/fraternity_peer_snapshot.py:0
+msgid "Identifier of the membership"
+msgstr "Identificador de la afiliación"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_library.py:0
+msgid "Identifier of the publication"
+msgstr "Identificador de la publicación"
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.snapshot_view_search
+msgid "In Debt"
+msgstr "Con deuda"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_standing__superior_state__active
+msgid "In good standing"
+msgstr "A plomo"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,help:fraternity_exchange.field_fraternity_standing__superior_state
+msgid ""
+"In the number and in the standing the register of the superior body "
+"prevails."
+msgstr ""
+"En la matrícula y en la situación manda el registro del cuerpo superior."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid "In the register it is “%s”."
+msgstr "En el registro está «%s»."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid "Installed On"
+msgstr "Instalado el"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid "Instructions"
+msgstr "Instrucciones"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice_line__invoice_id
+msgid "Invoice"
+msgstr "Factura"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_invoice.py:0
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice__file
+msgid "Invoice in PDF"
+msgstr "Factura en PDF"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_return_import_wizard__kind
+msgid "It Has"
+msgstr "Contiene"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_exchange_message.py:0
+msgid "It contradicts something that is already here."
+msgstr "Contradice algo que ya está aquí."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid "It contradicts something that is already in the register."
+msgstr "Contradice algo que ya está en el registro."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid "It could not be read: tell whoever administers the system."
+msgstr "No se ha podido leer: avisa a quien administra el sistema."
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.return_view_form
+msgid ""
+"It has just arrived: in a moment it will be compared with the register, or "
+"press “Check Again”."
+msgstr ""
+"Acaba de llegar: en un momento se comparará con el registro, o pulse "
+"«Comprobar otra vez»."
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,help:fraternity_exchange.field_fraternity_return__check_pending
+msgid "It has just arrived: the check runs in a moment."
+msgstr "Acaba de llegar: la comprobación se hace en un momento."
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.invoice_view_form
+msgid ""
+"It is a notice: record the expense in your accounts with the invoice of the "
+"superior body."
+msgstr ""
+"Es un aviso: anote el gasto en sus cuentas con la factura del cuerpo "
+"superior."
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,help:fraternity_exchange.field_fraternity_peer__fingerprint
+msgid "It must be the same in both systems."
+msgstr "Tiene que ser la misma en los dos sistemas."
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,help:fraternity_exchange.field_fraternity_peer_connect__code
+msgid "It works once."
+msgstr "Sirve una vez."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid "Its date has not arrived yet."
+msgstr "Su fecha todavía no ha llegado."
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer__key_id
+msgid "Key"
+msgstr "Clave"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_certificate_key__fraternity_exchange
+msgid "Key of a Connection"
+msgstr "Clave de una conexión"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_file.py:0
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_file__kind
+msgid "Kind"
+msgstr "Clase"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid "Kind of Membership"
+msgstr "Tipo de afiliación"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer__last_contact
+msgid "Last Contact"
+msgstr "Último contacto"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer__last_error
+msgid "Last Error"
+msgstr "Último error"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_message__write_uid
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_nonce__write_uid
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer__write_uid
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_connect__write_uid
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_file__write_uid
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice__write_uid
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice_line__write_uid
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_snapshot__write_uid
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_return_import_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_message__write_date
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_nonce__write_date
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer__write_date
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_connect__write_date
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_file__write_date
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice__write_date
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice_line__write_date
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_snapshot__write_date
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_return_import_wizard__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.import_return_view_form
+msgid "Load"
+msgstr "Cargar"
+
+#. module: fraternity_exchange
+#: model:ir.actions.act_window,name:fraternity_exchange.import_return_action
+#: model:ir.model,name:fraternity_exchange.model_fraternity_return_import_wizard
+#: model:ir.ui.menu,name:fraternity_exchange.menu_import_return
+msgid "Load the File of a Body"
+msgstr "Cargar el archivo de un cuerpo"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer__local_uuid
+msgid "Local Uuid"
+msgstr "Identificador local"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_message__company_id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer__company_id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_file__company_id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice__company_id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice_line__company_id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_snapshot__company_id
+msgid "Managed By"
+msgstr "La gestiona"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_standing__superior_state__restricted
+msgid "May not attend"
+msgstr "No puede asistir"
+
+#. module: fraternity_exchange
+#: model:ir.model,name:fraternity_exchange.model_fraternity_member
+msgid "Member"
+msgstr "Miembro"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_snapshot__number
+msgid "Member Number"
+msgstr "Matrícula"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid "Member Since"
+msgstr "Miembro desde"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_registry.py:0
+#: code:addons/fraternity_exchange/models/fraternity_peer_snapshot.py:0
+msgid "Member number"
+msgstr "Matrícula"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_library.py:0
+#: code:addons/fraternity_exchange/models/exchange_registry.py:0
+#: code:addons/fraternity_exchange/models/fraternity_peer_snapshot.py:0
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice_line__quantity
+msgid "Members"
+msgstr "Miembros"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_snapshot__membership_uuid
+msgid "Membership Uuid"
+msgstr "Identificador de la afiliación"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_library.py:0
+msgid "Minimum degree"
+msgstr "Grado mínimo"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_peer_file__kind__minutes
+msgid "Minutes"
+msgstr "Acta"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_registry.py:0
+msgid "Minutes or file asked for"
+msgstr "Acta o expediente que se pide"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_registry.py:0
+msgid "Minutes or file, only if they are asked for and the body sends them"
+msgstr "Acta o expediente, solo si se piden y el cuerpo los envía"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid "Movement or Degree"
+msgstr "Movimiento o grado"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_return_import_wizard__kind__movements
+msgid "Movements and degrees"
+msgstr "Movimientos y grados"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_library.py:0
+#: code:addons/fraternity_exchange/models/fraternity_peer_snapshot.py:0
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_snapshot__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_file.py:0
+#: code:addons/fraternity_exchange/models/fraternity_peer_invoice.py:0
+msgid "Name of the file"
+msgstr "Nombre del archivo"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid "New connection"
+msgstr "Conexión nueva"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_message__next_attempt
+msgid "Next Attempt"
+msgstr "Próximo intento"
+
+#. module: fraternity_exchange
+#: model_terms:ir.actions.act_window,help:fraternity_exchange.snapshot_action
+msgid "No copy has arrived yet"
+msgstr "Todavía no ha llegado ninguna copia"
+
+#. module: fraternity_exchange
+#: model_terms:ir.actions.act_window,help:fraternity_exchange.file_action
+msgid "No file has been asked for"
+msgstr "No se ha pedido ningún archivo"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_file.py:0
+msgid "Nobody has asked for this file."
+msgstr "Nadie ha pedido este archivo."
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_nonce__nonce
+msgid "Nonce"
+msgstr "Número de un solo uso"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_peer__state__draft
+msgid "Not connected"
+msgstr "Sin conectar"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_exchange_message__state__failed
+msgid "Not delivered"
+msgstr "Sin entregar"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_invoice.py:0
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice__note
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.invoice_view_form
+msgid "Note"
+msgstr "Nota"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_invoice.py:0
+msgid "Nothing to charge"
+msgstr "Nada que cobrar"
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.peer_view_form
+msgid ""
+"Nothing will be accepted from the other system until it connects again with "
+"another code. Continue?"
+msgstr ""
+"No se aceptará nada del otro sistema hasta que se conecte de nuevo con otro "
+"código. ¿Continuar?"
+
+#. module: fraternity_exchange
+#: model:ir.model,name:fraternity_exchange.model_fraternity_exchange_nonce
+msgid "Number Used Once"
+msgstr "Número usado una vez"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_invoice.py:0
+msgid "Number of members"
+msgstr "Número de miembros"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,help:fraternity_exchange.field_fraternity_peer_file__about
+msgid ""
+"Number or date of the minutes, or reference of the registration request."
+msgstr "Número o fecha del acta, o referencia de la solicitud de registro."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_registry.py:0
+msgid "Numbers and standing in the register"
+msgstr "Matrículas y situación en el registro"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,help:fraternity_exchange.field_fraternity_peer__url
+#: model:ir.model.fields,help:fraternity_exchange.field_fraternity_peer_connect__url
+msgid "Of the Odoo of the superior body, for example https://odoo.example.com"
+msgstr "Del Odoo del cuerpo superior, por ejemplo https://odoo.example.com"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid "Office"
+msgstr "Cargo"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_file.py:0
+msgid "Officer who asks"
+msgstr "Oficial que lo pide"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,help:fraternity_exchange.field_fraternity_return_import_wizard__approved_by
+msgid "Officer who signs the return of the body."
+msgstr "Oficial que firma el retorno del cuerpo."
+
+#. module: fraternity_exchange
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_return_import_wizard__kind__officers
+msgid "Officers"
+msgstr "Oficiales"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid "On that date the membership is “%s” in the register."
+msgstr "En esa fecha la afiliación está «%s» en el registro."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid ""
+"One person in each row, without changing the titles. Dates such as "
+"31/12/2020 or 2020-12-31."
+msgstr ""
+"Una persona en cada fila, sin cambiar los títulos. Fechas como 31/12/2020 o "
+"2020-12-31."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_invoice.py:0
+msgid "Only a draft notice with some category can be sent."
+msgstr "Solo se puede enviar un aviso en borrador que tenga alguna categoría."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid "Only a received return without an answer can be checked."
+msgstr "Solo se puede comprobar un retorno recibido que no tiene respuesta."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_library.py:0
+msgid "Only for officers"
+msgstr "Solo para oficiales"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_request.py:0
+msgid "Only the connection with the other system writes this."
+msgstr "Esto solo lo escribe la conexión con el otro sistema."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid "Only the secretary of the body manages its connection."
+msgstr "Solo el secretario del cuerpo gestiona su conexión."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_file.py:0
+msgid "Only the superior body asks for a file."
+msgstr "Solo el cuerpo superior pide un archivo."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid "Only the superior body loads the file of a body below it."
+msgstr "Solo el cuerpo superior carga el archivo de uno que depende de él."
+
+#. module: fraternity_exchange
+#: model_terms:ir.actions.act_window,help:fraternity_exchange.peer_action
+msgid ""
+"Open a connection only if a body uses another Odoo, or if your superior body"
+" does."
+msgstr ""
+"Abra una conexión solo si un cuerpo usa otro Odoo, o si lo usa su cuerpo "
+"superior."
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.peer_view_list
+msgid "Other System"
+msgstr "Otro sistema"
+
+#. module: fraternity_exchange
+#: model:ir.ui.menu,name:fraternity_exchange.menu_other_systems
+msgid "Other Systems"
+msgstr "Otros sistemas"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer__company_body_id
+msgid "Our Body"
+msgstr "Nuestro cuerpo"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_peer__role__superior
+msgid "Our superior body, which uses another Odoo"
+msgstr "Nuestro cuerpo superior, que usa otro Odoo"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_snapshot__overdue
+msgid "Overdue"
+msgstr "Vencido"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_snapshot.py:0
+msgid "Overdue dues"
+msgstr "Cuotas vencidas"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_nonce__peer_id
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_connect__peer_id
+msgid "Peer"
+msgstr "Conexión"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_snapshot__balance
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_exchange_message__state__pending
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.message_view_search
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.peer_view_form
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer__pending_count
+msgid "Pending Documents"
+msgstr "Documentos pendientes"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_snapshot.py:0
+msgid "Pending dues"
+msgstr "Cuotas pendientes"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_request__state__queued
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_return__state__queued
+msgid "Pending: not acknowledged yet"
+msgstr "Pendiente: todavía sin acuse"
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.request_view_form
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.return_view_form
+msgid ""
+"Pending: the superior body has not acknowledged it yet. It will be tried "
+"again by itself."
+msgstr ""
+"Pendiente: el cuerpo superior todavía no ha dado acuse. Se volverá a "
+"intentar solo."
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice_line__price
+msgid "Per Member"
+msgstr "Por miembro"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_snapshot.py:0
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_snapshot__phone
+msgid "Phone"
+msgstr "Teléfono"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid "Planned Date"
+msgstr "Fecha prevista"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid "Planned End"
+msgstr "Fin previsto"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_snapshot.py:0
+msgid "Postal code"
+msgstr "Código postal"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,help:fraternity_exchange.field_fraternity_peer__remote_key
+msgid "Public key of the other system, DER in base64."
+msgstr "Clave pública del otro sistema, DER en base64."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_library.py:0
+msgid "Publication"
+msgstr "Publicación"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/connect.py:0
+msgid "Read first which data will leave this system."
+msgstr "Lea antes qué datos van a salir de este sistema."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_library.py:0
+msgid "Read or acknowledged"
+msgstr "Leído o con acuse"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_file.py:0
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_file__reason
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_exchange_message__direction__in
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_peer_invoice__state__received
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.message_view_search
+msgid "Received"
+msgstr "Recibido"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_invoice.py:0
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice__name
+msgid "Reference"
+msgstr "Referencia"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid "Reference of the Authorization"
+msgstr "Referencia de la autorización"
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.file_view_form
+msgid "Refuse"
+msgstr "Denegar"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_peer_file__state__refused
+msgid "Refused"
+msgstr "Denegado"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_return_import_wizard__kind__registration
+msgid "Registration of candidates"
+msgstr "Registro de candidatos"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_exchange_message__state__rejected
+msgid "Rejected"
+msgstr "Rechazado"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_request.py:0
+msgid "Rejected by the other system: %s"
+msgstr "Rechazado por el otro sistema: %s"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer__remote_key
+msgid "Remote Key"
+msgstr "Clave del otro sistema"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer__remote_uuid
+msgid "Remote Uuid"
+msgstr "Identificador del otro sistema"
+
+#. module: fraternity_exchange
+#: model:ir.model,name:fraternity_exchange.model_fraternity_request
+msgid "Request to the Superior Body"
+msgstr "Solicitud al cuerpo superior"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_file__requested_by
+msgid "Requested By"
+msgstr "Lo pide"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_message__res_id
+msgid "Res"
+msgstr "Registro"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_message__res_model
+msgid "Res Model"
+msgstr "Modelo del registro"
+
+#. module: fraternity_exchange
+#: model:ir.model,name:fraternity_exchange.model_fraternity_return
+msgid "Return to the Superior Body"
+msgstr "Retorno al cuerpo superior"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_message__revision
+msgid "Revision"
+msgstr "Revisión"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid "Row %(row)s: %(error)s"
+msgstr "Fila %(row)s: %(error)s"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid "Row %(row)s: “%(column)s” is empty."
+msgstr "Fila %(row)s: «%(column)s» está vacío."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid "Row %(row)s: “%(value)s” is not one of the accepted values."
+msgstr "Fila %(row)s: «%(value)s» no es uno de los valores aceptados."
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.invoice_view_form
+msgid "Send"
+msgstr "Enviar"
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.message_view_form
+msgid "Send Again"
+msgstr "Enviar otra vez"
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.file_view_form
+msgid "Send the File"
+msgstr "Enviar el archivo"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_exchange_message__direction__out
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_peer_file__state__answered
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_peer_invoice__state__sent
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.message_view_search
+msgid "Sent"
+msgstr "Enviado"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_message__signature
+msgid "Signature"
+msgstr "Firma"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice__source
+msgid "Source"
+msgstr "Procedencia"
+
+#. module: fraternity_exchange
+#: model:ir.model,name:fraternity_exchange.model_fraternity_standing
+msgid "Standing in the Order"
+msgstr "Situación en la orden"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_standing__superior_state
+msgid "Standing in the Superior Register"
+msgstr "Situación en el registro superior"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_registry.py:0
+msgid "Standing in the order"
+msgstr "Situación en la orden"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_library.py:0
+#: code:addons/fraternity_exchange/models/fraternity_peer_snapshot.py:0
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_message__state
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer__state
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_file__state
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice__state
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_snapshot__state
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_request__state
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_return__state
+msgid "State"
+msgstr "Estado"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,help:fraternity_exchange.field_fraternity_peer_invoice__source
+msgid "Statement of the Grand Lodge it comes from."
+msgstr "Liquidación de la Gran Logia de la que sale."
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_snapshot__street
+msgid "Street"
+msgstr "Calle"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_exchange_message__subject
+msgid "Subject"
+msgstr "Asunto"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_library.py:0
+msgid "Summary"
+msgstr "Resumen"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid ""
+"Suspend the connection first: the other system has to be recognised again."
+msgstr "Corte antes la conexión: hay que volver a reconocer al otro sistema."
+
+#. module: fraternity_exchange
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_peer__state__suspended
+msgid "Suspended"
+msgstr "Suspendido"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_return_import_wizard__template_file
+msgid "Template File"
+msgstr "Archivo de la plantilla"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_file.py:0
+msgid "Text of the answer"
+msgstr "Texto de la respuesta"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,help:fraternity_exchange.field_fraternity_return_import_wizard__file
+msgid ""
+"The Excel template filled in, or the .json file that another Odoo wrote."
+msgstr ""
+"La plantilla de Excel rellena, o el archivo .json que escribió otro Odoo."
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.peer_view_form
+msgid "The Numbers Match"
+msgstr "Los números coinciden"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer__role
+msgid "The Other System Is"
+msgstr "El otro sistema es"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid "The answer does not come from the system that was recognised."
+msgstr "La respuesta no viene del sistema que se reconoció."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid "The authorization is missing: it must be asked for first."
+msgstr "Falta la autorización: hay que pedirla antes."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid "The body must depend on a superior one, with another company."
+msgstr "El cuerpo tiene que depender de uno superior, con otra compañía."
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.file_view_form
+msgid ""
+"The body will read who asks and why, and decides whether to send it. You can"
+" open the file for seven days."
+msgstr ""
+"El cuerpo leerá quién lo pide y por qué, y decide si lo envía. Podrá abrir "
+"el archivo durante siete días."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid "The body “%s” already works in this system: it needs no connection."
+msgstr "El cuerpo «%s» ya trabaja en este sistema: no necesita conexión."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid ""
+"The body “%s” works in this system: its officers declare it themselves."
+msgstr ""
+"El cuerpo «%s» trabaja en este sistema: lo declaran sus propios cargos."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_invoice.py:0
+msgid "The capitation of the superior body has arrived."
+msgstr "Ha llegado la capitación del cuerpo superior."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid "The connection has been closed."
+msgstr "La conexión se ha cerrado."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid "The connection is not open."
+msgstr "La conexión no está abierta."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_file.py:0
+msgid "The connection with the body is not open."
+msgstr "La conexión con el cuerpo no está abierta."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid "The connection with the other system works."
+msgstr "La conexión con el otro sistema funciona."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_invoice.py:0
+msgid "The currency %s does not exist here."
+msgstr "La moneda %s no existe aquí."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid "The data of this person is blocked."
+msgstr "Los datos de esta persona están bloqueados."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_library.py:0
+msgid "The degree of the document does not exist here."
+msgstr "El grado del documento no existe aquí."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid "The degree was received in another body: only that one cancels it."
+msgstr "El grado se recibió en otro cuerpo: solo ese puede anularlo."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid "The degree “%s” does not exist in this register."
+msgstr "El grado «%s» no existe en este registro."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid "The document has been sent twice by somebody else."
+msgstr "Otra persona ha enviado el documento por segunda vez."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid "The document is for another system."
+msgstr "El documento es para otro sistema."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_exchange_message.py:0
+msgid "The document is too big to be sent."
+msgstr "El documento es demasiado grande para enviarlo."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid "The envelope is not valid or its time has passed."
+msgstr "El sobre no es válido o ha pasado su tiempo."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid "The file cannot be read."
+msgstr "El archivo no se puede leer."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid "The file is not a return nor a request."
+msgstr "El archivo no es un retorno ni una solicitud."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_file.py:0
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid "The file is too big: %s MB at the most."
+msgstr "El archivo es demasiado grande: %s MB como máximo."
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.file_view_form
+msgid "The file will leave this system. Send it?"
+msgstr "El archivo saldrá de este sistema. ¿Enviarlo?"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid "The fingerprint has not been compared yet."
+msgstr "Todavía no se ha comparado la huella."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid "The identifier belongs to another person of the register."
+msgstr "El identificador es de otra persona del registro."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_library.py:0
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid "The identifier is already in use."
+msgstr "El identificador ya está en uso."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid ""
+"The initial load is for what happened before the first return: declare the "
+"movement that it was."
+msgstr ""
+"La carga inicial es para lo anterior al primer retorno: declara el "
+"movimiento que fue."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid "The member number %s belongs to another person."
+msgstr "La matrícula %s es de otra persona."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid ""
+"The member number was not given by this body: the registration must be asked"
+" for first."
+msgstr "Este cuerpo no dio esa matrícula: hay que pedir antes el registro."
+
+#. module: fraternity_exchange
+#: model_terms:ir.actions.act_window,help:fraternity_exchange.file_action
+msgid ""
+"The minutes and the files of candidates of a body with its own Odoo never "
+"travel by themselves: the superior body asks for them with a reason."
+msgstr ""
+"Las actas y los expedientes de candidatos de un cuerpo con su propio Odoo "
+"nunca viajan solos: el cuerpo superior los pide con un motivo."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid "The movement that it cancels is not in the register."
+msgstr "El movimiento que anula no está en el registro."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid "The movement “%s” does not exist in this register."
+msgstr "El movimiento «%s» no existe en este registro."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid "The office is held by two people in the same roll."
+msgstr "El cargo lo tienen dos personas en el mismo cuadro."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid "The office “%s” does not exist in this register."
+msgstr "El cargo «%s» no existe en este registro."
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,help:fraternity_exchange.field_fraternity_exchange_message__body_id
+#: model:ir.model.fields,help:fraternity_exchange.field_fraternity_peer__body_id
+msgid "The one that declares to the other."
+msgstr "El que declara al otro."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_exchange_message.py:0
+msgid "The other system acknowledged another content."
+msgstr "El otro sistema ha dado acuse de otro contenido."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid "The other system cannot be reached now. It will be tried again."
+msgstr "Ahora no se puede llegar al otro sistema. Se volverá a intentar."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_exchange_message.py:0
+msgid "The other system could not read it: tell whoever administers it."
+msgstr "El otro sistema no lo ha podido leer: avisa a quien lo administra."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid ""
+"The other system did not accept the document. Check the address, the clocks "
+"of both systems, and whether the connection is suspended there."
+msgstr ""
+"El otro sistema no ha aceptado el documento. Compruebe la dirección, los "
+"relojes de los dos sistemas y si la conexión está cortada allí."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_exchange_message.py:0
+msgid "The other system has rejected a document."
+msgstr "El otro sistema ha rechazado un documento."
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,help:fraternity_exchange.field_fraternity_exchange_message__answered
+msgid "The other system knows what happened with it."
+msgstr "El otro sistema sabe qué ha pasado con él."
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.request_view_form
+msgid "The other system rejected it:"
+msgstr "El otro sistema la ha rechazado:"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_library.py:0
+msgid "The publication does not exist, or it was not for this body."
+msgstr "La publicación no existe, o no era para este cuerpo."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid ""
+"The return cannot enter the register as it is. Give it back with these "
+"reasons:"
+msgstr ""
+"El retorno no puede entrar así en el registro. Devuélvalo con estos motivos:"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid "The return of this period has already been loaded: %s."
+msgstr "El retorno de este periodo ya se ha cargado: %s."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid "The signature is not valid."
+msgstr "La firma no es válida."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid "The standing of the member in the order does not allow it."
+msgstr "La situación del miembro en la orden no lo permite."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid ""
+"The standing of this member in the order has changed: review the membership."
+msgstr ""
+"La situación de este miembro en la orden ha cambiado: revise la afiliación."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_file.py:0
+msgid "The superior body asks for a file."
+msgstr "El cuerpo superior pide un archivo."
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.file_view_form
+msgid ""
+"The superior body asks for this. Attach the file and send it, or refuse and "
+"write why."
+msgstr ""
+"El cuerpo superior pide esto. Adjunte el archivo y envíelo, o deniéguelo y "
+"escriba por qué."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid "The superior body gives the code."
+msgstr "El código lo da el cuerpo superior."
+
+#. module: fraternity_exchange
+#: model:ir.model.constraint,message:fraternity_exchange.constraint_fraternity_peer_local_uniq
+msgid "There is already a connection with this identifier."
+msgstr "Ya hay una conexión con este identificador."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid "There is no fingerprint to compare now."
+msgstr "Ahora no hay ninguna huella que comparar."
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.connect_view_form
+msgid ""
+"These are the data that may leave this system, and no others. Minutes and "
+"the files of candidates only leave if the superior body asks for them and "
+"you send them."
+msgstr ""
+"Estos son los datos que pueden salir de este sistema, y ninguno más. Las "
+"actas y los expedientes de candidatos solo salen si el cuerpo superior los "
+"pide y usted los envía."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid "These columns are missing: %s. Use the template."
+msgstr "Faltan estas columnas: %s. Use la plantilla."
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer__remote_confirmed
+msgid "They Have Compared It"
+msgstr "Ellos la han comparado"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid "They are in the register and not in the return: %s."
+msgstr "Están en el registro y no en el retorno: %s."
+
+#. module: fraternity_exchange
+#: model:ir.model.constraint,message:fraternity_exchange.constraint_fraternity_peer_body_uniq
+msgid "This body already has a connection."
+msgstr "Este cuerpo ya tiene una conexión."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid "This body is connected: what it declares arrives by itself."
+msgstr "Este cuerpo está conectado: lo que declara llega solo."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid "This connection cannot start now."
+msgstr "Esta conexión no puede empezar ahora."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid "This connection is of another body: open a new one."
+msgstr "Esta conexión es de otro cuerpo: abra una nueva."
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.peer_view_form
+msgid "This connection will not be used again. Continue?"
+msgstr "Esta conexión no se volverá a usar. ¿Continuar?"
+
+#. module: fraternity_exchange
+#: model:ir.model.constraint,message:fraternity_exchange.constraint_fraternity_exchange_message_once
+msgid "This document already exists."
+msgstr "Este documento ya existe."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_exchange_message.py:0
+msgid ""
+"This document cannot be sent again: open its record and send it from there."
+msgstr ""
+"Este documento no se puede enviar otra vez: abra su registro y envíelo desde"
+" allí."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_exchange_message.py:0
+msgid "This identifier was already used for another content."
+msgstr "Este identificador ya se usó para otro contenido."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid "This kind of document is not accepted."
+msgstr "Este tipo de documento no se acepta."
+
+#. module: fraternity_exchange
+#: model:ir.model.constraint,message:fraternity_exchange.constraint_fraternity_peer_invoice_once
+msgid "This notice already exists."
+msgstr "Este aviso ya existe."
+
+#. module: fraternity_exchange
+#: model:ir.model.constraint,message:fraternity_exchange.constraint_fraternity_exchange_nonce_once
+msgid "This number has already been used."
+msgstr "Este número ya se ha usado."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid ""
+"This person is not a member of the body in the register: declare the entry "
+"first."
+msgstr ""
+"Esta persona no es miembro del cuerpo en el registro: declare antes su "
+"ingreso."
+
+#. module: fraternity_exchange
+#: model:ir.model.constraint,message:fraternity_exchange.constraint_fraternity_peer_file_once
+msgid "This request already exists."
+msgstr "Esta solicitud ya existe."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_file.py:0
+msgid "This request can no longer be edited."
+msgstr "Esta solicitud ya no se puede editar."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_file.py:0
+msgid "This step is not possible now."
+msgstr "Este paso no es posible ahora."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_return_register.py:0
+msgid "This term is already over in the register."
+msgstr "Este cargo ya terminó en el registro."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_library.py:0
+msgid "Title"
+msgstr "Título"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_return_import_wizard__date_to
+msgid "To"
+msgstr "Hasta"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice__amount
+msgid "Total"
+msgstr "Total"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_invoice.py:0
+msgid "Undone: %s"
+msgstr "Deshecha: %s"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_exchange_message.py:0
+msgid "Unknown"
+msgstr "Desconocido"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid "Until"
+msgstr "Hasta"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_file__uuid
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_invoice__uuid
+msgid "Uuid"
+msgstr "Identificador"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_library.py:0
+msgid "Version"
+msgstr "Versión"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields.selection,name:fraternity_exchange.selection__fraternity_peer__state__waiting
+msgid "Waiting for the other system"
+msgstr "Esperando al otro sistema"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer__local_confirmed
+msgid "We Have Compared It"
+msgstr "La hemos comparado"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer__sent_fields
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_connect__sent_fields
+msgid "What Leaves This System"
+msgstr "Qué sale de este sistema"
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,help:fraternity_exchange.field_fraternity_exchange_message__subject
+msgid "What it is about, to know whether it has already been sent."
+msgstr "De qué trata, para saber si ya se ha enviado."
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_file__about
+msgid "Which One"
+msgstr "Cuál"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_file.py:0
+msgid "Which one"
+msgstr "Cuál"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/exchange_library.py:0
+msgid "Who has read a publication"
+msgstr "Quién ha leído una publicación"
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.message_view_search
+msgid "With a Problem"
+msgstr "Con un problema"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_exchange_message.py:0
+msgid "Without a reason."
+msgstr "Sin motivo."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid ""
+"Write the address as https://odoo.example.com, without anything after the "
+"name."
+msgstr ""
+"Escriba la dirección como https://odoo.example.com, sin nada detrás del "
+"nombre."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer.py:0
+msgid "Write the address of the superior body."
+msgstr "Escriba la dirección del cuerpo superior."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/connect.py:0
+msgid "Write the code."
+msgstr "Escriba el código."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/wizards/import_return.py:0
+msgid "Write which officer approves the return."
+msgstr "Escriba qué oficial aprueba el retorno."
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_file.py:0
+msgid "Write why it is not sent."
+msgstr "Escriba por qué no se envía."
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.peer_view_form
+msgid "You have compared the numbers. The other secretary has to do it too."
+msgstr "Usted ha comparado los números. Falta que lo haga el otro secretario."
+
+#. module: fraternity_exchange
+#: model:ir.model.fields,field_description:fraternity_exchange.field_fraternity_peer_snapshot__zip
+msgid "Zip"
+msgstr "Código postal"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_file.py:0
+msgid "file"
+msgstr "archivo"
+
+#. module: fraternity_exchange
+#: model_terms:ir.ui.view,arch_db:fraternity_exchange.peer_view_form
+msgid "https://odoo.example.com"
+msgstr "https://odoo.example.com"
+
+#. module: fraternity_exchange
+#. odoo-python
+#: code:addons/fraternity_exchange/models/fraternity_peer_invoice.py:0
+msgid "invoice.pdf"
+msgstr "factura.pdf"

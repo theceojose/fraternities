@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="treasury_setup_view_form" model="ir.ui.view">
+        <field name="name">fraternity.treasury.setup.form</field>
+        <field name="model">fraternity.treasury.setup</field>
+        <field name="arch" type="xml">
+            <form>
+                <p>It creates the bank, cash and charity journals and the first concept of dues. It takes some seconds.</p>
+                <group>
+                    <field name="body_id" readonly="1" force_save="1"/>
+                    <field name="has_chart" invisible="1"/>
+                    <field name="chart_template" invisible="has_chart"/>
+                    <field name="acc_number"/>
+                </group>
+                <footer><button name="action_setup" type="object" string="Set Up" class="btn-primary"/><button special="cancel" string="Cancel" class="btn-secondary"/></footer>
+            </form>
+        </field>
+    </record>
+</odoo>

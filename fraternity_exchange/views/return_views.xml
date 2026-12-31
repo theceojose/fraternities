@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="return_view_form" model="ir.ui.view">
+        <field name="name">fraternity.return.form: exchange</field>
+        <field name="model">fraternity.return</field>
+        <field name="inherit_id" ref="fraternity_return.return_view_form"/>
+        <field name="arch" type="xml">
+            <button name="action_accept" position="before">
+                <button name="action_check_register" type="object" string="Check Again" invisible="not can_answer or not from_outside"/>
+                <button name="action_download_file" type="object" string="Download as a File" invisible="from_outside or state not in ('approved', 'sent')" groups="fraternity.group_secretary"/>
+            </button>
+            <xpath expr="//field[@name='sent_date']" position="after"><field name="exchange_state" invisible="not exchange_state"/><field name="from_outside" invisible="not from_outside"/></xpath>
+            <xpath expr="//sheet" position="before">
+                <field name="check_pending" invisible="1"/>
+                <div class="alert alert-info" role="alert" invisible="not check_pending or state != 'sent'">It has just arrived: in a moment it will be compared with the register, or press “Check Again”.</div>
+                <div class="alert alert-warning" role="alert" invisible="not register_note or state != 'sent'"><field name="register_note" readonly="1"/></div>
+                <div class="alert alert-info" role="alert" invisible="state != 'queued'">Pending: the superior body has not acknowledged it yet. It will be tried again by itself.</div>
+            </xpath>
+        </field>
+    </record>
+    <record id="request_view_form" model="ir.ui.view">
+        <field name="name">fraternity.request.form: exchange</field>
+        <field name="model">fraternity.request</field>
+        <field name="inherit_id" ref="fraternity_return.request_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='sent_date']" position="after"><field name="exchange_state" invisible="not exchange_state"/><field name="from_outside" invisible="not from_outside"/></xpath>
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-info" role="alert" invisible="state != 'queued'">Pending: the superior body has not acknowledged it yet. It will be tried again by itself.</div>
+                <div class="alert alert-warning" role="alert" invisible="state != 'draft' or not answer">The other system rejected it: <field name="answer" class="oe_inline"/></div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -42,14 +42,15 @@ class ResUsers(models.Model):
         every_degree = None
         for user in self:
             degrees = self.env["fraternity.degree"]
-            if supervisor and supervisor in user.all_group_ids:
+            holders = user.fraternity_access_ids.filtered(lambda a: a.state == "active").member_id
+            if supervisor and supervisor in user.all_group_ids and not holders:
+                # Set up by hand, without an officer whose degrees are known.
                 if every_degree is None:
                     every_degree = degrees.with_context(active_test=False).search([])
                 degrees = every_degree
                 user.fraternity_is_reader = True
             else:
-                members = user.partner_id.fraternity_member_ids
-                members |= user.fraternity_access_ids.filtered(lambda a: a.state == "active").member_id
+                members = user.partner_id.fraternity_member_ids | holders
                 user.fraternity_is_reader = bool(members)
                 for standing in members.standing_ids.filtered("can_attend"):
                     degrees |= standing.member_id._get_degrees(standing.order_id)

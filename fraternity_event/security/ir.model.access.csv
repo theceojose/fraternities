@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_event_event_officer,event.event officer,event.model_event_event,fraternity.group_officer,1,0,0,0
+access_event_event_supervisor,event.event supervisor,event.model_event_event,fraternity.group_supervisor,1,0,0,0
+access_event_event_secretary,event.event secretary,event.model_event_event,fraternity.group_secretary,1,1,1,1
+access_event_registration_officer,event.registration officer,event.model_event_registration,fraternity.group_officer,1,0,0,0
+access_event_registration_supervisor,event.registration supervisor,event.model_event_registration,fraternity.group_supervisor,1,0,0,0
+access_event_registration_secretary,event.registration secretary,event.model_event_registration,fraternity.group_secretary,1,1,1,1
+access_event_stage_secretary,event.stage secretary,event.model_event_stage,fraternity.group_secretary,1,0,0,0
+access_fraternity_meeting_part_officer,fraternity.meeting.part officer,model_fraternity_meeting_part,fraternity.group_officer,1,0,0,0
+access_fraternity_meeting_part_supervisor,fraternity.meeting.part supervisor,model_fraternity_meeting_part,fraternity.group_supervisor,1,0,0,0
+access_fraternity_meeting_part_secretary,fraternity.meeting.part secretary,model_fraternity_meeting_part,fraternity.group_secretary,1,1,1,1
+access_fraternity_minutes_presiding,fraternity.minutes presiding,model_fraternity_minutes,fraternity.group_presiding,1,0,0,0
+access_fraternity_minutes_secretary,fraternity.minutes secretary,model_fraternity_minutes,fraternity.group_secretary,1,1,1,1
+access_fraternity_minutes_signature_presiding,fraternity.minutes.signature presiding,model_fraternity_minutes_signature,fraternity.group_presiding,1,0,0,0
+access_fraternity_minutes_signature_secretary,fraternity.minutes.signature secretary,model_fraternity_minutes_signature,fraternity.group_secretary,1,0,0,0
+access_event_question_secretary,event.question secretary,event.model_event_question,fraternity.group_secretary,1,0,0,0

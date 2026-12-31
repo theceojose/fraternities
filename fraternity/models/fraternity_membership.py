@@ -80,6 +80,7 @@ class FraternityMembership(models.Model):
     email = fields.Char(related="member_id.email")
     phone = fields.Char(related="member_id.phone")
     image_128 = fields.Image(related="member_id.image_128")
+    import_ref = fields.Char(string="Identifier in the List", copy=False, readonly=True, index=True)
     note = fields.Html(string="Notes of the Body", groups="fraternity.group_officer,fraternity.group_supervisor")
     properties = fields.Properties(definition="order_id.membership_properties_definition", copy=False)
 
@@ -304,6 +305,25 @@ class FraternityMembership(models.Model):
     def _has_number(self):
         self.ensure_one()
         return bool(self.sudo().number)
+
+    def _set_received_number(self, number):
+        """Number of somebody who was loaded without it."""
+        self.ensure_one()
+        self.check_access("write")
+        if self._has_number():
+            raise UserError(_("The member already has a number."))
+        self._set_number(number.strip())
+
+    def action_open_number_wizard(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Member Number Received"),
+            "res_model": "fraternity.number.wizard",
+            "view_mode": "form",
+            "target": "new",
+            "context": {"default_membership_id": self.id},
+        }
 
     def action_new_movement(self):
         self.ensure_one()

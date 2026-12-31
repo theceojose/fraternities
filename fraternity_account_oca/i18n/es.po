@@ -1,0 +1,135 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * fraternity_account_oca
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: fraternity_account_oca
+#: model:ir.ui.menu,name:fraternity_account_oca.menu_aged_balance
+msgid "Aged Partner Balance"
+msgstr "Vencimientos por contacto"
+
+#. module: fraternity_account_oca
+#: model:ir.model,name:fraternity_account_oca.model_account_statement_import_sheet_parser
+msgid "Bank Statement Import Sheet Parser"
+msgstr "Lector de extractos en hoja de cálculo"
+
+#. module: fraternity_account_oca
+#: model:ir.model,name:fraternity_account_oca.model_account_bank_statement_line
+msgid "Bank Statement Line"
+msgstr "Línea de extracto bancario"
+
+#. module: fraternity_account_oca
+#: model:ir.ui.menu,name:fraternity_account_oca.menu_bank
+msgid "Bank and Books"
+msgstr "Banco y libros"
+
+#. module: fraternity_account_oca
+#: model:ir.model,name:fraternity_account_oca.model_fraternity_body
+msgid "Body"
+msgstr "Cuerpo"
+
+#. module: fraternity_account_oca
+#: model:ir.model.fields,field_description:fraternity_account_oca.field_account_bank_statement_line__display_name
+#: model:ir.model.fields,field_description:fraternity_account_oca.field_account_statement_import__display_name
+#: model:ir.model.fields,field_description:fraternity_account_oca.field_account_statement_import_sheet_parser__display_name
+#: model:ir.model.fields,field_description:fraternity_account_oca.field_account_update_lock_date__display_name
+#: model:ir.model.fields,field_description:fraternity_account_oca.field_fraternity_body__display_name
+#: model:ir.model.fields,field_description:fraternity_account_oca.field_fraternity_treasury__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: fraternity_account_oca
+#: model_terms:ir.actions.act_window,help:fraternity_account_oca.reconcile_action
+msgid "Everything is reconciled"
+msgstr "Todo está conciliado"
+
+#. module: fraternity_account_oca
+#: model:ir.ui.menu,name:fraternity_account_oca.menu_general_ledger
+msgid "General Ledger"
+msgstr "Libro mayor"
+
+#. module: fraternity_account_oca
+#: model:ir.model.fields,field_description:fraternity_account_oca.field_account_bank_statement_line__id
+#: model:ir.model.fields,field_description:fraternity_account_oca.field_account_statement_import__id
+#: model:ir.model.fields,field_description:fraternity_account_oca.field_account_statement_import_sheet_parser__id
+#: model:ir.model.fields,field_description:fraternity_account_oca.field_account_update_lock_date__id
+#: model:ir.model.fields,field_description:fraternity_account_oca.field_fraternity_body__id
+#: model:ir.model.fields,field_description:fraternity_account_oca.field_fraternity_treasury__id
+msgid "ID"
+msgstr "ID"
+
+#. module: fraternity_account_oca
+#: model:ir.actions.server,name:fraternity_account_oca.import_statement_action
+#: model:ir.ui.menu,name:fraternity_account_oca.menu_import_statement
+msgid "Import Bank Statement"
+msgstr "Importar extracto bancario"
+
+#. module: fraternity_account_oca
+#: model:ir.model,name:fraternity_account_oca.model_account_statement_import
+msgid "Import Bank Statement Files"
+msgstr "Importar ficheros de extractos bancarios"
+
+#. module: fraternity_account_oca
+#: model_terms:ir.actions.act_window,help:fraternity_account_oca.reconcile_action
+msgid "Import the statement of the bank to match its lines with the payments and the invoices."
+msgstr "Importe el extracto del banco para casar sus líneas con los pagos y las facturas."
+
+#. module: fraternity_account_oca
+#: model:ir.ui.menu,name:fraternity_account_oca.menu_lock_date
+msgid "Lock Dates"
+msgstr "Fechas de cierre"
+
+#. module: fraternity_account_oca
+#: model:ir.ui.menu,name:fraternity_account_oca.menu_open_items
+msgid "Open Items"
+msgstr "Partidas abiertas"
+
+#. module: fraternity_account_oca
+#: model:ir.actions.act_window,name:fraternity_account_oca.reconcile_action
+#: model:ir.ui.menu,name:fraternity_account_oca.menu_reconcile
+msgid "Reconcile Bank"
+msgstr "Conciliar banco"
+
+#. module: fraternity_account_oca
+#. odoo-python
+#: code:addons/fraternity_account_oca/models/fraternity_treasury.py:0
+msgid "The body has no bank journal."
+msgstr "El cuerpo no tiene diario de banco."
+
+#. module: fraternity_account_oca
+#. odoo-python
+#: code:addons/fraternity_account_oca/wizards/account_update_lock_date.py:0
+msgid "The irreversible date is set by whoever administers the system."
+msgstr "La fecha irreversible la pone quien administra el sistema."
+
+#. module: fraternity_account_oca
+#: model:ir.model,name:fraternity_account_oca.model_fraternity_treasury
+msgid "Treasury"
+msgstr "Tesorería"
+
+#. module: fraternity_account_oca
+#: model:ir.ui.menu,name:fraternity_account_oca.menu_trial_balance
+msgid "Trial Balance"
+msgstr "Balance de sumas y saldos"
+
+#. module: fraternity_account_oca
+#: model:ir.model,name:fraternity_account_oca.model_account_update_lock_date
+msgid "Wizard to Update Accounting Lock Dates"
+msgstr "Asistente para cambiar las fechas de cierre"
+
+#. module: fraternity_account_oca
+#. odoo-python
+#: code:addons/fraternity_account_oca/wizards/account_update_lock_date.py:0
+msgid "You can only close the books of your own body."
+msgstr "Solo puede cerrar los libros de su propio cuerpo."

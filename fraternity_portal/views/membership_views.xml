@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fraternity_membership_view_list" model="ir.ui.view">
+        <field name="name">fraternity.membership.list.portal</field>
+        <field name="model">fraternity.membership</field>
+        <field name="inherit_id" ref="fraternity.fraternity_membership_view_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_portal_open" type="object" string="Open Portal" groups="fraternity.group_secretary"/>
+                <button name="action_portal_close" type="object" string="Close Portal" groups="fraternity.group_secretary" confirm="These members will no longer see this body in the portal. Continue?"/>
+            </xpath>
+            <field name="phone" position="after">
+                <field name="portal_state" widget="badge" optional="show" decoration-success="portal_state == 'active'" decoration-info="portal_state == 'invited'"/>
+            </field>
+        </field>
+    </record>
+    <record id="fraternity_membership_view_form" model="ir.ui.view">
+        <field name="name">fraternity.membership.form.portal</field>
+        <field name="model">fraternity.membership</field>
+        <field name="inherit_id" ref="fraternity.fraternity_membership_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='state']" position="before">
+                <button name="action_portal_open" type="object" string="Open Portal" invisible="portal_state != 'off' or state in ('pending', 'ended')" groups="fraternity.group_secretary" confirm="The invitation goes to the email address on file. Is it the personal address of the member?"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Portal" name="portal">
+                    <group>
+                        <group><field name="portal_state"/><field name="has_portal_card"/></group>
+                        <group><field name="portal_proposed_email" invisible="not portal_proposed_email" help="The member has not accepted it yet."/></group>
+                    </group>
+                    <div groups="fraternity.group_secretary" class="d-flex flex-wrap gap-2">
+                        <button name="action_portal_invite" type="object" string="Send Invitation Again" invisible="portal_state != 'invited'" class="btn-secondary"/>
+                        <button name="%(propose_email_action)d" type="action" string="Change Email" invisible="state == 'ended'" class="btn-secondary"/>
+                        <button name="action_portal_new_card" type="object" string="New Card Code" invisible="portal_state == 'off'" class="btn-secondary" confirm="The current code of the card will stop working. Continue?"/>
+                        <button name="action_portal_revoke_card" type="object" string="Cancel Card" invisible="not has_portal_card" class="btn-secondary" confirm="The card will stop working until you give it a new code. Continue?"/>
+                        <button name="action_portal_close" type="object" string="Close Portal" invisible="portal_state == 'off'" class="btn-secondary" confirm="The member will no longer see this body in the portal. Continue?"/>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="fraternity_membership_view_search" model="ir.ui.view">
+        <field name="name">fraternity.membership.search.portal</field>
+        <field name="model">fraternity.membership</field>
+        <field name="inherit_id" ref="fraternity.fraternity_membership_view_search"/>
+        <field name="arch" type="xml">
+            <filter name="ended" position="after">
+                <separator/>
+                <filter name="portal_off" string="Without Portal" domain="[('portal_state', '=', 'off')]"/>
+                <filter name="portal_invited" string="Invited to the Portal" domain="[('portal_state', '=', 'invited')]"/>
+            </filter>
+        </field>
+    </record>
+</odoo>

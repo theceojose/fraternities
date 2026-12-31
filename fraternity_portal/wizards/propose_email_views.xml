@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="propose_email_view_form" model="ir.ui.view">
+        <field name="name">fraternity.propose.email.wizard.form</field>
+        <field name="model">fraternity.propose.email.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <p class="text-muted">A member who signs in with the current address has to accept the new one in the portal. Until then the current address stays.</p>
+                <group><field name="membership_id" invisible="1"/><field name="email" widget="email"/></group>
+                <footer><button name="action_propose" type="object" string="Change Email" class="btn-primary"/><button string="Cancel" special="cancel"/></footer>
+            </form>
+        </field>
+    </record>
+    <record id="propose_email_action" model="ir.actions.act_window">
+        <field name="name">Change Email</field>
+        <field name="res_model">fraternity.propose.email.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_membership_id': active_id}</field>
+    </record>
+</odoo>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_import_return" parent="fraternity_return.menu_superior" action="import_return_action" sequence="30" groups="fraternity.group_secretary,fraternity.group_presiding"/>
+    <menuitem id="menu_other_systems" name="Other Systems" parent="fraternity.menu_root" sequence="70" groups="fraternity.group_secretary,fraternity.group_presiding,fraternity.group_treasurer,fraternity.group_supervisor"/>
+    <menuitem id="menu_peers" parent="menu_other_systems" action="peer_action" sequence="10" groups="fraternity.group_secretary,fraternity.group_presiding,fraternity.group_supervisor"/>
+    <menuitem id="menu_messages" parent="menu_other_systems" action="message_action" sequence="20" groups="fraternity.group_secretary,fraternity.group_presiding,fraternity.group_supervisor"/>
+    <menuitem id="menu_files" parent="menu_other_systems" action="file_action" sequence="30" groups="fraternity.group_secretary,fraternity.group_presiding,fraternity.group_supervisor"/>
+    <menuitem id="menu_snapshots" parent="menu_other_systems" action="snapshot_action" sequence="40" groups="fraternity.group_secretary,fraternity.group_presiding,fraternity.group_supervisor"/>
+    <menuitem id="menu_invoices" parent="menu_other_systems" action="invoice_action" sequence="50"/>
+</odoo>

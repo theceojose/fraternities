@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="request_view_form" model="ir.ui.view">
+        <field name="name">fraternity.request.form: superior body</field>
+        <field name="model">fraternity.request</field>
+        <field name="inherit_id" ref="fraternity_return.request_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-warning" role="alert" invisible="not debt_warning"><field name="debt_warning"/></div>
+            </xpath>
+            <field name="entry_request_id" position="after">
+                <field name="diploma_id" invisible="kind != 'duplicate'" readonly="state != 'draft'" options="{'no_create': True}"/>
+                <field name="recognized_body_id" invisible="not recognized_body_id" options="{'no_open': True}"/>
+                <field name="authority_role"/>
+            </field>
+        </field>
+    </record>
+    <record id="request_answer_wizard_view_form" model="ir.ui.view">
+        <field name="name">fraternity.request.answer.wizard.form: origin</field>
+        <field name="model">fraternity.request.answer.wizard</field>
+        <field name="inherit_id" ref="fraternity_return.request_answer_wizard_view_form"/>
+        <field name="arch" type="xml">
+            <field name="note" position="before">
+                <field name="asks_origin" invisible="1"/><field name="recognized_body_id" invisible="decision != 'grant' or not asks_origin" options="{'no_create': True}"/>
+            </field>
+        </field>
+    </record>
+    <record id="candidate_view_form" model="ir.ui.view">
+        <field name="name">fraternity.candidate.form: superior body</field>
+        <field name="model">fraternity.candidate</field>
+        <field name="inherit_id" ref="fraternity.fraternity_candidate_view_form"/>
+        <field name="arch" type="xml">
+            <button name="action_open_number_wizard" position="attributes"><attribute name="invisible" add="is_answered_here" separator=" or "/></button>
+            <button name="action_assign_number" position="attributes"><attribute name="invisible" add="is_answered_here" separator=" or "/></button>
+            <field name="registration_ref" position="attributes"><attribute name="readonly">is_answered_here</attribute></field>
+            <field name="number_mode" position="after"><field name="is_answered_here" invisible="1"/></field>
+        </field>
+    </record>
+    <record id="movement_view_form" model="ir.ui.view">
+        <field name="name">fraternity.movement.form: superior body</field>
+        <field name="model">fraternity.movement</field>
+        <field name="inherit_id" ref="fraternity.fraternity_movement_view_form"/>
+        <field name="arch" type="xml">
+            <button name="action_refuse" position="attributes"><attribute name="invisible" add="is_answered_here" separator=" or "/></button>
+            <xpath expr="//div[@role='alert']" position="attributes"><attribute name="invisible" add="is_answered_here" separator=" or "/></xpath>
+            <xpath expr="//div[@role='alert']" position="after">
+                <field name="is_answered_here" invisible="1"/>
+                <div class="alert alert-info" role="alert" invisible="state != 'waiting' or not is_answered_here">It waits for the answer of the superior body, and it is recorded by itself when it arrives.</div>
+            </xpath>
+            <field name="authorization_ref" position="attributes"><attribute name="readonly">is_answered_here</attribute></field>
+            <field name="authorization_date" position="attributes"><attribute name="readonly">is_answered_here</attribute></field>
+            <field name="authorization_file" position="attributes"><attribute name="readonly">is_answered_here</attribute></field>
+        </field>
+    </record>
+    <record id="entry_request_view_form" model="ir.ui.view">
+        <field name="name">fraternity.entry.request.form: superior body</field>
+        <field name="model">fraternity.entry.request</field>
+        <field name="inherit_id" ref="fraternity.entry_request_view_form"/>
+        <field name="arch" type="xml">
+            <field name="authorization_ref" position="before"><field name="is_answered_here" invisible="1"/><field name="recognized_body_id" invisible="not recognized_body_id" options="{'no_open': True}"/><field name="origin_name" invisible="not origin_name"/></field>
+            <field name="authorization_ref" position="attributes"><attribute name="readonly" add="is_answered_here" separator=" or "/></field>
+            <field name="authorization_date" position="attributes"><attribute name="readonly" add="is_answered_here" separator=" or "/></field>
+            <field name="authorization_file" position="attributes"><attribute name="readonly" add="is_answered_here" separator=" or "/></field>
+        </field>
+    </record>
+    <record id="degree_award_view_form" model="ir.ui.view">
+        <field name="name">fraternity.degree.award.form: superior body</field>
+        <field name="model">fraternity.degree.award</field>
+        <field name="inherit_id" ref="fraternity.fraternity_degree_award_view_form"/>
+        <field name="arch" type="xml">
+            <field name="dispensation" position="before"><field name="is_answered_here" invisible="1"/></field>
+            <field name="dispensation" position="attributes"><attribute name="readonly" add="is_answered_here" separator=" or "/></field>
+            <field name="dispensation_ref" position="attributes"><attribute name="readonly" add="is_answered_here" separator=" or "/></field>
+        </field>
+    </record>
+    <record id="member_add_view_form" model="ir.ui.view">
+        <field name="name">fraternity.member.add.wizard.form: origin</field>
+        <field name="model">fraternity.member.add.wizard</field>
+        <field name="inherit_id" ref="fraternity.member_add_view_form"/>
+        <field name="arch" type="xml">
+            <field name="type_id" position="after">
+                <field name="is_answered_here" invisible="1"/><field name="is_first_officer" invisible="1"/>
+                <field name="recognized_body_id" invisible="not from_outside" options="{'no_create': True, 'no_open': True}"/>
+                <field name="origin_name" invisible="not from_outside or recognized_body_id"/>
+            </field>
+            <field name="authorization_ref" position="attributes"><attribute name="invisible">is_answered_here</attribute></field>
+            <field name="authorization_date" position="attributes"><attribute name="invisible">is_answered_here</attribute></field>
+            <!-- Whoever creates a body only puts its first officers in it. -->
+            <field name="from_outside" position="attributes"><attribute name="invisible">is_first_officer</attribute></field>
+            <field name="state" position="attributes"><attribute name="invisible">is_first_officer</attribute></field>
+            <field name="debt" position="attributes"><attribute name="invisible">is_first_officer</attribute></field>
+            <field name="office_id" position="attributes"><attribute name="required">is_first_officer</attribute></field>
+        </field>
+    </record>
+    <record id="movement_type_view_form" model="ir.ui.view">
+        <field name="name">fraternity.movement.type.form: authority</field>
+        <field name="model">fraternity.movement.type</field>
+        <field name="inherit_id" ref="fraternity.fraternity_movement_type_view_form"/>
+        <field name="arch" type="xml">
+            <field name="authority" position="after"><field name="authority_role" invisible="authorization == 'none'"/></field>
+            <field name="from_outside" position="after"><field name="accepts_unrecognized" invisible="not from_outside"/></field>
+        </field>
+    </record>
+</odoo>

@@ -1,6 +1,5 @@
 """Each record rule, for each operation, whoever has the right to it today."""
 
-from odoo.fields import Domain
 from odoo.tests import new_test_user, tagged
 
 from .common import FraternityCommon
@@ -11,13 +10,6 @@ CHANGE = ("read", "write", "unlink")
 
 @tagged("post_install", "-at_install")
 class TestWall(FraternityCommon):
-    def _allowed(self, records, user, operation):
-        """Records that the rules leave to ``user``, without looking at the rights
-        of his group: another module may give them tomorrow."""
-        rules = self.env["ir.rule"].with_user(user).with_context(allowed_company_ids=user.company_ids.ids)
-        records = records.with_user(user).sudo().with_context(active_test=False)
-        return records.search(rules._compute_domain(records._name, operation) & Domain("id", "in", records.ids))
-
     def _register(self, member, body, secretary):
         """One record of each kind of ``body``."""
         env = self.env

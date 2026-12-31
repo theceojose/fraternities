@@ -65,6 +65,14 @@ class FraternityAccess(models.Model):
             "presiding": (_("Presiding officer"), "fraternity.group_presiding"),
         }
 
+    def _has_duty(self, duty):
+        """Whether it does now the work of "secretary", "treasurer" or "presiding".
+
+        Hook: a role of another module may do it too, under another name.
+        """
+        self.ensure_one()
+        return self.state == "active" and self.role == duty
+
     def _get_groups(self):
         self.ensure_one()
         xmlid = self._get_roles()[self.role][1]
@@ -119,7 +127,12 @@ class FraternityAccess(models.Model):
         protected = {"user_id", "term_id", "state"}
         if not self.env.su and any(protected & vals.keys() for vals in vals_list):
             raise AccessError(_("An access is opened and closed with its buttons."))
-        return super().create(self._with_protected_defaults(vals_list, protected))
+        # Whoever configures the accesses may not write the term, not even
+        # empty, so a default that somebody has set is removed afterwards.
+        accesses = super().create(self._with_protected_defaults(vals_list, protected - {"term_id"}))
+        if not self.env.su:
+            accesses.sudo().term_id = False
+        return accesses
 
     def _prepare_user_values(self):
         self.ensure_one()

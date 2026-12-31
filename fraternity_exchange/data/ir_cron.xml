@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_exchange" model="ir.cron">
+        <field name="name">Fraternity: exchange documents with the superior body</field>
+        <field name="model_id" ref="model_fraternity_peer"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_synchronise()</field>
+        <field name="interval_number">10</field>
+        <field name="interval_type">minutes</field>
+    </record>
+    <record id="ir_cron_check" model="ir.cron">
+        <field name="name">Fraternity: check the returns that have arrived</field>
+        <field name="model_id" ref="fraternity_return.model_fraternity_return"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_check()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

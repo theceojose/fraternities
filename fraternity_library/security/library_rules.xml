@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Drafts, old versions and withdrawn documents: only for the publisher. -->
+    <record id="rule_document_read" model="ir.rule">
+        <field name="name">Documents: own ones, and those published for the own body</field>
+        <field name="model_id" ref="model_fraternity_document"/>
+        <field name="domain_force">['|', ('company_id', 'in', company_ids), '&amp;', ('state', '=', 'published'), ('reader_company_ids', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <!-- The files ask for this permission too, so they are frozen as well. -->
+    <record id="rule_document_write" model="ir.rule">
+        <field name="name">Documents: only the own drafts change</field>
+        <field name="model_id" ref="model_fraternity_document"/>
+        <field name="domain_force">[('company_id', 'in', company_ids), ('state', '=', 'draft')]</field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_document_degree" model="ir.rule">
+        <field name="name">Documents: hidden below their degree</field>
+        <field name="model_id" ref="model_fraternity_document"/>
+        <field name="domain_force">['|', ('degree_id', '=', False), ('degree_id.user_ids', 'in', user.id)]</field>
+    </record>
+
+    <record id="rule_receipt_company" model="ir.rule">
+        <field name="name">Receipts: own company, not blocked</field>
+        <field name="model_id" ref="model_fraternity_document_receipt"/>
+        <field name="domain_force">[('company_id', 'in', company_ids), ('blocked', '!=', True), '|', ('document_id.company_id', 'in', company_ids), ('document_id.state', '=', 'published')]</field>
+    </record>
+    <record id="rule_receipt_degree" model="ir.rule">
+        <field name="name">Receipts: hidden below the degree of the document</field>
+        <field name="model_id" ref="model_fraternity_document_receipt"/>
+        <field name="domain_force">['|', ('document_id.degree_id', '=', False), ('document_id.degree_id.user_ids', 'in', user.id)]</field>
+    </record>
+
+    <!-- The publisher reads the numbers of every body, never the names. -->
+    <record id="rule_summary_company" model="ir.rule">
+        <field name="name">Receipts by body: the publisher and the own body</field>
+        <field name="model_id" ref="model_fraternity_document_summary"/>
+        <field name="domain_force">['|', ('document_id.company_id', 'in', company_ids), '&amp;', ('company_id', 'in', company_ids), ('document_id.state', '=', 'published')]</field>
+    </record>
+    <record id="rule_summary_degree" model="ir.rule">
+        <field name="name">Receipts by body: hidden below the degree of the document</field>
+        <field name="model_id" ref="model_fraternity_document_summary"/>
+        <field name="domain_force">['|', ('document_id.degree_id', '=', False), ('document_id.degree_id.user_ids', 'in', user.id)]</field>
+    </record>
+</odoo>

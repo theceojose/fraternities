@@ -21,6 +21,14 @@ class FraternityUuidMixin(models.AbstractModel):
 
     _uuid_uniq = models.Constraint("UNIQUE(uuid)", "This identifier is already in use.")
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        """Nobody chooses it: the methods that bring a record from another system do."""
+        if not self.env.su and any("uuid" in vals for vals in vals_list):
+            raise AccessError(_("The unique identifier of a record cannot be changed."))
+        # Neither through a default, which would be the same for all of them.
+        return super().create([{"uuid": str(uuid.uuid4()), **vals} for vals in vals_list])
+
     def write(self, vals):
         if "uuid" in vals and not self.env.su:
             raise AccessError(_("The unique identifier of a record cannot be changed."))

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Odoo keeps the forms for an hour and does not separate them by user:
+    without these rules a secretary would read what another one typed. -->
+    <record id="rule_affiliate_wizard_own" model="ir.rule">
+        <field name="name">Own affiliate forms</field>
+        <field name="model_id" ref="model_fraternity_affiliate_wizard"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_award_wizard_own" model="ir.rule">
+        <field name="name">Own award forms</field>
+        <field name="model_id" ref="model_fraternity_award_wizard"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_number_wizard_own" model="ir.rule">
+        <field name="name">Own number forms</field>
+        <field name="model_id" ref="model_fraternity_number_wizard"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_block_wizard_own" model="ir.rule">
+        <field name="name">Own block forms</field>
+        <field name="model_id" ref="model_fraternity_block_wizard"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_import_wizard_own" model="ir.rule">
+        <field name="name">Own import.wizard forms</field>
+        <field name="model_id" ref="model_fraternity_import_wizard"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_import_wizard_line_own" model="ir.rule">
+        <field name="name">Own import.wizard.line forms</field>
+        <field name="model_id" ref="model_fraternity_import_wizard_line"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_member_add_wizard_own" model="ir.rule">
+        <field name="name">Own member.add.wizard forms</field>
+        <field name="model_id" ref="model_fraternity_member_add_wizard"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_member_add_wizard_degree_own" model="ir.rule">
+        <field name="name">Own member.add.wizard.degree forms</field>
+        <field name="model_id" ref="model_fraternity_member_add_wizard_degree"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+</odoo>
