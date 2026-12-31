@@ -5,6 +5,7 @@ from freezegun import freeze_time
 
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import tagged
+from odoo.tools.misc import format_date
 
 from .common import FraternityGrandCommon
 
@@ -82,7 +83,7 @@ class TestCapita(FraternityGrandCommon):
         move = self._statement(run, self.lodge_a).move_id
         self.assertEqual((move.state, move.partner_id, move.company_id), ("posted", self.lodge_a.company_id.partner_id, self.grand.company_id))
         text = " ".join(move.invoice_line_ids.mapped("name"))
-        self.assertEqual(text, "Members: March 2026")
+        self.assertEqual(text, f"Members: {format_date(self.env, date(2026, 3, 1), date_format='MMMM y')}")
         self.assertEqual((move.invoice_line_ids.quantity, move.amount_total), (4, 32.0))
         for word in ("Norte", "Lamp", "Lighthouse", self.lodge_a.name):
             self.assertNotIn(word, text)
@@ -127,8 +128,7 @@ class TestCapita(FraternityGrandCommon):
         self.assertEqual(self._lines(run, self.lodge_a), {(4, "Members from April"): 4})
         self.assertEqual(new.date_from, date(2026, 4, 1))
         with self.assertRaises(ValidationError):
-            new.body_id = self.lodge_a
-            self.env.flush_all()
+            self.rate.create({"name": "Of a lodge", "body_id": self.lodge_a.id, "amount": 9.0})
 
     def test_who_charges(self):
         for user in (self.user_treasurer_a, self.user_grand_secretary, self.user_grand_treasurer_supervision):
@@ -179,6 +179,7 @@ class TestCapita(FraternityGrandCommon):
         lodge = self._as(self.lodge_a, self.user_treasurer_a)
         with freeze_time("2026-03-15"):
             self.assertTrue(lodge.capita_up_to_date, "It is not past due yet")
+        self.env.invalidate_all()
         with freeze_time("2026-05-01"):
             self.assertEqual((lodge.capita_debt, lodge.capita_overdue_since), (32.0, date(2026, 3, 31)))
             self.assertEqual(self.lodge_a._is_stopped_by_debt(), (False, False))
@@ -189,6 +190,7 @@ class TestCapita(FraternityGrandCommon):
             self.assertIn("6", self.lodge_a._get_review_notes()[-1])
             self.grand.debt_policy = "none"
             self.assertFalse(self.lodge_a._is_stopped_by_debt()[0])
+            self.env.invalidate_all()
             self.assertFalse(self._as(self.lodge_a, self.user_secretary_a).capita_up_to_date)
 
     def test_every_month_by_itself(self):

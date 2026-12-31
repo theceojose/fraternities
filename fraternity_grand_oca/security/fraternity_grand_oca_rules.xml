@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The module of the budget lets every internal user write its lines. -->
+    <record id="rule_budget_lines_read" model="ir.rule">
+        <field name="name">Budget lines: read by the accounts of the own company</field>
+        <field name="model_id" ref="account_budget_oca.model_crossovered_budget_lines"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)] if user.has_group('account.group_account_readonly') or user.has_group('account.group_account_invoice') or user.has_group('fraternity.group_presiding') else [(0, '=', 1)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_budget_lines_write" model="ir.rule">
+        <field name="name">Budget lines: only the treasurer writes them</field>
+        <field name="model_id" ref="account_budget_oca.model_crossovered_budget_lines"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)] if user.has_group('fraternity.group_treasurer') or user.has_group('account.group_account_user') else [(0, '=', 1)]</field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <!-- Every internal user reads the reports of MIS Builder. One that compares
+         lodges carries their names. -->
+    <record id="rule_mis_instance_own" model="ir.rule">
+        <field name="name">MIS reports: of the system or own ones</field>
+        <field name="model_id" ref="mis_builder.model_mis_report_instance"/>
+        <field name="domain_force">['|', ('create_uid', '=', user.id), '&amp;', ('create_uid', '=', 1), ('company_ids', '=', False)]</field>
+    </record>
+    <record id="rule_mis_period_own" model="ir.rule">
+        <field name="name">Columns of the MIS reports: of the system or own ones</field>
+        <field name="model_id" ref="mis_builder.model_mis_report_instance_period"/>
+        <field name="domain_force">['|', ('report_instance_id.create_uid', '=', user.id), '&amp;', ('report_instance_id.create_uid', '=', 1), ('report_instance_id.company_ids', '=', False)]</field>
+    </record>
+    <record id="rule_compare_wizard_own" model="ir.rule">
+        <field name="name">Own comparisons of lodges</field>
+        <field name="model_id" ref="model_fraternity_compare_wizard"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+</odoo>

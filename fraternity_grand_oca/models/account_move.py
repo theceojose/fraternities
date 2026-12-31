@@ -37,6 +37,11 @@ class AccountMove(models.Model):
             body._notify_role("treasurer", _("The capitation waits in a draft bill: check it and post it."))
         return result
 
+    def button_draft(self):
+        """The bill of a lodge that nobody has posted yet is already a draft."""
+        waiting = self.filtered(lambda move: move.state == "draft" and move.auto_generated)
+        return super(AccountMove, self - waiting).button_draft()
+
     def _attach_original_pdf_report(self):
         """The lodge reads the numbers in its statement, so no PDF is made for each one."""
         if self._get_capita_statements():

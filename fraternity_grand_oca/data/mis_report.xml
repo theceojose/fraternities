@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mis_report_bodies" model="mis.report">
+        <field name="name">Accounts of the Lodges</field>
+        <field name="description">Income, expenses and money of several lodges side by side</field>
+    </record>
+    <record id="mis_kpi_income" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bodies"/><field name="sequence">10</field><field name="name">income</field><field name="description">Income</field>
+        <field name="expression">-balp[('account_type', 'in', ('income', 'income_other'))]</field>
+    </record>
+    <record id="mis_kpi_expenses" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bodies"/><field name="sequence">20</field><field name="name">expenses</field><field name="description">Expenses</field>
+        <field name="expression">balp[('account_type', 'in', ('expense', 'expense_other', 'expense_depreciation', 'expense_direct_cost'))]</field>
+    </record>
+    <record id="mis_kpi_result" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bodies"/><field name="sequence">30</field><field name="name">result</field><field name="description">Result</field>
+        <field name="expression">income - expenses</field>
+    </record>
+    <record id="mis_kpi_cash" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bodies"/><field name="sequence">40</field><field name="name">cash</field><field name="description">Bank and cash</field>
+        <field name="expression">bale[('account_type', '=', 'asset_cash')]</field>
+    </record>
+    <record id="mis_kpi_owed_by_members" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bodies"/><field name="sequence">50</field><field name="name">owed_by_members</field><field name="description">Owed by members and customers</field>
+        <field name="expression">bale[('account_type', '=', 'asset_receivable')]</field>
+    </record>
+    <record id="mis_kpi_owed_to_others" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bodies"/><field name="sequence">60</field><field name="name">owed_to_others</field><field name="description">Owed to others</field>
+        <field name="expression">-bale[('account_type', '=', 'liability_payable')]</field>
+    </record>
+</odoo>

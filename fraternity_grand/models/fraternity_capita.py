@@ -352,6 +352,7 @@ class FraternityCapitaRun(models.Model):
             moves.button_draft()
             moves.button_cancel()
             run.sudo().state = "cancelled"
+        self.flush_model(["state"])  # the same month may be prepared again at once
         return True
 
     def action_open_invoices(self):

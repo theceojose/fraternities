@@ -203,7 +203,10 @@ class FraternityBodyExport(models.Model):
         names = [
             field.name
             for field in records._fields.values()
-            if field.store and field.type not in ("binary", "one2many", "properties_definition") and records._has_field_access(field, "read")
+            if field.store
+            and field.type not in ("binary", "one2many", "properties_definition")
+            and records._has_field_access(field, "read")
+            and (field.type != "many2many" or records.env[field.comodel_name].has_access("read"))
         ]
         output = io.StringIO()
         writer = csv.writer(output)

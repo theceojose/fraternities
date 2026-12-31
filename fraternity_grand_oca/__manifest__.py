@@ -7,7 +7,14 @@
     "website": "https://github.com/theceojose/fraternities",
     "license": "AGPL-3",
     "depends": ["fraternity_grand", "account_invoice_inter_company", "mis_builder", "account_budget_oca", "auditlog"],
-    "data": [],
+    "data": [
+        "security/ir.model.access.csv",
+        "security/fraternity_grand_oca_rules.xml",
+        "data/auditlog_rule.xml",
+        "data/mis_report.xml",
+        "views/views.xml",
+    ],
+    "post_init_hook": "post_init_hook",
     "auto_install": True,
     "installable": True,
 }
