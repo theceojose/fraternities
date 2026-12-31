@@ -7,4 +7,5 @@ from . import (
     test_membership,
     test_reset_password,
     test_transfer,
+    test_visibility,
 )
