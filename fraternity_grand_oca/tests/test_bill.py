@@ -1,3 +1,4 @@
+import ast
 from datetime import date
 
 from odoo.exceptions import UserError
@@ -31,6 +32,15 @@ class TestCapitaBill(FraternityGrandOcaCommon):
         self.assertFalse(self._bills(self.grand))
         self.assertNotIn(self.user_grand_treasurer.partner_id, bill.message_partner_ids)
         self.assertFalse(self._as(bill, self.user_grand_treasurer).has_access("read"))
+
+    def test_the_menu_of_the_treasurer(self):
+        """Where the task sends him. It shows the capitation, and no other bill."""
+        self._capita()
+        action = self.env["ir.actions.act_window"]._for_xml_id("fraternity_grand_oca.capita_bill_action")
+        mine = self._as(self.env["account.move"], self.user_treasurer_a).search(ast.literal_eval(action["domain"]))
+        self.assertEqual(mine, self._bills(self.lodge_a))
+        self.assertIn("Capitation Bills", " ".join(self.lodge_a.activity_ids.mapped("summary")))
+        self.assertIn(self.env.ref("fraternity_grand_oca.menu_capita_bill").id, self.env["ir.ui.menu"].with_user(self.user_treasurer_a)._visible_menu_ids())
 
     def test_the_account_of_the_lodge(self):
         """The one where it keeps what it collects for the superior body."""
