@@ -3,7 +3,7 @@
     "summary": "Dues, debt, charity fund and treasurer's report of each body",
     "version": "19.0.1.0.0",
     "category": "Services/Fraternity",
-    "author": "José Luis Hernández",
+    "author": "theceojose",
     "website": "https://github.com/theceojose/fraternities",
     "license": "LGPL-3",
     "depends": ["fraternity", "account", "account_payment"],

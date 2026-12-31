@@ -3,7 +3,7 @@
     "summary": "Members see their membership, card and contact data in the portal",
     "version": "19.0.1.0.0",
     "category": "Services/Fraternity",
-    "author": "José Luis Hernández",
+    "author": "theceojose",
     "website": "https://github.com/theceojose/fraternities",
     "license": "LGPL-3",
     "depends": ["fraternity", "auth_totp_portal"],

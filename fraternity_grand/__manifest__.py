@@ -3,7 +3,7 @@
     "summary": "A grand lodge with its lodges in one system: creation, supervision, authorizations, diplomas and capitation",
     "version": "19.0.1.0.0",
     "category": "Services/Fraternity",
-    "author": "José Luis Hernández",
+    "author": "theceojose",
     "website": "https://github.com/theceojose/fraternities",
     "license": "LGPL-3",
     "depends": ["fraternity_return", "fraternity_account", "fraternity_event", "fraternity_library"],

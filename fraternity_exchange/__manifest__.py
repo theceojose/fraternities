@@ -3,7 +3,7 @@
     "summary": "A body with its own Odoo talks to that of its superior body",
     "version": "19.0.1.0.0",
     "category": "Services/Fraternity",
-    "author": "José Luis Hernández",
+    "author": "theceojose",
     "website": "https://github.com/theceojose/fraternities",
     "license": "LGPL-3",
     "depends": ["fraternity_return", "certificate"],

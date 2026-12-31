@@ -3,7 +3,7 @@
     "summary": "Bank statements, reconciliation, ledgers and closing dates for the treasurer of a body",
     "version": "19.0.1.0.0",
     "category": "Services/Fraternity",
-    "author": "José Luis Hernández",
+    "author": "theceojose",
     "website": "https://github.com/theceojose/fraternities",
     "license": "AGPL-3",
     "depends": [

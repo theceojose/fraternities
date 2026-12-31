@@ -3,7 +3,7 @@
     "summary": "Bodies, members, degrees, offices and candidates of a fraternity",
     "version": "19.0.1.0.0",
     "category": "Services/Fraternity",
-    "author": "José Luis Hernández",
+    "author": "theceojose",
     "website": "https://github.com/theceojose/fraternities",
     "license": "LGPL-3",
     "depends": ["mail", "portal", "auth_signup", "auth_totp_mail", "privacy_lookup"],
