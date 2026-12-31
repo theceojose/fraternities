@@ -6,8 +6,6 @@ from odoo.exceptions import AccessError, UserError, ValidationError
 
 from .exchange_document import field
 
-# Returns that hold their lines: the same fact is not declared twice.
-HOLDING = ("draft", "approved", "sent", "accepted", "rectified")
 MEMBER_STATES = ("active", "leave", "suspended")
 # Kinds of line of each type of return.
 KINDS = {"movements": ("movement", "degree"), "officers": ("officer",), "annual": ("count", "member")}
@@ -188,12 +186,14 @@ class FraternityReturn(models.Model):
             record.collected_date = fields.Datetime.now()
 
     def _get_declared(self, name):
-        """Records of the body, in the field ``name`` of the lines of its other returns."""
+        """Lines about a ``name`` in the other returns of the body.
+
+        The same fact is not declared twice, unless the return came back.
+        """
         self.ensure_one()
-        lines = self.env["fraternity.return.line"].sudo().search(
-            [("body_id", "=", self.body_id.id), ("return_id.state", "in", HOLDING), ("return_id", "!=", self.id), (name, "!=", False)]
+        return self.env["fraternity.return.line"].sudo().search(
+            [("body_id", "=", self.body_id.id), ("return_id.state", "!=", "returned"), ("return_id", "!=", self.id), (name, "!=", False)]
         )
-        return lines
 
     def _collect_movements(self):
         """Movements and degrees recorded and not declared yet, whatever their date.
@@ -325,7 +325,7 @@ class FraternityReturn(models.Model):
         if self.type == "annual" and self.body_id._must_report_movements():
             # The annual return only confirms what has been accepted.
             waiting = self._collect_movements() or self.search_count(
-                [("body_id", "=", self.body_id.id), ("type", "=", "movements"), ("state", "in", ("draft", "approved", "sent"))], limit=1
+                [("body_id", "=", self.body_id.id), ("type", "=", "movements"), ("state", "not in", ("accepted", "returned", "rectified"))], limit=1
             )
             if waiting:
                 problems.append(_("Some movements have not been accepted yet: declare them first, and fill in the annual return again."))

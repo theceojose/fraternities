@@ -21,7 +21,7 @@
                     <button name="action_unfavourable" type="object" string="Unfavourable Opinion" invisible="not can_inform or intermediate_state != 'pending'"/>
                     <button name="action_grant" type="object" string="Grant" class="btn-primary" invisible="not can_answer"/>
                     <button name="action_refuse" type="object" string="Refuse" invisible="not can_answer"/>
-                    <button name="action_cancel" type="object" string="Cancel Request" invisible="state not in ('sent', 'informed') or can_answer or can_inform" confirm="The superior body will not answer it. Continue?" groups="fraternity.group_secretary"/>
+                    <button name="action_cancel" type="object" string="Cancel Request" invisible="state in ('draft', 'granted', 'refused', 'cancelled') or can_answer or can_inform" confirm="The superior body will not answer it. Continue?" groups="fraternity.group_secretary"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,sent,granted"/>
                 </header>
                 <div class="alert alert-info" role="alert" invisible="state != 'draft'">The superior body reads only what you see here. It does not open the file of the candidate or of the member.</div>

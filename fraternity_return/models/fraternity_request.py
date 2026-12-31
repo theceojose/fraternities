@@ -9,6 +9,8 @@ from .exchange_document import field
 
 _logger = logging.getLogger(__name__)
 
+CLOSED = ("granted", "refused", "cancelled")
+
 # Field of the origin -> kind of request.
 ORIGINS = {
     "candidate_id": "registration",
@@ -292,7 +294,7 @@ class FraternityRequest(models.Model):
         """
         name = next(key for key in ORIGINS if self._fields[key].comodel_name == origin._name)
         Request = self.env["fraternity.request"].sudo()
-        request = Request.search([(name, "=", origin.id), ("state", "in", ("draft", "sent", "informed"))], limit=1)
+        request = Request.search([(name, "=", origin.id), ("state", "not in", CLOSED)], limit=1)
         if not request:
             request = Request.create({name: origin.id, "kind": ORIGINS[name], "body_id": origin.sudo().body_id.id, **values})
         if send and request.state == "draft":
@@ -340,7 +342,7 @@ class FraternityRequest(models.Model):
     def action_cancel(self):
         """The body no longer needs it."""
         self.check_access("write")
-        if self.filtered(lambda r: r.state not in ("sent", "informed")):
+        if self.filtered(lambda r: r.state in ("draft", *CLOSED)):
             raise UserError(_("Only a request without an answer can be cancelled."))
         self.sudo()._cancel()
         return True
@@ -355,7 +357,7 @@ class FraternityRequest(models.Model):
     def _close_origin(self):
         """What waited for these requests is over: they are not needed."""
         self.filtered(lambda r: r.state == "draft").unlink()
-        self.exists().filtered(lambda r: r.state in ("sent", "informed"))._cancel()
+        self.exists().filtered(lambda r: r.state not in CLOSED)._cancel()
 
     # Answer ------------------------------------------------------------------
 
