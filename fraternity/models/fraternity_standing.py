@@ -124,7 +124,7 @@ class FraternityStanding(models.Model):
             if ignoring and movement.membership_id == ignoring:
                 continue
             movement_type = movement.type_id
-            if movement_type._reinstates_in_order():
+            if movement._reinstates_in_order():
                 in_force = {}
             in_force.pop(movement.membership_id.id, None)
             if movement_type.standing_state != "active":

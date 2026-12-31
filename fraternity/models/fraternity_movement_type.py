@@ -74,11 +74,6 @@ class FraternityMovementType(models.Model):
         "UNIQUE NULLS NOT DISTINCT (order_id, code)", "The code of a movement type must be unique in its order."
     )
 
-    def _reinstates_in_order(self):
-        """An authorized reinstatement ends what any body had recorded."""
-        self.ensure_one()
-        return self.kind == "reinstatement" and self.standing_state == "active" and self.authorization == "authorization"
-
     def _find(self, kind, order):
         """Type of this kind for the order; the order's own one goes first."""
         types = self.sudo().search([("kind", "=", kind), ("order_id", "in", [False, order.id])])

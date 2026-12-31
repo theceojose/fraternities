@@ -166,10 +166,16 @@ class FraternityMovement(models.Model):
             return True
         if standing._fold(self.date_effective)["state"] == "deceased":
             return False
-        if self.type_id._reinstates_in_order():
+        if self._reinstates_in_order():
             return True
         others = standing._fold(self.date_effective, ignoring=self.membership_id)
         return others["state"] in ("active", "leave")
+
+    def _reinstates_in_order(self):
+        """An authorized reinstatement ends what any body had recorded."""
+        self.ensure_one()
+        kind = self.type_id
+        return kind.kind == "reinstatement" and kind.standing_state == "active" and kind.authorization == "authorization"
 
     def _get_public_standing(self):
         """What the other bodies see of the member."""
