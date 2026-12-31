@@ -119,7 +119,12 @@ class FraternityAccess(models.Model):
         protected = {"user_id", "term_id", "state"}
         if not self.env.su and any(protected & vals.keys() for vals in vals_list):
             raise AccessError(_("An access is opened and closed with its buttons."))
-        return super().create(self._with_protected_defaults(vals_list, protected))
+        # Whoever configures the accesses may not write the term, not even
+        # empty, so a default that somebody has set is removed afterwards.
+        accesses = super().create(self._with_protected_defaults(vals_list, protected - {"term_id"}))
+        if not self.env.su:
+            accesses.sudo().term_id = False
+        return accesses
 
     def _prepare_user_values(self):
         self.ensure_one()
