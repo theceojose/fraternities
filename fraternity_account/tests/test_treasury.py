@@ -129,3 +129,73 @@ class TestTreasury(FraternityAccountCommon):
             report.content  # noqa: B018
         with self.assertRaises(AccessError):
             self._as(self.env["fraternity.treasury.report"], self.user_secretary_a).create({"body_id": self.lodge_a.id})
+
+    def test_spanish_chart(self):
+        """Non-profit chart, dues in its own account and without VAT."""
+        module = self.env["ir.module.module"].search([("name", "=", "l10n_es")])
+        if module.state != "installed":
+            self.skipTest("l10n_es is not installed")
+        # The context keeps Odoo from installing modules in the middle of the test.
+        company = self.env["res.company"].with_context(chart_template_load=True).create(
+            {"name": "Lamp of the South 90", "country_id": self.env.ref("base.es").id, "currency_id": self.env.ref("base.EUR").id}
+        )
+        body = self._create_body("Lamp of the South", "90", self.type_lodge, self.grand, company=company)
+        treasury = body._setup_treasury()
+        self.assertEqual(company.chart_template, "es_assec")
+        self._set_plan(treasury, 20.0)
+        member = self._create_member("Irene Sur Mar", body, "9001")
+        run = self.env["fraternity.dues.run"].with_company(company).create(
+            {"body_id": body.id, "date_from": date(2026, 1, 1), "date_to": date(2026, 3, 31)}
+        )
+        run.action_prepare()
+        run.action_issue()
+        move = run.charge_ids.move_id
+        self.assertEqual((move.amount_total, move.amount_tax), (60.0, 0.0))
+        self.assertTrue(move.invoice_line_ids.account_id.with_company(company).code.startswith("720"))
+        self.assertEqual(member.membership_ids.dues_balance, 60.0)
+        self._pay(move, 60.0)
+        self.assertEqual(move.payment_state, "paid")
+        member.membership_ids._create_opening_balance(15.0, date(2025, 12, 31))
+        self.env["fraternity.charity.entry"].create({"body_id": body.id, "amount": 12.0}).action_post()
+        self.assertEqual(treasury.charity_balance, 12.0)
+
+    def test_screens(self):
+        """The forms and lists open with each role."""
+        models = {
+            self.user_treasurer_a: (
+                "fraternity.treasury",
+                "fraternity.dues.plan",
+                "fraternity.dues.run",
+                "fraternity.dues.charge",
+                "fraternity.dues.exemption",
+                "fraternity.charity.entry",
+                "fraternity.membership",
+                "fraternity.treasury.report",
+                "account.move",
+            ),
+            self.user_secretary_a: ("fraternity.membership", "fraternity.body"),
+            self.user_presiding_a: ("fraternity.membership", "fraternity.charity.entry", "fraternity.treasury.report"),
+        }
+        for user, names in models.items():
+            for name in names:
+                with self.subTest(f"{user.login} {name}"):
+                    views = self._as(self.env[name], user).get_views([(False, "form"), (False, "list"), (False, "search")])
+                    self.assertTrue(views["views"])
+        run = Form(self._as(self.env["fraternity.dues.run"], self.user_treasurer_a))
+        run.date_from, run.date_to = date(2026, 1, 1), date(2026, 3, 31)
+        run = run.save()
+        self.assertEqual(run.body_id, self.lodge_a)
+        run.action_prepare()
+        with Form(run) as form:
+            form.charge_ids.remove(index=0)
+        self.assertEqual(len(run.charge_ids), 11, "The treasurer takes out a line of the proposal")
+        run.action_issue()
+        self.assertEqual(run.amount_total, 275.0)
+        with Form(self._as(self.env["fraternity.dues.plan"], self.user_treasurer_a)) as plan:
+            plan.name, plan.amount = "Building", 2.0
+        self.assertEqual(plan.record.treasury_id, self.treasury_a)
+        self.assertEqual(plan.record.product_id, self.treasury_a.product_id)
+        with Form(self._as(self.env["fraternity.charity.entry"], self.user_treasurer_a)) as entry:
+            entry.amount = 4.0
+        self.assertEqual(entry.record.company_id, self.lodge_a.company_id)
+        self._as(self.novice_a.membership_ids, self.user_treasurer_a).web_read({"dues_charge_ids": {"fields": {"display_name": {}, "amount_residual": {}}}})
