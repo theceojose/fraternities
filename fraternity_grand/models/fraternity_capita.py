@@ -130,6 +130,8 @@ class FraternityCapitaRun(models.Model):
     state = fields.Selection(
         [("draft", "Draft"), ("done", "Issued"), ("cancelled", "Undone")], required=True, default="draft", readonly=True, copy=False, index=True, tracking=True
     )
+    issued_on = fields.Datetime(readonly=True, copy=False)
+    has_corrections = fields.Boolean(readonly=True, copy=False, help="It has looked at the months before it.")
     statement_ids = fields.One2many("fraternity.capita.statement", "run_id", string="Bodies", readonly=True)
     member_count = fields.Integer(string="Members", compute="_compute_totals")
     amount_total = fields.Monetary(string="Total", compute="_compute_totals")
@@ -155,9 +157,11 @@ class FraternityCapitaRun(models.Model):
             run.amount_total = sum(run.statement_ids.mapped("amount"))
             run.invoice_count = len(run.statement_ids.move_id)
 
+    _protected_fields = {"state", "statement_ids", "issued_on", "has_corrections"}
+
     @api.model_create_multi
     def create(self, vals_list):
-        if not self.env.su and any({"state", "statement_ids"} & vals.keys() for vals in vals_list):
+        if not self.env.su and any(self._protected_fields & vals.keys() for vals in vals_list):
             raise AccessError(_("The capitation is issued with its button."))
         for vals in vals_list:
             if vals.get("month"):
@@ -166,7 +170,7 @@ class FraternityCapitaRun(models.Model):
 
     def write(self, vals):
         if not self.env.su:
-            if {"state", "statement_ids"} & vals.keys():
+            if self._protected_fields & vals.keys():
                 raise AccessError(_("The capitation is issued with its button."))
             if {"body_id", "month"} & vals.keys():
                 raise UserError(_("Delete this one and prepare the month that you need."))
@@ -231,9 +235,39 @@ class FraternityCapitaRun(models.Model):
             # sudo: the statements have no direct permissions; checked above.
             run.sudo().statement_ids.line_ids.unlink()
             run.sudo().statement_ids.unlink()
-            for body in run._get_bodies():
-                run._prepare_statement(body, rates, with_corrections=not later)
+            run.sudo().has_corrections = not later
+            bodies = run._get_bodies()
+            changed = bodies.browse() if later else run._get_changed_bodies(bodies)
+            for body in bodies:
+                run._prepare_statement(body, rates, with_corrections=body in changed)
         return True
+
+    def _get_changed_bodies(self, bodies):
+        """Those where something was written since the last time it was charged.
+
+        Only a movement, a degree or a date recorded later changes a month that
+        was already counted. Counting a year of every member again, for all the
+        lodges, would take minutes.
+        """
+        self.ensure_one()
+        last = self.sudo().search(
+            [("body_id", "=", self.body_id.id), ("state", "=", "done"), ("has_corrections", "=", True)], order="issued_on desc", limit=1
+        )
+        if not last.issued_on:
+            return bodies
+        # One day more, for what was being written while it was issued.
+        since = last.issued_on - relativedelta(days=1)
+        members = self.env["fraternity.member"].sudo().with_context(active_test=False).search(
+            [
+                ("membership_ids.body_id", "in", bodies.ids),
+                "|", "|", "|",
+                ("write_date", ">=", since),
+                ("membership_ids.write_date", ">=", since),
+                ("membership_ids.movement_ids.write_date", ">=", since),
+                ("award_ids.write_date", ">=", since),
+            ]
+        )
+        return members.membership_ids.body_id & bodies
 
     def _prepare_statement(self, body, rates, with_corrections=True):
         """The members of the month, and what changed in the months before."""
@@ -293,7 +327,7 @@ class FraternityCapitaRun(models.Model):
                 raise UserError(_("Set up first the treasury of the body."))
             for company, statements in run.statement_ids.sudo().grouped("body_company_id").items():
                 run._create_invoice(treasury, company, statements)
-            run.sudo().state = "done"
+            run.sudo().write({"state": "done", "issued_on": self.env.cr.now()})
         return True
 
     def _create_invoice(self, treasury, company, statements):

@@ -1,8 +1,8 @@
 from datetime import date
 
-from odoo.addons.fraternity.tests.common import CANARY, FraternityCommon, register_canary
+from odoo.tests import new_test_user
 
-WAIT = {"chart_template": "generic_coa"}
+from odoo.addons.fraternity.tests.common import CANARY, FraternityCommon, register_canary
 
 
 class FraternityGrandCommon(FraternityCommon):
@@ -104,7 +104,13 @@ def _create_grand_records(case):
     author.action_deliver()
     env["fraternity.district"].create({"name": f"{CANARY} district", "body_id": grand.id, "member_body_ids": [(4, body.id)]})
     candidate = env["fraternity.candidate"].search([("body_id", "=", body.id)], limit=1)
-    supervisor = case.user_supervisor
+    supervisor = new_test_user(
+        env,
+        login="supervisor.grant",
+        groups="fraternity.group_supervisor",
+        company_id=grand.company_id.id,
+        company_ids=[(6, 0, (grand | body).company_id.ids)],
+    )
     grant = case._as(env["fraternity.access.grant"], supervisor, all_companies=True).create(
         {"body_id": body.id, "subject": "candidates", "reason": f"{CANARY} reason of the opening"}
     )

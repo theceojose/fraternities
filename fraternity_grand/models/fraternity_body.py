@@ -1,5 +1,7 @@
 from dateutil.relativedelta import relativedelta
 
+from markupsafe import Markup
+
 from odoo import SUPERUSER_ID, _, api, fields, models
 from odoo.exceptions import AccessError
 
@@ -68,10 +70,11 @@ class FraternityBody(models.Model):
 
     def _warn_role(self, role, summary, note=False):
         """Leave a task to an officer of the body, once."""
+        note = Markup("<p>%s</p>") % note if note else False
         # As the superuser: the task would say who, of another body, wrote it.
         for body in self.with_user(SUPERUSER_ID):
             for user in body._get_officer_users(role):
-                if not body.activity_ids.filtered(lambda a, user=user: a.user_id == user and a.summary == summary and a.note == note):
+                if not body.activity_ids.filtered(lambda a, user=user: a.user_id == user and a.summary == summary and (a.note or False) == note):
                     body.with_context(mail_activity_quick_update=True).activity_schedule(
                         "mail.mail_activity_data_todo", summary=summary, note=note, user_id=user.id
                     )

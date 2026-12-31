@@ -130,6 +130,26 @@ class TestCapita(FraternityGrandCommon):
         with self.assertRaises(ValidationError):
             self.rate.create({"name": "Of a lodge", "body_id": self.lodge_a.id, "amount": 9.0})
 
+    def test_only_lodges_with_changes_are_counted_again(self):
+        march = self._issue("2026-03-01")
+        march.sudo().issued_on = "2099-01-01"  # as if everything had been written before
+        april = self._run("2026-04-01")
+        self.assertFalse(april._get_changed_bodies(self.lodge_a | self.lodge_b))
+        self.env.flush_all()
+        self.env.cr.execute("UPDATE fraternity_movement SET write_date = '2099-01-01' WHERE membership_id = %s", [self._membership(self.novice_a, self.lodge_a).id])
+        self.env.invalidate_all()
+        self.assertEqual(april._get_changed_bodies(self.lodge_a | self.lodge_b), self.lodge_a)
+
+    def test_a_month_charged_late_does_not_hide_a_change(self):
+        """April is charged after May, and does not look back."""
+        self._issue("2026-03-01")
+        self._issue("2026-05-01")
+        april = self._issue("2026-04-01")
+        self.assertFalse(april.has_corrections)
+        self._move(self._membership(self.novice_a, self.lodge_a), "fraternity.movement_type_resignation", day=date(2026, 3, 20))
+        june = self._issue("2026-06-01")
+        self.assertEqual(self._lines(june, self.lodge_a), {(6, "Members"): 3, (5, "Members"): -1, (4, "Members"): -1})
+
     def test_who_charges(self):
         for user in (self.user_treasurer_a, self.user_grand_secretary, self.user_grand_treasurer_supervision):
             with self.assertRaises(AccessError):

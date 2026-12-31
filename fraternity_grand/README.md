@@ -8,9 +8,9 @@ emite sus diplomas y les cobra la capitación. Sirve igual para el cuerpo superi
 1. Se crea a mano el cuerpo superior, con su compañía y su tesorería, y se añaden sus primeros
    oficiales (*Configuración > Añadir un primer oficial*).
 2. En su ficha, pestaña *Accesos*, cada cargo lleva **dos accesos con dos buzones**:
-   - *Trabaja en su cuerpo*: escribe, y solo en la compañía de la Gran Logia.
-   - *Lee los cuerpos de debajo*: lee todas sus logias y no escribe en ninguna. Se actualiza solo
-     cuando se crea o se cierra una. El de una provincia solo alcanza las suyas.
+   *Trabaja en su cuerpo* escribe, y solo en la compañía de la Gran Logia; *Lee los cuerpos de
+   debajo* lee todas sus logias y no escribe en ninguna. Este se actualiza solo cuando se crea o se
+   cierra una, y el de una provincia solo alcanza las suyas.
 3. Al abrir el acceso del Gran Secretario, los trámites de las logias empiezan a contestarse aquí
    (*Jurisdicción > Contesta aquí las solicitudes*) y sus secretarios ya no anotan cartas a mano.
 
