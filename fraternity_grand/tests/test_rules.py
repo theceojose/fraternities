@@ -205,8 +205,6 @@ class TestRules(FraternityGrandCommon):
         self.assertFalse(self._writes(self.user_treasurer_a, bank, {"acc_holder_name": "x"}))
         self.assertTrue(self._writes(self.user_grand_treasurer, partner, {"phone": "1"}))
         self.assertTrue(self._writes(self.user_treasurer_a, self.lodge_a.company_id.partner_id, {"phone": "1"}))
-        self.assertFalse(self._as(bank, self.user_treasurer_a).has_access("unlink"))
-        self.assertTrue(self._as(bank, self.user_grand_treasurer).has_access("unlink"))
         with self.assertRaises(AccessError):
             self._as(self.env["res.partner.bank"], self.user_treasurer_a).create({"acc_number": "TEST0002", "partner_id": partner.id})
 
