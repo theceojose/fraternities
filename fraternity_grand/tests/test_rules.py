@@ -43,6 +43,7 @@ RIGHTS = {
     "fraternity.dues.charge": ACCOUNTS,
     "fraternity.dues.run": ACCOUNTS,
     "fraternity.charity.entry": ACCOUNTS,
+    "fraternity.treasury.report": (None,) * 10 + ("rwcu",),
 }
 # fmt: on
 
