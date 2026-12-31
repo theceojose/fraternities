@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_portal_summary_secretary,fraternity.portal.summary secretary,model_fraternity_portal_summary,fraternity.group_secretary,1,0,0,0
+access_propose_email_secretary,fraternity.propose.email.wizard secretary,model_fraternity_propose_email_wizard,fraternity.group_secretary,1,1,1,1

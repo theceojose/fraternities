@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_home" name="My Portal: membership" inherit_id="portal.portal_my_home">
+        <xpath expr="//div[@id='portal_common_category']" position="before">
+            <div t-if="fraternity_home" class="o_portal_category row g-2 mt-3" id="fraternity_category">
+                <t t-call="portal.portal_docs_entry">
+                    <t t-set="title">My membership</t>
+                    <t t-set="text">Your data, your card and what your bodies share with you</t>
+                    <t t-set="url" t-value="'/my/fraternity'"/>
+                    <t t-set="config_card" t-value="True"/>
+                </t>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="portal_breadcrumbs" name="Breadcrumbs of the member" inherit_id="portal.portal_breadcrumbs">
+        <xpath expr="//ol" position="inside">
+            <t t-if="page_name == 'fraternity'">
+                <li t-if="fraternity_title" class="breadcrumb-item"><a href="/my/fraternity">My membership</a></li>
+                <li t-if="fraternity_title" class="breadcrumb-item active" t-out="fraternity_title"/>
+                <li t-else="" class="breadcrumb-item active">My membership</li>
+            </t>
+        </xpath>
+    </template>
+
+    <!--
+    Page of the member. Other modules add:
+    * their cards inside //div[@id='fraternity_portal_cards'], with
+      portal.portal_docs_entry and config_card;
+    * lines about one body inside //div[@name='membership_extra'], where
+      "membership" is the current one.
+    Their values come from _prepare_fraternity_values().
+    -->
+    <template id="portal_my_fraternity" name="My membership">
+        <t t-call="portal.portal_layout">
+            <t t-set="additional_title">My membership</t>
+            <h3 class="mb-3">My membership</h3>
+            <div t-if="fraternity_can_enable_totp" class="alert alert-info" role="status">
+                Protect your access with two-step sign-in. <a href="/my/security" class="alert-link">Turn it on</a>
+            </div>
+            <t t-set="proposal" t-value="any(membership.portal_proposed_email for membership in memberships)"/>
+            <div t-if="proposal" class="alert alert-warning" role="status">
+                Your secretary proposes another email address for you. <a href="/my/fraternity/email" class="alert-link">Review it</a>
+            </div>
+            <div id="fraternity_portal_cards" class="o_portal_docs row g-2 mb-4">
+                <t t-call="portal.portal_docs_entry">
+                    <t t-set="title">Card</t>
+                    <t t-set="text">Show it when you visit another body</t>
+                    <t t-set="url" t-value="'/my/fraternity/card'"/>
+                    <t t-set="config_card" t-value="True"/>
+                </t>
+            </div>
+            <div t-foreach="memberships" t-as="membership" class="card mb-3" name="membership">
+                <t t-set="entry" t-value="entries[membership.id]"/>
+                <div class="card-body">
+                    <h5 class="card-title mb-0" t-out="membership.body_id.display_name"/>
+                    <p class="text-muted" t-out="membership.order_id.name"/>
+                    <dl class="row mb-0">
+                        <t t-if="membership.number">
+                            <dt class="col-sm-4">Member number</dt><dd class="col-sm-8" t-out="membership.number"/>
+                        </t>
+                        <dt class="col-sm-4">Membership</dt><dd class="col-sm-8"><span t-field="membership.kind"/></dd>
+                        <dt class="col-sm-4">Situation</dt>
+                        <dd class="col-sm-8">
+                            <span t-field="membership.state"/>
+                            <span t-if="membership.state_until"> · until <span t-field="membership.state_until"/></span>
+                        </dd>
+                        <dt class="col-sm-4">Standing in the order</dt><dd class="col-sm-8"><span t-field="membership.public_state"/></dd>
+                        <t t-if="membership.date_start">
+                            <dt class="col-sm-4">Member since</dt><dd class="col-sm-8"><span t-field="membership.date_start"/></dd>
+                        </t>
+                        <t t-if="entry['degrees']">
+                            <dt class="col-sm-4">Degrees</dt>
+                            <dd class="col-sm-8">
+                                <ul class="list-unstyled mb-0">
+                                    <li t-foreach="entry['degrees']" t-as="degree">
+                                        <span t-out="degree['name']"/>
+                                        <span class="text-muted"> · <span t-out="degree['date']" t-options="{'widget': 'date'}"/><t t-if="degree['body']"> · <span t-out="degree['body']"/></t></span>
+                                    </li>
+                                </ul>
+                            </dd>
+                        </t>
+                        <t t-if="entry['terms']">
+                            <dt class="col-sm-4">Offices</dt>
+                            <dd class="col-sm-8">
+                                <ul class="list-unstyled mb-0">
+                                    <li t-foreach="entry['terms']" t-as="term">
+                                        <span t-out="term.office_id.name"/>
+                                        <span class="text-muted"> · <span t-field="term.date_start"/> – <span t-if="term.date_end" t-field="term.date_end"/><t t-else="">today</t></span>
+                                    </li>
+                                </ul>
+                            </dd>
+                        </t>
+                    </dl>
+                    <div name="membership_extra"/>
+                </div>
+            </div>
+            <div class="card mb-3" id="fraternity_contact">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <h5 class="card-title">Contact data</h5>
+                        <a href="/my/account?redirect=/my/fraternity" class="btn btn-light btn-sm">Edit</a>
+                    </div>
+                    <div t-out="contact" t-options="{'widget': 'contact', 'fields': ['name', 'address', 'phone'], 'no_marker': True}"/>
+                    <div class="mt-2"><span t-out="contact.email"/> · <a href="/my/fraternity/email">Change the email address</a></div>
+                    <p class="small text-muted mt-2 mb-0">All your bodies see these data.</p>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_card" name="Card of the member">
+        <t t-call="portal.portal_layout">
+            <t t-set="additional_title">Card</t>
+            <ul t-if="len(memberships) &gt; 1" class="nav nav-pills mb-3">
+                <li t-foreach="memberships" t-as="other" class="nav-item">
+                    <a t-attf-href="/my/fraternity/card/#{other.id}" t-attf-class="nav-link #{'active' if other == membership else ''}" t-out="other.body_id.display_name"/>
+                </li>
+            </ul>
+            <div class="card mx-auto text-center shadow-sm" style="max-width: 22rem;" id="fraternity_card">
+                <div class="card-body">
+                    <p class="text-muted mb-0" t-out="membership.order_id.name"/>
+                    <h5 class="mb-3" t-out="membership.body_id.display_name"/>
+                    <img t-if="membership.member_id.image_128" t-att-src="image_data_uri(membership.member_id.image_128)" class="rounded mb-2" width="96" alt="Photo"/>
+                    <h4 class="mb-0" t-out="membership.member_name"/>
+                    <p t-if="membership.number" class="mb-0">Member number <strong t-out="membership.number"/></p>
+                    <p t-if="membership.degree_id" class="mb-0" t-out="membership.degree_id.name"/>
+                    <t t-if="qr">
+                        <img t-att-src="qr" class="img-fluid mt-3 bg-white" style="width: 15rem;" alt="Code of the card"/>
+                        <p class="small text-muted mb-0">Only an officer can read this code.</p>
+                    </t>
+                    <p t-else="" class="alert alert-warning mt-3 mb-0">This card has been cancelled. Ask your secretary for a new one.</p>
+                </div>
+            </div>
+            <form t-if="qr" t-attf-action="/my/fraternity/card/#{membership.id}/renew" method="post" class="text-center mt-3">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <button type="submit" class="btn btn-light">Get a new code</button>
+                <p class="small text-muted mt-1">The codes you have printed or saved will stop working.</p>
+            </form>
+        </t>
+    </template>
+
+    <template id="portal_card_check" name="Check of a card">
+        <t t-call="portal.frontend_layout">
+            <t t-set="additional_title">Check of a card</t>
+            <div id="wrap" class="container py-4">
+                <div class="card mx-auto text-center" style="max-width: 24rem;">
+                    <div class="card-body">
+                        <h4 t-out="membership.member_name"/>
+                        <p t-if="membership.number" class="mb-0">Member number <strong t-out="membership.number"/></p>
+                        <p class="mb-0" t-out="membership.body_id.display_name"/>
+                        <p t-if="membership.degree_id" class="mb-0" t-out="membership.degree_id.name"/>
+                        <p t-if="membership.can_attend" class="alert alert-success fs-4 mt-3 mb-0">May attend</p>
+                        <p t-else="" class="alert alert-danger fs-4 mt-3 mb-0">May not attend</p>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_email" name="Email of the member">
+        <t t-call="portal.portal_layout">
+            <t t-set="additional_title">Email address</t>
+            <div style="max-width: 32rem;">
+                <h3 class="mb-3">Email address</h3>
+                <p>You sign in and recover your password with <strong t-out="contact.email"/>.</p>
+                <div t-if="changed" class="alert alert-success" role="status">The address has been changed. Use it from now on to sign in.</div>
+                <div t-if="sent" class="alert alert-info" role="status">If the address can be used, it will receive a message with a link that is valid for 24 hours. Open it in this device, or sign in first in the other one.</div>
+                <div t-if="error" class="alert alert-danger" role="alert" t-out="error"/>
+                <div t-foreach="proposals" t-as="membership" class="alert alert-warning" name="proposal">
+                    <p class="mb-2"><span t-out="membership.body_id.display_name"/> proposes <strong t-out="membership.portal_proposed_email"/>. To accept it, write your password below and send the form. If it is not yours, discard it.</p>
+                    <form t-attf-action="/my/fraternity/email/dismiss/#{membership.id}" method="post">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <button type="submit" class="btn btn-light btn-sm">Discard</button>
+                    </form>
+                </div>
+                <form action="/my/fraternity/email" method="post">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <div class="mb-3">
+                        <label for="fraternity_email">New address</label>
+                        <input type="email" id="fraternity_email" name="email" class="form-control" required="required" autocomplete="email" t-att-value="email or proposals[:1].portal_proposed_email or ''"/>
+                    </div>
+                    <div class="mb-3">
+                        <label for="fraternity_password">Your password</label>
+                        <input type="password" id="fraternity_password" name="password" class="form-control" required="required" autocomplete="current-password"/>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send the confirmation</button>
+                </form>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_email_confirm" name="Confirm the email of the member">
+        <t t-call="portal.portal_layout">
+            <t t-set="additional_title">Email address</t>
+            <div style="max-width: 32rem;">
+                <h3 class="mb-3">Confirm your new address</h3>
+                <p>From now on you will sign in with <strong t-out="address"/>. We will tell the previous address.</p>
+                <form t-att-action="request.httprequest.path" method="post">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <button type="submit" class="btn btn-primary">Confirm</button>
+                    <a href="/my/fraternity" class="btn btn-light">Cancel</a>
+                </form>
+            </div>
+        </t>
+    </template>
+
+    <template id="address_form_fields" name="Contact data of a member" inherit_id="portal.address_form_fields">
+        <xpath expr="//input[@name='name']" position="attributes">
+            <attribute name="t-att-readonly">'1' if fraternity_locked else None</attribute>
+        </xpath>
+        <xpath expr="//input[@name='email']" position="attributes">
+            <attribute name="t-att-readonly">'1' if fraternity_locked else None</attribute>
+        </xpath>
+        <xpath expr="//input[@name='email']" position="after">
+            <a t-if="fraternity_locked" href="/my/fraternity/email" class="small">Change the email address</a>
+        </xpath>
+    </template>
+</odoo>

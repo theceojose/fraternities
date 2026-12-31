@@ -57,6 +57,55 @@ está lo que el código da por hecho.
 | `access._get_roles()` | Añadir un tipo de acceso |
 | `member._block()`, `member._purge()` | Bloquear y destruir los datos de cada módulo |
 
+## Portal
+
+`fraternity_portal` da la página `/my/fraternity`. Un módulo añade la suya así:
+
+```python
+from odoo.http import request, route
+from odoo.addons.fraternity_portal.controllers.portal import FraternityPortal
+
+
+class MeetingPortal(FraternityPortal):
+    @route("/my/fraternity/meetings", type="http", auth="user", website=True)
+    def fraternity_meetings(self, **kw):
+        memberships = self._fraternity_get_memberships()
+        meetings = request.env["..."].sudo().search([("company_id", "in", memberships.company_id.ids)])
+        return self._fraternity_render("my_module.portal_meetings", {"meetings": meetings}, title=_("Meetings"))
+```
+
+| Pieza | Para qué |
+|---|---|
+| `_fraternity_memberships()` | Afiliaciones, en `sudo()`, de quien ha entrado y solo de las logias que le abrieron el portal. Todo `sudo()` de una página parte de aquí |
+| `_fraternity_get_memberships(id=None)` | Lo mismo, o un 404. Un identificador ajeno responde igual que uno que no existe |
+| `_fraternity_render(plantilla, valores, title=...)` | Página con migas de pan y sin caché |
+| `_prepare_fraternity_values(memberships)` | Heredarlo para añadir valores a `/my/fraternity` |
+| `fraternity_portal.portal_my_fraternity` | Plantilla que se hereda. Las tarjetas van en `//div[@id='fraternity_portal_cards']`, con `portal.portal_docs_entry` y `config_card`; las líneas de una logia, en `//div[@name='membership_extra']`, donde `membership` es la actual |
+
+```xml
+<template id="portal_my_fraternity" inherit_id="fraternity_portal.portal_my_fraternity">
+    <xpath expr="//div[@id='fraternity_portal_cards']" position="inside">
+        <t t-call="portal.portal_docs_entry">
+            <t t-set="title">Meetings</t>
+            <t t-set="text">Dates and answers</t>
+            <t t-set="url" t-value="'/my/fraternity/meetings'"/>
+            <t t-set="config_card" t-value="True"/>
+        </t>
+    </xpath>
+</template>
+```
+
+- La compañía del cuerpo en `company_ids` del usuario es lo que abre una logia. `portal_state`
+  cuenta al secretario cómo va, y solo lo cambian `_portal_open()`, `_portal_seen()` y
+  `_portal_close()`.
+- Una tarjeta con contador va en la página aunque esté oculta. Por eso la de `/my` no se envía a
+  quien no es miembro.
+- Los correos sobre el acceso salen con `partner._fraternity_send_account_mail()`: no nombran nada.
+- El correo del miembro no se escribe en ningún formulario propio: tiene su página, con contraseña
+  y confirmación.
+- El 404 de `/fraternity/check/<código>` tiene una sola salida en el código. Con dos, el modo de
+  depuración diría cuál fue.
+
 ## Diferencias con el plan
 
 - La separación va por compañía y no además por cuerpo. Un triángulo que comparte compañía con su
