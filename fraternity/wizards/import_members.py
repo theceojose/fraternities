@@ -1,5 +1,7 @@
 import base64
 
+from dateutil.relativedelta import relativedelta
+
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
@@ -21,7 +23,12 @@ class FraternityImportWizard(models.TransientModel):
     file = fields.Binary(string="List")
     filename = fields.Char()
     template_file = fields.Binary(compute="_compute_template_file")
-    balance_date = fields.Date(string="Debts On", required=True, default=fields.Date.context_today)
+    balance_date = fields.Date(
+        string="Debts On",
+        required=True,
+        # The end of the last month, so that the current one is charged to everybody.
+        default=lambda self: fields.Date.context_today(self).replace(day=1) - relativedelta(days=1),
+    )
     state = fields.Selection(
         [("draft", "File"), ("checked", "Rehearsal"), ("done", "Loaded")], default="draft", required=True, readonly=True
     )

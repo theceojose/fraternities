@@ -119,7 +119,9 @@ al entrar, salvo que use una aplicación de códigos.
 1. **La compañía.** **Ajustes > Usuarios y compañías > Compañías > Nuevo.** Nombre legal de la asociación,
    país y una imagen. Sin imagen propia, las facturas salen con un «Your logo» de muestra. La primera
    compañía española tarda unos 20 segundos: Odoo instala por su cuenta `account_peppol`, que
-   necesita el paquete `phonenumbers` (la imagen de Docker lo trae). Hágalo antes de que entre nadie.
+   necesita el paquete `phonenumbers` (la imagen de Docker lo trae). Hágalo antes de que entre nadie:
+   con el servidor ocupado, Odoo puede repetir el paso y decir que el nombre ya existe. Si lo dice, busque
+   la compañía en la lista antes de crear otra, porque puede estar ya creada.
 
    La compañía «Administración», que ya existe, es la que enseña la página de entrada. Déjela neutra.
 2. **Elija las dos compañías** en el selector de arriba a la derecha, con la de la logia como principal. Si

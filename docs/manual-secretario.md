@@ -7,8 +7,9 @@ Para ver sus propias cuotas y su carnet use su acceso de miembro, que es otro.
 
 1. **Fraternidad > Miembros > Importar una lista > Descargar la plantilla.** Rellene una fila por miembro. La
    segunda hoja explica cada columna.
-2. Si apunta deudas anteriores, escriba en **Deudas a fecha de** hasta qué día llegan. Quien traiga deuda no
-   paga cuota de los meses hasta ese día, porque ya van en ella. Lo normal es el 31 de diciembre.
+2. Mire **Deudas a fecha de**. Las cuotas de los meses hasta ese día no se vuelven a cobrar a nadie de la
+   lista: o están en su deuda, o están pagadas. Lo normal es el 31 de diciembre. Si no la cambia, es el
+   último día del mes pasado.
 3. Elija el archivo y pulse **Ensayar**. No guarda nada: señala los errores con su fila. Corrija su archivo,
    pulse **Elegir otro archivo** y repita.
 4. Cuando no queden errores, **Cargar**. Después borre la lista de su ordenador.

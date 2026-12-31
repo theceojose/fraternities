@@ -4784,3 +4784,12 @@ msgid ""
 "To go on, the dispensation of %s is needed: ask for it, and write its reason"
 " and its reference if it does not arrive by itself."
 msgstr "Para continuar hace falta la dispensa de %s: pídala, y escriba su motivo y su referencia si no llega sola."
+
+#. module: fraternity
+#: model_terms:ir.ui.view,arch_db:fraternity.import_members_view_form
+msgid ""
+"The dues of the months up to this day are already in the debt of the list, "
+"or paid: nobody will be charged for them again."
+msgstr ""
+"Las cuotas de los meses hasta ese día ya están en la deuda de la lista, o "
+"pagadas: no se vuelven a cobrar a nadie."
